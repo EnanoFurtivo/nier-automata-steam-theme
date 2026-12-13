@@ -159,10 +159,14 @@ body,
   text-transform: uppercase;
 }
 .gamepadtabbedpage_TabCount {
-  color: inherit !important;
-  opacity: 0.7;
+  color: var(--nier-ink-soft) !important;
+  font-size: 13px !important;
   font-weight: 400 !important;
+  letter-spacing: 0.06em !important;
+  margin-left: 2px !important;
 }
+.gamepadtabbedpage_Tab.gamepadtabbedpage_Selected .gamepadtabbedpage_TabCount,
+.gamepadtabbedpage_Tab.gpfocus .gamepadtabbedpage_TabCount { color: var(--nier-paper-hi) !important; opacity: 0.8; }
 .gamepadtabbedpage_Tab.gamepadtabbedpage_Selected {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
