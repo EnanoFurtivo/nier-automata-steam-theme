@@ -73,4 +73,6 @@ MIT (ver `LICENSE`). Las tipografías conservan su licencia SIL OFL 1.1 y el íc
 - Tipografías: [M PLUS 1p](https://fonts.google.com/specimen/M+PLUS+1p) y
   [Zen Kaku Gothic New](https://fonts.google.com/specimen/Zen+Kaku+Gothic+New), SIL OFL 1.1
   (licencias en `fonts/`).
+- Ícono de red por cable: [KDE Breeze Icons](https://invent.kde.org/frameworks/breeze-icons),
+  LGPL-3.0-or-later (`icons/LICENSE-breeze.txt`).
 - NieR:Automata es de Square Enix / PlatinumGames. Este tema no está afiliado ni usa assets del juego.
