@@ -99,17 +99,12 @@
   border-radius: 0 !important;
   box-shadow: 0 0 0 1px rgba(78, 75, 66, 0.35) !important;
 }
-.gamepadsearch_ResultTemplateImage img {
-  filter: var(--nier-art-filter, none);
-}
 .gamepadsearch_ResultTemplate.gpfocus .gamepadsearch_ResultTemplateImage,
 .gamepadsearch_ResultTemplateImage.gpfocus {
   box-shadow: 0 0 0 3px var(--nier-paper), 0 0 0 5px var(--nier-ink) !important;
   transform: none !important;
   animation: var(--nier-glitch) 240ms steps(1, end) 1 !important;
 }
-.gamepadsearch_ResultTemplate.gpfocus img,
-.gamepadsearch_ResultTemplateImage.gpfocus img { filter: none; }
 .gamepadsearch_Description {
   color: var(--nier-ink-soft) !important;
   font-size: 12px !important;

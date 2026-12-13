@@ -103,19 +103,7 @@ body,
 .libraryassetimage_GreyBackground { background-color: var(--nier-panel) !important; }
 .libraryassetimage_Image { border-radius: 0 !important; }
 
-/* optional sepia art (option "Carátulas en sepia"): colour returns on focus */
-.appportrait_LibraryItemBox .libraryassetimage_Image,
-.gamepadhomewhatsnew_LibraryHomeWhatsNew img,
-.homestorecarousel_ItemsCarousel img {
-  filter: var(--nier-art-filter, none);
-  transition: filter 0.18s steps(3, end);
-}
-.appportrait_LibraryItemBox.gpfocus .libraryassetimage_Image,
-.gamepadhomewhatsnew_LibraryHomeWhatsNew .gpfocus img,
-.gamepadhomewhatsnew_LibraryHomeWhatsNew .gpfocuswithin img,
-.homestorecarousel_ItemsCarousel .gpfocus img {
-  filter: none;
-}
+/* the art itself follows the "Carátulas" option: see opt/art.css */
 
 /* focused capsule: paper gap + ink frame, target brackets, glitch */
 .appportrait_LibraryItemBox.gpfocus {

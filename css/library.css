@@ -89,18 +89,6 @@ body,
 }
 .libraryassetimage_GreyBackground { background-color: var(--nier-panel) !important; }
 .libraryassetimage_Image { border-radius: 0 !important; }
-.appportrait_LibraryItemBox .libraryassetimage_Image,
-.gamepadhomewhatsnew_LibraryHomeWhatsNew img,
-.homestorecarousel_ItemsCarousel img {
-  filter: var(--nier-art-filter, none);
-  transition: filter 0.18s steps(3, end);
-}
-.appportrait_LibraryItemBox.gpfocus .libraryassetimage_Image,
-.gamepadhomewhatsnew_LibraryHomeWhatsNew .gpfocus img,
-.gamepadhomewhatsnew_LibraryHomeWhatsNew .gpfocuswithin img,
-.homestorecarousel_ItemsCarousel .gpfocus img {
-  filter: none;
-}
 .appportrait_LibraryItemBox.gpfocus {
   box-shadow: 0 0 0 3px var(--nier-paper), 0 0 0 5px var(--nier-ink) !important;
   animation: var(--nier-glitch) 240ms steps(1, end) 1 !important;

@@ -21,9 +21,6 @@
 :is(.sharedappdetailsheader_TopCapsule,[class~='_2meE3N6-Wkw3yQUVtQK-i8']) {
   border-bottom: 1px solid var(--nier-ink);
 }
-:is(.sharedappdetailsheader_ImgContainer,[class~='_3VFZBY9W_BxsLy1TbDhRYZ']) img:is(.sharedappdetailsheader_ImgSrc,[class~='_dijeIFQK07Fymccmf6qA']) {
-  filter: var(--nier-hero-filter, none);
-}
 :is(.sharedappdetailsheader_TopGradient,[class~='_2qcOuVCRM1DO1dBSuTMcW4']) { opacity: 0 !important; }
 .basicappdetailssectionstyler_PlaySection {
   background: var(--nier-paper) !important;

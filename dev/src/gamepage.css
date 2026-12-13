@@ -29,9 +29,6 @@
 .sharedappdetailsheader_TopCapsule {
   border-bottom: 1px solid var(--nier-ink);
 }
-.sharedappdetailsheader_ImgContainer img.sharedappdetailsheader_ImgSrc {
-  filter: var(--nier-hero-filter, none);
-}
 .sharedappdetailsheader_TopGradient { opacity: 0 !important; }
 
 /* --- play strip -------------------------------------------------------------------- */

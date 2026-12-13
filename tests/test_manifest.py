@@ -61,6 +61,15 @@ class ManifestTests(unittest.TestCase):
         self.assertEqual(list(patch["values"]), ["No", "Suaves", "Marcadas"])
         self.assertEqual(patch["default"], "Marcadas")
 
+    def test_art_dropdown(self):
+        patches = self.manifest["patches"]
+        self.assertNotIn("Carátulas en sepia", patches)
+        patch = patches["Carátulas"]
+        self.assertEqual(patch["type"], "dropdown")
+        self.assertEqual(list(patch["values"]), ["Color original", "Sepia", "Paleta NieR"])
+        self.assertEqual(patch["default"], "Paleta NieR")
+        self.assertEqual(patch["values"]["Color original"], {})
+
 
 if __name__ == "__main__":
     unittest.main()

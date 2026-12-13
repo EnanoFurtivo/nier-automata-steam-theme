@@ -104,16 +104,27 @@
         }
       }
     },
-    "Carátulas en sepia": {
-      "default": "Yes",
-      "type": "checkbox",
+    "Carátulas": {
+      "default": "Paleta NieR",
+      "type": "dropdown",
       "values": {
-        "Yes": {
-          "css/opt/sepia-art.css": [
-            "bigpicture"
+        "Color original": {},
+        "Sepia": {
+          "css/opt/art.css": [
+            "everywhere"
+          ],
+          "css/opt/art-sepia.css": [
+            "everywhere"
           ]
         },
-        "No": {}
+        "Paleta NieR": {
+          "css/opt/art.css": [
+            "everywhere"
+          ],
+          "css/opt/art-palette.css": [
+            "everywhere"
+          ]
+        }
       }
     },
     "Íconos del menú": {

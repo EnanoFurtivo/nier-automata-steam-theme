@@ -26,7 +26,7 @@
 .header_HeaderItem.gpfocus svg,
 .header_HeaderItem.gpfocus svg path { fill: var(--nier-paper-hi) !important; }
 .header_CurrentUserAvatar img,
-.header_Avatar img { border-radius: 0 !important; filter: sepia(0.25); }
+.header_Avatar img { border-radius: 0 !important; }
 :is(.steamavatar_avatarFrame,[class~='_3atbNcPD1_nRVTjOvryjWe']) { display: none !important; }
 .searchbar_SearchFieldBackground {
   background: transparent !important;

@@ -32,7 +32,7 @@
 .header_HeaderItem.gpfocus svg,
 .header_HeaderItem.gpfocus svg path { fill: var(--nier-paper-hi) !important; }
 .header_CurrentUserAvatar img,
-.header_Avatar img { border-radius: 0 !important; filter: sepia(0.25); }
+.header_Avatar img { border-radius: 0 !important; }
 .steamavatar_avatarFrame { display: none !important; }
 
 /* search field: a ruled line, not a white box */

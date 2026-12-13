@@ -1,0 +1,26 @@
+/* Option "Carátulas" (Sepia, Paleta NieR): every game image and profile avatar is printed with
+   the mode's --nier-art-filter (opt/art-sepia.css, opt/art-palette.css), the focused item
+   included. "Color original" loads none of this, so Steam's own look stays.
+   Images are matched by where Steam loads them from, not by class, so the rule reaches every
+   screen, the quick access menu and the in-game overlay alike:
+     /assets/, /customimages/                     library capsules, heroes, logos, game icons
+     /store_item_assets/, /steam/apps/            store capsules (home recommendations)
+     /images/apps/                                community game icons and achievements
+     //clan.                                      news and event art
+     //avatars., /community_assets/images/items/  avatars and their frames
+   Filters go on the <img> elements themselves (not their large containers), which keeps the
+   repaint small when scrolling a 4K library. */
+:is(img[src*="/assets/"], img[src*="/customimages/"],
+    img[src*="/store_item_assets/"], img[src*="/steam/apps/"], img[src*="/images/apps/"],
+    img[src*="//clan."], img[src*="//avatars."], img[src*="/community_assets/images/items/"]) {
+  filter: var(--nier-art-filter) !important;
+  transition: filter 0.18s steps(3, end);
+}
+/* the game page hero can take a lighter print than the capsules */
+.sharedappdetailsheader_ImgContainer img.sharedappdetailsheader_ImgSrc {
+  filter: var(--nier-hero-filter) !important;
+}
+/* friends offline: Steam dims them (brightness + saturate); here they fade into the paper */
+.friend.offline .avatarHolder img.avatar {
+  filter: var(--nier-art-filter) opacity(0.55) !important;
+}
