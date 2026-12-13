@@ -425,12 +425,12 @@
 }
 
 /* --- Configuración del control › "?" (help) and the interstitials Steam queues with it (gyro,
-   game not verified…): pages in a navy box of their own (DialogStyle, 60% x 65%), white
-   bold highlights. The theme's modal sheet instead: paper, ink frame with the paper ring,
+   game not verified…): pages in a navy box of their own (DialogStyle, 60% x 65%) or, the "?"
+   help itself, straight on Steam's dimmed veil, white bold highlights. The theme's modal sheet instead: paper, ink frame with the paper ring,
    centred ink title like the other modals, ink text; the pictures through the Carátulas filter
    like the covers. Prev / Next / OK are a horizontal row under the sheet: the ink focused
    button marks the focus, without the row cursor of vertical lists. */
-.controllerconfigurator_interstitial_ContainerInner.controllerconfigurator_interstitial_DialogStyle {
+.controllerconfigurator_interstitial_ContainerInner {
   position: relative;
   box-sizing: border-box;
   background: var(--nier-paper) !important;
@@ -441,20 +441,36 @@
   border: 1px solid var(--nier-ink) !important;
   box-shadow: 0 0 0 5px var(--nier-paper), 0 0 0 6px rgba(74, 71, 64, 0.7) !important;
 }
-.controllerconfigurator_interstitial_DialogStyle :is(div, span, p, li) {
+.controllerconfigurator_interstitial_ContainerInner :is(div, span, p, li) {
   color: inherit !important;
   text-shadow: none !important;
 }
-.controllerconfigurator_interstitial_DialogStyle .controllerconfigurator_interstitial_DialogHeader {
+.controllerconfigurator_interstitial_ContainerInner .controllerconfigurator_interstitial_DialogHeader {
   text-align: center !important;
   font-size: 20px !important;
   font-weight: 400 !important;
   letter-spacing: 0.26em !important;
   text-transform: inherit !important;
 }
-.controllerconfigurator_interstitial_DialogStyle .controllerconfigurator_interstitial_Highlight { font-weight: 500 !important; }
-.controllerconfigurator_interstitial_DialogStyle img:not([src*="steaminputglyphs"]) { filter: var(--nier-art-filter, none) !important; }
+.controllerconfigurator_interstitial_ContainerInner .controllerconfigurator_interstitial_DialogBody { padding-left: 30px !important; padding-right: 30px !important; box-sizing: border-box; }
+.controllerconfigurator_interstitial_ContainerInner .controllerconfigurator_interstitial_Highlight { font-weight: 500 !important; }
+.controllerconfigurator_interstitial_ContainerInner img:not([src*="steaminputglyphs"]) { filter: var(--nier-art-filter, none) !important; }
+/* the explanatory drawings are white line art (controller outlines, arrows) with grey labels
+   holding white words: turned over, the lines and words come out in ink and the labels light */
+.controllerconfigurator_interstitial_ContainerInner img.controllerconfigurator_interstitial_DescImage:not(.controllerconfigurator_interstitial_ScreenshotBG, .controllerconfigurator_interstitial_InterstitialGlyphButton) {
+  filter: invert(0.72) sepia(0.35) !important;
+}
+/* the commands those pages draw are navy DOM labels: the theme's option bar */
+.controllerconfigurator_interstitial_ContainerInner .controllerconfigurator_interstitial_ControlLabel {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
 .controllerconfigurator_interstitial_ConfiguratorInterstitialContainer .controllerconfigurator_interstitial_ButtonRow.gpfocuswithin::before { content: none !important; }
+
+/* field captions over text inputs (Exportar disposición: title, description) were Steam's
+   pale grey, nearly invisible on the paper */
+.DialogInputLabelGroup .DialogLabel { color: var(--nier-ink-soft) !important; }
 
 /* Detalles de la disposición (gear): the note under the fields was Steam white on the paper */
 .controllerconfigurator_ClipboardLabel { color: var(--nier-ink-soft) !important; }

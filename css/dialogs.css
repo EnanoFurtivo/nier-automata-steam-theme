@@ -354,7 +354,7 @@
   background: var(--nier-cursor) center / 34px 18px no-repeat !important;
   z-index: 3 !important;
 }
-.controllerconfigurator_interstitial_ContainerInner.controllerconfigurator_interstitial_DialogStyle {
+.controllerconfigurator_interstitial_ContainerInner {
   position: relative;
   box-sizing: border-box;
   background: var(--nier-paper) !important;
@@ -365,18 +365,28 @@
   border: 1px solid var(--nier-ink) !important;
   box-shadow: 0 0 0 5px var(--nier-paper), 0 0 0 6px rgba(74, 71, 64, 0.7) !important;
 }
-.controllerconfigurator_interstitial_DialogStyle :is(div, span, p, li) {
+.controllerconfigurator_interstitial_ContainerInner :is(div, span, p, li) {
   color: inherit !important;
   text-shadow: none !important;
 }
-.controllerconfigurator_interstitial_DialogStyle .controllerconfigurator_interstitial_DialogHeader {
+.controllerconfigurator_interstitial_ContainerInner .controllerconfigurator_interstitial_DialogHeader {
   text-align: center !important;
   font-size: 20px !important;
   font-weight: 400 !important;
   letter-spacing: 0.26em !important;
   text-transform: inherit !important;
 }
-.controllerconfigurator_interstitial_DialogStyle .controllerconfigurator_interstitial_Highlight { font-weight: 500 !important; }
-.controllerconfigurator_interstitial_DialogStyle img:not([src*="steaminputglyphs"]) { filter: var(--nier-art-filter, none) !important; }
+.controllerconfigurator_interstitial_ContainerInner .controllerconfigurator_interstitial_DialogBody { padding-left: 30px !important; padding-right: 30px !important; box-sizing: border-box; }
+.controllerconfigurator_interstitial_ContainerInner .controllerconfigurator_interstitial_Highlight { font-weight: 500 !important; }
+.controllerconfigurator_interstitial_ContainerInner img:not([src*="steaminputglyphs"]) { filter: var(--nier-art-filter, none) !important; }
+.controllerconfigurator_interstitial_ContainerInner img.controllerconfigurator_interstitial_DescImage:not(.controllerconfigurator_interstitial_ScreenshotBG, .controllerconfigurator_interstitial_InterstitialGlyphButton) {
+  filter: invert(0.72) sepia(0.35) !important;
+}
+.controllerconfigurator_interstitial_ContainerInner .controllerconfigurator_interstitial_ControlLabel {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
 .controllerconfigurator_interstitial_ConfiguratorInterstitialContainer .controllerconfigurator_interstitial_ButtonRow.gpfocuswithin::before { content: none !important; }
+.DialogInputLabelGroup .DialogLabel { color: var(--nier-ink-soft) !important; }
 .controllerconfigurator_ClipboardLabel { color: var(--nier-ink-soft) !important; }
