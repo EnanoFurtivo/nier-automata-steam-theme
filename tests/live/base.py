@@ -17,6 +17,23 @@ def _steam_reachable():
         return False
 
 
+def restore_home(bp):
+    """Close menus, press Esc twice, go home. Every step runs even if an earlier one
+    fails; failures are collected and raised together at the end so they stay visible."""
+    steps = [("close_side_menus", steam.close_side_menus),
+             ("esc", lambda: bp.key("esc")),
+             ("esc", lambda: bp.key("esc")),
+             ("navigate /library/home", lambda: steam.navigate("/library/home"))]
+    errors = []
+    for label, step in steps:
+        try:
+            step()
+        except Exception as exc:
+            errors.append(f"{label}: {exc!r}")
+    if errors:
+        raise RuntimeError("falló la limpieza del tearDown: " + "; ".join(errors))
+
+
 class LiveTestCase(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -30,13 +47,7 @@ class LiveTestCase(unittest.TestCase):
 
     def tearDown(self):
         # runs even when the test failed: leave Steam on the home screen, menus closed
-        try:
-            steam.close_side_menus()
-            for _ in range(2):
-                self.bp.key("esc")
-            steam.navigate("/library/home")
-        except Exception:
-            pass
+        restore_home(self.bp)
 
     def computed(self, page, friendly_selector, props):
         """Computed style `props` of every element matching a friendly selector."""
