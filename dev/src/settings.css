@@ -558,3 +558,21 @@ div:has(> [role="radiogroup"]) > .settings_SettingsDialogBodyText::after {
   font-size: 14px !important;
   letter-spacing: var(--nier-track);
 }
+
+/* --- Display › adjust colours: the floating panel under the test picture ------------------- */
+/* paper with ink text instead of Steam's navy and white; the panel ends above the bottom
+   guard, so "Controla la gama…" is no longer cut by it */
+.colorsettings_FloatingControls {
+  background: var(--nier-paper) !important;
+  background-image: var(--nier-pattern) !important;
+  background-size: var(--nier-pattern-size) !important;
+  color: var(--nier-ink) !important;
+  border-top: 1px solid var(--nier-ink);
+  padding-bottom: calc(var(--gamepadui-current-footer-height, 40px) + 8px) !important;
+}
+.colorsettings_Section {
+  background: transparent !important;
+  color: var(--nier-ink) !important;
+}
+/* Steam gives these rows no side padding: the end labels (MÍN. / MÁX.) hung off the bar */
+.colorsettings_Section .gamepaddialog_Field { padding-left: 16px !important; padding-right: 16px !important; }

@@ -495,3 +495,16 @@ div:has(> [role="radiogroup"]) > .settings_SettingsDialogBodyText::after {
   font-size: 14px !important;
   letter-spacing: var(--nier-track);
 }
+.colorsettings_FloatingControls {
+  background: var(--nier-paper) !important;
+  background-image: var(--nier-pattern) !important;
+  background-size: var(--nier-pattern-size) !important;
+  color: var(--nier-ink) !important;
+  border-top: 1px solid var(--nier-ink);
+  padding-bottom: calc(var(--gamepadui-current-footer-height, 40px) + 8px) !important;
+}
+.colorsettings_Section {
+  background: transparent !important;
+  color: var(--nier-ink) !important;
+}
+.colorsettings_Section :is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']) { padding-left: 16px !important; padding-right: 16px !important; }
