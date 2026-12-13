@@ -222,8 +222,16 @@ class Page:
         self.call("Input.dispatchKeyEvent", type="keyUp", **base)
 
     def screenshot(self, path, scale=1):
+        # Always captured at scale 1 and shrunk afterwards: a clip scale below 1 makes Steam
+        # re-render the window small for as long as captures run, and gamescope shows it that
+        # way on the TV (the whole UI in the top-left corner; in a capture loop it shrinks
+        # and grows over and over).
         w, h = self.eval("[innerWidth, innerHeight]")
         r = self.call("Page.captureScreenshot", format="png",
-                      clip={"x": 0, "y": 0, "width": w, "height": h, "scale": float(scale)})
+                      clip={"x": 0, "y": 0, "width": w, "height": h, "scale": 1.0})
         with open(path, "wb") as fh:
             fh.write(base64.b64decode(r["data"]))
+        if scale != 1:
+            from PIL import Image
+            im = Image.open(path)
+            im.resize((max(1, round(im.width * scale)), max(1, round(im.height * scale)))).save(path)
