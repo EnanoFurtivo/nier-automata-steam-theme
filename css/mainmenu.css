@@ -171,8 +171,10 @@
 ._xfZ18oWU_ScrollMask { background: transparent !important; }
 ._xfZ18oWU_NavigationColumn {
   border-right: none !important;
+  border-left: none !important; 
   box-shadow: none !important;
 }
+._xfZ18oWU_NavigationColumn::before { display: none !important; }
 ._xfZ18oWU_NavigationBox { padding: 0 14px 0 46px !important; box-sizing: border-box; }
 ._xfZ18oWU_NavigationMenuItem {
   position: relative;

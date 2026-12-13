@@ -232,8 +232,11 @@
 /* second column: the game logo and option bars, on the shared background */
 ._xfZ18oWU_NavigationColumn {
   border-right: none !important;
+  border-left: none !important; /* Steam's grey hairline at the far left, down to the help strip */
   box-shadow: none !important;
 }
+/* Steam lights the focused second column with a bluish radial glow: off */
+._xfZ18oWU_NavigationColumn::before { display: none !important; }
 ._xfZ18oWU_NavigationBox { padding: 0 14px 0 46px !important; box-sizing: border-box; }
 ._xfZ18oWU_NavigationMenuItem {
   position: relative;

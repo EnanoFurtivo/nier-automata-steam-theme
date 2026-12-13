@@ -337,3 +337,9 @@ body:has(:is(.RadioButton, [role="radiogroup"] > [role="radio"],
   box-shadow: none !important;
   background: transparent !important;
 }
+.controllerconfiguratorsummary_BackgroundController,
+.controllerconfiguratorsummary_OptedOutControllerImg {
+  filter: grayscale(1) invert(1) contrast(2.2) brightness(0.72) sepia(0.35)
+    drop-shadow(1.5px 0 0 var(--nier-ink)) drop-shadow(-1.5px 0 0 var(--nier-ink))
+    drop-shadow(0 1.5px 0 var(--nier-ink)) drop-shadow(0 -1.5px 0 var(--nier-ink)) !important;
+}

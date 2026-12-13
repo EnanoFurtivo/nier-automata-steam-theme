@@ -402,3 +402,14 @@ body:has(:is(.RadioButton, [role="radiogroup"] > [role="radio"],
   box-shadow: none !important;
   background: transparent !important;
 }
+
+/* controller drawing of the controller summary (in-game menu, Ver disposición): Steam paints a
+   picture of the connected pad (Xbox / PlayStation / Switch / generic PNG, Deck SVG) dark
+   navy or grey. Printed as a NieR line drawing for every type: the picture inverted to paper
+   with its inner lines in soft ink, and an ink outline around the silhouette. */
+.controllerconfiguratorsummary_BackgroundController,
+.controllerconfiguratorsummary_OptedOutControllerImg {
+  filter: grayscale(1) invert(1) contrast(2.2) brightness(0.72) sepia(0.35)
+    drop-shadow(1.5px 0 0 var(--nier-ink)) drop-shadow(-1.5px 0 0 var(--nier-ink))
+    drop-shadow(0 1.5px 0 var(--nier-ink)) drop-shadow(0 -1.5px 0 var(--nier-ink)) !important;
+}
