@@ -172,6 +172,15 @@
   font-size: 14px !important;
   letter-spacing: 0.03em;
 }
+:is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']):is(.gpfocus, .gpfocuswithin) .friendssettings_FakeFriend :is(
+  :is(.personanameandstatus_statusAndName,[class~='_3n8q82Bm3oNKRPFbrZOlo8']), :is(.personanameandstatus_playerName,[class~='r62qzcdJQ0qezZglOtiUX']),
+  :is(.personanameandstatus_playerNicknameBracket,[class~='_2aXevHqPLXEAmOJUXiYYUT']), :is(.personanameandstatus_richPresenceContainer,[class~='_2nrSdZqzl3e01VZleoVaWp']),
+  :is(.personanameandstatus_richPresenceContainer,[class~='_2nrSdZqzl3e01VZleoVaWp']) *) {
+  color: var(--nier-paper-hi) !important;
+}
+:is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']):is(.gpfocus, .gpfocuswithin) .friendssettings_FakeFriend :is(.personanameandstatus_richPresenceContainer,[class~='_2nrSdZqzl3e01VZleoVaWp']) {
+  opacity: 0.8;
+}
 :is(.gamepaddialog_FieldLabel,[class~='_3b0U-QDD-uhFpw6xM716fw']) > :is(.gamepaddialog_FieldIcon,[class~='_1sC68UJqI3ry5Gnk5cnH9U']):has(> .customizationsettings_Checkmark) {
   order: 2;
   align-self: flex-start;

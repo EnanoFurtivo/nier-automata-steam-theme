@@ -203,6 +203,18 @@
   letter-spacing: 0.03em;
 }
 
+/* Friends & chat › "add nicknames": the persona preview inside the focused ink bar turns cream
+   (base.css paints persona names in ink, which vanished on the bar) */
+.gamepaddialog_Field:is(.gpfocus, .gpfocuswithin) .friendssettings_FakeFriend :is(
+  .personanameandstatus_statusAndName, .personanameandstatus_playerName,
+  .personanameandstatus_playerNicknameBracket, .personanameandstatus_richPresenceContainer,
+  .personanameandstatus_richPresenceContainer *) {
+  color: var(--nier-paper-hi) !important;
+}
+.gamepaddialog_Field:is(.gpfocus, .gpfocuswithin) .friendssettings_FakeFriend .personanameandstatus_richPresenceContainer {
+  opacity: 0.8;
+}
+
 /* --- Customisation: startup movie rows ------------------------------------------------------ */
 /* the chosen tick goes after the title instead of pushing it right */
 .gamepaddialog_FieldLabel > .gamepaddialog_FieldIcon:has(> .customizationsettings_Checkmark) {
