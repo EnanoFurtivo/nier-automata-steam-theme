@@ -24,7 +24,7 @@
 
 /* --- Tokens ---------------------------------------------------------------- */
 :root {
-  /* NieR's yellowish paper (hue ~47), measured on the game's menus; on screen the Scanlines
+  /* NieR's yellowish paper (hue ~47), measured on the game's menus; on screen the Cuadrícula
      grid darkens it ~6%, landing on the game's #c7c1ab */
   --nier-paper: #d2ccb5;        /* background paper                         */
   --nier-paper-hi: #ece6d2;     /* cream: text and squares on ink           */
@@ -63,7 +63,7 @@
   /* rulers: tick marks under titles */
   --nier-ticks: repeating-linear-gradient(90deg, var(--nier-ink) 0 1px, transparent 1px 22px);
 
-  /* one device pixel, for patterns that must land on whole pixels (the Scanlines grid);
+  /* one device pixel, for patterns that must land on whole pixels (the Cuadrícula grid);
      known ratios only: elsewhere it is tiny, i.e. no rounding */
   --nier-dpx: 0.01px;
 

@@ -1,4 +1,4 @@
-/* Option "Scanlines" (main window): a fine grid (horizontal and vertical lines) over
+/* Option "Cuadrícula" (main window): a fine grid (horizontal and vertical lines) over
    the UI, like the screen of NieR's menus. 170 cells per screen height, so it keeps
    the same look at 800p and on a 4K TV. "Suaves" uses the base alpha; "Marcadas"
    also loads scanlines-strong.css, which raises it. */

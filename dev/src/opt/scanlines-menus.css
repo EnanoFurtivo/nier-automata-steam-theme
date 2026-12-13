@@ -1,4 +1,4 @@
-/* Option "Scanlines" (side menus): the same grid as the main window, drawn on the
+/* Option "Cuadrícula" (side menus): the same grid as the main window, drawn on the
    panels only, so nothing is painted where a closed menu's window would sit. */
 .mainmenu_Menu::after,
 .quickaccessmenu_QuickAccessMenu::after {

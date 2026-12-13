@@ -84,7 +84,7 @@
         "No": {}
       }
     },
-    "Scanlines": {
+    "Cuadrícula": {
       "default": "Marcadas",
       "type": "dropdown",
       "values": {
@@ -112,7 +112,7 @@
       }
     },
     "Carátulas": {
-      "default": "Paleta NieR",
+      "default": "Sepia",
       "type": "dropdown",
       "values": {
         "Color original": {},
