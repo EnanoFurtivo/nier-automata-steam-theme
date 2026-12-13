@@ -127,6 +127,11 @@ class CopiesBadgeTest(BadgeCase):
             (l1, t1, r1, b1), (l2, t2, r2, b2) = c["rect"], c["dot"]
             overlap = l1 < r2 and l2 < r1 and t1 < b2 and t2 < b1
             self.assertFalse(overlap, f"el contador {c['rect']} pisa el punto ProtonDB {c['dot']}")
+            # same chip: identical size and the same top and bottom edges
+            self.assertAlmostEqual(r1 - l1, r2 - l2, delta=0.1, msg="ancho distinto")
+            self.assertAlmostEqual(b1 - t1, b2 - t2, delta=0.1, msg="alto distinto")
+            self.assertAlmostEqual(t1, t2, delta=0.1, msg="borde superior distinto")
+            self.assertAlmostEqual(b1, b2, delta=0.1, msg="borde inferior distinto")
 
 
 class GamePageBadgeTest(BadgeCase):
