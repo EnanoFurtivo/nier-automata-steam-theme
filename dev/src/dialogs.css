@@ -199,3 +199,17 @@
   align-items: center;
   gap: 10px;
 }
+
+/* option lists inside a modal (keyboard layouts…) sit in a scroll panel that clips
+   sideways: room on the left so the focused row's cursor is not cut away */
+.ModalOverlayContent .scrollpanel_ScrollPanel:has(> .gamepaddialog_Field) {
+  padding-left: 48px !important;
+  margin-left: -48px !important;
+}
+/* a sheet taller than the screen scrolls inside the modal frame: it fades out just above
+   the bottom guard instead of being cut flat on it (the frame's own padding keeps the
+   sheet's bottom border clear of the fade once scrolled to the end) */
+.ModalOverlayContent .gamepaddialog_ModalPosition {
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 20px), transparent);
+  mask-image: linear-gradient(#000 calc(100% - 20px), transparent);
+}
