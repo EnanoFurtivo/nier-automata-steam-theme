@@ -70,7 +70,8 @@ El tema solo inyecta CSS: no toca archivos de Steam ni de otros plugins.
 - `dev/build.py`: genera `css/` desde `dev/src/`. Usa los nombres de clase estables de CSS Loader
   (`mainmenu_Item`, `gamepaddialog_Field`, …), así el tema sobrevive a las actualizaciones de
   Steam. Si la versión instalada de Steam todavía usa el hash anterior de una clase, agrega ese
-  hash como respaldo (`:is(.nombre, [class~='hashAnterior'])`).
+  hash como respaldo (`:is(.nombre, [class~='hashAnterior'])`) solo para las clases listadas en `dev/prev_hash_needed.txt` (el respaldo en todas hacía el
+  recálculo de estilos 4-7 veces más lento); tras una actualización de Steam: `python3 dev/build.py --detect-prev-hash`.
 
 Después de editar algo en `dev/src/`:
 

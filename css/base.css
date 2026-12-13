@@ -100,10 +100,10 @@ img[src*="steaminputglyphs"] { filter: brightness(0) invert(0.26) sepia(0.35) !i
   --keycap-fg: var(--nier-paper-hi) !important;
   --keycap-bg: var(--nier-ink) !important;
 }
-:is(.footericons_Background,[class~='I3P4egf0HS1dH4Qr3vAoV']) { fill: var(--nier-ink) !important; }
-:is(.footericons_Foreground,[class~='_39K5gSyYSvElXia1c4nZ0v']) { fill: var(--nier-paper-hi) !important; }
-.gpfocus :is(.footericons_Background,[class~='I3P4egf0HS1dH4Qr3vAoV']) { fill: var(--nier-paper-hi) !important; }
-.gpfocus :is(.footericons_Foreground,[class~='_39K5gSyYSvElXia1c4nZ0v']) { fill: var(--nier-ink) !important; }
+.footericons_Background { fill: var(--nier-ink) !important; }
+.footericons_Foreground { fill: var(--nier-paper-hi) !important; }
+.gpfocus .footericons_Background { fill: var(--nier-paper-hi) !important; }
+.gpfocus .footericons_Foreground { fill: var(--nier-ink) !important; }
 [role="img"] > [aria-hidden="true"]:has(> div) {
   border-radius: 0 !important;
   border-bottom-color: transparent !important;
@@ -114,19 +114,19 @@ img[src*="steaminputglyphs"] { filter: brightness(0) invert(0.26) sepia(0.35) !i
 .avatarHolder .avatarStatus { background: var(--nier-ink-mute) !important; }
 .avatarHolder:is(.online, .ingame) .avatarStatus { background: var(--nier-mint) !important; }
 .friend,
-:is(.personanameandstatus_statusAndName,[class~='_3n8q82Bm3oNKRPFbrZOlo8']),
-:is(.personanameandstatus_playerName,[class~='r62qzcdJQ0qezZglOtiUX']) { color: var(--nier-ink) !important; }
-:is(.personanameandstatus_statusAndName,[class~='_3n8q82Bm3oNKRPFbrZOlo8']) > :not(:is(.personanameandstatus_playerName,[class~='r62qzcdJQ0qezZglOtiUX'])),
-:is(.personanameandstatus_statusAndName,[class~='_3n8q82Bm3oNKRPFbrZOlo8']) > :not(:is(.personanameandstatus_playerName,[class~='r62qzcdJQ0qezZglOtiUX'])) *,
-.offline :is(.personanameandstatus_statusAndName,[class~='_3n8q82Bm3oNKRPFbrZOlo8']),
-.offline :is(.personanameandstatus_playerName,[class~='r62qzcdJQ0qezZglOtiUX']),
-:is(.personanameandstatus_richPresenceContainer,[class~='_2nrSdZqzl3e01VZleoVaWp']),
-:is(.personanameandstatus_richPresenceContainer,[class~='_2nrSdZqzl3e01VZleoVaWp']) *,
+.personanameandstatus_statusAndName,
+.personanameandstatus_playerName { color: var(--nier-ink) !important; }
+.personanameandstatus_statusAndName > :not(.personanameandstatus_playerName),
+.personanameandstatus_statusAndName > :not(.personanameandstatus_playerName) *,
+.offline .personanameandstatus_statusAndName,
+.offline .personanameandstatus_playerName,
+.personanameandstatus_richPresenceContainer,
+.personanameandstatus_richPresenceContainer *,
 .appdetailsfriendssection_PlaytimeStatus { color: var(--nier-ink-soft) !important; }
-:is(.personanameandstatus_richPresenceContainer,[class~='_2nrSdZqzl3e01VZleoVaWp']),
-:is(.personanameandstatus_richPresenceContainer,[class~='_2nrSdZqzl3e01VZleoVaWp']) *,
+.personanameandstatus_richPresenceContainer,
+.personanameandstatus_richPresenceContainer *,
 .appdetailsfriendssection_PlaytimeStatus { font-size: 13px !important; }
-.ingame :is(.personanameandstatus_gameName,[class~='_2wpaptjZY-3Gn1HOPlL85O']):not(:empty)::before {
+.ingame .personanameandstatus_gameName:not(:empty)::before {
   content: "";
   display: inline-block;
   width: 6px;
@@ -135,12 +135,12 @@ img[src*="steaminputglyphs"] { filter: brightness(0) invert(0.26) sepia(0.35) !i
   vertical-align: middle;
   background: var(--nier-mint);
 }
-:is(.personanameandstatus_gameName,[class~='_2wpaptjZY-3Gn1HOPlL85O']) > .appdetailsfriendssection_PlaytimeStatus { display: inline !important; opacity: 1 !important; }
+.personanameandstatus_gameName > .appdetailsfriendssection_PlaytimeStatus { display: inline !important; opacity: 1 !important; }
 .appdetailssection_AppDetailsSectionContainer:has(.appdetailsfriendssection_LabelHolder) {
   background: var(--nier-strip) !important;
 }
-:is(.personanameandstatus_statusAndName,[class~='_3n8q82Bm3oNKRPFbrZOlo8']) [class~="SVGIcon_MobilePhone"],
-:is(.personanameandstatus_statusAndName,[class~='_3n8q82Bm3oNKRPFbrZOlo8']) [class~="SVGIcon_MobilePhone"] path { fill: var(--nier-ink-soft) !important; }
+.personanameandstatus_statusAndName [class~="SVGIcon_MobilePhone"],
+.personanameandstatus_statusAndName [class~="SVGIcon_MobilePhone"] path { fill: var(--nier-ink-soft) !important; }
 a:not([class]),
 .DialogBody a {
   color: var(--nier-ink) !important;

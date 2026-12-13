@@ -1,0 +1,10 @@
+# names whose previous hash the Steam client still uses: written by
+# `python3 dev/build.py --detect-prev-hash`, read by the build
+mainmenu_Active
+mainmenu_ActiveDot
+mainmenu_Collapsed
+mainmenu_FooterBoxShadow
+mainmenu_Item
+mainmenu_ItemIcon
+mainmenu_ItemLabel
+mainmenu_ItemOuter

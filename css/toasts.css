@@ -1,5 +1,5 @@
 /* NieR-Automata theme for CSS Loader. Generated from dev/src/toasts.css by dev/build.py: edit the source, not this file. */
-.gamepadtoasts_GamepadToastPopup :is(.shorttemplates_ShortTemplate,[class~='_29NLbpdtv5gMODyLQT59pF']) {
+.gamepadtoasts_GamepadToastPopup .shorttemplates_ShortTemplate {
   position: relative;
   box-sizing: border-box !important;
   width: 292px !important;
@@ -18,7 +18,7 @@
   box-shadow: var(--nier-shadow) !important;
   color: var(--nier-ink) !important;
 }
-.gamepadtoasts_GamepadToastPopup :is(.shorttemplates_ShortTemplate,[class~='_29NLbpdtv5gMODyLQT59pF'])::after {
+.gamepadtoasts_GamepadToastPopup .shorttemplates_ShortTemplate::after {
   content: "";
   position: absolute;
   right: 5px;
@@ -27,10 +27,10 @@
   height: 7px;
   background: var(--nier-ink);
 }
-.gamepadtoasts_GamepadToastPopup :is(.shorttemplates_ShortTemplate,[class~='_29NLbpdtv5gMODyLQT59pF']):has(.DownloadArrow)::after { background: var(--nier-salmon); }
-.gamepadtoasts_GamepadToastPopup :is(.shorttemplates_ShortTemplate,[class~='_29NLbpdtv5gMODyLQT59pF']):has(:is(.achievementiconbase_AchievementIconWrapper,[class~='_373lENtPG9blrNsyXz0y_J']))::after { background: var(--nier-yellow); outline: 1px solid var(--nier-ink); outline-offset: -1px; }
-.gamepadtoasts_GamepadToastPopup :is(.shorttemplates_ShortTemplate,[class~='_29NLbpdtv5gMODyLQT59pF']):has(.avatarHolder, [class*="avatar"])::after { background: var(--nier-mint); }
-.gamepadtoasts_GamepadToastPopup :is(.shorttemplates_ShortLogoDimensions,[class~='_3JWaip7Ssi-lKrcCOpWuHi']) {
+.gamepadtoasts_GamepadToastPopup .shorttemplates_ShortTemplate:has(.DownloadArrow)::after { background: var(--nier-salmon); }
+.gamepadtoasts_GamepadToastPopup .shorttemplates_ShortTemplate:has(.achievementiconbase_AchievementIconWrapper)::after { background: var(--nier-yellow); outline: 1px solid var(--nier-ink); outline-offset: -1px; }
+.gamepadtoasts_GamepadToastPopup .shorttemplates_ShortTemplate:has(.avatarHolder, [class*="avatar"])::after { background: var(--nier-mint); }
+.gamepadtoasts_GamepadToastPopup .shorttemplates_ShortLogoDimensions {
   align-self: stretch;
   width: 34px !important;
   min-width: 34px !important;
@@ -59,31 +59,31 @@
   background: transparent !important;
 }
 .gamepadtoasts_GamepadToastPopup .notificationcontent_AppLogo img,
-.gamepadtoasts_GamepadToastPopup :is(.achievementiconbase_Icon,[class~='_2bzHb-caO-Nm9nCFXRj7zq']) {
+.gamepadtoasts_GamepadToastPopup .achievementiconbase_Icon {
   width: 26px !important;
   height: 26px !important;
   outline: 1px solid var(--nier-ink);
 }
-.gamepadtoasts_GamepadToastPopup :is(.shorttemplates_Content,[class~='_23dSWUv3-eM3ke5C7lsPeh']) {
+.gamepadtoasts_GamepadToastPopup .shorttemplates_Content {
   min-width: 0;
   margin-left: 10px !important;
   padding: 1px 0 !important;
 }
-.gamepadtoasts_GamepadToastPopup :is(.shorttemplates_Header,[class~='_2wU4tEB2WA43ZZm8ZLXewN']) { align-items: center; gap: 6px; }
-.gamepadtoasts_GamepadToastPopup :is(.shorttemplates_Title,[class~='BkpSlS5G5ahZeGMhXzRbl']) {
+.gamepadtoasts_GamepadToastPopup .shorttemplates_Header { align-items: center; gap: 6px; }
+.gamepadtoasts_GamepadToastPopup .shorttemplates_Title {
   color: var(--nier-ink) !important;
   font-size: 13px !important;
   font-weight: 500 !important;
   letter-spacing: 0.02em !important;
   line-height: 1.15 !important;
 }
-.gamepadtoasts_GamepadToastPopup :is(.shorttemplates_Body,[class~='i5dFV9gEBIpexNUIgdKAf']),
-.gamepadtoasts_GamepadToastPopup :is(.shorttemplates_Body,[class~='i5dFV9gEBIpexNUIgdKAf']) * {
+.gamepadtoasts_GamepadToastPopup .shorttemplates_Body,
+.gamepadtoasts_GamepadToastPopup .shorttemplates_Body * {
   color: var(--nier-ink-soft) !important;
   font-size: 13px !important;
   line-height: 1.15 !important;
 }
 .gamepadtoasts_GamepadToastPopup .notificationcontent_AchievementTextSection { padding-left: 0 !important; }
-.gamepadtoasts_GamepadToastPopup :is(.shorttemplates_Icon,[class~='_2TlJyu5qxZxZn5kNQ3zshj']) { color: var(--nier-ink) !important; }
-.gamepadtoasts_GamepadToastPopup :is(.shorttemplates_Icon,[class~='_2TlJyu5qxZxZn5kNQ3zshj']) svg,
-.gamepadtoasts_GamepadToastPopup :is(.shorttemplates_Icon,[class~='_2TlJyu5qxZxZn5kNQ3zshj']) svg * { fill: var(--nier-ink) !important; color: var(--nier-ink) !important; }
+.gamepadtoasts_GamepadToastPopup .shorttemplates_Icon { color: var(--nier-ink) !important; }
+.gamepadtoasts_GamepadToastPopup .shorttemplates_Icon svg,
+.gamepadtoasts_GamepadToastPopup .shorttemplates_Icon svg * { fill: var(--nier-ink) !important; color: var(--nier-ink) !important; }

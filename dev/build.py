@@ -11,10 +11,19 @@ an attribute selector, which CSS Loader does not rewrite:
 
     .mainmenu_Item   ->   :is(.mainmenu_Item,[class~='_2w9TpQwxU7vcwaAbf3KGv_'])
 
-The theme therefore matches today's client and keeps matching after Steam
-updates. Output goes to css/ (what theme.json injects).
+The fallback is emitted ONLY for the names listed in dev/prev_hash_needed.txt; every
+other name stays a plain class. An attribute alternative in the key compound stops
+Chromium from bucketing the rule by class, so each such rule is tried on every element:
+emitting it for every name made Big Picture's style recalculation 4-7 times slower
+(a Novedades/Amigos switch ~1 s of style work instead of ~0.2 s).
 
-Usage: python3 dev/build.py
+`--detect-prev-hash [steamui/css dir]` rewrites that list: the names the theme uses
+whose PREVIOUS hash still appears in the Steam client's own CSS (default
+~/.local/share/Steam/steamui/css). Run it after a Steam update, then build.
+
+Output goes to css/ (what theme.json injects).
+
+Usage: python3 dev/build.py [--detect-prev-hash [DIR]]
 """
 import json
 import os
@@ -27,6 +36,8 @@ THEME = os.path.dirname(HERE)
 SRC = os.path.join(HERE, "src")
 OUT = os.path.join(THEME, "css")
 DEFAULT_TRANSLATIONS = os.path.join(os.path.dirname(THEME), "css_translations.json")
+PREV_NEEDED = os.path.join(HERE, "prev_hash_needed.txt")
+STEAMUI_CSS = os.path.expanduser("~/.local/share/Steam/steamui/css")
 
 BuildResult = namedtuple("BuildResult", "files used unknown")
 
@@ -61,7 +72,15 @@ def previous_hash(vals):
     return prev
 
 
-def transform_selector_text(text, by_name, used, unknown):
+def load_prev_needed(path=PREV_NEEDED):
+    """Friendly names that get the previous-hash fallback."""
+    if not os.path.isfile(path):
+        return frozenset()
+    with open(path, encoding="utf-8") as fh:
+        return frozenset(l.strip() for l in fh if l.strip() and not l.startswith("#"))
+
+
+def transform_selector_text(text, by_name, used, unknown, prev_for=None):
     def rep(m):
         name = m.group(1)
         vals = by_name.get(name)
@@ -70,14 +89,14 @@ def transform_selector_text(text, by_name, used, unknown):
                 unknown.add(name)
             return m.group(0)
         used.add(name)
-        prev = previous_hash(vals)
+        prev = previous_hash(vals) if prev_for is None or name in prev_for else None
         if not prev:
             return m.group(0)
         return f":is(.{name},[class~='{prev}'])"
     return CLASS_TOKEN.sub(rep, text)
 
 
-def transform(css, by_name, used, unknown):
+def transform(css, by_name, used, unknown, prev_for=None):
     # strip comments
     css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
     out = []
@@ -91,7 +110,7 @@ def transform(css, by_name, used, unknown):
         if ch == "{":
             prelude = buf
             if not prelude.strip().startswith("@"):
-                prelude = transform_selector_text(prelude, by_name, used, unknown)
+                prelude = transform_selector_text(prelude, by_name, used, unknown, prev_for)
             out.append(prelude + "{")
             buf = ""
             depth += 1
@@ -111,7 +130,13 @@ def transform(css, by_name, used, unknown):
     return re.sub(r"\n\s*\n+", "\n", text).strip() + "\n"
 
 
-def build(src, out, translations):
+_LISTED = object()
+
+
+def build(src, out, translations, prev_for=_LISTED):
+    """prev_for: names that get the fallback; default the tracked list, None = every name."""
+    if prev_for is _LISTED:
+        prev_for = load_prev_needed()
     by_name = load_lists(translations)
     used, unknown = set(), set()
     n = 0
@@ -127,13 +152,37 @@ def build(src, out, translations):
                 css = fh.read()
             header = f"/* NieR-Automata theme for CSS Loader. Generated from dev/src/{rel} by dev/build.py: edit the source, not this file. */\n"
             with open(dst, "w", encoding="utf-8") as fh:
-                fh.write(header + transform(css, by_name, used, unknown))
+                fh.write(header + transform(css, by_name, used, unknown, prev_for))
             n += 1
     return BuildResult(n, used, unknown)
 
 
+def detect_prev_needed(css_dir, translations=DEFAULT_TRANSLATIONS, src=SRC):
+    """Names the theme uses whose previous hash is still in the client's CSS."""
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        used = build(src, tmp, translations, prev_for=frozenset()).used
+    text = ""
+    for f in sorted(os.listdir(css_dir)):
+        if f.endswith(".css"):
+            with open(os.path.join(css_dir, f), encoding="utf-8", errors="replace") as fh:
+                text += fh.read()
+    tokens = set(re.findall(r"\.(-?[_a-zA-Z][_a-zA-Z0-9-]*)", text))
+    by_name = load_lists(translations)
+    return sorted(n for n in used if previous_hash(by_name[n]) in tokens)
+
+
 def main():
-    result = build(SRC, OUT, DEFAULT_TRANSLATIONS)
+    args = sys.argv[1:]
+    if args and args[0] == "--detect-prev-hash":
+        css_dir = args[1] if len(args) > 1 else STEAMUI_CSS
+        names = detect_prev_needed(css_dir)
+        with open(PREV_NEEDED, "w", encoding="utf-8") as fh:
+            fh.write("# names whose previous hash the Steam client still uses: written by\n"
+                     "# `python3 dev/build.py --detect-prev-hash`, read by the build\n")
+            fh.write("".join(n + "\n" for n in names))
+        print(f"{len(names)} names need the previous-hash fallback -> {os.path.relpath(PREV_NEEDED, THEME)}")
+    result = build(SRC, OUT, DEFAULT_TRANSLATIONS, prev_for=load_prev_needed())
     print(f"built {result.files} files, {len(result.used)} mapped class names")
     if result.unknown:
         print("WARNING: names that look like Steam classes but are not in css_translations.json:")

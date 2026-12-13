@@ -71,7 +71,7 @@
 }
 .header_CurrentUserAvatar img,
 .header_Avatar img { border-radius: 0 !important; }
-:is(.steamavatar_avatarFrame,[class~='_3atbNcPD1_nRVTjOvryjWe']) { display: none !important; }
+.steamavatar_avatarFrame { display: none !important; }
 .searchbar_SearchFieldBackground {
   background: transparent !important;
   border-radius: 0 !important;
