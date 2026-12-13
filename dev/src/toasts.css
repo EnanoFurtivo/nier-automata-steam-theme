@@ -4,7 +4,11 @@
    They live in their own CEF window, notificationtoasts_uid2: 321 x 81 CSS px,
    anchored by Steam to the bottom right of the screen. The toast plate is
    300 x 40 at (20, 21); we keep it inside that window but pull it off the
-   right edge and lift it a little, so it no longer sits on the screen border.
+   right edge and lift it to the window's top edge.
+   CSS cannot move the window itself, and its lower part reaches down over the bottom
+   guard and the help strip (the window ends ~30px below the guard's top). So the plate is
+   a compact 34px strip at the very top of the window: it ends just above the guard's dots
+   and never touches the strip text.
    ========================================================================== */
 
 /* the plate: light paper with the dot grid, an ink hairline and the soft shadow */
@@ -12,9 +16,11 @@
   position: relative;
   box-sizing: border-box !important;
   width: 292px !important;
-  min-height: 46px !important;
+  height: 34px !important;
+  min-height: 0 !important;
   margin: 0 !important;
-  translate: -14px -12px;
+  align-self: flex-start !important; /* Steam centres it in the 81px window */
+  translate: -14px 0;
   padding: 0 18px 0 0 !important;
   align-items: center !important;
   background-color: var(--nier-paper-lt) !important;
@@ -44,8 +50,8 @@
 /* the picture: a square cut out of the plate, framed by the ink line on its right */
 .gamepadtoasts_GamepadToastPopup .shorttemplates_ShortLogoDimensions {
   align-self: stretch;
-  width: 46px !important;
-  min-width: 46px !important;
+  width: 34px !important;
+  min-width: 34px !important;
   height: auto !important;
   display: flex !important;
   align-items: center;
@@ -60,30 +66,30 @@
 .gamepadtoasts_GamepadToastPopup .notificationcontent_AppLogo,
 .gamepadtoasts_GamepadToastPopup .notificationcontent_ShortLogoDimensions {
   position: relative !important;
-  width: 34px !important;
-  height: 34px !important;
+  width: 26px !important;
+  height: 26px !important;
   display: flex !important;
   align-items: center;
   justify-content: center;
 }
 .gamepadtoasts_GamepadToastPopup .notificationcontent_AppLogo .libraryassetimage_Container {
   position: static !important;
-  width: 34px !important;
-  height: 34px !important;
+  width: 26px !important;
+  height: 26px !important;
   background: transparent !important;
 }
 .gamepadtoasts_GamepadToastPopup .notificationcontent_AppLogo img,
 .gamepadtoasts_GamepadToastPopup .achievementiconbase_Icon {
-  width: 34px !important;
-  height: 34px !important;
+  width: 26px !important;
+  height: 26px !important;
   outline: 1px solid var(--nier-ink);
 }
 
 /* text: title in ink, body in the soft ink, both readable on a TV (>= 13 px) */
 .gamepadtoasts_GamepadToastPopup .shorttemplates_Content {
   min-width: 0;
-  margin-left: 12px !important;
-  padding: 4px 0 !important;
+  margin-left: 10px !important;
+  padding: 1px 0 !important;
 }
 .gamepadtoasts_GamepadToastPopup .shorttemplates_Header { align-items: center; gap: 6px; }
 .gamepadtoasts_GamepadToastPopup .shorttemplates_Title {
@@ -91,13 +97,13 @@
   font-size: 13px !important;
   font-weight: 500 !important;
   letter-spacing: 0.02em !important;
-  line-height: 1.3 !important;
+  line-height: 1.15 !important;
 }
 .gamepadtoasts_GamepadToastPopup .shorttemplates_Body,
 .gamepadtoasts_GamepadToastPopup .shorttemplates_Body * {
   color: var(--nier-ink-soft) !important;
   font-size: 13px !important;
-  line-height: 1.3 !important;
+  line-height: 1.15 !important;
 }
 .gamepadtoasts_GamepadToastPopup .notificationcontent_AchievementTextSection { padding-left: 0 !important; }
 .gamepadtoasts_GamepadToastPopup .shorttemplates_Icon { color: var(--nier-ink) !important; }
