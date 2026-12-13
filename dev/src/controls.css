@@ -82,6 +82,18 @@
 }
 
 .gamepaddialog_Field.gamepaddialog_Disabled { opacity: 0.55; }
+/* empty states ("No se encontraron otras redes", "No hay dispositivos…"): Steam draws them
+   as a disabled row with no control. They are information, not a dead option: full
+   opacity, secondary ink and a hollow ■ as the "nothing here" mark */
+.gamepaddialog_Field.gamepaddialog_Disabled:not(:has(.DialogButton, .DialogDropDown, .gamepaddialog_Toggle, .gamepadslider_SliderControl, input)) {
+  opacity: 1;
+  color: var(--nier-ink-soft) !important;
+}
+.gamepaddialog_Field.gamepaddialog_Disabled:not(:has(.DialogButton, .DialogDropDown, .gamepaddialog_Toggle, .gamepadslider_SliderControl, input)) .gamepaddialog_FieldLabel { color: inherit !important; }
+.gamepaddialog_Field.gamepaddialog_Disabled:not(:has(.DialogButton, .DialogDropDown, .gamepaddialog_Toggle, .gamepadslider_SliderControl, input)) .gamepaddialog_FieldLabelRow > .gamepaddialog_FieldLabel::before {
+  background: transparent !important;
+  box-shadow: inset 0 0 0 2px currentColor;
+}
 
 /* --- toggle: rectangular rail, square block ------------------------------- */
 .gamepaddialog_Toggle { color: inherit !important; border-radius: 0 !important; }
