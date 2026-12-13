@@ -134,3 +134,30 @@ def focused(pg):
               text: (el.innerText || '').trim().slice(0, 120),
               rect: {x: r.x, y: r.y, width: r.width, height: r.height}};
     })()""")
+
+
+_PAD_COUNT_JS = ("ControllerStore.GetControllers().filter(c => c.unVendorID === 0x045e "
+                 "&& c.unProductID === 0x028e).length")
+
+
+@contextlib.contextmanager
+def virtual_gamepad(timeout=8, first_input="dpad:up"):
+    """Virtual Xbox 360 pad for the block (see gamepad.py), destroyed on exit.
+
+    Waits until Steam lists it; `first_input` ('dpad:up', 'button:lb'..., or None) is sent
+    once so Steam switches its help strip to controller glyphs. On exit waits until Steam
+    drops the pad (back to its default glyphs)."""
+    from .gamepad import Gamepad
+    shared = page(SHARED)
+    before = shared.eval(_PAD_COUNT_JS) or 0
+    pad = Gamepad(settle=0.3).open()
+    try:
+        wait_for(shared, f"({_PAD_COUNT_JS}) > {before}", timeout=timeout)
+        if first_input:
+            kind, _, arg = first_input.partition(":")
+            (pad.dpad if kind == "dpad" else pad.press)(arg)
+        yield pad
+    finally:
+        pad.close()
+        with contextlib.suppress(TimeoutError, CDPError):
+            wait_for(shared, f"({_PAD_COUNT_JS}) <= {before}", timeout=timeout)
