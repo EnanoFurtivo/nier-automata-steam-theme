@@ -6,7 +6,7 @@
     python3 dev/store_branch.py --dry-run        # only list what would go in, change nothing
 
 The branch holds the same files as the store zip (dev/package.py: theme.json, css/, fonts/,
-art/, icons/, LICENSE, NOTICE.txt), at its root, so DeckThemes can take it with the git
+art/, LICENSE, NOTICE.txt), at its root, so DeckThemes can take it with the git
 method (Repo URL, Commit = the SHA printed here, Subfolder empty). Its history is separate
 from the development branches: each commit's only parent is the previous `store` commit
 (the first one has none), and the message is "Tienda: <version>".

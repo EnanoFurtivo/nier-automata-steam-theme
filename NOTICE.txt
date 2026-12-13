@@ -18,5 +18,3 @@ Bundled third-party files, each under its own licence:
   (fonts/OFL-ZenKakuGothicNew.txt).
   Both fonts are the unmodified upstream TrueType files repackaged as WOFF
   (lossless; every font table is byte-identical).
-- icons/network-wired.svg: KDE Breeze Icons, LGPL-3.0-or-later
-  (icons/LICENSE-breeze.txt).

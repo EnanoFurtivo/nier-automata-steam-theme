@@ -61,7 +61,7 @@ class StoreBranchTests(unittest.TestCase):
         self.assertEqual(sorted(listed), package.collect_files(self.root))
         self.assertNotIn("README.md", listed)
         self.assertFalse(any(f.startswith(("dev/", "screenshots/")) for f in listed))
-        self.assertEqual(self.git("log", "-1", "--format=%s", sha), "Tienda: v1.0")
+        self.assertEqual(self.git("log", "-1", "--format=%s", sha), "Tienda: v1.0.0")
         self.assertEqual(self.git("rev-list", "--count", sha), "1")  # no development history
         # the working tree, index and current branch are untouched
         self.assertEqual(self.git("rev-parse", "HEAD"), head_before)

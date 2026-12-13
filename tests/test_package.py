@@ -24,7 +24,7 @@ class CollectTests(unittest.TestCase):
 
     def test_ships_runtime_files_only(self):
         tops = {f.split("/")[0] for f in self.files}
-        self.assertEqual(tops, {"theme.json", "LICENSE", "NOTICE.txt", "css", "fonts", "art", "icons"})
+        self.assertEqual(tops, {"theme.json", "LICENSE", "NOTICE.txt", "css", "fonts", "art"})
 
     def test_dev_files_not_shipped(self):
         for f in self.files:
@@ -36,7 +36,6 @@ class CollectTests(unittest.TestCase):
     def test_font_licences_shipped_with_fonts(self):
         self.assertIn("fonts/OFL-MPLUS1p.txt", self.files)
         self.assertIn("fonts/OFL-ZenKakuGothicNew.txt", self.files)
-        self.assertIn("icons/LICENSE-breeze.txt", self.files)
         self.assertTrue(any(f.startswith("fonts/MPLUS1p-") for f in self.files))
         self.assertTrue(any(f.startswith("fonts/ZenKakuGothicNew-") for f in self.files))
 
@@ -88,6 +87,38 @@ class ManifestCheckTests(unittest.TestCase):
         m = copy.deepcopy(self.manifest)
         m["target"] = "Everything"
         self.assertTrue(any("target" in e for e in self.errors(m)))
+
+    def test_rejects_target_list(self):
+        # The site enforces a single target even though manifest 9 accepts a list.
+        m = copy.deepcopy(self.manifest)
+        m["target"] = ["System-Wide", "Keyboard"]
+        self.assertTrue(any("target" in e for e in self.errors(m)))
+
+    def test_version_is_semver(self):
+        # docs.deckthemes.com recommends semantic versioning.
+        self.assertRegex(self.manifest["version"], r"^v\d+\.\d+\.\d+$")
+
+    def test_css_variables_prefixed(self):
+        self.assertEqual(package.check_css_variables(self.files, ROOT), [])
+
+    def test_unprefixed_css_variable_reported(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            os.makedirs(os.path.join(tmp, "css"))
+            with open(os.path.join(tmp, "css/a.css"), "w", encoding="utf-8") as fh:
+                fh.write(":root { --nier-ok: 1; --radius-sm: 0; --paper: red; }\n"
+                         "a { color: var(--other); }\n/* --commented: 1; */\n")
+            errs = package.check_css_variables(["css/a.css"], tmp)
+        self.assertEqual(len(errs), 1)
+        self.assertIn("--paper", errs[0])
+
+    def test_keyboard_toggle_check(self):
+        self.assertEqual(package.check_keyboard_toggle(self.manifest, self.files, ROOT), [])
+        m = copy.deepcopy(self.manifest)
+        m["inject"]["css/keyboard.css"] = ["bigpicture"]
+        self.assertTrue(package.check_keyboard_toggle(m, self.files, ROOT))
+        m = copy.deepcopy(self.manifest)
+        del m["patches"]["Teclado en pantalla"]
+        self.assertTrue(package.check_keyboard_toggle(m, self.files, ROOT))
 
     def test_rejects_slash_in_name(self):
         m = copy.deepcopy(self.manifest)

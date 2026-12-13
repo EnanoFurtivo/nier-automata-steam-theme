@@ -2,7 +2,7 @@
   "name": "NieR-Automata",
   "display_name": "NieR:Automata",
   "author": "EnanoFurtivo",
-  "version": "v1.0",
+  "version": "v1.0.0",
   "description": "Paper, ink and squares: makes Steam's game mode feel like the NieR:Automata menus. Unofficial fan theme, not affiliated with Square Enix; no game assets. Bundles the free M PLUS 1p and Zen Kaku Gothic New fonts (SIL OFL).",
   "target": "System-Wide",
   "manifest_version": 9,

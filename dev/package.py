@@ -4,7 +4,7 @@
     python3 dev/package.py            # check + write dist/NieR-Automata-<version>.zip and dist/imagenes/
     python3 dev/package.py --check    # only run the checks, write nothing
 
-The zip holds only what CSS Loader loads (theme.json, css/, fonts/, art/, icons/) plus
+The zip holds only what CSS Loader loads (theme.json, css/, fonts/, art/) plus
 LICENSE and NOTICE.txt, at the root of the archive (the layout the DeckThemes zip upload
 expects). Everything else in the repository (dev/, tests/, docs/, screenshots/, README,
 .superpowers/, config_USER.json, ...) stays out.
@@ -14,7 +14,12 @@ ValidateCssThemeTask, CssManifestV1..V9Validator, FolderSizeConstraintTask, apps
 manifest 1-9, name without "/", field lengths, valid targets, patches with "values" and a
 default among them, inject files that exist and end in .css, the 10 MiB limit on the
 unpacked theme and on the uploaded zip, and the store images (max 5, JPG/PNG, max 1 MiB).
-It also checks that every /themes_custom/<name>/... URL in the CSS is in the zip.
+It also checks that every /themes_custom/<name>/... URL in the CSS is in the zip, and two of
+the submission terms that can be checked mechanically (docs.deckthemes.com/Submission): a
+single target (the site enforces one), every custom property the theme declares is either
+prefixed --nier- or one of Steam's own variables that the theme overrides, and the on-screen
+keyboard styling of this System-Wide theme sits only behind a checkbox option. The full list
+of requirements and how each one is met is in docs/COMPLIANCE.md.
 """
 import argparse
 import io
@@ -29,7 +34,7 @@ THEME = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # What gets shipped: files and whole folders, relative to the theme root.
 SHIP_FILES = ["theme.json", "LICENSE", "NOTICE.txt"]
-SHIP_DIRS = ["css", "fonts", "art", "icons"]
+SHIP_DIRS = ["css", "fonts", "art"]
 # Never shipped, even if it sits inside a shipped folder.
 EXCLUDE_NAMES = {"config_USER.json", "config_ROOT.json", "__pycache__", ".DS_Store"}
 EXCLUDE_SUFFIXES = (".pyc", ".mp3", ".ogg", ".wav", ".flac", ".local", ".ttf")
@@ -121,8 +126,10 @@ def validate_manifest(manifest, files):
         errors.append("falta author")
     target = manifest.get("target")
     targets = target if isinstance(target, list) else [target]
-    if isinstance(target, list) and mv < 9:
-        errors.append("varios targets necesitan manifest_version 9")
+    if isinstance(target, list):
+        # Manifest 9 allows a list, but "On the DeckThemes site it has always been enforced
+        # that a theme could only use a single target" (docs.deckthemes.com/CSSLoader/Features).
+        errors.append("target tiene que ser uno solo (la tienda no acepta varios)")
     for t in targets:
         if t not in VALID_TARGETS:
             errors.append(f"target {t!r} no es válido en DeckThemes")
@@ -186,6 +193,59 @@ def check_asset_urls(manifest, files, root=THEME):
     return errors
 
 
+# Steam's own custom properties that the theme overrides (it never declares new ones under
+# these names). Anything else the theme declares must start with CSS_VAR_PREFIX
+# ("This theme prefixes any CSS variables with a unique identifier").
+CSS_VAR_PREFIX = "--nier-"
+STEAM_VARS = {
+    "--gamepadui-current-footer-height", "--basicui-header-height", "--font-family",
+    "--keycap-fg", "--keycap-bg", "--radius-sm", "--radius-md", "--radius-lg",
+    "--color-accent-contrast", "--color-text-light-title", "--color-text-light-subtitle",
+    "--color-text-light-note", "--color-text-light-description", "--color-text-light-body",
+    "--box-shadow-elevation-1", "--box-shadow-elevation-2", "--box-shadow-elevation--1",
+}
+VAR_DECL_RE = re.compile(r"(?<![\w(-])(--[A-Za-z0-9_-]+)\s*:")
+KEYBOARD_SELECTOR = "virtualkeyboard_"
+
+
+def _css_texts(files, root):
+    for rel in files:
+        if rel.endswith(".css"):
+            with open(os.path.join(root, rel), encoding="utf-8") as fh:
+                yield rel, fh.read()
+
+
+def check_css_variables(files, root=THEME):
+    """Every custom property declared in shipped CSS is --nier-* or a Steam variable."""
+    errors = []
+    for rel, css in _css_texts(files, root):
+        css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+        for var in sorted(set(VAR_DECL_RE.findall(css))):
+            if not var.startswith(CSS_VAR_PREFIX) and var not in STEAM_VARS:
+                errors.append(f"{rel}: la variable {var} no lleva el prefijo {CSS_VAR_PREFIX}")
+    return errors
+
+
+def check_keyboard_toggle(manifest, files, root=THEME):
+    """A System-Wide theme that styles the on-screen keyboard must let it be turned off:
+    every CSS file with virtualkeyboard_ selectors is injected only by a checkbox option."""
+    errors = []
+    always = set(manifest.get("inject", {}))
+    toggled = set()
+    for patch in manifest.get("patches", {}).values():
+        if patch.get("type") == "checkbox":
+            for injects in (patch.get("values") or {}).values():
+                toggled.update(injects or {})
+    for rel, css in _css_texts(files, root):
+        if KEYBOARD_SELECTOR not in css:
+            continue
+        if rel in always:
+            errors.append(f"{rel}: estiliza el teclado y se inyecta siempre (tiene que poder apagarse)")
+        elif rel not in toggled:
+            errors.append(f"{rel}: estiliza el teclado fuera de una opción checkbox")
+    return errors
+
+
 def check_images(images=STORE_IMAGES, root=THEME):
     errors = []
     if not 1 <= len(images) <= MAX_IMAGES:
@@ -222,6 +282,9 @@ def run(root=THEME, out_dir=None, check_only=False, images=STORE_IMAGES, log=pri
     files = collect_files(root)
     errors = validate_manifest(manifest, files)
     errors += check_asset_urls(manifest, files, root)
+    errors += check_css_variables(files, root)
+    if "System-Wide" in (manifest.get("target") if isinstance(manifest.get("target"), list) else [manifest.get("target")]):
+        errors += check_keyboard_toggle(manifest, files, root)
     errors += check_images(images, root)
     raw = sum(os.path.getsize(os.path.join(root, f)) for f in files)
     if raw > MAX_THEME_BYTES:

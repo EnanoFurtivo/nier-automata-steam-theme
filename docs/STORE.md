@@ -6,6 +6,9 @@ el envío lo hacés vos, con tu cuenta.
 
 ## Requisitos (fuentes primarias, revisadas en diciembre de 2026)
 
+La lista completa, requisito por requisito con cita, fuente, estado y evidencia, está en
+[`COMPLIANCE.md`](COMPLIANCE.md) (en inglés). Esta tabla es el resumen.
+
 Fuentes: [docs.deckthemes.com/Submission](https://docs.deckthemes.com/Submission/),
 [docs.deckthemes.com/CSSLoader/Features](https://docs.deckthemes.com/CSSLoader/Features/),
 el código del sitio ([DeckThemes/DeckThemes](https://github.com/DeckThemes/DeckThemes),
@@ -21,7 +24,7 @@ el código del sitio ([DeckThemes/DeckThemes](https://github.com/DeckThemes/Deck
 | Tema descomprimido ≤ 10 MiB (el backend lo mide y lo rechaza si pasa) y zip ≤ 10 MiB | 7,2 MiB / 7,0 MiB. Las tipografías pasaron de TTF a WOFF (sin pérdida: todas las tablas quedan idénticas byte a byte); con TTF eran 12,4 MiB y la tienda lo rechazaba |
 | `manifest_version` 1–9 | 9 (lo máximo que aceptan CSS Loader y la tienda; `display_name` necesita 9) |
 | `name` sin `/`, ≤ 100 caracteres, no usado por otro tema | `NieR-Automata` (en la tienda no hay otro tema CSS con ese nombre) |
-| `author` ≤ 100, `version` ≤ 16, `description` ≤ 1000 | `EnanoFurtivo`, `v1.0`, descripción en inglés de 221 caracteres |
+| `author` ≤ 100, `version` ≤ 16, `description` ≤ 1000 | `EnanoFurtivo`, `v1.0.0` (semver, como recomienda la documentación), descripción en inglés de 221 caracteres |
 | `target` válido y marcado bien | `System-Wide` (el tema viste todo el modo juego) |
 | Opciones (`patches`) con `values` y el `default` dentro; tipos `dropdown`/`checkbox`/`slider`/`none` | Sí (lo revisan `dev/package.py` y los tests) |
 | Cada archivo de `inject` existe y es `.css` | Sí |
@@ -29,15 +32,15 @@ el código del sitio ([DeckThemes/DeckThemes](https://github.com/DeckThemes/Deck
 | Variables CSS propias con prefijo único | Todas son `--nier-*`; las demás (`--radius-*`, `--keycap-*`, …) son de Steam y el tema solo las pisa |
 | `*` y `!important` solo si hace falta | Se usan para ganarle a los estilos en línea de Steam; no se tocó el CSS visual |
 | No incluir otros temas; usar `dependencies` | No incluye ni depende de otros temas |
-| Autor original o permiso; derechos del contenido del autor o atribuidos | Tema propio (MIT). Tipografías SIL OFL 1.1 e ícono de red LGPL (KDE Breeze), con sus licencias en el zip y atribución en `NOTICE.txt` |
+| Autor original o permiso; derechos del contenido del autor o atribuidos | Tema propio (MIT). Tipografías SIL OFL 1.1, con sus licencias en el zip y atribución en `NOTICE.txt` |
 | Apto para todo público | Sí |
 | Funciona en SteamOS estable y beta, Decky Loader y CSS Loader actuales | Probado en CachyOS (Steam estable). **Pendiente:** probarlo en el canal beta de Steam antes de mandarlo |
 | Imágenes: 1 a 5, JPG o PNG, ≤ 1 MiB cada una; sin texto agregado salvo para explicar opciones | 5 capturas en modo privacidad (dist/imagenes/). La de carátulas tiene rótulos con los nombres de la opción, que es lo permitido |
 
 Propiedad intelectual: NieR:Automata es de Square Enix (desarrollado por PlatinumGames). El
 tema no usa assets del juego: `art/backdrop.svg` es un dibujo propio (círculos y líneas a 45°
-que imitan la geometría del fondo del juego) y el único ícono externo es el de red de KDE
-Breeze. La descripción y `NOTICE.txt` lo aclaran.
+que imitan la geometría del fondo del juego) y no hay íconos externos: los de Steam se
+pintan con CSS. La descripción y `NOTICE.txt` lo aclaran.
 
 ## Armar el paquete
 
@@ -48,8 +51,8 @@ python3 dev/build.py      # si cambiaste algo en dev/src/
 python3 dev/package.py    # revisa todo y escribe dist/
 ```
 
-Sale `dist/NieR-Automata-v1.0.zip` (el tema en la raíz del zip: `theme.json`, `css/`,
-`fonts/`, `art/`, `icons/`, `LICENSE`, `NOTICE.txt`) y `dist/imagenes/` con las 5
+Sale `dist/NieR-Automata-v1.0.0.zip` (el tema en la raíz del zip: `theme.json`, `css/`,
+`fonts/`, `art/`, `LICENSE`, `NOTICE.txt`) y `dist/imagenes/` con las 5
 capturas numeradas en el orden de subida. `dist/` lo ignora git. `python3 dev/package.py
 --check` solo revisa. Si algo no cumple, termina con código 1 y dice qué.
 
@@ -69,13 +72,13 @@ la rama en la que estás, y cada commit de `store` solo tiene de padre al anteri
 
    ```sh
    python3 -m unittest discover -s tests -t .   # tests offline
-   python3 dev/store_branch.py --version v1.1   # la primera vez, sin --version (queda v1.0)
+   python3 dev/store_branch.py --version v1.1.0   # la primera vez, sin --version (queda v1.0.0)
    ```
 
-   `--version` escribe la versión en `theme.json` y la commitea sola ("Versión v1.1"); tiene
+   `--version` escribe la versión en `theme.json` y la commitea sola ("Versión v1.1.0"); tiene
    que ser mayor que la anterior, porque la tienda rechaza una actualización con la misma
    versión. Después corre las revisiones de `dev/package.py`, regenera `store` ("Tienda:
-   v1.1") e imprime los tres valores para pegar. `--dry-run` muestra qué entraría sin cambiar
+   v1.1.0") e imprime los tres valores para pegar. `--dry-run` muestra qué entraría sin cambiar
    nada.
 2. `python3 -m dev.tools.privacy_check` tiene que decir `limpio`. Después subí la rama (y la
    tuya, si querés): `git push origin store`. La tienda solo ve lo que está en GitHub.

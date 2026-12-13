@@ -9,6 +9,17 @@ import tests.helpers  # noqa: F401  (puts dev/ on sys.path)
 from dev.tools import cdp, names, steam
 
 
+def token(name):
+    """Hex value of the theme colour --nier-<name>, read from dev/src/base.css."""
+    path = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
+                        "dev", "src", "base.css")
+    with open(path, encoding="utf-8") as fh:
+        m = re.search(r"--nier-%s\s*:\s*(#[0-9a-fA-F]{6})\b" % re.escape(name), fh.read())
+    if not m:
+        raise KeyError(f"--nier-{name} no está en dev/src/base.css")
+    return m.group(1)
+
+
 def _steam_reachable():
     try:
         cdp.targets()
