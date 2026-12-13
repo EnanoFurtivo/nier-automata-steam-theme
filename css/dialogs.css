@@ -20,6 +20,17 @@
   text-transform: uppercase;
   text-shadow: none !important;
 }
+.gamepadcontextmenu_BasicContextMenuHeader img[src*="steaminputglyphs"] { filter: brightness(0) invert(0.83) sepia(0.29) !important; }
+.gamepadcontextmenu_BasicContextMenuHeader:has(img) { padding: 0.35em 0.75em !important; }
+.gamepadcontextmenu_BasicContextMenuHeader > div {
+  display: flex !important;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5em;
+}
+.gamepadcontextmenu_BasicContextMenuHeader > div * { color: inherit !important; }
+.gamepadcontextmenu_BasicContextMenuHeader:has(> div:empty),
+.gamepadcontextmenu_BasicContextMenuHeader:has(> div > div:only-child:empty) { display: none !important; }
 .gamepadcontextmenu_BasicContextMenuContainer,
 .gamepadcontextmenu_contextMenu {
   position: relative;
@@ -343,3 +354,29 @@
   background: var(--nier-cursor) center / 34px 18px no-repeat !important;
   z-index: 3 !important;
 }
+.controllerconfigurator_interstitial_ContainerInner.controllerconfigurator_interstitial_DialogStyle {
+  position: relative;
+  box-sizing: border-box;
+  background: var(--nier-paper) !important;
+  background-image: var(--nier-grid), var(--nier-pattern) !important;
+  background-size: auto, auto, var(--nier-pattern-size) !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+  border: 1px solid var(--nier-ink) !important;
+  box-shadow: 0 0 0 5px var(--nier-paper), 0 0 0 6px rgba(74, 71, 64, 0.7) !important;
+}
+.controllerconfigurator_interstitial_DialogStyle :is(div, span, p, li) {
+  color: inherit !important;
+  text-shadow: none !important;
+}
+.controllerconfigurator_interstitial_DialogStyle .controllerconfigurator_interstitial_DialogHeader {
+  text-align: center !important;
+  font-size: 20px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.26em !important;
+  text-transform: inherit !important;
+}
+.controllerconfigurator_interstitial_DialogStyle .controllerconfigurator_interstitial_Highlight { font-weight: 500 !important; }
+.controllerconfigurator_interstitial_DialogStyle img:not([src*="steaminputglyphs"]) { filter: var(--nier-art-filter, none) !important; }
+.controllerconfigurator_interstitial_ConfiguratorInterstitialContainer .controllerconfigurator_interstitial_ButtonRow.gpfocuswithin::before { content: none !important; }
+.controllerconfigurator_ClipboardLabel { color: var(--nier-ink-soft) !important; }

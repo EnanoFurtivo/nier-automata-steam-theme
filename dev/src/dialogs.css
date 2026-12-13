@@ -32,6 +32,21 @@
   text-transform: uppercase;
   text-shadow: none !important;
 }
+/* Configuración del control › binding options: the title is the input's glyph (an img, and
+   sometimes the activator's name), not text. The base flattens glyphs to ink, which vanished
+   on the ink plate (an empty dark block): cream, as on a focused bar, centred on the plate */
+.gamepadcontextmenu_BasicContextMenuHeader img[src*="steaminputglyphs"] { filter: brightness(0) invert(0.83) sepia(0.29) !important; }
+.gamepadcontextmenu_BasicContextMenuHeader:has(img) { padding: 0.35em 0.75em !important; }
+.gamepadcontextmenu_BasicContextMenuHeader > div {
+  display: flex !important;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5em;
+}
+.gamepadcontextmenu_BasicContextMenuHeader > div * { color: inherit !important; }
+/* no glyph and no text: no plate at all */
+.gamepadcontextmenu_BasicContextMenuHeader:has(> div:empty),
+.gamepadcontextmenu_BasicContextMenuHeader:has(> div > div:only-child:empty) { display: none !important; }
 .gamepadcontextmenu_BasicContextMenuContainer,
 .gamepadcontextmenu_contextMenu {
   position: relative;
@@ -408,3 +423,38 @@
   background: var(--nier-cursor) center / 34px 18px no-repeat !important;
   z-index: 3 !important;
 }
+
+/* --- Configuración del control › "?" (help) and the interstitials Steam queues with it (gyro,
+   game not verified…): pages in a navy box of their own (DialogStyle, 60% x 65%), white
+   bold highlights. The theme's modal sheet instead: paper, ink frame with the paper ring,
+   centred ink title like the other modals, ink text; the pictures through the Carátulas filter
+   like the covers. Prev / Next / OK are a horizontal row under the sheet: the ink focused
+   button marks the focus, without the row cursor of vertical lists. */
+.controllerconfigurator_interstitial_ContainerInner.controllerconfigurator_interstitial_DialogStyle {
+  position: relative;
+  box-sizing: border-box;
+  background: var(--nier-paper) !important;
+  background-image: var(--nier-grid), var(--nier-pattern) !important;
+  background-size: auto, auto, var(--nier-pattern-size) !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+  border: 1px solid var(--nier-ink) !important;
+  box-shadow: 0 0 0 5px var(--nier-paper), 0 0 0 6px rgba(74, 71, 64, 0.7) !important;
+}
+.controllerconfigurator_interstitial_DialogStyle :is(div, span, p, li) {
+  color: inherit !important;
+  text-shadow: none !important;
+}
+.controllerconfigurator_interstitial_DialogStyle .controllerconfigurator_interstitial_DialogHeader {
+  text-align: center !important;
+  font-size: 20px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.26em !important;
+  text-transform: inherit !important;
+}
+.controllerconfigurator_interstitial_DialogStyle .controllerconfigurator_interstitial_Highlight { font-weight: 500 !important; }
+.controllerconfigurator_interstitial_DialogStyle img:not([src*="steaminputglyphs"]) { filter: var(--nier-art-filter, none) !important; }
+.controllerconfigurator_interstitial_ConfiguratorInterstitialContainer .controllerconfigurator_interstitial_ButtonRow.gpfocuswithin::before { content: none !important; }
+
+/* Detalles de la disposición (gear): the note under the fields was Steam white on the paper */
+.controllerconfigurator_ClipboardLabel { color: var(--nier-ink-soft) !important; }
