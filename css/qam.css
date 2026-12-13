@@ -70,6 +70,8 @@
   box-shadow: none !important;
   color: var(--nier-ink) !important;
 }
+.quickaccessmenu_Menu::before,
+.quickaccessmenu_Menu::after { display: none !important; }
 .quickaccessmenu_HeaderContainer :is(.header_HeaderItem, .header_Clock) { color: var(--nier-ink) !important; }
 .quickaccessmenu_HeaderContainer .header_Clock {
   font-weight: 300 !important;
@@ -124,11 +126,15 @@
   max-width: 300px !important;
   box-sizing: border-box !important;
   border-bottom: 1px solid var(--nier-ink);
+  background-color: var(--nier-paper) !important;
   background-image:
-    repeating-linear-gradient(90deg, rgba(74, 71, 64, 0.55) 0 1px, transparent 1px 18px) !important;
-  background-repeat: no-repeat !important;
-  background-size: 100% 5px !important;
-  background-position: 0 100% !important;
+    repeating-linear-gradient(90deg, rgba(74, 71, 64, 0.55) 0 1px, transparent 1px 18px),
+    var(--nier-pattern) !important;
+  background-repeat: no-repeat, repeat !important;
+  background-size: 100% 5px, var(--nier-pattern-size) !important;
+  background-position: 0 100%, 0 0 !important;
+  background-attachment: scroll, fixed !important;
+  z-index: 5;
 }
 .quickaccessmenu_Title * { color: inherit !important; }
 :is(.quickaccesscontrols_PanelSectionTitle,[class~='_2iFf9Ep0S0da4zR3A2sn5k']) {
@@ -191,6 +197,15 @@
   outline: 1px solid var(--nier-ink);
   box-shadow: none;
 }
+:is(.quickaccesscontrols_QuickAccessNotifications,[class~='_2HCcxNFk58WVRCaX-uG_2a']) :is(.standardtemplates_StandardTemplateContainer,[class~='_1adpxcygOBVfskfCQESLZg']).gpfocus {
+  background: var(--nier-ink) !important;
+  box-shadow: var(--nier-shadow) !important;
+}
+:is(.quickaccesscontrols_QuickAccessNotifications,[class~='_2HCcxNFk58WVRCaX-uG_2a']) :is(.standardtemplates_StandardTemplateContainer,[class~='_1adpxcygOBVfskfCQESLZg']).gpfocus *:not(svg, svg *) {
+  color: var(--nier-paper-hi) !important;
+}
+:is(.quickaccesscontrols_QuickAccessNotifications,[class~='_2HCcxNFk58WVRCaX-uG_2a']) :is(.standardtemplates_StandardTemplateContainer,[class~='_1adpxcygOBVfskfCQESLZg']).gpfocus :is(.standardtemplates_Icon,[class~='_19g_L-qkP3q7SDkgXAgoli']) svg,
+:is(.quickaccesscontrols_QuickAccessNotifications,[class~='_2HCcxNFk58WVRCaX-uG_2a']) :is(.standardtemplates_StandardTemplateContainer,[class~='_1adpxcygOBVfskfCQESLZg']).gpfocus :is(.standardtemplates_Icon,[class~='_19g_L-qkP3q7SDkgXAgoli']) svg * { fill: var(--nier-paper-hi) !important; }
 :is(.quickaccesscontrols_QuickAccessNotifications,[class~='_2HCcxNFk58WVRCaX-uG_2a']) .notificationcontent_AppLogoBackgroundImage { display: none !important; }
 :is(.quickaccesscontrols_QuickAccessNotifications,[class~='_2HCcxNFk58WVRCaX-uG_2a']) .notificationcontent_AppLogo {
   background: var(--nier-panel-deep) !important;
@@ -400,13 +415,164 @@
 .chatEntry :is(.chatentry_chatSubmitButton,[class~='_1IEiKQnjHpIv-m601y6hvP']) { color: var(--nier-ink) !important; background: transparent !important; }
 .chatEntry :is(.chatentry_chatSubmitButton,[class~='_1IEiKQnjHpIv-m601y6hvP']) svg :is(path, polygon) { fill: currentColor !important; }
 .quickaccessmenu_TabGroupPanel :is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']) {
-  margin-left: 22px !important;
+  margin-left: 24px !important;
 }
 .quickaccessmenu_TabGroupPanel :is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']).gpfocuswithin::before {
-  left: -37px;
+  left: -39px;
   width: 30px;
   height: 16px;
   margin-top: -8px;
   background-size: 30px 16px;
 }
 .quickaccessmenu_TabGroupPanel :is(.gamepaddialog_FieldChildrenWithIcon,[class~='_2ZQ9wHACVFqZcufK_WRGPM']) { min-width: 0 !important; }
+.quickaccessmenu_TabGroupPanel :is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']) {
+  margin-right: 0 !important;
+  padding-left: 12px !important;
+  padding-right: 8px !important;
+}
+.quickaccessmenu_TabGroupPanel :is(.gamepaddialog_FieldLabel,[class~='_3b0U-QDD-uhFpw6xM716fw']) { word-break: normal !important; }
+.quickaccessmenu_TabGroupPanel :is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI'])::after { left: 12px !important; right: 8px !important; width: auto !important; }
+.quickaccessmenu_TabGroupPanel :is(.gamepaddialog_StandaloneFieldSeparator,[class~='_23kNbTg9_TY8TV_uLN8MJy']) { margin-left: 36px !important; }
+.quickaccessmenu_TabGroupPanel :is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']):not(:is(.gamepaddialog_WithChildrenBelow,[class~='_1u5FTYl4sD9y1KMWvCggAO'])):has(> ._EifR99lo_FieldLeftColumn > :is(.gamepaddialog_FieldDescription,[class~='_2OJfkxlD3X9p8Ygu1vR7Lr'])) {
+  flex-wrap: wrap !important;
+  align-items: flex-start !important;
+}
+.quickaccessmenu_TabGroupPanel :is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']):not(:is(.gamepaddialog_WithChildrenBelow,[class~='_1u5FTYl4sD9y1KMWvCggAO'])) > ._EifR99lo_FieldLeftColumn:has(> :is(.gamepaddialog_FieldDescription,[class~='_2OJfkxlD3X9p8Ygu1vR7Lr'])) {
+  display: contents !important;
+}
+.quickaccessmenu_TabGroupPanel :is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']):not(:is(.gamepaddialog_WithChildrenBelow,[class~='_1u5FTYl4sD9y1KMWvCggAO'])) > ._EifR99lo_FieldLeftColumn > :is(.gamepaddialog_FieldLabelRow,[class~='H9WOq6bV_VhQ4QjJS_Bxg']) {
+  flex: 1 1 0;
+  min-width: 0;
+  align-self: center;
+}
+.quickaccessmenu_TabGroupPanel :is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']):not(:is(.gamepaddialog_WithChildrenBelow,[class~='_1u5FTYl4sD9y1KMWvCggAO'])) > ._EifR99lo_FieldLeftColumn > :is(.gamepaddialog_FieldDescription,[class~='_2OJfkxlD3X9p8Ygu1vR7Lr']) {
+  order: 2;
+  flex: 0 0 100%;
+  width: 100% !important;
+  max-width: none !important;
+  margin-top: 6px !important;
+}
+.quickaccessmenu_TabGroupPanel :is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']):not(:is(.gamepaddialog_WithChildrenBelow,[class~='_1u5FTYl4sD9y1KMWvCggAO'])) > ._EifR99lo_FieldRightColumn { order: 1; }
+.quickaccessmenu_TabGroupPanel :is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']):has(:is(.gamepaddropdown_DropDownControlButton,[class~='_28bny-9cz71SOMbuLQQkQA'])) { flex-wrap: wrap !important; }
+.quickaccessmenu_TabGroupPanel :is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']):has(:is(.gamepaddropdown_DropDownControlButton,[class~='_28bny-9cz71SOMbuLQQkQA'])) > ._EifR99lo_FieldLeftColumn:empty { display: none !important; }
+.quickaccessmenu_TabGroupPanel :is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']):has(:is(.gamepaddropdown_DropDownControlButton,[class~='_28bny-9cz71SOMbuLQQkQA'])) > ._EifR99lo_FieldLeftColumn > :is(.gamepaddialog_FieldLabelRow,[class~='H9WOq6bV_VhQ4QjJS_Bxg']) { flex-basis: 100%; }
+.quickaccessmenu_TabGroupPanel :is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']) > ._EifR99lo_FieldRightColumn:has(:is(.gamepaddropdown_DropDownControlButton,[class~='_28bny-9cz71SOMbuLQQkQA'])) {
+  flex: 0 0 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  margin: 6px 0 0 !important;
+}
+.quickaccessmenu_TabGroupPanel :is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']):has(> ._EifR99lo_FieldLeftColumn:empty) > ._EifR99lo_FieldRightColumn:has(:is(.gamepaddropdown_DropDownControlButton,[class~='_28bny-9cz71SOMbuLQQkQA'])) { margin-top: 0 !important; }
+.quickaccessmenu_TabGroupPanel ._EifR99lo_FieldRightColumn :is(.gamepaddropdown_DropDownControlButton,[class~='_28bny-9cz71SOMbuLQQkQA']) {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  letter-spacing: 0.02em !important;
+}
+.quickaccessmenu_TabGroupPanel :is(.gamepaddropdown_DropDownControlButton,[class~='_28bny-9cz71SOMbuLQQkQA']) :is(.gamepaddialog_DropDownControlButtonContents,[class~='LzvediNQdGegZQ8wjCDIZ']) { min-width: 0 !important; }
+.quickaccessmenu_TabGroupPanel :is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']).gpfocuswithin:has(:is(.gamepaddialog_FieldChildrenWithIcon,[class~='_2ZQ9wHACVFqZcufK_WRGPM']) > :is(.gamepaddialog_FieldChildrenInner,[class~='_3N47t_-VlHS8JAEptE5rlR']):first-child > .DialogButton.gpfocus)::before {
+  content: none !important;
+}
+.quickaccessmenu_TabGroupPanel :is(.gamepaddialog_FieldChildrenWithIcon,[class~='_2ZQ9wHACVFqZcufK_WRGPM']) > :is(.gamepaddialog_FieldChildrenInner,[class~='_3N47t_-VlHS8JAEptE5rlR']):first-child > .DialogButton.gpfocus::before,
+.quickaccessmenu_TabGroupPanel .DialogButton.gpfocus:not(:is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']) .DialogButton, .quickaccessmenu_Title .DialogButton)::before {
+  content: "";
+  position: absolute;
+  left: -39px;
+  top: 50%;
+  width: 30px;
+  height: 16px;
+  margin-top: -8px;
+  right: auto !important;
+  bottom: auto !important;
+  background: var(--nier-cursor) center / 30px 16px no-repeat !important;
+  opacity: 1 !important;
+  box-shadow: none !important;
+  transition: none !important;
+  z-index: 2;
+}
+.quickaccessmenu_TabGroupPanel :is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']):not(:is(.gamepaddialog_WithChildrenBelow,[class~='_1u5FTYl4sD9y1KMWvCggAO'])):has(> ._EifR99lo_FieldLeftColumn > :is(.gamepaddialog_FieldDescription,[class~='_2OJfkxlD3X9p8Ygu1vR7Lr'])).gpfocuswithin::before {
+  top: 25px;
+}
+.quickaccessmenu_TabGroupPanel .DialogButton:not(:is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']) .DialogButton, .quickaccessmenu_Title .DialogButton) {
+  margin-left: 36px !important;
+  width: calc(100% - 44px) !important;
+  text-align: left !important;
+  justify-content: flex-start !important;
+}
+.quickaccessmenu_TabGroupPanel :is(.quickaccesscontrols_PanelSectionRow,[class~='_2VQ88_HJ8jqJWMhO_qwGwj']) .DialogButton * { text-align: left !important; }
+.quickaccessmenu_TabGroupPanel :is(.quickaccesscontrols_PanelSection,[class~='_2C0g0iG5dUfQ1LijT3sbjn']) > div:not([class]) { padding-left: 36px !important; }
+.quickaccessmenu_TabGroupPanel :is(.quickaccesscontrols_PanelSectionTitle,[class~='_2iFf9Ep0S0da4zR3A2sn5k']) {
+  align-items: flex-start !important;
+  letter-spacing: 0.14em !important;
+}
+.quickaccessmenu_TabGroupPanel :is(.quickaccesscontrols_PanelSectionTitle,[class~='_2iFf9Ep0S0da4zR3A2sn5k'])::before { margin-top: 0.45em; }
+.quickaccessmenu_TabGroupPanel :is(.quickaccesscontrols_PanelSectionTitle,[class~='_2iFf9Ep0S0da4zR3A2sn5k'])::after { align-self: center; }
+.quickaccessmenu_TabGroupPanel :is(.gamepaddialog_FieldChildrenInner,[class~='_3N47t_-VlHS8JAEptE5rlR']) > .DialogButton:has(> svg:only-child) {
+  width: 64px !important;
+  min-width: 0 !important;
+  margin-left: auto !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center !important;
+}
+.quickaccessmenu_TabGroupPanel :is(.gamepaddialog_FieldChildrenInner,[class~='_3N47t_-VlHS8JAEptE5rlR']) > .DialogButton:has(> svg:only-child) > svg { transform: none !important; }
+.quickaccessmenu_TabGroupPanel :is(.gamepaddialog_FieldChildrenInner,[class~='_3N47t_-VlHS8JAEptE5rlR']):has(> .DialogButton > svg:only-child) { display: flex !important; }
+.quickaccessmenu_Title .quickaccessmenu_Title {
+  flex: 1 1 auto !important;
+  width: auto !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  background: none !important;
+  white-space: nowrap !important;
+  font-size: 15px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px;
+}
+.quickaccessmenu_Title .quickaccessmenu_Title > div {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-left: 6px; 
+}
+.quickaccessmenu_TabGroupPanel :is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']):has(:is(.gamepaddialog_FieldChildrenInner,[class~='_3N47t_-VlHS8JAEptE5rlR']) > .Panel > .DialogButton + .DialogButton) {
+  padding-top: 3px !important;
+  padding-bottom: 3px !important;
+}
+.quickaccessmenu_TabGroupPanel :is(.gamepaddialog_FieldChildrenInner,[class~='_3N47t_-VlHS8JAEptE5rlR']) > .Panel:has(> .DialogButton + .DialogButton) > .DialogButton:not(:last-child) {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+.quickaccessmenu_TabGroupPanel :is(.gamepaddialog_FieldChildrenInner,[class~='_3N47t_-VlHS8JAEptE5rlR']) > .Panel:has(> .DialogButton + .DialogButton) > .DialogButton:last-child {
+  flex: 0 0 40px !important;
+  width: 40px !important;
+  min-width: 0 !important;
+  margin-left: 6px !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center !important;
+}
+.quickaccessmenu_TabGroupPanel :is(.gamepaddialog_FieldChildrenInner,[class~='_3N47t_-VlHS8JAEptE5rlR']) > .Panel:has(> .DialogButton + .DialogButton) > div:first-child svg {
+  filter: grayscale(1) brightness(0.45) sepia(0.3);
+}
+.quickaccessmenu_TabGroupPanel :is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']):has(> ._EifR99lo_FieldLeftColumn:empty) > ._EifR99lo_FieldRightColumn {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+.quickaccessmenu_TabGroupPanel :is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']):has(> ._EifR99lo_FieldLeftColumn:empty) > ._EifR99lo_FieldRightColumn :is(:is(.gamepaddialog_FieldChildrenWithIcon,[class~='_2ZQ9wHACVFqZcufK_WRGPM']), :is(.gamepaddialog_FieldChildrenInner,[class~='_3N47t_-VlHS8JAEptE5rlR'])) {
+  min-width: 0 !important;
+  width: 100% !important;
+}
+.quickaccessmenu_TabGroupPanel :has(> .progressbar_Percent) {
+  background: var(--nier-panel-deep) !important;
+  border-radius: 0 !important;
+}
+.quickaccessmenu_TabGroupPanel .progressbar_Percent {
+  background: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}

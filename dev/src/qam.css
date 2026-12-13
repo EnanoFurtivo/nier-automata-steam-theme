@@ -87,6 +87,10 @@
   box-shadow: none !important;
   color: var(--nier-ink) !important;
 }
+/* Steam draws its own dark hairlines above and below the menu (between the bar and the
+   help strip) in the menu's ::before/::after: next to the ink rules they read as double */
+.quickaccessmenu_Menu::before,
+.quickaccessmenu_Menu::after { display: none !important; }
 .quickaccessmenu_HeaderContainer :is(.header_HeaderItem, .header_Clock) { color: var(--nier-ink) !important; }
 .quickaccessmenu_HeaderContainer .header_Clock {
   font-weight: 300 !important;
@@ -144,12 +148,19 @@
   max-width: 300px !important;
   box-sizing: border-box !important;
   border-bottom: 1px solid var(--nier-ink);
-  /* ruler ticks under the line (no square: the section labels below keep theirs) */
+  /* ruler ticks under the line (no square: the section labels below keep theirs), over
+     the panel's own paper: Decky keeps plugin titles sticky, and a transparent title let
+     the rows scroll under the text. The dot grid is fixed to the window, like the panel's
+     (the panel starts at the window's corner), so the two line up while scrolling. */
+  background-color: var(--nier-paper) !important;
   background-image:
-    repeating-linear-gradient(90deg, rgba(74, 71, 64, 0.55) 0 1px, transparent 1px 18px) !important;
-  background-repeat: no-repeat !important;
-  background-size: 100% 5px !important;
-  background-position: 0 100% !important;
+    repeating-linear-gradient(90deg, rgba(74, 71, 64, 0.55) 0 1px, transparent 1px 18px),
+    var(--nier-pattern) !important;
+  background-repeat: no-repeat, repeat !important;
+  background-size: 100% 5px, var(--nier-pattern-size) !important;
+  background-position: 0 100%, 0 0 !important;
+  background-attachment: scroll, fixed !important;
+  z-index: 5;
 }
 .quickaccessmenu_Title * { color: inherit !important; }
 
@@ -221,6 +232,17 @@
   outline: 1px solid var(--nier-ink);
   box-shadow: none;
 }
+/* a focused notification: the ink bar with cream text (Steam left its slate grey, on
+   which the ink lines vanished) */
+.quickaccesscontrols_QuickAccessNotifications .standardtemplates_StandardTemplateContainer.gpfocus {
+  background: var(--nier-ink) !important;
+  box-shadow: var(--nier-shadow) !important;
+}
+.quickaccesscontrols_QuickAccessNotifications .standardtemplates_StandardTemplateContainer.gpfocus *:not(svg, svg *) {
+  color: var(--nier-paper-hi) !important;
+}
+.quickaccesscontrols_QuickAccessNotifications .standardtemplates_StandardTemplateContainer.gpfocus .standardtemplates_Icon svg,
+.quickaccesscontrols_QuickAccessNotifications .standardtemplates_StandardTemplateContainer.gpfocus .standardtemplates_Icon svg * { fill: var(--nier-paper-hi) !important; }
 /* the picture: Steam blows the art up behind the logo as a blurred frame (yellow under
    the palette filter); drop it and frame the logo with a thin ink line */
 .quickaccesscontrols_QuickAccessNotifications .notificationcontent_AppLogoBackgroundImage { display: none !important; }
@@ -468,10 +490,10 @@
 /* option rows sit indented under their section label, leaving room on the left for the
    NieR cursor inside the panel (the panel clips anything outside it) */
 .quickaccessmenu_TabGroupPanel .gamepaddialog_Field {
-  margin-left: 22px !important;
+  margin-left: 24px !important;
 }
 .quickaccessmenu_TabGroupPanel .gamepaddialog_Field.gpfocuswithin::before {
-  left: -37px;
+  left: -39px;
   width: 30px;
   height: 16px;
   margin-top: -8px;
@@ -479,3 +501,191 @@
 }
 /* Steam gives slider rows a 270px minimum, which no longer fits the indented row */
 .quickaccessmenu_TabGroupPanel .gamepaddialog_FieldChildrenWithIcon { min-width: 0 !important; }
+
+/* --- tab and plugin panels: rows, columns, cursor ----------------------------
+   Every row ends 16px short of the panel edge, focused or not (Steam bleeds the rows
+   into the section padding, so the ink bar used to touch the screen edge). */
+.quickaccessmenu_TabGroupPanel .gamepaddialog_Field {
+  margin-right: 0 !important;
+  padding-left: 12px !important;
+  padding-right: 8px !important;
+}
+/* labels wrap between words only (Steam breaks inside them: "automáticamen/te") */
+.quickaccessmenu_TabGroupPanel .gamepaddialog_FieldLabel { word-break: normal !important; }
+/* separators: the standalone one and the rows' own start at the row text */
+.quickaccessmenu_TabGroupPanel .gamepaddialog_Field::after { left: 12px !important; right: 8px !important; width: auto !important; }
+.quickaccessmenu_TabGroupPanel .gamepaddialog_StandaloneFieldSeparator { margin-left: 36px !important; }
+
+/* rows with a description: label and control share the first line, the description
+   runs under both at the full width of the row (it used to be squeezed into a 150px
+   column beside the toggle). The left column dissolves so its two parts can wrap. */
+.quickaccessmenu_TabGroupPanel .gamepaddialog_Field:not(.gamepaddialog_WithChildrenBelow):has(> ._EifR99lo_FieldLeftColumn > .gamepaddialog_FieldDescription) {
+  flex-wrap: wrap !important;
+  align-items: flex-start !important;
+}
+.quickaccessmenu_TabGroupPanel .gamepaddialog_Field:not(.gamepaddialog_WithChildrenBelow) > ._EifR99lo_FieldLeftColumn:has(> .gamepaddialog_FieldDescription) {
+  display: contents !important;
+}
+.quickaccessmenu_TabGroupPanel .gamepaddialog_Field:not(.gamepaddialog_WithChildrenBelow) > ._EifR99lo_FieldLeftColumn > .gamepaddialog_FieldLabelRow {
+  flex: 1 1 0;
+  min-width: 0;
+  align-self: center;
+}
+.quickaccessmenu_TabGroupPanel .gamepaddialog_Field:not(.gamepaddialog_WithChildrenBelow) > ._EifR99lo_FieldLeftColumn > .gamepaddialog_FieldDescription {
+  order: 2;
+  flex: 0 0 100%;
+  width: 100% !important;
+  max-width: none !important;
+  margin-top: 6px !important;
+}
+.quickaccessmenu_TabGroupPanel .gamepaddialog_Field:not(.gamepaddialog_WithChildrenBelow) > ._EifR99lo_FieldRightColumn { order: 1; }
+
+/* dropdowns: a row with a label puts the dropdown on its own line under it; a row
+   without one gives the dropdown the whole width. Either way the value is read whole. */
+.quickaccessmenu_TabGroupPanel .gamepaddialog_Field:has(.gamepaddropdown_DropDownControlButton) { flex-wrap: wrap !important; }
+.quickaccessmenu_TabGroupPanel .gamepaddialog_Field:has(.gamepaddropdown_DropDownControlButton) > ._EifR99lo_FieldLeftColumn:empty { display: none !important; }
+.quickaccessmenu_TabGroupPanel .gamepaddialog_Field:has(.gamepaddropdown_DropDownControlButton) > ._EifR99lo_FieldLeftColumn > .gamepaddialog_FieldLabelRow { flex-basis: 100%; }
+.quickaccessmenu_TabGroupPanel .gamepaddialog_Field > ._EifR99lo_FieldRightColumn:has(.gamepaddropdown_DropDownControlButton) {
+  flex: 0 0 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  margin: 6px 0 0 !important;
+}
+.quickaccessmenu_TabGroupPanel .gamepaddialog_Field:has(> ._EifR99lo_FieldLeftColumn:empty) > ._EifR99lo_FieldRightColumn:has(.gamepaddropdown_DropDownControlButton) { margin-top: 0 !important; }
+.quickaccessmenu_TabGroupPanel ._EifR99lo_FieldRightColumn .gamepaddropdown_DropDownControlButton {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  letter-spacing: 0.02em !important;
+}
+.quickaccessmenu_TabGroupPanel .gamepaddropdown_DropDownControlButton .gamepaddialog_DropDownControlButtonContents { min-width: 0 !important; }
+
+/* cursor: always 9px left of the ink bar. On a full-width button or dropdown the
+   button is the bar, so the cursor moves from the row to the button. */
+.quickaccessmenu_TabGroupPanel .gamepaddialog_Field.gpfocuswithin:has(.gamepaddialog_FieldChildrenWithIcon > .gamepaddialog_FieldChildrenInner:first-child > .DialogButton.gpfocus)::before {
+  content: none !important;
+}
+.quickaccessmenu_TabGroupPanel .gamepaddialog_FieldChildrenWithIcon > .gamepaddialog_FieldChildrenInner:first-child > .DialogButton.gpfocus::before,
+.quickaccessmenu_TabGroupPanel .DialogButton.gpfocus:not(.gamepaddialog_Field .DialogButton, .quickaccessmenu_Title .DialogButton)::before {
+  content: "";
+  position: absolute;
+  left: -39px;
+  top: 50%;
+  width: 30px;
+  height: 16px;
+  margin-top: -8px;
+  right: auto !important;
+  bottom: auto !important;
+  background: var(--nier-cursor) center / 30px 16px no-repeat !important;
+  /* Steam keeps a button's ::before (its hover sheen) at 0 opacity, with a drop shadow */
+  opacity: 1 !important;
+  box-shadow: none !important;
+  transition: none !important;
+  z-index: 2;
+}
+/* a row with a description: the cursor points at the first line, not the middle */
+.quickaccessmenu_TabGroupPanel .gamepaddialog_Field:not(.gamepaddialog_WithChildrenBelow):has(> ._EifR99lo_FieldLeftColumn > .gamepaddialog_FieldDescription).gpfocuswithin::before {
+  top: 25px;
+}
+
+/* buttons outside a row (Soundtracks' search): indented and left-aligned like the rest */
+.quickaccessmenu_TabGroupPanel .DialogButton:not(.gamepaddialog_Field .DialogButton, .quickaccessmenu_Title .DialogButton) {
+  margin-left: 36px !important;
+  width: calc(100% - 44px) !important;
+  text-align: left !important;
+  justify-content: flex-start !important;
+}
+/* buttons whose label Steam centres in a child of their own */
+.quickaccessmenu_TabGroupPanel .quickaccesscontrols_PanelSectionRow .DialogButton * { text-align: left !important; }
+
+/* loose text in a section (translation credits) lines up with the row text */
+.quickaccessmenu_TabGroupPanel .quickaccesscontrols_PanelSection > div:not([class]) { padding-left: 36px !important; }
+
+/* section labels that wrap (screen scale: monitor name): the square stays on the first line */
+.quickaccessmenu_TabGroupPanel .quickaccesscontrols_PanelSectionTitle {
+  align-items: flex-start !important;
+  letter-spacing: 0.14em !important;
+}
+.quickaccessmenu_TabGroupPanel .quickaccesscontrols_PanelSectionTitle::before { margin-top: 0.45em; }
+.quickaccessmenu_TabGroupPanel .quickaccesscontrols_PanelSectionTitle::after { align-self: center; }
+
+/* a button with only an arrow (CSS Loader: a theme's options): a small chip at the right
+   of the row instead of an empty full-width bar */
+.quickaccessmenu_TabGroupPanel .gamepaddialog_FieldChildrenInner > .DialogButton:has(> svg:only-child) {
+  width: 64px !important;
+  min-width: 0 !important;
+  margin-left: auto !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center !important;
+}
+.quickaccessmenu_TabGroupPanel .gamepaddialog_FieldChildrenInner > .DialogButton:has(> svg:only-child) > svg { transform: none !important; }
+.quickaccessmenu_TabGroupPanel .gamepaddialog_FieldChildrenInner:has(> .DialogButton > svg:only-child) { display: flex !important; }
+
+/* a plugin that draws its own title inside Decky's (CSS Loader: name + two buttons):
+   one line, one rule (the outer one), no second ruler, no fixed width */
+.quickaccessmenu_Title .quickaccessmenu_Title {
+  flex: 1 1 auto !important;
+  width: auto !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  background: none !important;
+  white-space: nowrap !important;
+  font-size: 15px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px;
+}
+.quickaccessmenu_Title .quickaccessmenu_Title > div {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-left: 6px; /* room for the ghost copy, which sits 6px to the left */
+}
+
+/* link rows (SteamGridDB: brand icon · link · QR): the link gives way so the QR button
+   always fits, rows breathe apart, brand icons in ink like the rail's */
+.quickaccessmenu_TabGroupPanel .gamepaddialog_Field:has(.gamepaddialog_FieldChildrenInner > .Panel > .DialogButton + .DialogButton) {
+  padding-top: 3px !important;
+  padding-bottom: 3px !important;
+}
+.quickaccessmenu_TabGroupPanel .gamepaddialog_FieldChildrenInner > .Panel:has(> .DialogButton + .DialogButton) > .DialogButton:not(:last-child) {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+.quickaccessmenu_TabGroupPanel .gamepaddialog_FieldChildrenInner > .Panel:has(> .DialogButton + .DialogButton) > .DialogButton:last-child {
+  flex: 0 0 40px !important;
+  width: 40px !important;
+  min-width: 0 !important;
+  margin-left: 6px !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center !important;
+}
+.quickaccessmenu_TabGroupPanel .gamepaddialog_FieldChildrenInner > .Panel:has(> .DialogButton + .DialogButton) > div:first-child svg {
+  filter: grayscale(1) brightness(0.45) sepia(0.3);
+}
+/* rows without a label: the control column takes the whole row and no more */
+.quickaccessmenu_TabGroupPanel .gamepaddialog_Field:has(> ._EifR99lo_FieldLeftColumn:empty) > ._EifR99lo_FieldRightColumn {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+.quickaccessmenu_TabGroupPanel .gamepaddialog_Field:has(> ._EifR99lo_FieldLeftColumn:empty) > ._EifR99lo_FieldRightColumn :is(.gamepaddialog_FieldChildrenWithIcon, .gamepaddialog_FieldChildrenInner) {
+  min-width: 0 !important;
+  width: 100% !important;
+}
+
+/* video progress bars in plugin panels (SteamGridDB's tutorial): ink on the sunk track */
+.quickaccessmenu_TabGroupPanel :has(> .progressbar_Percent) {
+  background: var(--nier-panel-deep) !important;
+  border-radius: 0 !important;
+}
+.quickaccessmenu_TabGroupPanel .progressbar_Percent {
+  background: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
