@@ -325,7 +325,8 @@ input.DialogInput {
   background: var(--nier-cursor) center / 34px 18px no-repeat;
 }
 body:has(:is(.RadioButton, [role="radiogroup"] > [role="radio"],
-  .familysharedcomponents_FamilyMemberRow, .contentmanagement_AppBody, .contentmanagement_InstallFolder).gpfocus) .focusring_FocusRing {
+  .familysharedcomponents_FamilyMemberRow, .contentmanagement_AppBody, .contentmanagement_InstallFolder,
+  .appproperties_WorkshopItemRow .DialogCheckbox, .appproperties_UnsubscribeButton).gpfocus) .focusring_FocusRing {
   outline: none !important;
   border: none !important;
   box-shadow: none !important;

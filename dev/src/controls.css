@@ -386,7 +386,8 @@ input.DialogInput {
    Only classes and roles inside this :has(): an attribute selector on `class` here makes
    every class change in the window re-check it (about 100 ms of style work per tab switch). */
 body:has(:is(.RadioButton, [role="radiogroup"] > [role="radio"],
-  .familysharedcomponents_FamilyMemberRow, .contentmanagement_AppBody, .contentmanagement_InstallFolder).gpfocus) .focusring_FocusRing {
+  .familysharedcomponents_FamilyMemberRow, .contentmanagement_AppBody, .contentmanagement_InstallFolder,
+  .appproperties_WorkshopItemRow .DialogCheckbox, .appproperties_UnsubscribeButton).gpfocus) .focusring_FocusRing {
   outline: none !important;
   border: none !important;
   box-shadow: none !important;
