@@ -76,34 +76,45 @@
   inset: -4px !important;
 }
 :is(.gamepaddialog_Toggle,[class~='_24G4gV0rYtRbebXM44GkKk']):not(.gpfocus)::after { box-shadow: none !important; }
+:is(.gamepaddialog_Toggle,[class~='_24G4gV0rYtRbebXM44GkKk']) {
+  --nier-tg-c: currentColor;
+  --nier-tg-b: var(--nier-row-bg);
+  width: 68px !important;
+  height: 30px !important;
+  flex: none;
+}
 :is(.gamepaddialog_ToggleRail,[class~='_2JtC3JSLKaOtdpAVEACsG1']) {
-  background: transparent !important;
-  border: 1.5px solid currentColor !important;
+  box-sizing: border-box;
+  width: 68px !important;
+  height: 30px !important;
+  border: 2px solid var(--nier-tg-c) !important;
   border-radius: 0 !important;
   box-shadow: none !important;
-  box-sizing: border-box;
+  background: var(--nier-tg-b) !important;
 }
-:is(.gamepaddialog_ToggleRail,[class~='_2JtC3JSLKaOtdpAVEACsG1'])::before {
-  inset: 0 !important;
-  width: 0 !important;
-  transform: none !important;
-  background: currentColor !important;
-  border-radius: 0 !important;
-}
-:is(.gamepaddialog_Toggle,[class~='_24G4gV0rYtRbebXM44GkKk']):is(.gamepaddialog_On,[class~='_3ld7THBuSMiFtcB_Wo165i']) :is(.gamepaddialog_ToggleRail,[class~='_2JtC3JSLKaOtdpAVEACsG1'])::before { width: auto !important; }
-:is(.gamepaddialog_ToggleRail,[class~='_2JtC3JSLKaOtdpAVEACsG1'])::before,
-:is(.gamepaddialog_ToggleSwitch,[class~='_3__ODLQXuoDAX41pQbgHf9']) { transition: none !important; }
-:is(.gamepaddialog_ToggleSwitch,[class~='_3__ODLQXuoDAX41pQbgHf9']) { left: 0 !important; right: auto !important; transform: none !important; margin: 0 !important; }
-:is(.gamepaddialog_Toggle,[class~='_24G4gV0rYtRbebXM44GkKk']):is(.gamepaddialog_On,[class~='_3ld7THBuSMiFtcB_Wo165i']) :is(.gamepaddialog_ToggleSwitch,[class~='_3__ODLQXuoDAX41pQbgHf9']) { left: auto !important; right: 0 !important; }
+:is(.gamepaddialog_Toggle,[class~='_24G4gV0rYtRbebXM44GkKk']):is(.gamepaddialog_On,[class~='_3ld7THBuSMiFtcB_Wo165i']) :is(.gamepaddialog_ToggleRail,[class~='_2JtC3JSLKaOtdpAVEACsG1']) { background: var(--nier-tg-c) !important; }
+:is(.gamepaddialog_ToggleRail,[class~='_2JtC3JSLKaOtdpAVEACsG1'])::before { content: none !important; display: none !important; }
 :is(.gamepaddialog_ToggleSwitch,[class~='_3__ODLQXuoDAX41pQbgHf9']) {
-  background: currentColor !important;
-  border: 3px solid currentColor !important;
+  box-sizing: border-box;
+  position: absolute !important;
+  top: 6px !important;
+  bottom: auto !important;
+  left: 6px !important;
+  right: auto !important;
+  width: 18px !important;
+  height: 18px !important;
+  margin: 0 !important;
+  transform: none !important;
+  transition: none !important;
+  border: none !important;
   border-radius: 0 !important;
   box-shadow: none !important;
-  box-sizing: border-box;
+  background: var(--nier-tg-c) !important;
 }
 :is(.gamepaddialog_Toggle,[class~='_24G4gV0rYtRbebXM44GkKk']):is(.gamepaddialog_On,[class~='_3ld7THBuSMiFtcB_Wo165i']) :is(.gamepaddialog_ToggleSwitch,[class~='_3__ODLQXuoDAX41pQbgHf9']) {
-  background: var(--nier-row-bg) !important;
+  left: auto !important;
+  right: 6px !important;
+  background: var(--nier-tg-b) !important;
 }
 :is(.gamepadslider_SliderControl,[class~='_3o137DBNF03ytbLBl2jPri']) { color: inherit !important; }
 :is(.gamepadslider_SliderTrack,[class~='Mq25Nap224hVdTdtXSsnq']) {

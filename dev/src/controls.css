@@ -92,43 +92,49 @@
   inset: -4px !important;
 }
 .gamepaddialog_Toggle:not(.gpfocus)::after { box-shadow: none !important; }
-/* Same rail frame and same block size in both states; the colours invert between them:
-   off = empty rail + solid block on the left, on = filled rail + hollow block on the right.
-   Everything is currentColor / --nier-row-bg, so the focused (inverted) row stays legible. */
+/* Same rail and block in both states; only the colours and the block's side change.
+   --nier-tg-c is the row's text colour, --nier-tg-b its background (inverted on a focused row).
+   off = paper rail + ink block on the left, on = ink rail + paper block on the right. */
+.gamepaddialog_Toggle {
+  --nier-tg-c: currentColor;
+  --nier-tg-b: var(--nier-row-bg);
+  width: 68px !important;
+  height: 30px !important;
+  flex: none;
+}
 .gamepaddialog_ToggleRail {
-  background: transparent !important;
-  border: 1.5px solid currentColor !important;
+  box-sizing: border-box;
+  width: 68px !important;
+  height: 30px !important;
+  border: 2px solid var(--nier-tg-c) !important;
   border-radius: 0 !important;
   box-shadow: none !important;
-  box-sizing: border-box;
+  background: var(--nier-tg-b) !important;
 }
-/* Steam slides a full-width fill by a transform (and leaves a sliver when off): the fill
-   is simply there when on and gone when off */
-.gamepaddialog_ToggleRail::before {
-  inset: 0 !important;
-  width: 0 !important;
-  transform: none !important;
-  background: currentColor !important;
-  border-radius: 0 !important;
-}
-.gamepaddialog_Toggle.gamepaddialog_On .gamepaddialog_ToggleRail::before { width: auto !important; }
-/* no sliding: Steam animates the block with an overshooting transform, which would also leave the
-   two states a fraction of a pixel apart. The block is placed by its edge instead. */
-.gamepaddialog_ToggleRail::before,
-.gamepaddialog_ToggleSwitch { transition: none !important; }
-/* (Steam also grows the focused block with a -2px margin) */
-.gamepaddialog_ToggleSwitch { left: 0 !important; right: auto !important; transform: none !important; margin: 0 !important; }
-.gamepaddialog_Toggle.gamepaddialog_On .gamepaddialog_ToggleSwitch { left: auto !important; right: 0 !important; }
-/* the block is as tall as the rail; its border matches the rail colour so the frame never breaks */
+.gamepaddialog_Toggle.gamepaddialog_On .gamepaddialog_ToggleRail { background: var(--nier-tg-c) !important; }
+/* Steam's own fill, block slide (overshooting transform) and focus margin are switched off */
+.gamepaddialog_ToggleRail::before { content: none !important; display: none !important; }
 .gamepaddialog_ToggleSwitch {
-  background: currentColor !important;
-  border: 3px solid currentColor !important;
+  box-sizing: border-box;
+  position: absolute !important;
+  top: 6px !important;
+  bottom: auto !important;
+  left: 6px !important;
+  right: auto !important;
+  width: 18px !important;
+  height: 18px !important;
+  margin: 0 !important;
+  transform: none !important;
+  transition: none !important;
+  border: none !important;
   border-radius: 0 !important;
   box-shadow: none !important;
-  box-sizing: border-box;
+  background: var(--nier-tg-c) !important;
 }
 .gamepaddialog_Toggle.gamepaddialog_On .gamepaddialog_ToggleSwitch {
-  background: var(--nier-row-bg) !important;
+  left: auto !important;
+  right: 6px !important;
+  background: var(--nier-tg-b) !important;
 }
 
 /* --- slider: ten blocks, filled ones solid -------------------------------- */
