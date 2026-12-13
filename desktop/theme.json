@@ -46,6 +46,9 @@
       "desktoppopup",
       "desktop"
     ],
+    "css/generated/store-assets.css": [
+      "storepages"
+    ],
     "css/store.css": [
       "storepages"
     ]

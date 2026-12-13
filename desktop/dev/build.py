@@ -31,7 +31,9 @@ for candidate in (os.path.join(REPO, "shared", "dev"), os.path.join(REPO, "dev")
 import build as shared  # noqa: E402
 
 # global Steam classes that look like module names but are not hashed
-PLAIN = {"DialogInput_Wrapper", "DialogDropDown_CurrentDisplay"}
+PLAIN = {"DialogInput_Wrapper", "DialogDropDown_CurrentDisplay", "ModalPosition_Content",
+         "ModalPosition_TopBar", "SVGIcon_DownArrowContextMenu", "SVGIcon_PlusCircle",
+         "Shared_Radio_Group"}
 
 HEADER = ("/* NieR-Automata Desktop theme for CSS Loader. Generated from desktop/dev/src/{rel} "
           "by desktop/dev/build.py: edit the source, not this file. */\n")
