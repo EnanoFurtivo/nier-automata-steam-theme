@@ -6,21 +6,21 @@
 
 /* --- Typefaces (SIL Open Font License, bundled in fonts/) ----------------- */
 @font-face { font-family: "NieR MPlus"; font-weight: 100 349; font-display: block;
-  src: url("/themes_custom/NieR-Automata/fonts/MPLUS1p-Light.ttf") format("truetype"); }
+  src: url("/themes_custom/NieR-Automata/fonts/MPLUS1p-Light.woff") format("woff"); }
 @font-face { font-family: "NieR MPlus"; font-weight: 350 449; font-display: block;
-  src: url("/themes_custom/NieR-Automata/fonts/MPLUS1p-Regular.ttf") format("truetype"); }
+  src: url("/themes_custom/NieR-Automata/fonts/MPLUS1p-Regular.woff") format("woff"); }
 @font-face { font-family: "NieR MPlus"; font-weight: 450 1000; font-display: block;
-  src: url("/themes_custom/NieR-Automata/fonts/MPLUS1p-Medium.ttf") format("truetype"); }
+  src: url("/themes_custom/NieR-Automata/fonts/MPLUS1p-Medium.woff") format("woff"); }
 
 /* Zen Kaku Gothic New: its ascender (1160) is much taller than its capitals need, so the
    text sat ~0.09em low next to every ■. These overrides keep the same line height and
    centre the capitals the way M PLUS 1p does. */
 @font-face { font-family: "NieR Zen"; ascent-override: 107.4%; descent-override: 37.4%; line-gap-override: 0%; font-weight: 100 349; font-display: block;
-  src: url("/themes_custom/NieR-Automata/fonts/ZenKakuGothicNew-Light.ttf") format("truetype"); }
+  src: url("/themes_custom/NieR-Automata/fonts/ZenKakuGothicNew-Light.woff") format("woff"); }
 @font-face { font-family: "NieR Zen"; ascent-override: 107.4%; descent-override: 37.4%; line-gap-override: 0%; font-weight: 350 449; font-display: block;
-  src: url("/themes_custom/NieR-Automata/fonts/ZenKakuGothicNew-Regular.ttf") format("truetype"); }
+  src: url("/themes_custom/NieR-Automata/fonts/ZenKakuGothicNew-Regular.woff") format("woff"); }
 @font-face { font-family: "NieR Zen"; ascent-override: 107.4%; descent-override: 37.4%; line-gap-override: 0%; font-weight: 450 1000; font-display: block;
-  src: url("/themes_custom/NieR-Automata/fonts/ZenKakuGothicNew-Medium.ttf") format("truetype"); }
+  src: url("/themes_custom/NieR-Automata/fonts/ZenKakuGothicNew-Medium.woff") format("woff"); }
 
 /* --- Tokens ---------------------------------------------------------------- */
 :root {

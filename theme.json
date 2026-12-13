@@ -1,9 +1,9 @@
 {
   "name": "NieR-Automata",
   "display_name": "NieR:Automata",
-  "author": "enano",
+  "author": "EnanoFurtivo",
   "version": "v1.0",
-  "description": "Paper, ink and squares: makes Steam's game mode feel like the NieR:Automata menus. Fan theme; bundles the free M PLUS 1p and Zen Kaku Gothic New fonts (SIL OFL).",
+  "description": "Paper, ink and squares: makes Steam's game mode feel like the NieR:Automata menus. Unofficial fan theme, not affiliated with Square Enix; no game assets. Bundles the free M PLUS 1p and Zen Kaku Gothic New fonts (SIL OFL).",
   "target": "System-Wide",
   "manifest_version": 9,
   "tabs": {
@@ -48,7 +48,7 @@
     "css/settings.css": [
       "bigpicture"
     ],
-    "css/keyboard.css": [
+    "css/search.css": [
       "bigpicture"
     ],
     "css/dialogs.css": [
@@ -149,6 +149,18 @@
             "bigpicture"
           ]
         }
+      }
+    },
+    "Teclado en pantalla": {
+      "default": "Yes",
+      "type": "checkbox",
+      "values": {
+        "Yes": {
+          "css/keyboard.css": [
+            "bigpicture"
+          ]
+        },
+        "No": {}
       }
     },
     "Tipografía": {
