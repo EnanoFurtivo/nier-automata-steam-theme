@@ -13,7 +13,7 @@
   box-shadow: none !important;
 }
 :is(.gamepadpagedsettings_PagedSettingsDialog_PageList,[class~='_3c_Jp_a4-eR0-rTZ4P7Sve']) {
-  padding: 18px 16px 18px 52px !important;
+  padding: calc(var(--basicui-header-height, 40px) + 12px) 16px 18px 52px !important;
   box-sizing: border-box;
 }
 :is(.gamepadpagedsettings_PagedSettingsDialog_PageListItem,[class~='_1ix7rZL2Pvv5c98VUx91on']) {

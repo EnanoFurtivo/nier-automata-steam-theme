@@ -12,8 +12,10 @@
   overflow: visible !important;
 }
 /* NieR guard under the top bar: a 2px rule, small blocks hanging at regular intervals and a
-   three-dot triangle (two up, one down) between them. Drawn below the bar, over the page
-   (clicks pass through). The footer draws the same guard, flipped. */
+   three-dot triangle (two up, one down) between them, drawn below the bar (clicks pass
+   through). Steam lays every page out from two variables it writes inline on .BasicUI;
+   raising them (below) reserves room for the guards, so pages start under the top guard
+   and end above the bottom one instead of scrolling beneath them. The footer draws the same guard, flipped. */
 .header_Header::after,
 .footer_BasicFooter::before {
   content: "";
@@ -28,11 +30,29 @@
     repeating-linear-gradient(90deg, transparent 0 30px, var(--nier-ink) 30px 46px, transparent 46px 78px) 0 2px / 100% 5px no-repeat,
     radial-gradient(circle at 64px 11px, var(--nier-ink) 2.3px, transparent 2.9px) 0 0 / 78px 24px repeat-x,
     radial-gradient(circle at 74px 11px, var(--nier-ink) 2.3px, transparent 2.9px) 0 0 / 78px 24px repeat-x,
-    radial-gradient(circle at 69px 19px, var(--nier-ink) 2.3px, transparent 2.9px) 0 0 / 78px 24px repeat-x,
-    /* paper backing that fades out, so the page scrolling under the guard does not fight the dots */
-    linear-gradient(rgba(201, 197, 172, 0.92) 50%, rgba(201, 197, 172, 0));
+    radial-gradient(circle at 69px 19px, var(--nier-ink) 2.3px, transparent 2.9px) 0 0 / 78px 24px repeat-x;
 }
 .header_Header::after { top: 100%; }
+/* 40px bar + 24px guard + 4px gap; 6px offset + 42px strip + 4px gap + 24px guard + 4px gap */
+.BasicUI {
+  --basicui-header-height: 68px !important;
+  --gamepadui-current-footer-height: 80px !important;
+}
+/* pages scroll over the whole screen (Steam's bars are overlays), so the page layer is also
+   clipped to the band between the guards: nothing slides under the dots. Modals, menus and
+   the keyboard live outside this layer. */
+.gamepadui_Content {
+  clip-path: inset(var(--basicui-header-height, 40px) 0 var(--gamepadui-current-footer-height, 40px) 0);
+}
+/* lists whose bottom padding Steam does not take from the footer height */
+._TabContentsScroll {
+  padding-bottom: calc(var(--gamepadui-current-footer-height, 40px) + 16px) !important;
+}
+/* scrolling a focused row into view stops above the bottom guard, not under it */
+.DialogContent,
+._TabContentsScroll {
+  scroll-padding-bottom: calc(var(--gamepadui-current-footer-height, 40px) + 16px) !important;
+}
 .header_Header.header_OverrideHeaderBackground,
 .header_Header.header_SuppressInteraction { background: var(--nier-paper) !important; }
 

@@ -21,7 +21,7 @@
   box-shadow: none !important;
 }
 .gamepadpagedsettings_PagedSettingsDialog_PageList {
-  padding: 18px 16px 18px 52px !important;
+  padding: calc(var(--basicui-header-height, 40px) + 12px) 16px 18px 52px !important;
   box-sizing: border-box;
 }
 .gamepadpagedsettings_PagedSettingsDialog_PageListItem {

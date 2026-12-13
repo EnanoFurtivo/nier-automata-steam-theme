@@ -20,10 +20,23 @@
     repeating-linear-gradient(90deg, transparent 0 30px, var(--nier-ink) 30px 46px, transparent 46px 78px) 0 2px / 100% 5px no-repeat,
     radial-gradient(circle at 64px 11px, var(--nier-ink) 2.3px, transparent 2.9px) 0 0 / 78px 24px repeat-x,
     radial-gradient(circle at 74px 11px, var(--nier-ink) 2.3px, transparent 2.9px) 0 0 / 78px 24px repeat-x,
-    radial-gradient(circle at 69px 19px, var(--nier-ink) 2.3px, transparent 2.9px) 0 0 / 78px 24px repeat-x,
-    linear-gradient(rgba(201, 197, 172, 0.92) 50%, rgba(201, 197, 172, 0));
+    radial-gradient(circle at 69px 19px, var(--nier-ink) 2.3px, transparent 2.9px) 0 0 / 78px 24px repeat-x;
 }
 .header_Header::after { top: 100%; }
+.BasicUI {
+  --basicui-header-height: 68px !important;
+  --gamepadui-current-footer-height: 80px !important;
+}
+.gamepadui_Content {
+  clip-path: inset(var(--basicui-header-height, 40px) 0 var(--gamepadui-current-footer-height, 40px) 0);
+}
+._TabContentsScroll {
+  padding-bottom: calc(var(--gamepadui-current-footer-height, 40px) + 16px) !important;
+}
+.DialogContent,
+._TabContentsScroll {
+  scroll-padding-bottom: calc(var(--gamepadui-current-footer-height, 40px) + 16px) !important;
+}
 .header_Header.header_OverrideHeaderBackground,
 .header_Header.header_SuppressInteraction { background: var(--nier-paper) !important; }
 .header_HeaderItem,

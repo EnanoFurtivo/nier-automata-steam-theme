@@ -230,7 +230,10 @@
   color: var(--nier-paper-hi) !important;
   animation: var(--nier-glitch) 240ms steps(1, end) 1 !important;
 }
-.protondb-decky-indicator-container { margin-top: 12px !important; }
+.protondb-decky-indicator-container {
+  top: var(--basicui-header-height, 40px) !important;
+  margin-top: 8px !important;
+}
 .appdetailsachievementssection_AchievementProgressContainer,
 .appdetailsachievementssection_SingleAchievementProgressContainer,
 .achievementspage_ProgressBar,
