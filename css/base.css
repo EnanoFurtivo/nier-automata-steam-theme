@@ -97,6 +97,10 @@ html body *:not(svg):not(path) {
 }
 @keyframes nier-blink { 50% { opacity: 0.25; } }
 img[src*="steaminputglyphs"] { filter: brightness(0) invert(0.26) sepia(0.35) !important; }
+img[src*="steaminputglyphs/ps_color_button_x"] { content: url("/steaminputglyphs/ps_button_x.svg"); }
+img[src*="steaminputglyphs/ps_color_button_circle"] { content: url("/steaminputglyphs/ps_button_circle.svg"); }
+img[src*="steaminputglyphs/ps_color_button_square"] { content: url("/steaminputglyphs/ps_button_square.svg"); }
+img[src*="steaminputglyphs/ps_color_button_triangle"] { content: url("/steaminputglyphs/ps_button_triangle.svg"); }
 .gpfocus img[src*="steaminputglyphs"] { filter: brightness(0) invert(0.83) sepia(0.29) !important; }
 [role="img"] {
   --keycap-fg: var(--nier-ink) !important;
