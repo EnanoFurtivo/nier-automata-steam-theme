@@ -84,7 +84,7 @@
         "No": {}
       }
     },
-    "Scanlines": {
+    "Cuadrícula": {
       "default": "Marcadas",
       "type": "dropdown",
       "values": {
@@ -112,7 +112,7 @@
       }
     },
     "Carátulas": {
-      "default": "Paleta NieR",
+      "default": "Sepia",
       "type": "dropdown",
       "values": {
         "Color original": {},
@@ -159,6 +159,28 @@
         },
         "Steam (Motiva Sans)": {
           "css/opt/font-steam.css": [
+            "everywhere"
+          ]
+        }
+      }
+    },
+    "Ajuste para HDR": {
+      "default": "No",
+      "type": "dropdown",
+      "values": {
+        "No": {},
+        "Suave": {
+          "css/opt/hdr-suave.css": [
+            "everywhere"
+          ]
+        },
+        "Medio": {
+          "css/opt/hdr-medio.css": [
+            "everywhere"
+          ]
+        },
+        "Fuerte": {
+          "css/opt/hdr-fuerte.css": [
             "everywhere"
           ]
         }

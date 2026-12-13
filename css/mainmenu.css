@@ -8,13 +8,16 @@
   background-color: var(--nier-paper) !important;
   background-image:
     repeating-linear-gradient(90deg, rgba(74, 71, 64, 0.55) 0 1px, transparent 1px 22px),
-    var(--nier-pattern) !important;
-  background-position: 22px 71px, 0 0 !important;
-  background-size: calc(100% - 40px) 6px, var(--nier-pattern-size) !important;
-  background-repeat: no-repeat, repeat !important;
+    var(--nier-pattern),
+    var(--nier-vignette) !important;
+  background-position: 22px 71px, 0 0, 0 0 !important;
+  background-size: calc(100% - 40px) 6px, var(--nier-pattern-size), calc(100vh * 16 / 9) 100vh !important;
+  background-repeat: no-repeat, repeat, no-repeat !important;
   border-right: 1px solid var(--nier-ink);
   box-shadow: none !important;
   overflow: visible !important;
+  height: calc(100% - 40px - 51px) !important;
+  max-height: calc(100% - 40px - 51px) !important;
 }
 .mainmenu_Menu::before {
   content: "MENÚ";

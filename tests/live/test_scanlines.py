@@ -1,4 +1,4 @@
-"""Option "Scanlines" is a fine square grid (horizontal + vertical lines, U13-d) over the whole UI:
+"""Option "Cuadrícula" is a fine square grid (horizontal + vertical lines, U13-d) over the whole UI:
 the same number of cells per screen height at any resolution, lines and cells on whole device
 pixels, darker with "Marcadas" than with "Suaves", the same period in the side-menu windows as in
 Big Picture (no seam at the panel edge), and nothing at all with "No".
@@ -69,7 +69,7 @@ def grid(info):
 
 class ScanlinesCase(LiveTestCase):
     def bp_grid(self, value):
-        with steam.patch("Scanlines", value):
+        with steam.patch("Cuadrícula", value):
             time.sleep(0.5)
             return overlay(self.bp)
 
@@ -100,7 +100,7 @@ class ScanlinesCase(LiveTestCase):
 
     def test_menu_windows_share_the_period(self):
         """The main menu panel draws its own copy of the grid: same period as Big Picture."""
-        with steam.patch("Scanlines", "Marcadas"):
+        with steam.patch("Cuadrícula", "Marcadas"):
             bp = grid(overlay(self.bp))["180deg"]
             steam.open_main_menu()
             mm = steam.page(steam.MAINMENU)

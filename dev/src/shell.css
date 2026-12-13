@@ -5,7 +5,8 @@
 
 /* --- top bar -------------------------------------------------------------- */
 .header_Header {
-  background: var(--nier-paper) !important;
+  /* the screen's vignette continues over the bar, so it never reads lighter than the page */
+  background: var(--nier-vignette) 0 0 / 100vw 100vh no-repeat, var(--nier-paper) !important;
   border-bottom: none !important;
   box-shadow: none !important;
   color: var(--nier-ink) !important;
@@ -15,7 +16,8 @@
    three-dot triangle (two up, one down) between them, drawn below the bar (clicks pass
    through). Steam lays every page out from two variables it writes inline on .BasicUI;
    raising them (below) reserves room for the guards, so pages start under the top guard
-   and end above the bottom one instead of scrolling beneath them. The footer draws the same guard, flipped. */
+   and end above the bottom one instead of scrolling beneath them. The footer draws the same guard, flipped.
+   The blocks start under the rule (1px overlap) so they touch it at any pixel rounding. */
 .header_Header::after,
 .footer_BasicFooter::before {
   content: "";
@@ -27,7 +29,7 @@
   z-index: 1;
   background:
     linear-gradient(var(--nier-ink), var(--nier-ink)) 0 0 / 100% 2px no-repeat,
-    repeating-linear-gradient(90deg, transparent 0 30px, var(--nier-ink) 30px 46px, transparent 46px 78px) 0 2px / 100% 5px no-repeat,
+    repeating-linear-gradient(90deg, transparent 0 30px, var(--nier-ink) 30px 46px, transparent 46px 78px) 0 1px / 100% 6px no-repeat,
     radial-gradient(circle at 64px 11px, var(--nier-ink) 2.3px, transparent 2.9px) 0 0 / 78px 24px repeat-x,
     radial-gradient(circle at 74px 11px, var(--nier-ink) 2.3px, transparent 2.9px) 0 0 / 78px 24px repeat-x,
     radial-gradient(circle at 69px 19px, var(--nier-ink) 2.3px, transparent 2.9px) 0 0 / 78px 24px repeat-x;
@@ -48,6 +50,10 @@
    the keyboard live outside this layer. */
 .gamepadui_Content {
   clip-path: inset(var(--basicui-header-height, 40px) 0 var(--gamepadui-current-footer-height, 40px) 0);
+  /* whatever peeks out of the next row (capsule tops, card edges) fades into the paper over
+     the last 22px instead of sitting cut on the bottom guard's dots */
+  -webkit-mask-image: linear-gradient(to top, transparent var(--gamepadui-current-footer-height, 40px), #000 calc(var(--gamepadui-current-footer-height, 40px) + 22px));
+  mask-image: linear-gradient(to top, transparent var(--gamepadui-current-footer-height, 40px), #000 calc(var(--gamepadui-current-footer-height, 40px) + 22px));
 }
 /* lists whose bottom padding Steam does not take from the footer height */
 ._TabContentsScroll {
@@ -59,7 +65,7 @@
   scroll-padding-bottom: calc(var(--gamepadui-current-footer-height, 40px) + 16px) !important;
 }
 .header_Header.header_OverrideHeaderBackground,
-.header_Header.header_SuppressInteraction { background: var(--nier-paper) !important; }
+.header_Header.header_SuppressInteraction { background: var(--nier-vignette) 0 0 / 100vw 100vh no-repeat, var(--nier-paper) !important; }
 
 .header_HeaderItem,
 .header_Clock {
@@ -102,15 +108,13 @@
   border-radius: 0 !important;
   box-shadow: none !important;
 }
+/* open or focused: still just the page behind it (the caret, the placeholder and the
+   magnifier sliding left are the cue) */
 .searchbar_ShowingSearch .searchbar_SearchFieldBackground,
-.searchbar_SearchAndTitleContainer.gpfocuswithin .searchbar_SearchFieldBackground {
-  background: var(--nier-paper-lt) !important;
-  box-shadow: inset 0 -2px 0 var(--nier-ink) !important;
-}
-/* the field holding the focus: a 3px ink rule underneath and an ink bar at its left end */
+.searchbar_SearchAndTitleContainer.gpfocuswithin .searchbar_SearchFieldBackground,
 .searchbar_SearchAndTitleContainer:has(.searchbar_SearchBox.gpfocus) .searchbar_SearchFieldBackground {
-  background: var(--nier-paper-lt) !important;
-  box-shadow: inset 0 -3px 0 var(--nier-ink), inset 6px 0 0 var(--nier-ink) !important;
+  background: transparent !important;
+  box-shadow: none !important;
 }
 .searchbar_SearchBox,
 .searchbar_SearchBox.gpfocus {
@@ -137,6 +141,9 @@
     linear-gradient(var(--nier-ink), var(--nier-ink)) 6px 0 / 3px 100% no-repeat,
     var(--nier-paper-lt) !important;
   box-shadow: 2px 3px 0 rgba(74, 71, 64, 0.25) !important;
+  /* Steam frosts the strip with a 100px backdrop blur; on this opaque paper it is invisible
+     but still costs a full-width blur on every repaint */
+  backdrop-filter: none !important;
 }
 /* web pages opened from Settings (FAQ, account, family): Steam lays the strip out in the flow
    (footer_Relative), where left/right only shift it; inset it with margins instead */
@@ -178,13 +185,13 @@
 
 /* --- veil behind the side menus ------------------------------------------- */
 .backgroundglass_BackgroundGlass.backgroundglass_DrawBackground {
-  background-color: rgba(201, 197, 172, 0.5) !important;
+  background-color: color-mix(in srgb, var(--nier-paper) 50%, transparent) !important;
   backdrop-filter: blur(8px) grayscale(0.75) sepia(0.2) !important;
 }
 
 /* Steam dims the rest of the header with a black ::before while search is open */
 .header_Header::before {
-  background: rgba(201, 197, 172, 0.45) !important;
+  background: color-mix(in srgb, var(--nier-paper) 45%, transparent) !important;
 }
 
 /* download in progress in the top bar: the salmon accent */
@@ -196,3 +203,22 @@
   background: var(--nier-salmon) !important;
   border-radius: 0 !important;
 }
+
+/* --------------------------------------------------------------------------
+   Toast window placement. The notification window (notificationtoasts_uid2) takes
+   the size and place of this placeholder. In the menus Steam leaves it 30px above
+   the screen bottom, so its lower half lay over the bottom guard and the help strip:
+   lift it to end just above the guard's dots (76px) and give it 80px of height for
+   a three-line plate (toasts.css pins the plate to the window's bottom). In game
+   (InGame) it goes down to the very corner.
+   -------------------------------------------------------------------------- */
+.gamepadtoasts_GamepadToastPlaceholder:not(.gamepadtoasts_PositionTop) {
+  bottom: 76px !important;
+  height: 60px !important;
+  padding-top: 20px !important;
+  padding-bottom: 0 !important;
+}
+.gamepadtoasts_GamepadToastPlaceholder.gamepadtoasts_Warning:not(.gamepadtoasts_PositionTop) { height: 32px !important; }
+/* low battery: Steam's 150px badge window is too narrow for "BATERÍA BAJA 10%" in the theme font */
+.gamepadtoasts_GamepadToastPlaceholder.gamepadtoasts_Warning { width: 184px !important; }
+.gamepadtoasts_GamepadToastPlaceholder.gamepadtoasts_InGame:not(.gamepadtoasts_PositionTop) { bottom: 6px !important; }

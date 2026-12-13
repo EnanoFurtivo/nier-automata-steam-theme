@@ -1,0 +1,22 @@
+/* Option "Ajuste para HDR" = Suave: with Steam's HDR on, gamescope's SDR->HDR mapping
+   washes the paper out (whiter, flatter). Same palette, pulled down: paper ~6% darker (HSL L), same saturation
+   (hue ~47 kept); ink darkened only as needed to keep its contrast. Only token overrides,
+   no filter, so covers are untouched. html:root beats base.css's :root. */
+html:root {
+  --nier-paper: #c6bfa2;
+  --nier-paper-hi: #e7e0c7;
+  --nier-paper-lt: #d6cead;
+  --nier-panel: #c2bb9d;
+  --nier-panel-deep: #afa78c;
+  --nier-ink: #4a4740;
+  --nier-ink-soft: #55524a;
+  --nier-ink-mute: #858170;
+  --nier-title: #5d5b4e;
+  --nier-active: #6e6a5c;
+  --nier-strip: rgba(120, 114, 95, 0.4);
+  --nier-strip-hi: rgba(100, 95, 80, 0.55);
+  --nier-line: rgba(74, 71, 64, 0.58);
+  --nier-shadow: 3px 4px 0 rgba(74, 71, 64, 0.25);
+  --nier-vignette: radial-gradient(50% 75% at 50% 50%, transparent 50%, rgba(74, 71, 64, 0.12) 80%, rgba(74, 71, 64, 0.3) 100%, rgba(74, 71, 64, 0.48) 125%);
+  --nier-scan-k: 1.15;          /* Cuadrícula grid alpha factor */
+}

@@ -24,11 +24,13 @@
 
 /* --- Tokens ---------------------------------------------------------------- */
 :root {
-  --nier-paper: #c9c5ac;        /* background paper                         */
-  --nier-paper-hi: #e9e4d0;     /* cream: text and squares on ink           */
-  --nier-paper-lt: #d4ceb6;     /* the one lighter surface: help strip, chips, inputs */
-  --nier-panel: #ccc8af;        /* panel                                    */
-  --nier-panel-deep: #b9b49d;   /* deeper recess, tracks                    */
+  /* NieR's yellowish paper (hue ~47), measured on the game's menus; on screen the Cuadrícula
+     grid darkens it ~6%, landing on the game's #c7c1ab */
+  --nier-paper: #d2ccb5;        /* background paper                         */
+  --nier-paper-hi: #ece6d2;     /* cream: text and squares on ink           */
+  --nier-paper-lt: #e0dac1;     /* the one lighter surface: help strip (chips, inputs) */
+  --nier-panel: #cec8b0;        /* panel: never lighter than the paper      */
+  --nier-panel-deep: #bcb59e;   /* deeper recess, tracks                    */
   --nier-ink: #4a4740;          /* ink: text, rules, focus bar              */
   --nier-ink-soft: #55524a;     /* secondary text                           */
   --nier-ink-mute: #858170;     /* disabled, decoration only                */
@@ -48,13 +50,12 @@
      outside, the focused option of every vertical list (34 x 18 px). */
   --nier-cursor: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='18' viewBox='0 0 34 18'%3E%3Cpath fill='%234a4740' fill-rule='evenodd' d='M1 9L8 3L24 9L8 15Z M6.2 9a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0Z'/%3E%3Crect x='28' y='2' width='3.5' height='3.5' fill='%234a4740'/%3E%3Crect x='28' y='12.5' width='3.5' height='3.5' fill='%234a4740'/%3E%3C/svg%3E");
 
-  /* big faint diagonals and two arcs behind every paper page, like NieR's backdrop */
-  --nier-deco:
-    repeating-linear-gradient(45deg, transparent 0 340px, rgba(74, 71, 64, 0.07) 340px 341.5px, transparent 341.5px 470px),
-    repeating-linear-gradient(-45deg, transparent 0 610px, rgba(74, 71, 64, 0.05) 610px 611.5px, transparent 611.5px 820px),
-    radial-gradient(circle at 92% 112%, transparent 0 470px, rgba(74, 71, 64, 0.07) 470px 471.5px, transparent 472px 610px, rgba(74, 71, 64, 0.05) 610px 611.5px, transparent 612px);
-  /* darker screen edges (towards ~#a7a28e) */
-  --nier-vignette: radial-gradient(ellipse at center, transparent 55%, rgba(74, 71, 64, 0.24) 100%);
+  /* NieR's backdrop: long 45 degree segments and huge arcs (art/backdrop.svg, scaled to the
+     screen: give it background-size 100% 100%) */
+  --nier-deco: url("/themes_custom/NieR-Automata/art/backdrop.svg");
+  /* darker screen edges, strong like the game's: ~#a8a18e at the left and right borders,
+     milder at the top and bottom, darkest in the corners */
+  --nier-vignette: radial-gradient(50% 75% at 50% 50%, transparent 50%, rgba(74, 71, 64, 0.12) 80%, rgba(74, 71, 64, 0.3) 100%, rgba(74, 71, 64, 0.48) 125%);
 
   --nier-font: "NieR MPlus";
   --nier-track: 0.06em;         /* default letter spacing      */
@@ -62,7 +63,7 @@
   /* rulers: tick marks under titles */
   --nier-ticks: repeating-linear-gradient(90deg, var(--nier-ink) 0 1px, transparent 1px 22px);
 
-  /* one device pixel, for patterns that must land on whole pixels (the Scanlines grid);
+  /* one device pixel, for patterns that must land on whole pixels (the Cuadrícula grid);
      known ratios only: elsewhere it is tiny, i.e. no rounding */
   --nier-dpx: 0.01px;
 

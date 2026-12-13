@@ -23,6 +23,14 @@ class TransformTests(unittest.TestCase):
         self.assertIn(":is(.mainmenu_Item,[class~='_2w9TpQwxU7vcwaAbf3KGv_'])", out)
         self.assertEqual(used, {"mainmenu_Item"})
 
+    def test_fallback_only_for_listed_names(self):
+        used, unknown = set(), set()
+        out = build.transform(".mainmenu_Item{}", self.by_name, used, unknown, frozenset())
+        self.assertIn(".mainmenu_Item{}", out)
+        self.assertNotIn("[class~=", out)
+        out = build.transform(".mainmenu_Item{}", self.by_name, used, unknown, frozenset({"mainmenu_Item"}))
+        self.assertIn(":is(.mainmenu_Item,[class~='_2w9TpQwxU7vcwaAbf3KGv_'])", out)
+
     def test_no_fallback_when_single_value(self):
         out, used, _ = self.run_transform(".solo_Thing{}")
         self.assertIn(".solo_Thing{}", out)
@@ -69,7 +77,7 @@ class BuildTests(unittest.TestCase):
             os.makedirs(os.path.join(src, "sub"))
             with open(os.path.join(src, "sub", "a.css"), "w", encoding="utf-8") as fh:
                 fh.write(".mainmenu_Item{color:red}.foo_Bar{}")
-            result = build.build(src, out, FIXTURE)
+            result = build.build(src, out, FIXTURE, prev_for=None)
             with open(os.path.join(out, "sub", "a.css"), encoding="utf-8") as fh:
                 text = fh.read()
         self.assertEqual((result.files, result.used, result.unknown), (1, {"mainmenu_Item"}, {"foo_Bar"}))

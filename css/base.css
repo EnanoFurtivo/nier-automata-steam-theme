@@ -12,11 +12,11 @@
 @font-face { font-family: "NieR Zen"; ascent-override: 107.4%; descent-override: 37.4%; line-gap-override: 0%; font-weight: 450 1000; font-display: block;
   src: url("/themes_custom/NieR-Automata/fonts/ZenKakuGothicNew-Medium.ttf") format("truetype"); }
 :root {
-  --nier-paper: #c9c5ac;        
-  --nier-paper-hi: #e9e4d0;     
-  --nier-paper-lt: #d4ceb6;     
-  --nier-panel: #ccc8af;        
-  --nier-panel-deep: #b9b49d;   
+  --nier-paper: #d2ccb5;        
+  --nier-paper-hi: #ece6d2;     
+  --nier-paper-lt: #e0dac1;     
+  --nier-panel: #cec8b0;        
+  --nier-panel-deep: #bcb59e;   
   --nier-ink: #4a4740;          
   --nier-ink-soft: #55524a;     
   --nier-ink-mute: #858170;     
@@ -31,11 +31,8 @@
   --nier-yellow: #e5dba8;       
   --nier-mint: #6fb39a;         
   --nier-cursor: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='18' viewBox='0 0 34 18'%3E%3Cpath fill='%234a4740' fill-rule='evenodd' d='M1 9L8 3L24 9L8 15Z M6.2 9a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0Z'/%3E%3Crect x='28' y='2' width='3.5' height='3.5' fill='%234a4740'/%3E%3Crect x='28' y='12.5' width='3.5' height='3.5' fill='%234a4740'/%3E%3C/svg%3E");
-  --nier-deco:
-    repeating-linear-gradient(45deg, transparent 0 340px, rgba(74, 71, 64, 0.07) 340px 341.5px, transparent 341.5px 470px),
-    repeating-linear-gradient(-45deg, transparent 0 610px, rgba(74, 71, 64, 0.05) 610px 611.5px, transparent 611.5px 820px),
-    radial-gradient(circle at 92% 112%, transparent 0 470px, rgba(74, 71, 64, 0.07) 470px 471.5px, transparent 472px 610px, rgba(74, 71, 64, 0.05) 610px 611.5px, transparent 612px);
-  --nier-vignette: radial-gradient(ellipse at center, transparent 55%, rgba(74, 71, 64, 0.24) 100%);
+  --nier-deco: url("/themes_custom/NieR-Automata/art/backdrop.svg");
+  --nier-vignette: radial-gradient(50% 75% at 50% 50%, transparent 50%, rgba(74, 71, 64, 0.12) 80%, rgba(74, 71, 64, 0.3) 100%, rgba(74, 71, 64, 0.48) 125%);
   --nier-font: "NieR MPlus";
   --nier-track: 0.06em;         
   --nier-ticks: repeating-linear-gradient(90deg, var(--nier-ink) 0 1px, transparent 1px 22px);
@@ -100,10 +97,10 @@ img[src*="steaminputglyphs"] { filter: brightness(0) invert(0.26) sepia(0.35) !i
   --keycap-fg: var(--nier-paper-hi) !important;
   --keycap-bg: var(--nier-ink) !important;
 }
-:is(.footericons_Background,[class~='I3P4egf0HS1dH4Qr3vAoV']) { fill: var(--nier-ink) !important; }
-:is(.footericons_Foreground,[class~='_39K5gSyYSvElXia1c4nZ0v']) { fill: var(--nier-paper-hi) !important; }
-.gpfocus :is(.footericons_Background,[class~='I3P4egf0HS1dH4Qr3vAoV']) { fill: var(--nier-paper-hi) !important; }
-.gpfocus :is(.footericons_Foreground,[class~='_39K5gSyYSvElXia1c4nZ0v']) { fill: var(--nier-ink) !important; }
+.footericons_Background { fill: var(--nier-ink) !important; }
+.footericons_Foreground { fill: var(--nier-paper-hi) !important; }
+.gpfocus .footericons_Background { fill: var(--nier-paper-hi) !important; }
+.gpfocus .footericons_Foreground { fill: var(--nier-ink) !important; }
 [role="img"] > [aria-hidden="true"]:has(> div) {
   border-radius: 0 !important;
   border-bottom-color: transparent !important;
@@ -114,19 +111,19 @@ img[src*="steaminputglyphs"] { filter: brightness(0) invert(0.26) sepia(0.35) !i
 .avatarHolder .avatarStatus { background: var(--nier-ink-mute) !important; }
 .avatarHolder:is(.online, .ingame) .avatarStatus { background: var(--nier-mint) !important; }
 .friend,
-:is(.personanameandstatus_statusAndName,[class~='_3n8q82Bm3oNKRPFbrZOlo8']),
-:is(.personanameandstatus_playerName,[class~='r62qzcdJQ0qezZglOtiUX']) { color: var(--nier-ink) !important; }
-:is(.personanameandstatus_statusAndName,[class~='_3n8q82Bm3oNKRPFbrZOlo8']) > :not(:is(.personanameandstatus_playerName,[class~='r62qzcdJQ0qezZglOtiUX'])),
-:is(.personanameandstatus_statusAndName,[class~='_3n8q82Bm3oNKRPFbrZOlo8']) > :not(:is(.personanameandstatus_playerName,[class~='r62qzcdJQ0qezZglOtiUX'])) *,
-.offline :is(.personanameandstatus_statusAndName,[class~='_3n8q82Bm3oNKRPFbrZOlo8']),
-.offline :is(.personanameandstatus_playerName,[class~='r62qzcdJQ0qezZglOtiUX']),
-:is(.personanameandstatus_richPresenceContainer,[class~='_2nrSdZqzl3e01VZleoVaWp']),
-:is(.personanameandstatus_richPresenceContainer,[class~='_2nrSdZqzl3e01VZleoVaWp']) *,
+.personanameandstatus_statusAndName,
+.personanameandstatus_playerName { color: var(--nier-ink) !important; }
+.personanameandstatus_statusAndName > :not(.personanameandstatus_playerName),
+.personanameandstatus_statusAndName > :not(.personanameandstatus_playerName) *,
+.offline .personanameandstatus_statusAndName,
+.offline .personanameandstatus_playerName,
+.personanameandstatus_richPresenceContainer,
+.personanameandstatus_richPresenceContainer *,
 .appdetailsfriendssection_PlaytimeStatus { color: var(--nier-ink-soft) !important; }
-:is(.personanameandstatus_richPresenceContainer,[class~='_2nrSdZqzl3e01VZleoVaWp']),
-:is(.personanameandstatus_richPresenceContainer,[class~='_2nrSdZqzl3e01VZleoVaWp']) *,
+.personanameandstatus_richPresenceContainer,
+.personanameandstatus_richPresenceContainer *,
 .appdetailsfriendssection_PlaytimeStatus { font-size: 13px !important; }
-.ingame :is(.personanameandstatus_gameName,[class~='_2wpaptjZY-3Gn1HOPlL85O']):not(:empty)::before {
+.ingame .personanameandstatus_gameName:not(:empty)::before {
   content: "";
   display: inline-block;
   width: 6px;
@@ -135,12 +132,12 @@ img[src*="steaminputglyphs"] { filter: brightness(0) invert(0.26) sepia(0.35) !i
   vertical-align: middle;
   background: var(--nier-mint);
 }
-:is(.personanameandstatus_gameName,[class~='_2wpaptjZY-3Gn1HOPlL85O']) > .appdetailsfriendssection_PlaytimeStatus { display: inline !important; opacity: 1 !important; }
+.personanameandstatus_gameName > .appdetailsfriendssection_PlaytimeStatus { display: inline !important; opacity: 1 !important; }
 .appdetailssection_AppDetailsSectionContainer:has(.appdetailsfriendssection_LabelHolder) {
   background: var(--nier-strip) !important;
 }
-:is(.personanameandstatus_statusAndName,[class~='_3n8q82Bm3oNKRPFbrZOlo8']) [class~="SVGIcon_MobilePhone"],
-:is(.personanameandstatus_statusAndName,[class~='_3n8q82Bm3oNKRPFbrZOlo8']) [class~="SVGIcon_MobilePhone"] path { fill: var(--nier-ink-soft) !important; }
+.personanameandstatus_statusAndName [class~="SVGIcon_MobilePhone"],
+.personanameandstatus_statusAndName [class~="SVGIcon_MobilePhone"] path { fill: var(--nier-ink-soft) !important; }
 a:not([class]),
 .DialogBody a {
   color: var(--nier-ink) !important;

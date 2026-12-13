@@ -55,8 +55,8 @@ class ManifestTests(unittest.TestCase):
             if patch.get("type") == "checkbox":
                 self.assertEqual(set(patch["values"]), {"Yes", "No"}, name)
 
-    def test_scanlines_dropdown(self):
-        patch = self.manifest["patches"]["Scanlines"]
+    def test_grid_dropdown(self):
+        patch = self.manifest["patches"]["Cuadrícula"]
         self.assertEqual(patch["type"], "dropdown")
         self.assertEqual(list(patch["values"]), ["No", "Suaves", "Marcadas"])
         self.assertEqual(patch["default"], "Marcadas")
@@ -67,7 +67,7 @@ class ManifestTests(unittest.TestCase):
         patch = patches["Carátulas"]
         self.assertEqual(patch["type"], "dropdown")
         self.assertEqual(list(patch["values"]), ["Color original", "Sepia", "Paleta NieR"])
-        self.assertEqual(patch["default"], "Paleta NieR")
+        self.assertEqual(patch["default"], "Sepia")
         self.assertEqual(patch["values"]["Color original"], {})
 
 

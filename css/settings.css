@@ -1,22 +1,33 @@
 /* NieR-Automata theme for CSS Loader. Generated from dev/src/settings.css by dev/build.py: edit the source, not this file. */
-:is(.gamepadpagedsettings_PagedSettingsDialog,[class~='_2P_CGCggNDc72p0hKDdZrb']),
-:is(.gamepaddialog_GamepadDialogContent,[class~='_3joNkY6kRyL-6RK1rKIrV2']),
+.gamepadpagedsettings_PagedSettingsDialog,
+.gamepaddialog_GamepadDialogContent,
 .DialogContent,
 .DialogBody,
-:is(._4hESt2MY_PagedSettingDialog_ContentColumn,[class~='_3JPleAZbLDWQNJajW0T1fM']) {
+._4hESt2MY_PagedSettingDialog_ContentColumn {
   background: transparent !important;
   color: var(--nier-ink) !important;
 }
-:is(.gamepadpagedsettings_PagedSettingsDialog_PageListColumn,[class~='_2EZ3ouQtA9IbManxqNnvA1']) {
-  background: var(--nier-panel) !important;
-  border-right: 1px solid var(--nier-ink);
+.gamepadpagedsettings_PagedSettingsDialog_PageListColumn {
+  background: transparent !important;
+  border-right: none !important;
   box-shadow: none !important;
 }
-:is(.gamepadpagedsettings_PagedSettingsDialog_PageList,[class~='_3c_Jp_a4-eR0-rTZ4P7Sve']) {
-  padding: calc(var(--basicui-header-height, 40px) + 12px) 16px 18px 52px !important;
+.gamepadui_Content .gamepadpagedsettings_PagedSettingsDialog_PageListColumn {
+  background: var(--nier-rail) 16px var(--nier-rail-top) / 15px var(--nier-rail-h) no-repeat !important;
+}
+.gamepadui_Content .gamepadpagedsettings_PagedSettingDialog_ContentColumn {
+  background: var(--nier-rail) 14px var(--nier-rail-top) / 15px var(--nier-rail-h) no-repeat !important;
+}
+.gamepadui_Content {
+  --nier-rail: linear-gradient(90deg, rgba(74, 71, 64, 0.24) 0 10px, transparent 10px 13px, rgba(74, 71, 64, 0.32) 13px 15px);
+  --nier-rail-top: calc(var(--basicui-header-height, 40px) + 22px);
+  --nier-rail-h: calc(100% - var(--basicui-header-height, 40px) - var(--gamepadui-current-footer-height, 40px) - 44px);
+}
+.gamepadpagedsettings_PagedSettingsDialog_PageList {
+  padding: calc(var(--basicui-header-height, 40px) + 24px) 16px 30px 52px !important;
   box-sizing: border-box;
 }
-:is(.gamepadpagedsettings_PagedSettingsDialog_PageListItem,[class~='_1ix7rZL2Pvv5c98VUx91on']) {
+.gamepadpagedsettings_PagedSettingsDialog_PageListItem {
   position: relative;
   height: 36px !important;
   min-height: 36px !important;
@@ -32,14 +43,14 @@
   display: flex !important;
   align-items: center;
 }
-:is(.gamepadpagedsettings_PagedSettingsDialog_PageListItem,[class~='_1ix7rZL2Pvv5c98VUx91on']) ._4hESt2MY_ScaledChildren {
+.gamepadpagedsettings_PagedSettingsDialog_PageListItem ._4hESt2MY_ScaledChildren {
   transform: none !important;
   padding: 0 !important;
   width: auto !important;
   display: flex;
   align-items: center;
 }
-:is(.gamepadpagedsettings_PagedSettingsDialog_PageListItem,[class~='_1ix7rZL2Pvv5c98VUx91on'])::before {
+.gamepadpagedsettings_PagedSettingsDialog_PageListItem::before {
   content: "";
   flex: none;
   width: 10px;
@@ -47,26 +58,26 @@
   margin-right: 12px;
   background: currentColor;
 }
-:is(.gamepadpagedsettings_PageListItem_Icon,[class~='_1F_5QathRzG24VcbGeS4d6']) { display: none !important; }
-:is(.gamepadpagedsettings_PageListItem_Title,[class~='_2PPLvVfTY7IMf4TTVa57vQ']) {
+.gamepadpagedsettings_PageListItem_Icon { display: none !important; }
+.gamepadpagedsettings_PageListItem_Title {
   color: inherit !important;
   font-size: 15px !important;
   font-weight: 400 !important;
   letter-spacing: 0.04em;
   margin: 0 !important;
 }
-:is(.gamepadpagedsettings_PagedSettingsDialog_PageListItem,[class~='_1ix7rZL2Pvv5c98VUx91on']):is(.gamepadpagedsettings_Active,[class~='_22LLBKepb_vE9CzP72j37V']) {
+.gamepadpagedsettings_PagedSettingsDialog_PageListItem.gamepadpagedsettings_Active {
   background: var(--nier-active) !important;
   color: var(--nier-paper-hi) !important;
 }
-:is(.gamepadpagedsettings_PagedSettingsDialog_PageListItem,[class~='_1ix7rZL2Pvv5c98VUx91on']).gpfocus {
+.gamepadpagedsettings_PagedSettingsDialog_PageListItem.gpfocus {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
   box-shadow: var(--nier-shadow) !important;
   animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1 !important;
 }
-:is(.gamepadpagedsettings_PagedSettingsDialog_PageListItem,[class~='_1ix7rZL2Pvv5c98VUx91on']).gpfocus::after,
-:is(.gamepadpagedsettings_PagedSettingsDialog_PageListItem,[class~='_1ix7rZL2Pvv5c98VUx91on']):is(.gamepadpagedsettings_Active,[class~='_22LLBKepb_vE9CzP72j37V'])::after {
+.gamepadpagedsettings_PagedSettingsDialog_PageListItem.gpfocus::after,
+.gamepadpagedsettings_PagedSettingsDialog_PageListItem.gamepadpagedsettings_Active::after {
   content: "" !important;
   position: absolute;
   left: -44px;
@@ -77,8 +88,8 @@
   border: none;
   background: var(--nier-cursor) center / 34px 18px no-repeat;
 }
-:is(.gamepadpagedsettings_PagedSettingsDialog_PageListItem,[class~='_1ix7rZL2Pvv5c98VUx91on']):is(.gamepadpagedsettings_Active,[class~='_22LLBKepb_vE9CzP72j37V']):not(.gpfocus)::after { opacity: 0.35; }
-:is(.gamepadpagedsettings_Separator,[class~='_3vV7luh3gv8KrX3yv-QeSH']) {
+.gamepadpagedsettings_PagedSettingsDialog_PageListItem.gamepadpagedsettings_Active:not(.gpfocus)::after { opacity: 0.35; }
+.gamepadpagedsettings_Separator {
   background: var(--nier-line) !important;
   height: 1px !important;
   margin: 10px 0 14px !important;
@@ -128,7 +139,7 @@
   background: var(--nier-line);
 }
 .SettingsDialogSubHeader { margin-right: 0 !important; }
-:is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']) :is(.gamepaddialog_FieldLabelRow,[class~='H9WOq6bV_VhQ4QjJS_Bxg']) > :is(.gamepaddialog_FieldLabel,[class~='_3b0U-QDD-uhFpw6xM716fw'])::before {
+.gamepaddialog_Field .gamepaddialog_FieldLabelRow > .gamepaddialog_FieldLabel::before {
   content: "";
   display: block;
   flex: none;
@@ -138,10 +149,10 @@
   margin: calc(0.5lh - 5px) 12px 0 0;
   background: currentColor;
 }
-:is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']) :is(.gamepaddialog_FieldDescription,[class~='_2OJfkxlD3X9p8Ygu1vR7Lr']) { padding-left: 22px; }
-:is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']) :is(.gamepaddialog_FieldLabel,[class~='_3b0U-QDD-uhFpw6xM716fw']) :is(.gamepaddialog_FieldDescription,[class~='_2OJfkxlD3X9p8Ygu1vR7Lr']) { padding-left: 0; }
+.gamepaddialog_Field .gamepaddialog_FieldDescription { padding-left: 22px; }
+.gamepaddialog_Field .gamepaddialog_FieldLabel .gamepaddialog_FieldDescription { padding-left: 0; }
 ._EifR99lo_Background,
-:is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI'])._EifR99lo_Background {
+.gamepaddialog_Field._EifR99lo_Background {
   background: var(--nier-strip) !important;
   border-radius: 0 !important;
 }
@@ -153,41 +164,63 @@
 }
 .networksettings_Checkmark,
 .customizationsettings_Checkmark { color: inherit !important; fill: currentColor !important; }
-:is(.familysharedcomponents_MeBadge,[class~='qeLJ_1Yz0fl7HhQaPUSeZ']) {
+.familysharedcomponents_MeBadge {
   background: var(--nier-paper-lt) !important;
   color: var(--nier-ink) !important;
   border: 1px solid var(--nier-ink) !important;
   border-radius: 0 !important;
 }
-:is(.gamepadpagedsettings_PagedSettingsDialog_PageList,[class~='_3c_Jp_a4-eR0-rTZ4P7Sve']),
-:is(.gamepadpagedsettings_PagedSettingsDialog_PageListColumn,[class~='_2EZ3ouQtA9IbManxqNnvA1']) {
-  scroll-padding-top: calc(var(--basicui-header-height, 40px) + 12px) !important;
+.gamepadpagedsettings_PagedSettingsDialog_PageList,
+.gamepadpagedsettings_PagedSettingsDialog_PageListColumn,
+.gamepadui_Content .gamepadpagedsettings_PagedSettingsDialog_PageContent {
+  scroll-padding-top: calc(var(--basicui-header-height, 40px) + 24px) !important;
 }
-:is(.gamepadpagedsettings_PagedSettingsDialog_PageList,[class~='_3c_Jp_a4-eR0-rTZ4P7Sve']) {
-  -webkit-mask-image: linear-gradient(to bottom, transparent calc(var(--basicui-header-height, 40px) + 9px),
-    #000 calc(var(--basicui-header-height, 40px) + 12px)) !important;
-  mask-image: linear-gradient(to bottom, transparent calc(var(--basicui-header-height, 40px) + 9px),
-    #000 calc(var(--basicui-header-height, 40px) + 12px)) !important;
+.gamepadpagedsettings_PagedSettingsDialog_PageList,
+.gamepadui_Content .gamepadpagedsettings_PagedSettingsDialog_PageContent {
+  -webkit-mask-image: linear-gradient(to bottom, transparent var(--basicui-header-height, 40px),
+    #000 calc(var(--basicui-header-height, 40px) + 22px)) !important;
+  mask-image: linear-gradient(to bottom, transparent var(--basicui-header-height, 40px),
+    #000 calc(var(--basicui-header-height, 40px) + 22px)) !important;
 }
-:is(.gamepaddialog_LabelFieldValue,[class~='_5MylhHd8PK_zUS95p0n-1']) { color: var(--nier-ink-soft) !important; }
-:is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']).gpfocus :is(.gamepaddialog_LabelFieldValue,[class~='_5MylhHd8PK_zUS95p0n-1']),
-:is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']).gpfocuswithin :is(.gamepaddialog_LabelFieldValue,[class~='_5MylhHd8PK_zUS95p0n-1']) { color: var(--nier-paper-hi) !important; }
+.gamepadui_Content .gamepadpagedsettings_PagedSettingsDialog_PageContent {
+  scroll-padding-bottom: calc(var(--gamepadui-current-footer-height, 40px) + 28px) !important;
+  padding-bottom: calc(var(--gamepadui-current-footer-height, 40px) + 28px) !important;
+}
+.gamepaddialog_Field.gpfocuswithin:has(> ._EifR99lo_FieldLeftColumn:empty):has(.DialogButton.gpfocus)::before { content: none !important; }
+.gamepaddialog_Field:has(> ._EifR99lo_FieldLeftColumn:empty) .DialogButton.gpfocus::before {
+  content: "";
+  position: absolute;
+  left: -44px;
+  top: 50%;
+  width: 34px;
+  height: 18px;
+  margin-top: -9px;
+  background: var(--nier-cursor) center / 34px 18px no-repeat;
+  border: none;
+  box-shadow: none;
+  opacity: 1 !important; 
+  transition: none !important;
+  z-index: 2;
+}
+.gamepaddialog_LabelFieldValue { color: var(--nier-ink-soft) !important; }
+.gamepaddialog_Field.gpfocus .gamepaddialog_LabelFieldValue,
+.gamepaddialog_Field.gpfocuswithin .gamepaddialog_LabelFieldValue { color: var(--nier-paper-hi) !important; }
 .customizationsettings_StartupMoviesSelectionDesc {
   color: var(--nier-ink-soft) !important;
   padding-left: 22px;
   font-size: 14px !important;
   letter-spacing: 0.03em;
 }
-:is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']):is(.gpfocus, .gpfocuswithin) .friendssettings_FakeFriend :is(
-  :is(.personanameandstatus_statusAndName,[class~='_3n8q82Bm3oNKRPFbrZOlo8']), :is(.personanameandstatus_playerName,[class~='r62qzcdJQ0qezZglOtiUX']),
-  :is(.personanameandstatus_playerNicknameBracket,[class~='_2aXevHqPLXEAmOJUXiYYUT']), :is(.personanameandstatus_richPresenceContainer,[class~='_2nrSdZqzl3e01VZleoVaWp']),
-  :is(.personanameandstatus_richPresenceContainer,[class~='_2nrSdZqzl3e01VZleoVaWp']) *) {
+.gamepaddialog_Field:is(.gpfocus, .gpfocuswithin) .friendssettings_FakeFriend :is(
+  .personanameandstatus_statusAndName, .personanameandstatus_playerName,
+  .personanameandstatus_playerNicknameBracket, .personanameandstatus_richPresenceContainer,
+  .personanameandstatus_richPresenceContainer *) {
   color: var(--nier-paper-hi) !important;
 }
-:is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']):is(.gpfocus, .gpfocuswithin) .friendssettings_FakeFriend :is(.personanameandstatus_richPresenceContainer,[class~='_2nrSdZqzl3e01VZleoVaWp']) {
+.gamepaddialog_Field:is(.gpfocus, .gpfocuswithin) .friendssettings_FakeFriend .personanameandstatus_richPresenceContainer {
   opacity: 0.8;
 }
-:is(.gamepaddialog_FieldLabel,[class~='_3b0U-QDD-uhFpw6xM716fw']) > :is(.gamepaddialog_FieldIcon,[class~='_1sC68UJqI3ry5Gnk5cnH9U']):has(> .customizationsettings_Checkmark) {
+.gamepaddialog_FieldLabel > .gamepaddialog_FieldIcon:has(> .customizationsettings_Checkmark) {
   order: 2;
   align-self: flex-start;
   margin-left: 12px;
@@ -196,8 +229,8 @@
   background: var(--nier-panel-deep) !important;
   border-radius: 0 !important;
 }
-:is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']).gpfocus .customizationsettings_StartupMovieOption,
-:is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']).gpfocuswithin .customizationsettings_StartupMovieOption,
+.gamepaddialog_Field.gpfocus .customizationsettings_StartupMovieOption,
+.gamepaddialog_Field.gpfocuswithin .customizationsettings_StartupMovieOption,
 .customizationsettings_StartupMovieOption.gpfocus {
   box-shadow: 0 0 0 2px var(--nier-paper-hi) !important;
 }
@@ -211,7 +244,7 @@ img.customizationsettings_PreviewImage[src^="/images/"] {
 .homesettings_Description { color: inherit !important; opacity: 0.82; }
 .homesettings_Instructions { color: var(--nier-ink-soft) !important; }
 .homesettings_Instructions svg { fill: currentColor !important; }
-:is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']).gpfocus .homesettings_Instructions { color: inherit !important; }
+.gamepaddialog_Field.gpfocus .homesettings_Instructions { color: inherit !important; }
 .SettingsDialogSubHeader + .notificationssettings_Toggles { justify-content: flex-end !important; align-items: flex-end; }
 .SettingsDialogSubHeader + .notificationssettings_Toggles > div {
   flex: none;
@@ -339,7 +372,7 @@ div:has(> [role="radiogroup"]) > .settings_SettingsDialogBodyText::after {
 }
 .familysettings_YourFamily svg,
 .familysettings_YourFamily svg * { fill: var(--nier-ink) !important; color: var(--nier-ink) !important; }
-:is(.familysharedcomponents_FamilyMemberRow,[class~='_3QkkYqYUNkuL-1EOrIbEhB']) {
+.familysharedcomponents_FamilyMemberRow {
   position: relative;
   overflow: visible !important;
   background: var(--nier-strip) !important;
@@ -347,20 +380,20 @@ div:has(> [role="radiogroup"]) > .settings_SettingsDialogBodyText::after {
   border-radius: 0 !important;
   box-shadow: none !important;
 }
-:is(.familysharedcomponents_RoleName,[class~='_3rvHmUp522O41nzDaN_nH8']) {
+.familysharedcomponents_RoleName {
   color: var(--nier-ink-soft) !important;
   letter-spacing: 0.14em !important;
 }
-:is(.familysharedcomponents_RoleIcon,[class~='_2OqP3U4Xva0slDya7T_h9z']) svg,
-:is(.familysharedcomponents_RoleIcon,[class~='_2OqP3U4Xva0slDya7T_h9z']) svg * { fill: currentColor !important; }
-:is(.familysharedcomponents_FamilyMemberRow,[class~='_3QkkYqYUNkuL-1EOrIbEhB']).gpfocus {
+.familysharedcomponents_RoleIcon svg,
+.familysharedcomponents_RoleIcon svg * { fill: currentColor !important; }
+.familysharedcomponents_FamilyMemberRow.gpfocus {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
   box-shadow: var(--nier-shadow) !important;
   outline: none !important;
   animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1 !important;
 }
-:is(.familysharedcomponents_FamilyMemberRow,[class~='_3QkkYqYUNkuL-1EOrIbEhB']).gpfocus::before {
+.familysharedcomponents_FamilyMemberRow.gpfocus::before {
   content: "";
   position: absolute;
   left: -44px;
@@ -370,12 +403,12 @@ div:has(> [role="radiogroup"]) > .settings_SettingsDialogBodyText::after {
   margin-top: -9px;
   background: var(--nier-cursor) center / 34px 18px no-repeat;
 }
-:is(.familysharedcomponents_FamilyMemberRow,[class~='_3QkkYqYUNkuL-1EOrIbEhB']).gpfocus :is(:is(.personanameandstatus_statusAndName,[class~='_3n8q82Bm3oNKRPFbrZOlo8']), :is(.personanameandstatus_playerName,[class~='r62qzcdJQ0qezZglOtiUX']),
-  :is(.personanameandstatus_richPresenceContainer,[class~='_2nrSdZqzl3e01VZleoVaWp']), :is(.personanameandstatus_richPresenceContainer,[class~='_2nrSdZqzl3e01VZleoVaWp']) *,
-  :is(.familysharedcomponents_RoleName,[class~='_3rvHmUp522O41nzDaN_nH8']), :is(.friendsnooze_SnoozeZ,[class~='_1DArl3Gs9lXPcZdmCIlDJa'])) {
+.familysharedcomponents_FamilyMemberRow.gpfocus :is(.personanameandstatus_statusAndName, .personanameandstatus_playerName,
+  .personanameandstatus_richPresenceContainer, .personanameandstatus_richPresenceContainer *,
+  .familysharedcomponents_RoleName, .friendsnooze_SnoozeZ) {
   color: var(--nier-paper-hi) !important;
 }
-:is(.gamepadpagedsettings_PagedSettingDialog_ContentColumn,[class~='_3JPleAZbLDWQNJajW0T1fM']) div:has(> svg + svg + svg) > svg {
+.gamepadpagedsettings_PagedSettingDialog_ContentColumn div:has(> svg + svg + svg) > svg {
   color: var(--nier-panel-deep) !important;
   filter: drop-shadow(1px 0 0 var(--nier-ink)) drop-shadow(-1px 0 0 var(--nier-ink))
           drop-shadow(0 1px 0 var(--nier-ink)) drop-shadow(0 -1px 0 var(--nier-ink));
@@ -477,7 +510,7 @@ div:has(> [role="radiogroup"]) > .settings_SettingsDialogBodyText::after {
 .contentmanagement_AppBody .contentmanagement_AppInfo { opacity: 0.8; }
 .contentmanagement_AppBody svg,
 .contentmanagement_AppBody svg * { fill: currentColor !important; color: inherit !important; }
-:is(.gamepadpagedsettings_PagedSettingsDialog_Title,[class~='_1Px9ukfy7b7T2NuVqMDQ8C']) {
+.gamepadpagedsettings_PagedSettingsDialog_Title {
   position: relative;
   color: var(--nier-title) !important;
   font-size: 20px !important;
@@ -487,29 +520,84 @@ div:has(> [role="radiogroup"]) > .settings_SettingsDialogBodyText::after {
   text-transform: uppercase;
   text-shadow: -7px 5px 0 rgba(74, 71, 64, 0.18) !important;
   overflow-wrap: anywhere;
-  padding: 72px 16px 0 76px !important;
+  padding: calc(var(--basicui-header-height, 40px) + 24px) 16px 0 76px !important;
 }
-:is(.gamepadpagedsettings_PagedSettingsDialog_Title,[class~='_1Px9ukfy7b7T2NuVqMDQ8C'])::before {
+.gamepadpagedsettings_PagedSettingsDialog_Title::before {
   content: "";
   position: absolute;
   left: 52px;
-  top: calc(72px + 0.65lh - 10px);
+  top: calc(var(--basicui-header-height, 40px) + 24px + 0.65lh - 10px);
   width: 12px;
   height: 12px;
   background: var(--nier-ink);
 }
-.appproperties_AppProperties :is(.gamepadpagedsettings_PagedSettingsDialog_PageListColumn,[class~='_2EZ3ouQtA9IbManxqNnvA1']) { max-width: 340px !important; }
-.appproperties_AppProperties :is(.gamepadpagedsettings_PageListItem_Title,[class~='_2PPLvVfTY7IMf4TTVa57vQ']) {
+.appproperties_AppProperties .gamepadpagedsettings_PagedSettingsDialog_PageListColumn { max-width: 340px !important; }
+.appproperties_AppProperties .gamepadpagedsettings_PageListItem_Title {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.appproperties_AppProperties :is(.gamepadpagedsettings_PagedSettingsDialog_PageListItem,[class~='_1ix7rZL2Pvv5c98VUx91on']) ._4hESt2MY_ScaledChildren { min-width: 0; }
+.appproperties_AppProperties .gamepadpagedsettings_PagedSettingsDialog_PageListItem ._4hESt2MY_ScaledChildren { min-width: 0; }
 .appproperties_Detail {
   color: var(--nier-ink-soft) !important;
   font-size: 14px !important;
   letter-spacing: var(--nier-track);
 }
+.appproperties_WorkshopItemRow {
+  position: relative;
+  overflow: visible !important;
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.appproperties_WorkshopItemRowsScroll { border: 0 !important; box-shadow: none !important; background: transparent !important; }
+.appproperties_WorkshopItemsRowsScrollable { padding-left: 44px !important; }
+.appproperties_WorkshopItemRow a { color: inherit !important; text-decoration: none !important; }
+.appproperties_WorkshopItemRow :is(.appproperties_NameText, .appproperties_TextDetails, .appproperties_Details, .appproperties_LoadOrder) { color: inherit !important; }
+.appproperties_WorkshopItemRow :is(.appproperties_WorkshopItemTagsContainer, .appproperties_WorkshopItemDependencies, .appproperties_SortedColumn, .appproperties_FileSize) {
+  color: var(--nier-ink-soft) !important;
+}
+.appproperties_WorkshopItemRow .appproperties_DragHandle path { fill: currentColor !important; }
+.appproperties_WorkshopItemRow .DialogCheckbox {
+  background: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 0 0 2px currentColor !important;
+}
+.appproperties_WorkshopItemRow .DialogCheckbox path { stroke: currentColor !important; filter: none !important; }
+.appproperties_WorkshopItemRow.gpfocuswithin {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  box-shadow: var(--nier-shadow) !important;
+  outline: none !important;
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1 !important;
+}
+.appproperties_WorkshopItemRow.gpfocuswithin::before {
+  content: "";
+  position: absolute;
+  left: -44px;
+  top: 50%;
+  width: 34px;
+  height: 18px;
+  margin-top: -9px;
+  background: var(--nier-cursor) center / 34px 18px no-repeat;
+}
+.appproperties_WorkshopItemRow.gpfocuswithin :is(.appproperties_WorkshopItemTagsContainer, .appproperties_WorkshopItemDependencies,
+  .appproperties_SortedColumn, .appproperties_FileSize) {
+  color: var(--nier-paper-hi) !important;
+}
+.appproperties_WorkshopItemRow .DialogCheckbox.gpfocus { outline: none !important; }
+.appproperties_WorkshopItemRow .DialogCheckbox::before,
+.appproperties_WorkshopItemRow .DialogCheckbox::after { content: none !important; }
+.appproperties_WorkshopItemRow.gpfocuswithin .appproperties_UnsubscribeButton:not(.gpfocus) { background: transparent !important; color: var(--nier-paper-hi) !important; }
+.appproperties_WorkshopItemRow.gpfocuswithin .appproperties_UnsubscribeButton:not(.gpfocus) svg * { fill: var(--nier-paper-hi) !important; }
+.appproperties_WorkshopItemRow .appproperties_UnsubscribeButton.gpfocus {
+  background: var(--nier-paper-hi) !important;
+  color: var(--nier-ink) !important;
+  box-shadow: none !important;
+}
+.appproperties_WorkshopItemRow .appproperties_UnsubscribeButton.gpfocus svg * { fill: var(--nier-ink) !important; }
+.appproperties_WorkshopItemRow .appproperties_UnsubscribeButton.gpfocus::before { content: none !important; }
 .colorsettings_FloatingControls {
   background: var(--nier-paper) !important;
   background-image: var(--nier-pattern) !important;
@@ -522,4 +610,4 @@ div:has(> [role="radiogroup"]) > .settings_SettingsDialogBodyText::after {
   background: transparent !important;
   color: var(--nier-ink) !important;
 }
-.colorsettings_Section :is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']) { padding-left: 16px !important; padding-right: 16px !important; }
+.colorsettings_Section .gamepaddialog_Field { padding-left: 16px !important; padding-right: 16px !important; }

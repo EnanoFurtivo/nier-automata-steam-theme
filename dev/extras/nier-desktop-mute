@@ -1,0 +1,142 @@
+#!/usr/bin/env python3
+"""Keep Audio Loader's menu music paused in the KDE desktop session.
+
+Audio Loader (a Decky plugin) plays its "legacy" menu music from Steam's SharedJSContext, and
+Decky also runs while Steam is open on the desktop, so the NieR menu music keeps playing there.
+This script only runs outside game mode: it waits for Steam's CEF debugger (localhost:8080,
+the port Decky turns on), finds SharedJSContext and installs a tiny guard that calls
+`window.AUDIOLOADER_MENUMUSIC.pause()` every 2 s (Audio Loader restarts the music when a game
+closes or the plugin reloads; pause() on paused music does nothing). It re-installs the guard
+if Steam restarts and exits when the desktop session ends. It changes no file of Steam or of
+any plugin; game mode is untouched (the guard only lives in the desktop Steam client).
+
+Install: copy to ~/.local/bin/nier-desktop-mute (chmod +x) and copy
+nier-desktop-mute.desktop to ~/.config/autostart/. Stop it: `pkill -f nier-desktop-mute`.
+"""
+import base64
+import json
+import os
+import re
+import socket
+import struct
+import sys
+import time
+import urllib.request
+
+HOST, PORT = "localhost", int(os.environ.get("NIER_CDP_PORT", "8080"))
+POLL = 15          # seconds between checks that the guard is still installed
+GUARD = r"""(() => {
+  if (window.__nierDesktopMute) return 'ya estaba';
+  const mute = () => { try { window.AUDIOLOADER_MENUMUSIC && window.AUDIOLOADER_MENUMUSIC.pause(); } catch (e) {} };
+  mute();
+  window.__nierDesktopMute = setInterval(mute, 2000);
+  return 'instalado';
+})()"""
+
+
+def in_game_mode():
+    env = os.environ
+    if env.get("GAMESCOPE_WAYLAND_DISPLAY") or env.get("SteamGamepadUI") or env.get("SteamDeck") == "1":
+        return True
+    desktop = (env.get("XDG_CURRENT_DESKTOP", "") + env.get("XDG_SESSION_DESKTOP", "")).lower()
+    return "gamescope" in desktop or ("kde" not in desktop and "plasma" not in desktop)
+
+
+def steam_in_gamescope():
+    """True if a running `steam` process belongs to the gamescope (game mode) session."""
+    for pid in filter(str.isdigit, os.listdir("/proc")):
+        try:
+            with open(f"/proc/{pid}/comm") as f:
+                if f.read().strip() != "steam":
+                    continue
+            with open(f"/proc/{pid}/environ", "rb") as f:
+                if b"GAMESCOPE_WAYLAND_DISPLAY=" in f.read():
+                    return True
+        except OSError:
+            continue
+    return False
+
+
+def shared_ws():
+    try:
+        with urllib.request.urlopen(f"http://{HOST}:{PORT}/json", timeout=3) as r:
+            for t in json.load(r):
+                if t.get("title") == "SharedJSContext" and t.get("webSocketDebuggerUrl"):
+                    return t["webSocketDebuggerUrl"]
+    except (OSError, ValueError):
+        pass
+    return None
+
+
+def evaluate(ws_url, expression):
+    """One Runtime.evaluate over a minimal RFC 6455 client (text frames, client masking)."""
+    m = re.match(r"ws://([^/:]+):(\d+)(/.*)", ws_url)
+    host, port, path = m.group(1), int(m.group(2)), m.group(3)
+    with socket.create_connection((host, port), timeout=10) as s:
+        key = base64.b64encode(os.urandom(16)).decode()
+        s.sendall((f"GET {path} HTTP/1.1\r\nHost: {host}:{port}\r\nUpgrade: websocket\r\n"
+                   f"Connection: Upgrade\r\nSec-WebSocket-Key: {key}\r\n"
+                   "Sec-WebSocket-Version: 13\r\n\r\n").encode())
+        buf = b""
+        while b"\r\n\r\n" not in buf:
+            chunk = s.recv(4096)
+            if not chunk:
+                raise OSError("handshake")
+            buf += chunk
+        rest = buf.split(b"\r\n\r\n", 1)[1]
+        payload = json.dumps({"id": 1, "method": "Runtime.evaluate",
+                              "params": {"expression": expression, "returnByValue": True}}).encode()
+        head = bytes([0x81])
+        n = len(payload)
+        head += bytes([0x80 | n]) if n < 126 else bytes([0x80 | 126]) + struct.pack(">H", n)
+        mask = os.urandom(4)
+        s.sendall(head + mask + bytes(b ^ mask[i % 4] for i, b in enumerate(payload)))
+
+        def read(k):
+            nonlocal rest
+            while len(rest) < k:
+                chunk = s.recv(65536)
+                if not chunk:
+                    raise OSError("closed")
+                rest += chunk
+            out, rest = rest[:k], rest[k:]
+            return out
+
+        while True:
+            b1, b2 = read(2)
+            n = b2 & 0x7F
+            if n == 126:
+                n = struct.unpack(">H", read(2))[0]
+            elif n == 127:
+                n = struct.unpack(">Q", read(8))[0]
+            data = read(n)
+            if b1 & 0x0F == 1:
+                msg = json.loads(data)
+                if msg.get("id") == 1:
+                    return msg.get("result", {}).get("result", {}).get("value")
+
+
+def main():
+    if in_game_mode() and "--force" not in sys.argv:
+        return 0
+    once = "--once" in sys.argv
+    while True:
+        gamescope = steam_in_gamescope() and "--force" not in sys.argv
+        ws = None if gamescope else shared_ws()
+        if ws:
+            try:
+                state = evaluate(ws, GUARD)
+                if once:
+                    print(state)
+                    return 0
+            except (OSError, ValueError):
+                pass
+        elif once:
+            print("Steam corre en modo juego: no se toca" if gamescope
+                  else "Steam (CEF :8080) no está disponible", file=sys.stderr)
+            return 1
+        time.sleep(POLL)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

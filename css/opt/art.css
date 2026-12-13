@@ -3,11 +3,11 @@
     img[src*="/store_item_assets/"], img[src*="/steam/apps/"], img[src*="/images/apps/"],
     img[src*="//clan."], img[src*="//avatars."], img[src*="/community_assets/images/items/"],
     img[src*="/economy/image/"], img[src*="/ugc/"], .appdetailscommunityfeed_VideoPreview,
-    video:is(.miniprofile_miniProfileVideoBackground,[class~='_34Ni9zAsK_yM78mn3FUTIA'])) {
+    video.miniprofile_miniProfileVideoBackground) {
   filter: var(--nier-art-filter) !important;
   transition: filter 0.18s steps(3, end);
 }
-:is(.sharedappdetailsheader_ImgContainer,[class~='_3VFZBY9W_BxsLy1TbDhRYZ']) img:is(.sharedappdetailsheader_ImgSrc,[class~='_dijeIFQK07Fymccmf6qA']) {
+.sharedappdetailsheader_ImgContainer img.sharedappdetailsheader_ImgSrc {
   filter: var(--nier-hero-filter) !important;
 }
 .friend.offline .avatarHolder img.avatar {

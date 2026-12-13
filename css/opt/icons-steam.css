@@ -14,6 +14,6 @@
 :is(.mainmenu_Item,[class~='_2w9TpQwxU7vcwaAbf3KGv_']) :is(.mainmenu_ItemIcon,[class~='_3xZ3ZujYllkNRr5UdDfNmz']) svg,
 :is(.mainmenu_Item,[class~='_2w9TpQwxU7vcwaAbf3KGv_']) :is(.mainmenu_ItemIcon,[class~='_3xZ3ZujYllkNRr5UdDfNmz']) svg path { fill: currentColor !important; }
 .mainmenu_Menu :is(.mainmenu_Item,[class~='_2w9TpQwxU7vcwaAbf3KGv_'])::before { display: none !important; }
-:is(.gamepadpagedsettings_PagedSettingsDialog_PageListItem,[class~='_1ix7rZL2Pvv5c98VUx91on']) :is(.gamepadpagedsettings_PageListItem_Icon,[class~='_1F_5QathRzG24VcbGeS4d6']) { display: flex !important; margin-right: 12px; color: inherit !important; }
-:is(.gamepadpagedsettings_PageListItem_Icon,[class~='_1F_5QathRzG24VcbGeS4d6']) svg { fill: currentColor !important; }
-:is(.gamepadpagedsettings_PagedSettingsDialog_PageList,[class~='_3c_Jp_a4-eR0-rTZ4P7Sve']) :is(.gamepadpagedsettings_PagedSettingsDialog_PageListItem,[class~='_1ix7rZL2Pvv5c98VUx91on'])::before { display: none !important; }
+.gamepadpagedsettings_PagedSettingsDialog_PageListItem .gamepadpagedsettings_PageListItem_Icon { display: flex !important; margin-right: 12px; color: inherit !important; }
+.gamepadpagedsettings_PageListItem_Icon svg { fill: currentColor !important; }
+.gamepadpagedsettings_PagedSettingsDialog_PageList .gamepadpagedsettings_PagedSettingsDialog_PageListItem::before { display: none !important; }

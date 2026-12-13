@@ -40,10 +40,11 @@ Todas se cambian desde CSS Loader (menú de acceso rápido → CSS Loader → Ni
 |---|---|---|
 | Trama de fondo | Sí / No | Sí |
 | Glitch al enfocar | Sí / No | Sí |
-| Scanlines | No / Suaves / Marcadas: una cuadrícula fina (líneas horizontales y verticales) sobre la pantalla; el grosor y la separación escalan con la altura de la pantalla | Marcadas |
-| Carátulas | Color original / Sepia / Paleta NieR (un mapa de gradiente lleva cada imagen a la paleta del menú: tinta en las sombras, papel en las luces). Vale para todas las imágenes de juegos y los avatares, en todas las pantallas, el menú de acceso rápido y el overlay dentro del juego, también lo enfocado | Paleta NieR |
+| Cuadrícula | No / Suaves / Marcadas: una cuadrícula fina (líneas horizontales y verticales) sobre la pantalla; el grosor y la separación escalan con la altura de la pantalla | Marcadas |
+| Carátulas | Color original / Sepia / Paleta NieR (un mapa de gradiente lleva cada imagen a la paleta del menú: tinta en las sombras, papel en las luces). Vale para todas las imágenes de juegos y los avatares, en todas las pantallas, el menú de acceso rápido y el overlay dentro del juego, también lo enfocado | Sepia |
 | Íconos del menú | Cuadrados / Íconos de Steam | Cuadrados |
 | Tipografía | M PLUS 1p / Zen Kaku Gothic / Steam (Motiva Sans) | M PLUS 1p |
+| Ajuste para HDR | No / Suave / Medio / Fuerte: para usar Steam con HDR activado, donde la conversión SDR→HDR de gamescope deja el papel lavado y más blanco. Oscurece y desatura la familia del papel (≈ −6 %, −12 % y −18 % de luminosidad; Medio y Fuerte también −15 % y −25 % de saturación) manteniendo el tono y el contraste con la tinta. Solo cambia colores del tema: las carátulas no se tocan | No |
 
 ## Instalar
 
@@ -70,7 +71,8 @@ El tema solo inyecta CSS: no toca archivos de Steam ni de otros plugins.
 - `dev/build.py`: genera `css/` desde `dev/src/`. Usa los nombres de clase estables de CSS Loader
   (`mainmenu_Item`, `gamepaddialog_Field`, …), así el tema sobrevive a las actualizaciones de
   Steam. Si la versión instalada de Steam todavía usa el hash anterior de una clase, agrega ese
-  hash como respaldo (`:is(.nombre, [class~='hashAnterior'])`).
+  hash como respaldo (`:is(.nombre, [class~='hashAnterior'])`) solo para las clases listadas en `dev/prev_hash_needed.txt` (el respaldo en todas hacía el
+  recálculo de estilos 4-7 veces más lento); tras una actualización de Steam: `python3 dev/build.py --detect-prev-hash`.
 
 Después de editar algo en `dev/src/`:
 

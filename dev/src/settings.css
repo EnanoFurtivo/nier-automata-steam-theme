@@ -15,13 +15,28 @@
 }
 
 /* --- page list column --------------------------------------------------------------- */
+/* no panel of its own: one screen background behind both lists, the guards run edge to edge.
+   Like NieR's settings, each list has a thin vertical double rail at its left (a wide faint
+   bar and a hairline), standing in the band between the guards; the lists themselves scroll
+   in that band and fade out under the guards (see "page list" and the content column below) */
 .gamepadpagedsettings_PagedSettingsDialog_PageListColumn {
-  background: var(--nier-panel) !important;
-  border-right: 1px solid var(--nier-ink);
+  background: transparent !important;
+  border-right: none !important;
   box-shadow: none !important;
 }
+.gamepadui_Content .gamepadpagedsettings_PagedSettingsDialog_PageListColumn {
+  background: var(--nier-rail) 16px var(--nier-rail-top) / 15px var(--nier-rail-h) no-repeat !important;
+}
+.gamepadui_Content .gamepadpagedsettings_PagedSettingDialog_ContentColumn {
+  background: var(--nier-rail) 14px var(--nier-rail-top) / 15px var(--nier-rail-h) no-repeat !important;
+}
+.gamepadui_Content {
+  --nier-rail: linear-gradient(90deg, rgba(74, 71, 64, 0.24) 0 10px, transparent 10px 13px, rgba(74, 71, 64, 0.32) 13px 15px);
+  --nier-rail-top: calc(var(--basicui-header-height, 40px) + 22px);
+  --nier-rail-h: calc(100% - var(--basicui-header-height, 40px) - var(--gamepadui-current-footer-height, 40px) - 44px);
+}
 .gamepadpagedsettings_PagedSettingsDialog_PageList {
-  padding: calc(var(--basicui-header-height, 40px) + 12px) 16px 18px 52px !important;
+  padding: calc(var(--basicui-header-height, 40px) + 24px) 16px 30px 52px !important;
   box-sizing: border-box;
 }
 .gamepadpagedsettings_PagedSettingsDialog_PageListItem {
@@ -186,19 +201,44 @@
   border-radius: 0 !important;
 }
 
-/* --- page list: rows scrolled into view stop under the top guard ------------------------ */
+/* --- both lists live in the band between the guards: rows scrolled into view stop below
+   the top fade, and whatever scrolls past slides out under a short fade (22px) instead of
+   being cut by the guard (the bottom fade is the page layer's, in shell.css) */
 .gamepadpagedsettings_PagedSettingsDialog_PageList,
-.gamepadpagedsettings_PagedSettingsDialog_PageListColumn {
-  scroll-padding-top: calc(var(--basicui-header-height, 40px) + 12px) !important;
+.gamepadpagedsettings_PagedSettingsDialog_PageListColumn,
+.gamepadui_Content .gamepadpagedsettings_PagedSettingsDialog_PageContent {
+  scroll-padding-top: calc(var(--basicui-header-height, 40px) + 24px) !important;
 }
-/* going down, Steam only keeps the focused row above the bottom guard, so the top of the list
-   can stop on a sliver of a row just under the top guard: the list fades out there (the first
-   row starts 12px lower, where the fade is already solid) */
-.gamepadpagedsettings_PagedSettingsDialog_PageList {
-  -webkit-mask-image: linear-gradient(to bottom, transparent calc(var(--basicui-header-height, 40px) + 9px),
-    #000 calc(var(--basicui-header-height, 40px) + 12px)) !important;
-  mask-image: linear-gradient(to bottom, transparent calc(var(--basicui-header-height, 40px) + 9px),
-    #000 calc(var(--basicui-header-height, 40px) + 12px)) !important;
+.gamepadpagedsettings_PagedSettingsDialog_PageList,
+.gamepadui_Content .gamepadpagedsettings_PagedSettingsDialog_PageContent {
+  -webkit-mask-image: linear-gradient(to bottom, transparent var(--basicui-header-height, 40px),
+    #000 calc(var(--basicui-header-height, 40px) + 22px)) !important;
+  mask-image: linear-gradient(to bottom, transparent var(--basicui-header-height, 40px),
+    #000 calc(var(--basicui-header-height, 40px) + 22px)) !important;
+}
+.gamepadui_Content .gamepadpagedsettings_PagedSettingsDialog_PageContent {
+  scroll-padding-bottom: calc(var(--gamepadui-current-footer-height, 40px) + 28px) !important;
+  padding-bottom: calc(var(--gamepadui-current-footer-height, 40px) + 28px) !important;
+}
+
+/* --- rows with no label, only a button on the right ("Ajustar los colores de la pantalla",
+   "Vista avanzada"): the cursor leaves the row's left edge and sits next to the focused
+   button; the row itself does not change */
+.gamepaddialog_Field.gpfocuswithin:has(> ._EifR99lo_FieldLeftColumn:empty):has(.DialogButton.gpfocus)::before { content: none !important; }
+.gamepaddialog_Field:has(> ._EifR99lo_FieldLeftColumn:empty) .DialogButton.gpfocus::before {
+  content: "";
+  position: absolute;
+  left: -44px;
+  top: 50%;
+  width: 34px;
+  height: 18px;
+  margin-top: -9px;
+  background: var(--nier-cursor) center / 34px 18px no-repeat;
+  border: none;
+  box-shadow: none;
+  opacity: 1 !important; /* Steam keeps the button's ::before (its glow) at 0 */
+  transition: none !important;
+  z-index: 2;
 }
 
 /* --- read-only values (OS, kernel, CPU…) and loose page text ------------------------------ */
@@ -553,13 +593,13 @@ div:has(> [role="radiogroup"]) > .settings_SettingsDialogBodyText::after {
   text-transform: uppercase;
   text-shadow: -7px 5px 0 rgba(74, 71, 64, 0.18) !important;
   overflow-wrap: anywhere;
-  padding: 72px 16px 0 76px !important;
+  padding: calc(var(--basicui-header-height, 40px) + 24px) 16px 0 76px !important;
 }
 .gamepadpagedsettings_PagedSettingsDialog_Title::before {
   content: "";
   position: absolute;
   left: 52px;
-  top: calc(72px + 0.65lh - 10px);
+  top: calc(var(--basicui-header-height, 40px) + 24px + 0.65lh - 10px);
   width: 12px;
   height: 12px;
   background: var(--nier-ink);
@@ -579,6 +619,70 @@ div:has(> [role="radiogroup"]) > .settings_SettingsDialogBodyText::after {
   font-size: 14px !important;
   letter-spacing: var(--nier-track);
 }
+
+/* --- Properties › Workshop: the subscribed items list --------------------------------------
+   Steam's navy rows become option bars on the paper; the row holding the focus (its checkbox
+   or its unsubscribe button) turns into the ink bar with cream text and the cursor pod. */
+.appproperties_WorkshopItemRow {
+  position: relative;
+  overflow: visible !important;
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+/* no navy frame or inset shadow around the list; a left margin inside the scroller holds the
+   cursor pod, which the scroller would otherwise clip */
+.appproperties_WorkshopItemRowsScroll { border: 0 !important; box-shadow: none !important; background: transparent !important; }
+.appproperties_WorkshopItemsRowsScrollable { padding-left: 44px !important; }
+/* item names and tags are links: row ink, no underline (base.css underlines links) */
+.appproperties_WorkshopItemRow a { color: inherit !important; text-decoration: none !important; }
+.appproperties_WorkshopItemRow :is(.appproperties_NameText, .appproperties_TextDetails, .appproperties_Details, .appproperties_LoadOrder) { color: inherit !important; }
+.appproperties_WorkshopItemRow :is(.appproperties_WorkshopItemTagsContainer, .appproperties_WorkshopItemDependencies, .appproperties_SortedColumn, .appproperties_FileSize) {
+  color: var(--nier-ink-soft) !important;
+}
+.appproperties_WorkshopItemRow .appproperties_DragHandle path { fill: currentColor !important; }
+/* the checkbox: an ink-ruled box with an ink tick instead of the blue gradient */
+.appproperties_WorkshopItemRow .DialogCheckbox {
+  background: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 0 0 2px currentColor !important;
+}
+.appproperties_WorkshopItemRow .DialogCheckbox path { stroke: currentColor !important; filter: none !important; }
+.appproperties_WorkshopItemRow.gpfocuswithin {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  box-shadow: var(--nier-shadow) !important;
+  outline: none !important;
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1 !important;
+}
+.appproperties_WorkshopItemRow.gpfocuswithin::before {
+  content: "";
+  position: absolute;
+  left: -44px;
+  top: 50%;
+  width: 34px;
+  height: 18px;
+  margin-top: -9px;
+  background: var(--nier-cursor) center / 34px 18px no-repeat;
+}
+.appproperties_WorkshopItemRow.gpfocuswithin :is(.appproperties_WorkshopItemTagsContainer, .appproperties_WorkshopItemDependencies,
+  .appproperties_SortedColumn, .appproperties_FileSize) {
+  color: var(--nier-paper-hi) !important;
+}
+.appproperties_WorkshopItemRow .DialogCheckbox.gpfocus { outline: none !important; }
+.appproperties_WorkshopItemRow .DialogCheckbox::before,
+.appproperties_WorkshopItemRow .DialogCheckbox::after { content: none !important; }
+/* the unsubscribe button inside the ink bar: cream square with an ink icon when focused */
+.appproperties_WorkshopItemRow.gpfocuswithin .appproperties_UnsubscribeButton:not(.gpfocus) { background: transparent !important; color: var(--nier-paper-hi) !important; }
+.appproperties_WorkshopItemRow.gpfocuswithin .appproperties_UnsubscribeButton:not(.gpfocus) svg * { fill: var(--nier-paper-hi) !important; }
+.appproperties_WorkshopItemRow .appproperties_UnsubscribeButton.gpfocus {
+  background: var(--nier-paper-hi) !important;
+  color: var(--nier-ink) !important;
+  box-shadow: none !important;
+}
+.appproperties_WorkshopItemRow .appproperties_UnsubscribeButton.gpfocus svg * { fill: var(--nier-ink) !important; }
+.appproperties_WorkshopItemRow .appproperties_UnsubscribeButton.gpfocus::before { content: none !important; }
 
 /* --- Display › adjust colours: the floating panel under the test picture ------------------- */
 /* paper with ink text instead of Steam's navy and white; the panel ends above the bottom

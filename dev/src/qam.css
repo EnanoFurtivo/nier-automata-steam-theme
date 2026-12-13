@@ -481,7 +481,7 @@
 /* text box: the theme's input */
 .chatEntry .chatentry_chatEntryControls,
 .chatEntry .compactableHeight {
-  background: var(--nier-paper-lt) !important;
+  background: var(--nier-strip) !important;
   border: 2px solid var(--nier-line) !important;
   border-radius: 0 !important;
   box-shadow: none !important;
@@ -697,4 +697,16 @@
 .quickaccessmenu_TabGroupPanel .progressbar_Percent {
   background: var(--nier-ink) !important;
   border-radius: 0 !important;
+}
+
+/* labels Steam draws as a small grey DialogLabel inside a row label (CSS Loader: a theme's
+   options, "Trama de fondo", "Cuadrícula"…): light grey on the paper was unreadable. They
+   take the row's ink (cream on the focused bar) and its size, like every other option */
+.quickaccessmenu_TabGroupPanel .gamepaddialog_FieldLabel .DialogLabel {
+  color: inherit !important;
+  font-size: inherit !important;
+  text-transform: none !important;
+  letter-spacing: 0.04em !important;
+  text-shadow: none !important;
+  opacity: 1 !important;
 }

@@ -12,16 +12,16 @@
 .appdetailsoverview_Backdrop,
 .appdetailsoverview_BackdropGlass {
   background: var(--nier-paper) !important;
-  background-image: var(--nier-deco), var(--nier-pattern) !important;
-  background-size: auto, auto, auto, var(--nier-pattern-size) !important;
+  background-image: var(--nier-vignette), var(--nier-deco), var(--nier-pattern) !important;
+  background-size: 100% 100%, 100% 100%, var(--nier-pattern-size) !important;
   backdrop-filter: none !important;
 }
-:is(.sharedappdetailsheader_ImgBlurBackdrop,[class~='ooM_c2DA3hF8Wg7zbpK5x']),
-:is(.sharedappdetailsheader_ImgBlur,[class~='_3XYFKZ4dGPY0v1xxXRIwm6']) { display: none !important; }
-:is(.sharedappdetailsheader_TopCapsule,[class~='_2meE3N6-Wkw3yQUVtQK-i8']) {
+.sharedappdetailsheader_ImgBlurBackdrop,
+.sharedappdetailsheader_ImgBlur { display: none !important; }
+.sharedappdetailsheader_TopCapsule {
   border-bottom: 1px solid var(--nier-ink);
 }
-:is(.sharedappdetailsheader_TopGradient,[class~='_2qcOuVCRM1DO1dBSuTMcW4']) { opacity: 0 !important; }
+.sharedappdetailsheader_TopGradient { opacity: 0 !important; }
 .basicappdetailssectionstyler_PlaySection {
   background: var(--nier-paper) !important;
   background-image:
@@ -99,7 +99,7 @@
   box-shadow: none !important;
 }
 .appdetailsplaysection_MenuButton svg,
-.appdetailsplaysection_MenuButton svg path { fill: currentColor !important; }
+.appdetailsplaysection_MenuButton svg path { color: inherit !important; fill: currentColor !important; }
 .appdetailsplaysection_MenuButton.gpfocus {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
@@ -178,7 +178,7 @@
 .basicappdetailssectionstyler_AppDetailsContent img { border-radius: 0 !important; }
 .basicappdetailssectionstyler_AppDetailsContent textarea,
 .basicappdetailssectionstyler_AppDetailsContent input {
-  background: var(--nier-paper-lt) !important;
+  background: var(--nier-strip) !important;
   color: var(--nier-ink) !important;
   border: none !important;
   border-bottom: 1px solid var(--nier-ink) !important;
@@ -186,8 +186,8 @@
 }
 .basicappdetailssectionstyler_AppDetailsContent textarea::placeholder,
 .basicappdetailssectionstyler_AppDetailsContent input::placeholder { color: var(--nier-ink-soft) !important; font-style: normal !important; }
-:is(.smartscrollcontainer_ScrollToTopButton,[class~='_1bCHNUX_0WHTI1fch_8K5R']),
-:is(.smartscrollcontainer_ScrollToTopButton,[class~='_1bCHNUX_0WHTI1fch_8K5R']) * {
+.smartscrollcontainer_ScrollToTopButton,
+.smartscrollcontainer_ScrollToTopButton * {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
   border-radius: 0 !important;
@@ -276,7 +276,7 @@ div.appdetailsachievementssection_Achieved:not(.Panel),
 .appdetailsachievementssection_AchievementCarouselItem > div > div:has(+ img) { display: none !important; }
 .appdetailsachievementssection_AchievementCarouselItem { overflow: hidden !important; }
 .appdetailsachievementssection_AchievementCarouselItem img,
-:is(.achievementiconbase_Icon,[class~='_2bzHb-caO-Nm9nCFXRj7zq']) { box-shadow: 0 0 0 1px var(--nier-ink) !important; border-radius: 0 !important; }
+.achievementiconbase_Icon { box-shadow: 0 0 0 1px var(--nier-ink) !important; border-radius: 0 !important; }
 .appdetailsachievementssection_HighlightDiv > div:last-child > div:last-child > div {
   background: transparent !important;
   border-radius: 0 !important;
@@ -318,10 +318,10 @@ div.appdetailsachievementssection_Achieved:not(.Panel),
   border-radius: 0 !important;
 }
 .appdetailscommunityfeed_BottomSection {
-  background: rgba(212, 206, 182, 0.88) !important;
+  background: color-mix(in srgb, var(--nier-panel) 90%, transparent) !important;
 }
 .appdetailscommunityfeed_MenuButton {
-  background: var(--nier-paper-lt) !important;
+  background: var(--nier-panel) !important;
   border-radius: 0 !important;
 }
 .appdetailscommunityfeed_MenuButton svg,

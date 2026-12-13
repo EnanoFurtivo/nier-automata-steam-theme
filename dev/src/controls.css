@@ -301,7 +301,7 @@ button.DialogButton.gpfocus,
 .DialogInput,
 .DialogTextInputBase,
 input.DialogInput {
-  background: var(--nier-paper-lt) !important;
+  background: var(--nier-strip) !important;
   color: var(--nier-ink) !important;
   border: none !important;
   border-bottom: 2px solid var(--nier-ink) !important;
@@ -382,9 +382,12 @@ input.DialogInput {
   background: var(--nier-cursor) center / 34px 18px no-repeat;
 }
 /* Steam's focus ring (one floating element for the whole window, drawn over the focused
-   option) on the options that already get the ink bar: no extra frame */
-body:has(:is([class~="Shared_Radio_Group"] .RadioButton, [role="radiogroup"] > [role="radio"],
-  .familysharedcomponents_FamilyMemberRow, .contentmanagement_AppBody, .contentmanagement_InstallFolder).gpfocus) .focusring_FocusRing {
+   option) on the options that already get the ink bar: no extra frame.
+   Only classes and roles inside this :has(): an attribute selector on `class` here makes
+   every class change in the window re-check it (about 100 ms of style work per tab switch). */
+body:has(:is(.RadioButton, [role="radiogroup"] > [role="radio"],
+  .familysharedcomponents_FamilyMemberRow, .contentmanagement_AppBody, .contentmanagement_InstallFolder,
+  .appproperties_WorkshopItemRow .DialogCheckbox, .appproperties_UnsubscribeButton).gpfocus) .focusring_FocusRing {
   outline: none !important;
   border: none !important;
   box-shadow: none !important;

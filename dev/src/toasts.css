@@ -1,28 +1,35 @@
 /* ==========================================================================
    NieR-Automata · toasts
    The pop-up notifications (download complete, achievement, friend online…).
-   They live in their own CEF window, notificationtoasts_uid2: 321 x 81 CSS px,
-   anchored by Steam to the bottom right of the screen. The toast plate is
-   300 x 40 at (20, 21); we keep it inside that window but pull it off the
-   right edge and lift it to the window's top edge.
-   CSS cannot move the window itself, and its lower part reaches down over the bottom
-   guard and the help strip (the window ends ~30px below the guard's top). So the plate is
-   a compact 34px strip at the very top of the window: it ends just above the guard's dots
-   and never touches the strip text.
+   They live in their own CEF window, notificationtoasts_uid2, anchored bottom right.
+   That window follows the size and place of a placeholder in the Big Picture window
+   (gamepadtoasts_GamepadToastPlaceholder, styled in shell.css): in the menus it sits
+   above the bottom guard and is 80px tall; in game Steam marks the placeholder
+   InGame and it drops to the very bottom. This document itself carries no in-game
+   flag, so the plate is the same in both: pinned to the window's bottom edge,
+   growing upward up to three lines (title + two lines of body, then an ellipsis).
    ========================================================================== */
 
+/* the popup fills the window; Steam centres the plate, we pin it to the bottom */
+.gamepadtoasts_GamepadToastPopup { align-items: flex-end !important; }
+.gamepadtoasts_GamepadToastPopup.gamepadtoasts_Warning { top: auto !important; bottom: 0 !important; }
+
 /* the plate: light paper with the dot grid, an ink hairline and the soft shadow */
-.gamepadtoasts_GamepadToastPopup .shorttemplates_ShortTemplate {
+.gamepadtoasts_GamepadToastPopup .shorttemplates_ShortTemplate,
+.gamepadtoasts_GamepadToastPopup .standardtemplates_StandardTemplateContainer,
+.gamepadtoasts_GamepadToastPopup .notificationcontent_LowBattery {
   position: relative;
   box-sizing: border-box !important;
   width: 292px !important;
-  height: 34px !important;
-  min-height: 0 !important;
-  margin: 0 !important;
-  align-self: flex-start !important; /* Steam centres it in the 81px window */
+  height: auto !important;
+  min-height: 40px !important;
+  max-height: 60px !important;
+  margin: 0 0 4px !important;
   translate: -14px 0;
-  padding: 0 18px 0 0 !important;
+  padding: 4px 18px 4px 0 !important;
+  display: flex !important;
   align-items: center !important;
+  overflow: hidden;
   background-color: var(--nier-paper-lt) !important;
   background-image: var(--nier-pattern) !important;
   background-size: var(--nier-pattern-size) !important;
@@ -31,10 +38,24 @@
   box-shadow: var(--nier-shadow) !important;
   color: var(--nier-ink) !important;
 }
+.gamepadtoasts_GamepadToastPopup .standardtemplates_StandardTemplate {
+  display: flex !important;
+  align-self: stretch;
+  align-items: center !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
 
-/* accent square in the bottom-right corner: ink by default, one colour per kind
-   (salmon for downloads, yellow for achievements, mint for friends) */
-.gamepadtoasts_GamepadToastPopup .shorttemplates_ShortTemplate::after {
+/* accent square in the bottom-right corner: ink by default, salmon for downloads and
+   low battery, mint for friends; achievements keep it filled in ink (the yellow
+   vanished on the paper and read as an empty box) */
+.gamepadtoasts_GamepadToastPopup .shorttemplates_ShortTemplate::after,
+.gamepadtoasts_GamepadToastPopup .standardtemplates_StandardTemplateContainer::after,
+.gamepadtoasts_GamepadToastPopup .notificationcontent_LowBattery::after {
   content: "";
   position: absolute;
   right: 5px;
@@ -43,16 +64,19 @@
   height: 7px;
   background: var(--nier-ink);
 }
-.gamepadtoasts_GamepadToastPopup .shorttemplates_ShortTemplate:has(.DownloadArrow)::after { background: var(--nier-salmon); }
-.gamepadtoasts_GamepadToastPopup .shorttemplates_ShortTemplate:has(.achievementiconbase_AchievementIconWrapper)::after { background: var(--nier-yellow); outline: 1px solid var(--nier-ink); outline-offset: -1px; }
-.gamepadtoasts_GamepadToastPopup .shorttemplates_ShortTemplate:has(.avatarHolder, [class*="avatar"])::after { background: var(--nier-mint); }
+.gamepadtoasts_GamepadToastPopup .shorttemplates_ShortTemplate:has(.DownloadArrow)::after,
+.gamepadtoasts_GamepadToastPopup .notificationcontent_LowBattery::after { background: var(--nier-salmon); }
+.gamepadtoasts_GamepadToastPopup .shorttemplates_ShortTemplate:has(.shorttemplates_AvatarStatus)::after { background: var(--nier-mint); }
 
 /* the picture: a square cut out of the plate, framed by the ink line on its right */
-.gamepadtoasts_GamepadToastPopup .shorttemplates_ShortLogoDimensions {
+.gamepadtoasts_GamepadToastPopup .shorttemplates_ShortLogoDimensions,
+.gamepadtoasts_GamepadToastPopup .standardtemplates_StandardLogoDimensions {
   align-self: stretch;
-  width: 34px !important;
-  min-width: 34px !important;
+  box-sizing: border-box;
+  width: 38px !important;
+  min-width: 38px !important;
   height: auto !important;
+  margin: -4px 0 !important;
   display: flex !important;
   align-items: center;
   justify-content: center;
@@ -63,11 +87,12 @@
 /* Steam blows the art up behind the small logo as a blurred backdrop (blue / yellow
    under the palette filter): drop it, the logo sits on the recess */
 .gamepadtoasts_GamepadToastPopup .notificationcontent_AppLogoBackgroundImage { display: none !important; }
-.gamepadtoasts_GamepadToastPopup .notificationcontent_AppLogo,
-.gamepadtoasts_GamepadToastPopup .notificationcontent_ShortLogoDimensions {
+.gamepadtoasts_GamepadToastPopup .shorttemplates_ShortLogoDimensions > div {
   position: relative !important;
+  flex: none !important;
   width: 26px !important;
   height: 26px !important;
+  margin: 0 !important;
   display: flex !important;
   align-items: center;
   justify-content: center;
@@ -78,34 +103,120 @@
   height: 26px !important;
   background: transparent !important;
 }
+/* no art for the game (e.g. not in the library): a small ink square instead of an empty cell */
+.gamepadtoasts_GamepadToastPopup .notificationcontent_AppLogo .libraryassetimage_Container:not(:has(img))::before {
+  content: "";
+  display: block;
+  width: 10px;
+  height: 10px;
+  margin: 8px;
+  background: var(--nier-ink);
+}
 .gamepadtoasts_GamepadToastPopup .notificationcontent_AppLogo img,
 .gamepadtoasts_GamepadToastPopup .achievementiconbase_Icon {
   width: 26px !important;
   height: 26px !important;
   outline: 1px solid var(--nier-ink);
 }
-
-/* text: title in ink, body in the soft ink, both readable on a TV (>= 13 px) */
-.gamepadtoasts_GamepadToastPopup .shorttemplates_Content {
-  min-width: 0;
-  margin-left: 10px !important;
-  padding: 1px 0 !important;
+/* Steam's own glyphs in the cell (Steam logo, recording, scissors, controller): ink,
+   24px and centred (the Steam logo was 34px wide and ran into the cell's right edge) */
+.gamepadtoasts_GamepadToastPopup .shorttemplates_ShortLogoDimensions svg,
+.gamepadtoasts_GamepadToastPopup .standardtemplates_StandardLogoDimensions svg {
+  flex: none !important;
+  width: 24px !important;
+  height: 24px !important;
+  margin: 0 !important;
+  position: static !important;
+  color: var(--nier-ink) !important;
 }
-.gamepadtoasts_GamepadToastPopup .shorttemplates_Header { align-items: center; gap: 6px; }
-.gamepadtoasts_GamepadToastPopup .shorttemplates_Title {
+.gamepadtoasts_GamepadToastPopup .shorttemplates_ShortLogoDimensions svg [fill]:not([fill="none"]),
+.gamepadtoasts_GamepadToastPopup .standardtemplates_StandardLogoDimensions svg [fill]:not([fill="none"]) { fill: currentColor !important; }
+
+/* friends: Steam's blue / green presence bar next to the avatar becomes an ink rule */
+.gamepadtoasts_GamepadToastPopup .shorttemplates_AvatarStatus {
+  width: 2px !important;
+  background: var(--nier-ink) !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  -webkit-mask: none !important;
+}
+.gamepadtoasts_GamepadToastPopup .notificationcontent_FriendOnlineColor,
+.gamepadtoasts_GamepadToastPopup .notificationcontent_FriendInGameAppColor { color: var(--nier-ink) !important; }
+
+/* text: title in ink on one line, body in the soft ink on up to two */
+.gamepadtoasts_GamepadToastPopup .shorttemplates_Content,
+.gamepadtoasts_GamepadToastPopup .standardtemplates_Content {
+  position: static !important;
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center;
+  margin: 0 0 0 10px !important;
+  padding: 0 !important;
+  transform: none !important;
+}
+.gamepadtoasts_GamepadToastPopup .shorttemplates_Header,
+.gamepadtoasts_GamepadToastPopup .standardtemplates_Header {
+  position: static !important;
+  display: flex !important;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  margin: 0 !important;
+}
+.gamepadtoasts_GamepadToastPopup .shorttemplates_Title,
+.gamepadtoasts_GamepadToastPopup .standardtemplates_Title {
+  min-width: 0;
+  margin: 0 !important;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
   color: var(--nier-ink) !important;
   font-size: 13px !important;
   font-weight: 500 !important;
   letter-spacing: 0.02em !important;
-  line-height: 1.15 !important;
+  line-height: 16px !important;
 }
 .gamepadtoasts_GamepadToastPopup .shorttemplates_Body,
-.gamepadtoasts_GamepadToastPopup .shorttemplates_Body * {
+.gamepadtoasts_GamepadToastPopup .standardtemplates_StandardNotificationDescription {
+  position: static !important;
+  display: -webkit-box !important;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden !important;
+  white-space: normal !important;
+  max-height: 32px;
+  margin: 0 !important;
+}
+.gamepadtoasts_GamepadToastPopup .shorttemplates_Body,
+.gamepadtoasts_GamepadToastPopup .shorttemplates_Body *,
+.gamepadtoasts_GamepadToastPopup .standardtemplates_StandardNotificationDescription {
   color: var(--nier-ink-soft) !important;
-  font-size: 13px !important;
-  line-height: 1.15 !important;
+  font-size: 12.5px !important;
+  line-height: 16px !important;
 }
 .gamepadtoasts_GamepadToastPopup .notificationcontent_AchievementTextSection { padding-left: 0 !important; }
-.gamepadtoasts_GamepadToastPopup .shorttemplates_Icon { color: var(--nier-ink) !important; }
+.gamepadtoasts_GamepadToastPopup .shorttemplates_Icon,
+.gamepadtoasts_GamepadToastPopup .standardtemplates_Icon { flex: none; margin: 0 !important; color: var(--nier-ink) !important; }
 .gamepadtoasts_GamepadToastPopup .shorttemplates_Icon svg,
-.gamepadtoasts_GamepadToastPopup .shorttemplates_Icon svg * { fill: var(--nier-ink) !important; color: var(--nier-ink) !important; }
+.gamepadtoasts_GamepadToastPopup .shorttemplates_Icon svg *,
+.gamepadtoasts_GamepadToastPopup .standardtemplates_Icon svg,
+.gamepadtoasts_GamepadToastPopup .standardtemplates_Icon svg * { fill: var(--nier-ink) !important; color: var(--nier-ink) !important; }
+
+/* low battery: Steam's yellow (or red) badge becomes a small plate like the others */
+.gamepadtoasts_GamepadToastPopup .notificationcontent_LowBattery {
+  width: 172px !important;
+  min-height: 28px !important;
+  margin: 0 !important;
+  translate: -20px 0; /* its window sits further right: line up with the other plates */
+  padding: 0 16px 0 8px !important;
+  gap: 5px;
+  font-size: 12px !important;
+  line-height: 16px !important;
+  letter-spacing: 0 !important;
+  white-space: nowrap;
+}
+.gamepadtoasts_GamepadToastPopup .notificationcontent_LowBattery * { color: var(--nier-ink) !important; }
+.gamepadtoasts_GamepadToastPopup .notificationcontent_LowBattery svg { margin-right: 0 !important; }
+.gamepadtoasts_GamepadToastPopup .notificationcontent_LowBattery svg * { fill: var(--nier-ink) !important; }

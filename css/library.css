@@ -4,7 +4,7 @@ body,
 .gamepadui_BasicHome.gamepadui_OpaqueBackground {
   background-color: var(--nier-paper) !important;
   background-image: var(--nier-vignette), var(--nier-deco), var(--nier-pattern) !important;
-  background-size: auto, auto, auto, auto, var(--nier-pattern-size) !important;
+  background-size: 100% 100%, 100% 100%, var(--nier-pattern-size) !important;
   color: var(--nier-ink) !important;
 }
 .gamepadpage_GamepadPage,
@@ -70,11 +70,7 @@ body,
 .gamepadhomerecentgames_RecentGamesContainer {
   padding-top: calc(var(--basicui-header-height, 40px) + 6px) !important;
 }
-.gamepadhomerecentgames_RecentGamesBackgroundContainer {
-  opacity: 0.2 !important;
-  filter: grayscale(1) sepia(0.4) contrast(0.9) !important;
-  mix-blend-mode: multiply;
-}
+.gamepadhomerecentgames_RecentGamesBackgroundContainer { display: none !important; }
 .basicgamecarousel_CarouselCapsuleBackgroundGlow { display: none !important; }
 .basicgamecarousel_CarouselGameLabel,
 .basicgamecarousel_CarouselGameLabel * {
@@ -142,12 +138,16 @@ body,
 .appportrait_Message,
 .appportrait_SubMessage { color: var(--nier-ink) !important; text-shadow: none !important; }
 .gamepadtabbedpage_TabHeaderRowWrapper {
-  background: var(--nier-paper) !important;
+  background: var(--nier-vignette) 0 -68px / 100vw 100vh no-repeat, var(--nier-paper) !important;
   box-shadow: none !important;
 }
-.gamepadtabbedpage_GamepadTabbedPage.gamepadtabbedpage_IsUnderHeader .gamepadtabbedpage_TabHeaderRowWrapper,
+.gamepadtabbedpage_GamepadTabbedPage.gamepadtabbedpage_IsUnderHeader .gamepadtabbedpage_TabHeaderRowWrapper { background: var(--nier-vignette) 0 -68px / 100vw 100vh no-repeat, var(--nier-paper) !important; box-shadow: none !important; }
 .gamepadtabbedpage_TabHeaderRowWrapper::before,
 .gamepadtabbedpage_TabHeaderRowWrapper::after { background: var(--nier-paper) !important; box-shadow: none !important; }
+.gamepadhome_TabbedContent > .gamepadtabbedpage_GamepadTabbedPage:not(.gamepadtabbedpage_IsUnderHeader) > .gamepadtabbedpage_TabHeaderRowWrapper,
+.gamepadhome_TabbedContent > .gamepadtabbedpage_GamepadTabbedPage:not(.gamepadtabbedpage_IsUnderHeader) > .gamepadtabbedpage_TabHeaderRowWrapper::before,
+.gamepadhome_TabbedContent > .gamepadtabbedpage_GamepadTabbedPage:not(.gamepadtabbedpage_IsUnderHeader) > .gamepadtabbedpage_TabHeaderRowWrapper::after,
+.gamepadhome_TabbedContent > .gamepadtabbedpage_GamepadTabbedPage { background: transparent !important; }
 .gamepadtabbedpage_TabRow {
   border-bottom: 1px solid var(--nier-ink);
 }
@@ -219,6 +219,55 @@ body,
   color: var(--nier-ink) !important;
   background-color: transparent !important;
 }
+.gamepadhomefriends_LibraryHomeFriends,
+.gamepadhomefriends_LibraryHomeFriends :is(.gamepadhomefriends_Title, .appactivityday_AppActivityDay, .appactivityday_EventBody, .appactivityday_EventHeadline) {
+  color: var(--nier-ink) !important;
+}
+.gamepadhomefriends_FriendsHeader {
+  color: var(--nier-ink) !important;
+  font-size: 15px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.16em !important;
+  text-transform: uppercase;
+}
+.gamepadhomefriends_FriendsPlaying,
+.gamepadhomefriends_InLibrary,
+.gamepadhomefriends_Remainder { color: var(--nier-ink-soft) !important; }
+.gamepadhomefriends_LibraryHomeFriends :is(.gamepadhomefriends_FavoriteFriend, .gamepadhomefriends_InGameGame, .appactivityday_EventHeadline, .appactivityday_EventBody) {
+  background: var(--nier-strip) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.gamepadhomefriends_LibraryHomeFriends :is(.gamepadhomefriends_FavoriteFriend, .gamepadhomefriends_InGameGame, .appactivityday_EventHeadline).gpfocus {
+  background: var(--nier-ink) !important;
+  box-shadow: var(--nier-shadow) !important;
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1 !important;
+}
+.gamepadhomefriends_LibraryHomeFriends .gpfocus,
+.gamepadhomefriends_LibraryHomeFriends .gpfocus * { color: var(--nier-paper-hi) !important; }
+.gamepadhomefriends_LibraryHomeFriends .steamavatar_avatar { box-shadow: none !important; }
+.gamepadhomefriends_LibraryHomeFriends .appactivityday_Rule { background: var(--nier-line) !important; }
+.gamepadhomefriends_LibraryHomeFriends .appactivityday_CarouselThumb { background: var(--nier-ink) !important; }
+:where(.gamepadhomerecommended_Recommended) :where(:not(svg, svg *)) {
+  color: var(--nier-ink) !important;
+  text-shadow: none !important;
+}
+:where(.gamepadhomerecommended_Recommended) .carousel__inner-slide > .Panel {
+  background: var(--nier-strip) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+:where(.gamepadhomerecommended_Recommended) .carousel__inner-slide > .Panel :where(div, span) {
+  background-color: transparent !important;
+  background-image: none !important;
+  border-radius: 0 !important;
+}
+:where(.gamepadhomerecommended_Recommended) .carousel__inner-slide > .Panel.gpfocus {
+  background: var(--nier-ink) !important;
+  box-shadow: var(--nier-shadow) !important;
+}
+.gamepadhomerecommended_Recommended .gpfocus,
+.gamepadhomerecommended_Recommended .gpfocus :where(:not(svg, svg *)) { color: var(--nier-paper-hi) !important; }
 .gamepadhomewhatsnew_LibraryHomeWhatsNew h6 {
   display: inline-block !important;
   width: auto !important;
@@ -266,6 +315,7 @@ body,
 .protondb-grid-dot[data-status="unknown"] circle { fill: var(--nier-ink-mute) !important; }
 .protondb-grid-dot[data-status="unknown"] ellipse { stroke: var(--nier-ink-mute) !important; }
 .appportrait_SteamDeckCompatIcon {
+  backdrop-filter: none !important;
   background: var(--nier-paper-lt) !important;
   border-radius: 0 !important;
   box-shadow: inset 0 0 0 1px var(--nier-ink) !important;
@@ -273,8 +323,8 @@ body,
 }
 .appportrait_ControllerSupportIcon svg,
 .appportrait_ControllerSupportIcon svg *,
-:is(._LnXLZIZz_SteamDeckCompatIcon,[class~='_2hEWYXcqrdo3PPQfF5ldF4']),
-:is(._LnXLZIZz_SteamDeckCompatIcon,[class~='_2hEWYXcqrdo3PPQfF5ldF4']) * { fill: var(--nier-ink) !important; color: var(--nier-ink) !important; }
+._LnXLZIZz_SteamDeckCompatIcon,
+._LnXLZIZz_SteamDeckCompatIcon * { fill: var(--nier-ink) !important; color: var(--nier-ink) !important; }
 ._E9TkPRCA_NumberOfCopies {
   background: var(--nier-paper-lt) !important;
   border: 1px solid var(--nier-ink) !important;
@@ -297,7 +347,8 @@ body,
 }
 .gamecapsule_InLibrary svg { fill: currentColor !important; }
 [class*="StoreSalePriceWidgetContain"],
-[class*="StoreSalePriceWidgetContain"] * { color: var(--nier-ink) !important; }
+[class*="StoreSalePriceWidgetContain"] > *,
+[class*="StoreSalePriceWidgetContain"] > * > * { color: var(--nier-ink) !important; }
 [class*="StoreSalePriceWidgetContain"][class*="Discounte"] > div:last-child > div:first-child { color: var(--nier-ink-soft) !important; }
 [class*="StoreSalePriceWidgetContain"] > div:first-child:not([class*="StoreSaleDiscountBo"]):not(:last-child) {
   background: var(--nier-ink) !important;
@@ -310,7 +361,7 @@ body,
   border-radius: 0 !important;
 }
 img[src*="steamstatic.com/"] + div:empty {
-  background-color: rgba(212, 206, 182, 0.88) !important;
+  background-color: color-mix(in srgb, var(--nier-panel) 90%, transparent) !important;
   mix-blend-mode: normal !important;
 }
 .downloads_DownloadsPage {
@@ -506,13 +557,13 @@ img[src*="steamstatic.com/"] + div:empty {
 body:has(:is(.gamepadhomewhatsnew_LibraryHomeWhatsNew, .homestorecarousel_ItemsCarousel) .gpfocus,
   .appportrait_LibraryItemBox.gpfocus, .allcollections_Collection.gpfocus, .gamepadtabbedpage_Tab.gpfocus,
   ._mP9RJOCZ_ButtonBox.gpfocus, .downloads_SectionItemWrapper.gpfocus,
-  .appdetailssection_AppDetailsSection .gpfocus, .appdetailssection_AppDetailsSection.gpfocus) :is(.focusring_FocusRing,[class~='_1sTuvqUAeproqHEae5sn9z']) {
+  .appdetailssection_AppDetailsSection .gpfocus, .appdetailssection_AppDetailsSection.gpfocus) .focusring_FocusRing {
   outline: none !important;
   border: none !important;
   box-shadow: none !important;
   background: transparent !important;
 }
-.gamepadsearch_ProfileBackground :is(.miniprofile_miniProfileBackground,[class~='_108IPFOOzK5rCCHyQTvvcx']) {
+.gamepadsearch_ProfileBackground .miniprofile_miniProfileBackground {
   background: var(--nier-panel-deep) !important;
 }
 .gamepadsearch_LibraryImageWithName { position: relative; }
@@ -538,3 +589,15 @@ body:has(:is(.gamepadhomewhatsnew_LibraryHomeWhatsNew, .homestorecarousel_ItemsC
   letter-spacing: 0.08em !important;
 }
 .gamepadsearch_Title * { color: inherit !important; }
+._mP9RJOCZ_FloatingItemControls {
+  background: var(--nier-panel) !important;
+  background-image: none !important;
+  border-top: 2px solid var(--nier-ink) !important;
+  box-shadow: none !important;
+}
+._mP9RJOCZ_Metadata,
+._mP9RJOCZ_Metadata * {
+  color: var(--nier-ink-soft) !important;
+  text-shadow: none !important;
+  letter-spacing: 0.03em;
+}

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <!-- NieR backdrop: long 45 degree segments in three parallel groups and a few huge arcs,
+       sparse and asymmetric (after the game's settings screen). Drawn at 1080p. -->
+  <g fill="none" stroke="#4a4740" stroke-opacity="0.24" stroke-width="2.4">
+    <path d="M-20 70L380 470M70 0L560 490M230 10L470 250"/>
+    <path d="M880 160L1540 820M1050 140L1990 1080M1220 130L1600 510"/>
+    <path d="M110 640L520 1050M300 720L560 980"/>
+    <circle cx="-670" cy="-100" r="1237"/>
+    <circle cx="1980" cy="1200" r="660"/>
+    <circle cx="1980" cy="1200" r="720"/>
+  </g>
+  <g fill="none" stroke="#efe9d4" stroke-opacity="0.45" stroke-width="2.2">
+    <path d="M940 120L1240 420M1120 560L1500 940"/>
+    <circle cx="820" cy="1640" r="900"/>
+  </g>
+</svg>
