@@ -343,3 +343,21 @@ body:has(:is(.RadioButton, [role="radiogroup"] > [role="radio"],
     drop-shadow(1.5px 0 0 var(--nier-ink)) drop-shadow(-1.5px 0 0 var(--nier-ink))
     drop-shadow(0 1.5px 0 var(--nier-ink)) drop-shadow(0 -1.5px 0 var(--nier-ink)) !important;
 }
+.controllerconfigurator_NoControllerLabel {
+  color: var(--nier-ink) !important;
+  font-weight: 400 !important;
+  letter-spacing: var(--nier-track) !important;
+}
+.controllerconfigurator_NoControllerSVG,
+.controllerconfigurator_NoControllerSVG * {
+  color: var(--nier-ink) !important;
+  stroke: var(--nier-ink) !important;
+}
+.controllerconfigurator_Inner > .controllerconfigurator_NoControllerColumn .controllerconfigurator_NoControllerSVG {
+  width: 210px !important;
+  height: auto !important;
+}
+.controllerconfigurator_Inner > .controllerconfigurator_NoControllerColumn .controllerconfigurator_NoControllerLabel {
+  font-size: 28px !important;
+  margin-top: 10px !important;
+}

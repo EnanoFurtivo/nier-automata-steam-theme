@@ -413,3 +413,25 @@ body:has(:is(.RadioButton, [role="radiogroup"] > [role="radio"],
     drop-shadow(1.5px 0 0 var(--nier-ink)) drop-shadow(-1.5px 0 0 var(--nier-ink))
     drop-shadow(0 1.5px 0 var(--nier-ink)) drop-shadow(0 -1.5px 0 var(--nier-ink)) !important;
 }
+
+/* "No hay controles conectados" (the controller drawing crossed out: controller settings of a
+   game with every pad gone, the in-game menu's right panel): an ink line drawing and an ink
+   label instead of Steam's white; on the full page a size larger, readable from the couch */
+.controllerconfigurator_NoControllerLabel {
+  color: var(--nier-ink) !important;
+  font-weight: 400 !important;
+  letter-spacing: var(--nier-track) !important;
+}
+.controllerconfigurator_NoControllerSVG,
+.controllerconfigurator_NoControllerSVG * {
+  color: var(--nier-ink) !important;
+  stroke: var(--nier-ink) !important;
+}
+.controllerconfigurator_Inner > .controllerconfigurator_NoControllerColumn .controllerconfigurator_NoControllerSVG {
+  width: 210px !important;
+  height: auto !important;
+}
+.controllerconfigurator_Inner > .controllerconfigurator_NoControllerColumn .controllerconfigurator_NoControllerLabel {
+  font-size: 28px !important;
+  margin-top: 10px !important;
+}
