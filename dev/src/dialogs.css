@@ -178,3 +178,24 @@
 .activateproductdialog_InfoIcon { color: var(--nier-ink) !important; fill: currentColor !important; }
 .gpfocus .activateproductdialog_InfoIcon,
 .activateproductdialog_InfoIconContainer.gpfocus .activateproductdialog_InfoIcon { color: var(--nier-paper-hi) !important; }
+
+/* "Introduce la clave de producto": Steam nests a DialogHeader inside another one (the
+   outer holds the ⓘ button). Only the inner one keeps the ruled title look, and it may
+   wrap: the dialog is narrower than the tracked title */
+.ModalOverlayContent .DialogHeader:has(> .DialogHeader) {
+  background: none !important;
+  border: none !important;
+  padding: 0 !important;
+  text-shadow: none !important;
+  width: auto !important;
+  min-width: 0;
+}
+.ModalOverlayContent .DialogHeader > .DialogHeader {
+  flex: 1 1 auto;
+  width: auto !important;
+  min-width: 0;
+  margin-bottom: 0 !important;
+  overflow-wrap: anywhere;
+  align-items: center;
+  gap: 10px;
+}
