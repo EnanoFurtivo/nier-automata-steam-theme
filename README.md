@@ -14,7 +14,23 @@ Hecho y probado en CachyOS Handheld Edition, con un televisor 4K por HDMI.
 
 ## Qué cubre
 
-Menú principal, acceso rápido (incluido Decky), inicio, biblioteca, página de juego, configuración, teclado en pantalla, búsqueda, menús contextuales y diálogos. Las capturas vuelven en la próxima versión.
+Menú principal, acceso rápido (incluido Decky), inicio, biblioteca, página de juego, configuración, teclado en pantalla, búsqueda, menús contextuales y diálogos.
+
+## Capturas
+
+Tomadas en un televisor 4K con el modo privacidad (los avatares son cuadrados de tinta y el
+modelo de la pantalla está tapado).
+
+| | |
+|---|---|
+| ![Inicio](screenshots/01-inicio.jpg) Inicio | ![Biblioteca](screenshots/02-biblioteca.jpg) Biblioteca |
+| ![Página de juego](screenshots/03-juego.jpg) Página de juego | ![Menú principal](screenshots/04-menu.jpg) Menú principal |
+| ![Configuración › Pantalla](screenshots/05-configuracion.jpg) Configuración › Pantalla | ![Acceso rápido](screenshots/06-acceso-rapido.jpg) Acceso rápido |
+| ![Menú contextual](screenshots/07-menu-contextual.jpg) Menú contextual | ![Propiedades del juego](screenshots/08-propiedades.jpg) Propiedades del juego |
+| ![Teclado en pantalla](screenshots/09-teclado.jpg) Teclado en pantalla | ![Notificación](screenshots/10-toast.jpg) Notificación (detalle) |
+
+![Carátulas: Color original, Sepia y Paleta NieR](screenshots/11-caratulas.jpg)
+Opción Carátulas: Color original, Sepia y Paleta NieR.
 
 ## Opciones
 

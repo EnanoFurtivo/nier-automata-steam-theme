@@ -3,8 +3,9 @@ config_USER.json
 # Python
 __pycache__/
 *.pyc
-# Screenshots: only privacy-mode captures are published (see dev/tools/privacy_check.py)
-screenshots/
+# Screenshots: only privacy-mode JPEG captures are published (see dev/tools/privacy_check.py)
+screenshots/*
+!screenshots/*.jpg
 .shots/
 # Never publish audio (Audio Loader packs live elsewhere, but just in case)
 *.mp3
