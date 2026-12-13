@@ -110,6 +110,16 @@
   box-shadow: none !important;
   background: var(--nier-tg-c) !important;
 }
+:is(.gamepaddialog_FieldChildrenInner,[class~='_3N47t_-VlHS8JAEptE5rlR']) :is(.gamepaddialog_Toggle,[class~='_24G4gV0rYtRbebXM44GkKk']).gpfocus:not(:only-child)::after,
+.notificationssettings_Toggles :is(.gamepaddialog_Toggle,[class~='_24G4gV0rYtRbebXM44GkKk']).gpfocus::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  inset: auto 0 -6px 0 !important;
+  width: auto !important;
+  height: 2px !important;
+  background: var(--nier-paper-hi) !important;
+}
 :is(.gamepaddialog_Toggle,[class~='_24G4gV0rYtRbebXM44GkKk']):is(.gamepaddialog_On,[class~='_3ld7THBuSMiFtcB_Wo165i']) :is(.gamepaddialog_ToggleSwitch,[class~='_3__ODLQXuoDAX41pQbgHf9']) {
   left: auto !important;
   right: 6px !important;
@@ -216,6 +226,18 @@ button.DialogButton.gpfocus,
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
 }
+:is(.dropdownlabel_DropDownLabelTitle,[class~='uDBZWGBy_BP0IFXToHYjk']) { color: inherit !important; }
+:is(.dropdownlabel_DropDownLabelUpperDescription,[class~='_2_JN3g32-zWsCBoU8R8yzG']),
+:is(.dropdownlabel_DropDownLabelDescription,[class~='_1JPcbbojrgNM_FTODskCRa']) {
+  color: inherit !important;
+  opacity: 0.78;
+}
+.DialogButton.Disabled.gpfocus,
+:is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']) .DialogButton.Disabled.gpfocus {
+  opacity: 1 !important;
+  background: var(--nier-ink) !important;
+  color: color-mix(in srgb, var(--nier-paper-hi) 60%, transparent) !important;
+}
 .DialogInput,
 .DialogTextInputBase,
 input.DialogInput {
@@ -235,3 +257,67 @@ input.DialogInput {
 :is(.gamepadslider_DefaultValueTick,[class~='_1WFYbdGNkz-psgihc4g_M1']) { color: var(--nier-ink-soft) !important; }
 :is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']).gpfocus :is(.gamepadslider_DefaultValueTick,[class~='_1WFYbdGNkz-psgihc4g_M1']),
 :is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']).gpfocuswithin :is(.gamepadslider_DefaultValueTick,[class~='_1WFYbdGNkz-psgihc4g_M1']) { color: var(--nier-paper-hi) !important; }
+[class~="Shared_Radio_Group"] {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+[class~="Shared_Radio_Group"] .RadioButton {
+  position: relative;
+  background: transparent !important;
+  color: var(--nier-ink) !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  letter-spacing: 0.06em;
+  text-shadow: none !important;
+  transition: none !important;
+}
+[class~="Shared_Radio_Group"] .RadioButton[aria-checked="true"] {
+  background: var(--nier-active) !important;
+  color: var(--nier-paper-hi) !important;
+}
+[class~="Shared_Radio_Group"] .RadioButton.gpfocus {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  box-shadow: var(--nier-shadow) !important;
+  outline: none !important;
+  animation: var(--nier-glitch) 240ms steps(1, end) 1 !important;
+}
+[class~="Shared_Radio_Group"] .RadioButton::before,
+[class~="Shared_Radio_Group"] .RadioButton::after {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+[class~="Shared_Radio_Group"] .RadioButton[aria-checked="true"]::before {
+  content: "" !important;
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  background: currentColor !important;
+}
+[class~="Shared_Radio_Group"] { position: relative; }
+[class~="Shared_Radio_Group"]:has(.RadioButton.gpfocus)::after {
+  content: "";
+  position: absolute;
+  left: -44px;
+  top: 50%;
+  width: 34px;
+  height: 18px;
+  margin-top: -9px;
+  background: var(--nier-cursor) center / 34px 18px no-repeat;
+}
+body:has(:is([class~="Shared_Radio_Group"] .RadioButton, [role="radiogroup"] > [role="radio"],
+  :is(.familysharedcomponents_FamilyMemberRow,[class~='_3QkkYqYUNkuL-1EOrIbEhB']), .contentmanagement_AppBody, .contentmanagement_InstallFolder).gpfocus) :is(.focusring_FocusRing,[class~='_1sTuvqUAeproqHEae5sn9z']) {
+  outline: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
