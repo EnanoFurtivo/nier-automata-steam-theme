@@ -264,6 +264,12 @@ input.DialogInput {
   box-shadow: none !important;
 }
 .DialogInput::placeholder { color: var(--nier-ink-soft) !important; font-style: normal !important; }
+:is(.DialogInput, .DialogTextInputBase).gpfocus,
+:is(.DialogInput, .DialogTextInputBase):focus {
+  background: var(--nier-strip-hi) !important;
+  box-shadow: inset 0 0 0 2px var(--nier-ink) !important;
+  outline: none !important; 
+}
 .gamepadslider_DefaultValueTick svg,
 .gamepadslider_DefaultValueTick svg * {
   fill: currentColor !important;

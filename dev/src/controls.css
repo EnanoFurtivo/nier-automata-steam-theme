@@ -318,6 +318,14 @@ input.DialogInput {
   box-shadow: none !important;
 }
 .DialogInput::placeholder { color: var(--nier-ink-soft) !important; font-style: normal !important; }
+/* the focused field: a deeper strip framed in ink inside its own box (no line outside it), so
+   the field being typed into reads at a glance next to the resting ones (Exportar disposición) */
+:is(.DialogInput, .DialogTextInputBase).gpfocus,
+:is(.DialogInput, .DialogTextInputBase):focus {
+  background: var(--nier-strip-hi) !important;
+  box-shadow: inset 0 0 0 2px var(--nier-ink) !important;
+  outline: none !important; /* the browser's own ring on a focused textarea */
+}
 
 /* default-value marker above sliders: a small ink notch instead of the blue triangle */
 .gamepadslider_DefaultValueTick svg,
