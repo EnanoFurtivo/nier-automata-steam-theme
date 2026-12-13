@@ -34,6 +34,24 @@
 .controllerconfigurator_NoControllerColumn .controllerconfigurator_NoControllerSVG.controllerconfigurator_Wide {
   width: calc(var(--nier-vh100, 100vh) * 0.4) !important;
 }
+/* Translucent fills over Big Picture's window come out dark: gamescope blends the two windows
+   with the fill's colour already multiplied by its alpha (a 0.4 strip read #8d8979 instead of
+   #ada693). Fills in this window that do not sit on the first column's paper paint the page's
+   own layers under them instead, fixed to the screen so the grid and the backdrop lines line
+   up with the page around them: background: linear-gradient(fill, fill) fixed, var(--nier-onpage) */
+html:root {
+  --nier-onpage:
+    var(--nier-grid-h) 0 0 fixed,
+    var(--nier-grid-v) 0 0 fixed,
+    var(--nier-vignette) 0 0 / var(--nier-vw100, 100vw) var(--nier-vh100, 100vh) no-repeat fixed,
+    var(--nier-deco) 0 0 / var(--nier-vw100, 100vw) var(--nier-vh100, 100vh) no-repeat fixed,
+    var(--nier-pattern) 0 0 / var(--nier-pattern-size) fixed,
+    var(--nier-paper);
+  /* the in-game pages' lists are virtual: Steam moves their rows with a transform, so fixed
+     layers inside them line up with the rows, not the screen. There the fill sits on the
+     paper and the grid only (it repeats every few pixels and reads as the page's) */
+  --nier-onpage-grid: var(--nier-grid-h), var(--nier-grid-v), var(--nier-paper);
+}
 .mainmenu_Container {
   --nier-rail: linear-gradient(90deg, rgba(74, 71, 64, 0.24) 0 10px, transparent 10px 13px, rgba(74, 71, 64, 0.32) 13px 15px);
   background: transparent !important;
@@ -286,18 +304,9 @@
   min-height: var(--nier-fh);
   margin: 0 0 calc(var(--nier-fh) * 0.22) !important;
   padding: 0 10px !important;
-  /* the translucent strip over the page's own layers, fixed to the screen so they line up
-     with the page around the bar (grid and art run through it as in the first column). Left
-     transparent over Big Picture's window instead, gamescope blends the two windows with the
-     strip's colour already multiplied by its alpha and the bar came out dark (#938e7e) */
-  background:
-    linear-gradient(rgba(128, 119, 106, 0.35), rgba(128, 119, 106, 0.35)) fixed, /* -> #b1aa97 */
-    var(--nier-grid-h) 0 0 fixed,
-    var(--nier-grid-v) 0 0 fixed,
-    var(--nier-vignette) 0 0 / 100vw 100vh no-repeat fixed,
-    var(--nier-deco) 0 0 / 100vw 100vh no-repeat fixed,
-    var(--nier-pattern) 0 0 / var(--nier-pattern-size) fixed,
-    var(--nier-paper) !important;
+  /* translucent over the page's layers (see --nier-onpage): grid and backdrop lines run
+     through it as in the first column; 0.35 composites to NieR's resting bar, #b1aa97 */
+  background: linear-gradient(rgba(128, 119, 106, 0.35), rgba(128, 119, 106, 0.35)) fixed, var(--nier-onpage) !important;
   color: var(--nier-ink) !important;
   font-size: 16px !important;
   letter-spacing: 0.04em;
@@ -311,7 +320,7 @@
 ._xfZ18oWU_NavigationMenuItem ._xfZ18oWU_ActiveDot,
 ._xfZ18oWU_ActiveDot { display: none !important; }
 ._xfZ18oWU_NavigationMenuItem._xfZ18oWU_Active:not(.gpfocus) {
-  background: var(--nier-strip-hi) !important;
+  background: linear-gradient(var(--nier-strip-hi), var(--nier-strip-hi)) fixed, var(--nier-onpage) !important;
   text-decoration: underline 1px;
   text-underline-offset: 5px;
 }
@@ -367,7 +376,7 @@ html body img._xfZ18oWU_CurrentGameLogo {
 }
 ._xfZ18oWU_AppColumn .controllerconfiguratorsummary_Title { letter-spacing: 0.18em; }
 ._xfZ18oWU_AppColumn .controllerconfiguratorsummary_ConfigButton {
-  background: var(--nier-strip) !important;
+  background: linear-gradient(var(--nier-strip), var(--nier-strip)) fixed, var(--nier-onpage) !important;
   color: var(--nier-ink) !important;
   border-radius: 0 !important;
   box-shadow: none !important;
@@ -411,7 +420,7 @@ html body img._xfZ18oWU_CurrentGameLogo {
   [class~="_1d6VIquCc410kNE7rDAje6"], [class~="_5M5Lie39nD-dFXuQVd96I"],
   [class~="_3Sjbkvk647UKKVLX6J7gsW"], [class~="_1cWmu5TUWFAVHlv1EVaF8e"],
   [class~="_1Ve4VFO2EEkeNZdel_Asky"], [class~="_1cd-wdIp5lIWsydAxII-vY"]) {
-  background: var(--nier-strip) !important;
+  background: linear-gradient(var(--nier-strip), var(--nier-strip)), var(--nier-onpage-grid) !important;
   border-color: transparent !important;
   border-radius: 0 !important;
   box-shadow: none !important;
@@ -435,9 +444,14 @@ html body img._xfZ18oWU_CurrentGameLogo {
   justify-content: center !important;
   padding: 0 14px 0 46px !important;
 }
+/* buttons, inputs and the radio rail of controls.css (translucent strips) on the in-game
+   pages: over the page's paper and grid like the rows (see --nier-onpage) */
+._xfZ18oWU_AppColumn :is(.DialogButton, .DialogInput, .DialogTextInputBase, [class~="Shared_Radio_Group"]):not(.gpfocus) {
+  background: linear-gradient(var(--nier-strip), var(--nier-strip)), var(--nier-onpage-grid) !important;
+}
 /* Notas: the note list's rows (Steam's blue gradient for the open note) */
 ._xfZ18oWU_AppColumnContent [class~="_2mL2HfT5AkDXRi1YBnRWKa"] { background: transparent !important; border-radius: 0 !important; }
-._xfZ18oWU_AppColumnContent [class~="_2mL2HfT5AkDXRi1YBnRWKa"][class~="_1ELdDY5kb5jxjXe-FpWBo5"] { background: var(--nier-strip-hi) !important; }
+._xfZ18oWU_AppColumnContent [class~="_2mL2HfT5AkDXRi1YBnRWKa"][class~="_1ELdDY5kb5jxjXe-FpWBo5"] { background: linear-gradient(var(--nier-strip-hi), var(--nier-strip-hi)), var(--nier-onpage-grid) !important; }
 ._xfZ18oWU_AppColumnContent [class~="_2mL2HfT5AkDXRi1YBnRWKa"].gpfocus { background: var(--nier-ink) !important; box-shadow: var(--nier-shadow) !important; }
 /* Guías: the "No se han encontrado guías" box */
 ._xfZ18oWU_AppColumnContent [class~="_1vQ-fSp5czxt2XsVy2T0JO"] { border-color: var(--nier-line) !important; border-radius: 0 !important; }
@@ -490,7 +504,7 @@ html body img._xfZ18oWU_CurrentGameLogo {
 }
 ._xfZ18oWU_AppColumnContent [class~="CwN4ge_GiZJPJmXuIn2SJ"] { border-left: 1px solid var(--nier-line) !important; }
 ._xfZ18oWU_AppColumnContent [class~="_2bjWQipeqFQcjno8WMEXDb"] {
-  background: var(--nier-strip) !important;
+  background: linear-gradient(var(--nier-strip), var(--nier-strip)), var(--nier-onpage-grid) !important;
   border-radius: 0 !important;
   margin-bottom: 4px !important;
   padding: 6px 8px !important;
