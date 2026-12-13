@@ -262,3 +262,11 @@ body,
 .appportrait_ControllerSupportIcon svg *,
 :is(._LnXLZIZz_SteamDeckCompatIcon,[class~='_2hEWYXcqrdo3PPQfF5ldF4']),
 :is(._LnXLZIZz_SteamDeckCompatIcon,[class~='_2hEWYXcqrdo3PPQfF5ldF4']) * { fill: var(--nier-ink) !important; color: var(--nier-ink) !important; }
+._E9TkPRCA_NumberOfCopies {
+  background: var(--nier-paper-hi) !important;
+  border: 1px solid var(--nier-ink) !important;
+  border-radius: 0 !important;
+  box-sizing: border-box !important;
+  color: var(--nier-ink) !important;
+  margin-left: 28px !important;
+}

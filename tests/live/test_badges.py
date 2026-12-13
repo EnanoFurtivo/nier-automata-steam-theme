@@ -101,6 +101,34 @@ class CardIconsTest(BadgeCase):
         self.assertEqual(chip["border-radius"], "0px")
 
 
+class CopiesBadgeTest(BadgeCase):
+    """Steam's "N copias" chip sits in the same bottom-left corner as the ProtonDB chip."""
+
+    def test_copies_badge_is_paper_chip_clear_of_protondb_dot(self):
+        steam.navigate("/library/home")
+        time.sleep(3)
+        sel = json.dumps(names.selector("._E9TkPRCA_NumberOfCopies"))
+        cards = self.bp.eval("""(() => [...document.querySelectorAll(%s)].map(b => {
+          let card = b; while (card && !card.querySelector('.protondb-grid-dot')) card = card.parentElement;
+          const cs = getComputedStyle(b), r = b.getBoundingClientRect();
+          const d = card && card.querySelector('.protondb-grid-dot').getBoundingClientRect();
+          return {text: b.textContent, radius: cs.borderRadius, bg: cs.backgroundColor, color: cs.color,
+                  border: cs.borderTopWidth, borderColor: cs.borderTopColor,
+                  rect: [r.left, r.top, r.right, r.bottom], dot: d && [d.left, d.top, d.right, d.bottom]};
+        }))()""" % sel)
+        self.assertTrue(cards, "ninguna carátula de /library/home muestra el contador de copias")
+        for c in cards:
+            self.assertEqual(c["radius"], "0px", c["text"])
+            self.assertColorClose(c["bg"], PAPER_HI)
+            self.assertColorClose(c["color"], INK)
+            self.assertColorClose(c["borderColor"], INK)
+            self.assertGreater(float(c["border"][:-2]), 0.5)
+            self.assertIsNotNone(c["dot"], "la carátula con copias no tiene punto de ProtonDB")
+            (l1, t1, r1, b1), (l2, t2, r2, b2) = c["rect"], c["dot"]
+            overlap = l1 < r2 and l2 < r1 and t1 < b2 and t2 < b1
+            self.assertFalse(overlap, f"el contador {c['rect']} pisa el punto ProtonDB {c['dot']}")
+
+
 class GamePageBadgeTest(BadgeCase):
     def test_game_page_tier_badge(self):
         self.insert('<div class="protondb-decky-indicator protondb-decky-indicator-gold">GOLD</div>')
