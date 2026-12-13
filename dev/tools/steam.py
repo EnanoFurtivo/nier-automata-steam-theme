@@ -7,7 +7,9 @@ from pathlib import Path
 
 from .cdp import CDPError, Page
 
-BP = "Modo Big Picture de Steam"
+# Big Picture's window title is translated ("Modo Big Picture de Steam", "Steam Big Picture
+# Mode"...): matched as a pattern (page() anchors it), whatever Steam's language
+BP = ".*Big Picture.*"
 SHARED = "SharedJSContext"
 QAM = "QuickAccess_uid2"
 MAINMENU = "MainMenu_uid2"
