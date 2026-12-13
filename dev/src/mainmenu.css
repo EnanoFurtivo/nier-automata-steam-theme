@@ -22,6 +22,11 @@
    at half size in the top-left quarter of the screen. */
 @media (max-height: 600px) {
   html { zoom: 0.5; --nier-vh100: 200vh; --nier-vw100: 200vw; }
+  ._kVI5IYSD_NoteEditorArea {
+    min-height: 150vh !important; max-height: 150vh !important; max-width: 150vw !important;
+  }
+  .gamepaddialog_GamepadDialogContent { padding: calc(12px + 4.5vh) 5.6vw !important; }
+  .gamepadpagedsettings_PagedSettingsDialog_PageListItem { padding: 10px calc(12px + 2.8vw) !important; }
 }
 ._xfZ18oWU_ScrollMask._xfZ18oWU_Collapsible {
   flex-basis: calc(var(--nier-vw100, 100vw) - 44px) !important;
