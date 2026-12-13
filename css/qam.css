@@ -12,7 +12,6 @@
 }
 .quickaccessmenu_Menu,
 .quickaccessmenu_TabGroupPanel,
-.quickaccessmenu_TabContentColumn,
 .quickaccessmenu_AllTabContents { background: transparent !important; box-shadow: none !important; }
 .quickaccessmenu_QuickAccessMenu.quickaccessmenu_HeaderAndFooterVisible {
   --nier-qam-screen-h: 100vh;
@@ -692,3 +691,5 @@
   z-index: 2;
 }
 .quickaccesscontrols_QuickAccessNotifications .standardtemplates_StandardTemplateContainer.gpfocus { transform: none !important; }
+._KzYECfNk_AvatarStatus { background: var(--nier-ink-mute) !important; }
+._KzYECfNk_AvatarStatus:is(.online, .ingame, .awayingame) { background: var(--nier-mint) !important; }
