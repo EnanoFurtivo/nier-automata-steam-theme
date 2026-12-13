@@ -23,14 +23,7 @@
 }
 .sharedappdetailsheader_TopGradient { opacity: 0 !important; }
 .basicappdetailssectionstyler_PlaySection {
-  background: var(--nier-paper) !important;
-  background-image:
-    repeating-linear-gradient(90deg, rgba(74, 71, 64, 0.5) 0 1px, transparent 1px 22px),
-    var(--nier-grid),
-    var(--nier-pattern) !important;
-  background-size: 100% 5px, auto, auto, var(--nier-pattern-size) !important;
-  background-position: 0 100%, 0 0, 0 0, 0 0 !important;
-  background-repeat: no-repeat, repeat, repeat, repeat !important;
+  background: repeating-linear-gradient(90deg, rgba(74, 71, 64, 0.5) 0 1px, transparent 1px 22px) 0 100% / 100% 5px no-repeat !important;
   border-bottom: 1px solid var(--nier-ink);
   box-shadow: none !important;
 }
@@ -110,7 +103,7 @@
 }
 .appdetailsplaysection_CloudStatusRow { color: var(--nier-ink-soft) !important; }
 .appdetailsplaysection_CloudStatusRow::before,
-.appdetailsplaysection_CloudStatusRow::after { background: var(--nier-line) !important; }
+.appdetailsplaysection_CloudStatusRow::after { background: transparent !important; }
 .appdetailsplaysection_CloudStatusLabel,
 .appdetailsplaysection_CloudStatusLabel * {
   color: var(--nier-ink-soft) !important;
@@ -153,6 +146,10 @@
   height: 9px;
   background: var(--nier-ink);
 }
+.appdetailssectionheader_SectionHeader:has(.appdetailsfriendssection_FriendsSectionSubHeading)::after { content: none; }
+.basicappdetailssectionstyler_AppDetailsContainer .gamepadtabbedpage_TabHeaderRowWrapper:not(.gamepadtabbedpage_ScrolledDown) .gamepadtabbedpage_TabRow {
+  border-bottom-color: transparent !important;
+}
 .basicappdetailssectionstyler_AppDetailsContent,
 .basicappdetailssectionstyler_AppDetailsContent * {
   text-shadow: none !important;
@@ -172,6 +169,12 @@
 }
 .appdetailsfriendssection_FriendsPlayingHalfSection,
 .appdetailsfriendssection_FriendsPlayingHalfSection * { color: var(--nier-ink-soft) !important; }
+.appdetailsfriendssection_FriendsContainer .appdetailsfriendssection_AvatarAndLabel .appdetailsfriendssection_PlaytimeStatus,
+.appdetailsfriendssection_FriendsContainer .appdetailsfriendssection_AvatarAndLabel .personanameandstatus_richPresenceContainer,
+.appdetailsfriendssection_FriendsContainer .appdetailsfriendssection_AvatarAndLabel .personanameandstatus_richPresenceContainer * {
+  color: var(--nier-ink) !important;
+  font-weight: 300 !important;
+}
 .appdetailssection_AppDetailsSection.gpfocus,
 .appdetailssection_AppDetailsSection .Panel.Focusable.gpfocus:not(.DialogButton):not(input) {
   box-shadow: 0 0 0 2px var(--nier-paper), 0 0 0 4px var(--nier-ink) !important;
