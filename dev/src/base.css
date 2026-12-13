@@ -102,20 +102,21 @@ html body *:not(svg):not(path) {
 
 /* --- Glitch: a short tear when something takes focus ---------------------- */
 /* horizontal bands that jump sideways for one frame each (clip-path + 2-6px shift),
-   then a clean close; nothing changes layout. */
+   then a clean close; nothing changes layout. Each band polygon also keeps a 64px strip
+   left of the box (seam at -1px so no sliver of the bar shows), so the pod cursor drawn outside the bar shifts with it, never vanishes. */
 /* uses the standalone `translate` property so it still runs on elements whose
    `transform` the theme pins with !important (Steam zooms focused items). */
 @keyframes nier-glitch {
-  0%   { clip-path: inset(6% 0 58% 0);  translate: -5px 0; }
-  11%  { clip-path: inset(52% 0 12% 0); translate: 4px 0; }
-  22%  { clip-path: inset(0 0 0 0);     translate: -2px 0; }
-  33%  { clip-path: inset(28% 0 46% 0); translate: 6px 0; }
-  44%  { clip-path: inset(0 0 70% 0);   translate: -3px 0; }
-  55%  { clip-path: inset(66% 0 4% 0);  translate: 3px 0; }
-  66%  { clip-path: inset(38% 0 30% 0); translate: -6px 0; }
-  77%  { clip-path: inset(12% 0 0 0);   translate: 2px 0; }
-  88%  { clip-path: inset(0 0 0 0);     translate: 0 0; }
-  100% { clip-path: inset(0 0 0 0);     translate: 0 0; }
+  0%   { clip-path: polygon(-64px 0, -1px 0, -1px 6%, 100% 6%, 100% 42%, -1px 42%, -1px 100%, -64px 100%); translate: -5px 0; }
+  11%  { clip-path: polygon(-64px 0, -1px 0, -1px 52%, 100% 52%, 100% 88%, -1px 88%, -1px 100%, -64px 100%); translate: 4px 0; }
+  22%  { clip-path: none; translate: -2px 0; }
+  33%  { clip-path: polygon(-64px 0, -1px 0, -1px 28%, 100% 28%, 100% 54%, -1px 54%, -1px 100%, -64px 100%); translate: 6px 0; }
+  44%  { clip-path: polygon(-64px 0, -1px 0, -1px 0, 100% 0, 100% 30%, -1px 30%, -1px 100%, -64px 100%); translate: -3px 0; }
+  55%  { clip-path: polygon(-64px 0, -1px 0, -1px 66%, 100% 66%, 100% 96%, -1px 96%, -1px 100%, -64px 100%); translate: 3px 0; }
+  66%  { clip-path: polygon(-64px 0, -1px 0, -1px 38%, 100% 38%, 100% 70%, -1px 70%, -1px 100%, -64px 100%); translate: -6px 0; }
+  77%  { clip-path: polygon(-64px 0, -1px 0, -1px 12%, 100% 12%, 100% 100%, -1px 100%, -1px 100%, -64px 100%); translate: 2px 0; }
+  88%  { clip-path: none; translate: 0 0; }
+  100% { clip-path: none; translate: 0 0; }
 }
 /* colour split on the label while it tears: thin salmon / mint offsets that blink and are
    gone before the tear ends */

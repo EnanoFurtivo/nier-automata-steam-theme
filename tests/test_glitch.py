@@ -27,7 +27,10 @@ class GlitchTests(unittest.TestCase):
         self.assertGreaterEqual(len(re.findall(r"\d+%\s*\{", body)), 8)
         self.assertIn("clip-path", body)
         self.assertIn("translate", body)
-        self.assertRegex(body, r"100%\s*\{\s*clip-path:\s*inset\(0 0 0 0\);\s*translate:\s*0 0;")
+        # the strip left of the box keeps the outside cursor visible during every cut
+        for cut in re.findall(r"clip-path:\s*(polygon\([^)]*\))", body):
+            self.assertIn("-64px 0", cut)
+        self.assertRegex(body, r"100%\s*\{\s*clip-path:\s*none;\s*translate:\s*0 0;")
 
     def test_colour_split_ends_clean(self):
         body = keyframes(self.base, "nier-glitch-text")
