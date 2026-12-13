@@ -50,6 +50,15 @@
      outside, the focused option of every vertical list (34 x 18 px). */
   --nier-cursor: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='18' viewBox='0 0 34 18'%3E%3Cpath fill='%234a4740' fill-rule='evenodd' d='M1 9L8 3L24 9L8 15Z M6.2 9a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0Z'/%3E%3Crect x='28' y='2' width='3.5' height='3.5' fill='%234a4740'/%3E%3Crect x='28' y='12.5' width='3.5' height='3.5' fill='%234a4740'/%3E%3C/svg%3E");
 
+  /* controller drawings (controller summary, calibration, interstitials): SVG filters that print
+     Steam's picture as NieR line art in ink. Luminance becomes ink alpha (the dark body of the
+     pad vanishes, its grey or white lines turn ink); -line adds an ink outline around the
+     silhouette, -thin is lines only, -touch keeps only the white lines of the light touch
+     layout. The ink is written into the data URL: the HDR options repeat these with theirs. */
+  --nier-ctl-line: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='c' x='-3%25' y='-3%25' width='106%25' height='106%25' color-interpolation-filters='sRGB'%3E%3CfeColorMatrix in='SourceGraphic' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.85 2.862 0.2884 0 -0.44'/%3E%3CfeComposite in2='SourceAlpha' operator='in' result='a'/%3E%3CfeMorphology in='SourceAlpha' operator='dilate' radius='1.5'/%3E%3CfeComposite in2='SourceAlpha' operator='out'/%3E%3CfeMerge result='b'%3E%3CfeMergeNode/%3E%3CfeMergeNode in='a'/%3E%3C/feMerge%3E%3CfeFlood flood-color='%234a4740'/%3E%3CfeComposite in2='b' operator='in'/%3E%3C/filter%3E%3C/svg%3E#c");
+  --nier-ctl-thin: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='c' x='-3%25' y='-3%25' width='106%25' height='106%25' color-interpolation-filters='sRGB'%3E%3CfeColorMatrix in='SourceGraphic' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.85 2.862 0.2884 0 -0.44'/%3E%3CfeComposite in2='SourceAlpha' operator='in' result='a'/%3E%3CfeFlood flood-color='%234a4740'/%3E%3CfeComposite in2='a' operator='in'/%3E%3C/filter%3E%3C/svg%3E#c");
+  --nier-ctl-touch: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='c' x='-3%25' y='-3%25' width='106%25' height='106%25' color-interpolation-filters='sRGB'%3E%3CfeColorMatrix in='SourceGraphic' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.7 5.723 0.5768 0 -6.8'/%3E%3CfeComposite in2='SourceAlpha' operator='in' result='a'/%3E%3CfeFlood flood-color='%234a4740'/%3E%3CfeComposite in2='a' operator='in'/%3E%3C/filter%3E%3C/svg%3E#c");
+
   /* NieR's backdrop: long 45 degree segments and huge arcs (art/backdrop.svg, scaled to the
      screen: give it background-size 100% 100%). Steam's browser caches it by URL: bump ?v=
      every time the file changes, or the old drawing stays on screen */
