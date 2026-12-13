@@ -1,2 +1,4 @@
 /* Option "Tipografía" = "Zen Kaku Gothic". */
 html:root { --nier-font: "NieR Zen"; }
+/* Zen's Light is a hairline at clock size: one step heavier */
+.header_Clock { font-weight: 400 !important; }

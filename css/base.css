@@ -5,11 +5,11 @@
   src: url("/themes_custom/NieR-Automata/fonts/MPLUS1p-Regular.ttf") format("truetype"); }
 @font-face { font-family: "NieR MPlus"; font-weight: 450 1000; font-display: block;
   src: url("/themes_custom/NieR-Automata/fonts/MPLUS1p-Medium.ttf") format("truetype"); }
-@font-face { font-family: "NieR Zen"; font-weight: 100 349; font-display: block;
+@font-face { font-family: "NieR Zen"; ascent-override: 107.4%; descent-override: 37.4%; line-gap-override: 0%; font-weight: 100 349; font-display: block;
   src: url("/themes_custom/NieR-Automata/fonts/ZenKakuGothicNew-Light.ttf") format("truetype"); }
-@font-face { font-family: "NieR Zen"; font-weight: 350 449; font-display: block;
+@font-face { font-family: "NieR Zen"; ascent-override: 107.4%; descent-override: 37.4%; line-gap-override: 0%; font-weight: 350 449; font-display: block;
   src: url("/themes_custom/NieR-Automata/fonts/ZenKakuGothicNew-Regular.ttf") format("truetype"); }
-@font-face { font-family: "NieR Zen"; font-weight: 450 1000; font-display: block;
+@font-face { font-family: "NieR Zen"; ascent-override: 107.4%; descent-override: 37.4%; line-gap-override: 0%; font-weight: 450 1000; font-display: block;
   src: url("/themes_custom/NieR-Automata/fonts/ZenKakuGothicNew-Medium.ttf") format("truetype"); }
 :root {
   --nier-paper: #c9c5ac;        
