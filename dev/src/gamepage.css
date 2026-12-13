@@ -226,7 +226,19 @@
 .protondb-decky-indicator,
 .protondb-decky-info-button,
 .protondb-decky-submit-button {
-  background: var(--nier-paper-lt) !important;
+  /* a piece of the page over the hero and the capsules: paper with the grid and the backdrop
+     lines fixed to the screen, so they line up with the page around the art */
+  background:
+    var(--nier-grid-h) 0 0 fixed,
+    var(--nier-grid-v) 0 0 fixed,
+    var(--nier-vignette) 0 0 / 100vw 100vh no-repeat fixed,
+    var(--nier-deco) 0 0 / 100vw 100vh no-repeat fixed,
+    var(--nier-pattern) 0 0 / var(--nier-pattern-size) fixed,
+    var(--nier-paper) !important;
+}
+.protondb-decky-indicator,
+.protondb-decky-info-button,
+.protondb-decky-submit-button {
   color: var(--nier-ink) !important;
   border-radius: 0 !important;
   box-shadow: inset 0 0 0 1px var(--nier-ink) !important;

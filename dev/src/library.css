@@ -369,7 +369,9 @@ body { color: var(--nier-ink) !important; }
 
 /* --- ProtonDB dot and controller / Steam Deck icons on library cards ---------------- */
 .protondb-grid-dot {
-  background: var(--nier-paper-lt) !important;
+  /* paper with the page's grid (the capsule's filter keeps fixed layers from lining up with the
+     screen, so no vignette or backdrop lines here: the grid repeats and reads as the page) */
+  background: var(--nier-grid-h), var(--nier-grid-v), var(--nier-paper) !important;
   border: 1px solid var(--nier-ink) !important;
   border-radius: 0 !important;
   box-sizing: border-box !important;
