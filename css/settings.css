@@ -127,6 +127,7 @@
   height: 1px;
   background: var(--nier-line);
 }
+.SettingsDialogSubHeader { margin-right: 0 !important; }
 :is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']) :is(.gamepaddialog_FieldLabelRow,[class~='H9WOq6bV_VhQ4QjJS_Bxg']) > :is(.gamepaddialog_FieldLabel,[class~='_3b0U-QDD-uhFpw6xM716fw'])::before {
   content: "";
   display: block;
@@ -461,3 +462,36 @@ div:has(> [role="radiogroup"]) > .settings_SettingsDialogBodyText::after {
 .contentmanagement_AppBody .contentmanagement_AppInfo { opacity: 0.8; }
 .contentmanagement_AppBody svg,
 .contentmanagement_AppBody svg * { fill: currentColor !important; color: inherit !important; }
+:is(.gamepadpagedsettings_PagedSettingsDialog_Title,[class~='_1Px9ukfy7b7T2NuVqMDQ8C']) {
+  position: relative;
+  color: var(--nier-title) !important;
+  font-size: 20px !important;
+  font-weight: 300 !important;
+  line-height: 1.3 !important;
+  letter-spacing: 0.18em !important;
+  text-transform: uppercase;
+  text-shadow: -7px 5px 0 rgba(74, 71, 64, 0.18) !important;
+  overflow-wrap: anywhere;
+  padding: 72px 16px 0 76px !important;
+}
+:is(.gamepadpagedsettings_PagedSettingsDialog_Title,[class~='_1Px9ukfy7b7T2NuVqMDQ8C'])::before {
+  content: "";
+  position: absolute;
+  left: 52px;
+  top: calc(72px + 0.65lh - 10px);
+  width: 12px;
+  height: 12px;
+  background: var(--nier-ink);
+}
+.appproperties_AppProperties :is(.gamepadpagedsettings_PagedSettingsDialog_PageListColumn,[class~='_2EZ3ouQtA9IbManxqNnvA1']) { max-width: 340px !important; }
+.appproperties_AppProperties :is(.gamepadpagedsettings_PageListItem_Title,[class~='_2PPLvVfTY7IMf4TTVa57vQ']) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.appproperties_AppProperties :is(.gamepadpagedsettings_PagedSettingsDialog_PageListItem,[class~='_1ix7rZL2Pvv5c98VUx91on']) ._4hESt2MY_ScaledChildren { min-width: 0; }
+.appproperties_Detail {
+  color: var(--nier-ink-soft) !important;
+  font-size: 14px !important;
+  letter-spacing: var(--nier-track);
+}

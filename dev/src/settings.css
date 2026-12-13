@@ -142,6 +142,8 @@
   height: 1px;
   background: var(--nier-line);
 }
+/* Steam leaves 26px of margin after the sub-heading: the rule stopped short of the rows */
+.SettingsDialogSubHeader { margin-right: 0 !important; }
 
 /* --- rows ------------------------------------------------------------------------------- */
 /* the ■ inside every option bar (cream on the focused bar, it follows the text colour) */
@@ -517,3 +519,42 @@ div:has(> [role="radiogroup"]) > .settings_SettingsDialogBodyText::after {
 .contentmanagement_AppBody .contentmanagement_AppInfo { opacity: 0.8; }
 .contentmanagement_AppBody svg,
 .contentmanagement_AppBody svg * { fill: currentColor !important; color: inherit !important; }
+
+/* --- game Properties (same paged layout) ------------------------------------------------- */
+/* game name over the page list: a ruled title like MENÚ, not Steam's bold white */
+.gamepadpagedsettings_PagedSettingsDialog_Title {
+  position: relative;
+  color: var(--nier-title) !important;
+  font-size: 20px !important;
+  font-weight: 300 !important;
+  line-height: 1.3 !important;
+  letter-spacing: 0.18em !important;
+  text-transform: uppercase;
+  text-shadow: -7px 5px 0 rgba(74, 71, 64, 0.18) !important;
+  overflow-wrap: anywhere;
+  padding: 72px 16px 0 76px !important;
+}
+.gamepadpagedsettings_PagedSettingsDialog_Title::before {
+  content: "";
+  position: absolute;
+  left: 52px;
+  top: calc(72px + 0.65lh - 10px);
+  width: 12px;
+  height: 12px;
+  background: var(--nier-ink);
+}
+/* a slightly wider list, so "Versiones y betas del juego" fits its bar; anything longer
+   ends in an ellipsis instead of crossing the column rule */
+.appproperties_AppProperties .gamepadpagedsettings_PagedSettingsDialog_PageListColumn { max-width: 340px !important; }
+.appproperties_AppProperties .gamepadpagedsettings_PageListItem_Title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.appproperties_AppProperties .gamepadpagedsettings_PagedSettingsDialog_PageListItem ._4hESt2MY_ScaledChildren { min-width: 0; }
+/* loose help text under the headings (Steam Cloud, launch options…) */
+.appproperties_Detail {
+  color: var(--nier-ink-soft) !important;
+  font-size: 14px !important;
+  letter-spacing: var(--nier-track);
+}
