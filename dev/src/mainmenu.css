@@ -41,14 +41,16 @@
   line-height: 1;
   text-shadow: -9px 6px 0 rgba(74, 71, 64, 0.18);
   background:
-    linear-gradient(var(--nier-ink), var(--nier-ink)) left 4px / 13px 13px no-repeat;
+    /* square centred on the capitals, like PANTALLA / SISTEMA in Settings */
+    linear-gradient(var(--nier-ink), var(--nier-ink)) left 8px / 13px 13px no-repeat;
 }
 
-/* rows */
+/* rows: the column is only 240px wide (it is its own window), so the room the pod
+   needs to stay clear of the TV's overscan (>= 32px at 4K) comes from tighter bars */
 .mainmenu_ItemOuter {
   box-sizing: border-box !important;
   width: 100% !important;
-  padding: 0 8px 0 46px !important;
+  padding: 0 5px 0 54px !important;
   margin: 0 0 6px !important;
   height: auto !important;
 }
@@ -58,7 +60,7 @@
   box-sizing: border-box !important;
   width: 100% !important;
   height: 42px !important;
-  padding: 0 10px !important;
+  padding: 0 8px 0 10px !important;
   margin: 0 !important;
   transform: none !important;
   transition: none !important;
@@ -88,7 +90,12 @@
   color: inherit !important;
   font-size: 16px !important;
   font-weight: 400 !important;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
+  /* longer labels in other languages end in an ellipsis instead of overflowing the bar */
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .mainmenu_ItemLabel * { color: inherit !important; }
 
@@ -114,7 +121,7 @@
 .mainmenu_Item.gpfocus::after {
   content: "" !important;
   position: absolute;
-  left: -42px;
+  left: -41px;
   top: 50%;
   width: 34px;
   height: 18px;
