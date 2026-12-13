@@ -38,7 +38,7 @@ Todas se cambian desde CSS Loader (menú de acceso rápido → CSS Loader → Ni
 
 | Opción | Valores | Por defecto |
 |---|---|---|
-| Trama de fondo | Sí / No | Sí |
+| Trama de fondo | Sí / No | No |
 | Glitch al enfocar | Sí / No | Sí |
 | Cuadrícula | No / Suaves / Marcadas: una cuadrícula fina (líneas horizontales y verticales) sobre la pantalla; el grosor y la separación escalan con la altura de la pantalla | Marcadas |
 | Carátulas | Color original / Sepia / Paleta NieR (un mapa de gradiente lleva cada imagen a la paleta del menú: tinta en las sombras, papel en las luces). Vale para todas las imágenes de juegos y los avatares, en todas las pantallas, el menú de acceso rápido y el overlay dentro del juego, también lo enfocado | Sepia |

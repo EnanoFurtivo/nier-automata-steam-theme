@@ -1,18 +1,26 @@
-/* Option "Cuadrícula" (side menus): the same grid as the main window, drawn on the
-   panels only, so nothing is painted where a closed menu's window would sit. */
-.mainmenu_Menu::after,
-.quickaccessmenu_QuickAccessMenu::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 50;
-  pointer-events: none;
+/* Option "Cuadrícula" (side menus): a fine grid (horizontal and vertical lines) on the
+   paper, like the screen of NieR's menus. 170 cells per screen height, so it keeps the same
+   look at 800p and on a 4K TV. "Suaves" uses the base alpha; "Marcadas" also loads
+   scanlines-strong.css, which raises it. The grid is a background layer (--nier-grid, painted
+   by every paper surface above the paper and below the content), so covers, avatars and
+   screenshots are never ruled over; translucent bars let it show through. */
+html:root {
   /* whole device pixels: a fractional period drew lines 2 and 3px wide, and the menu window
      (845px tall) drifted against Big Picture (844px), leaving a seam at the panel edge */
-  --nier-scan-period: round(calc(100vh / 170), var(--nier-dpx));
+  --nier-scan-period: round(calc(var(--nier-vh100, 100vh) / 170), var(--nier-dpx));
   --nier-scan-line: round(calc(var(--nier-scan-period) * 0.22), var(--nier-dpx));
   --nier-scan-ink: rgba(40, 38, 32, calc(var(--nier-scan-alpha, 0.05) * var(--nier-scan-k, 1)));
-  background:
-    repeating-linear-gradient(180deg, var(--nier-scan-ink) 0 var(--nier-scan-line), transparent var(--nier-scan-line) var(--nier-scan-period)),
-    repeating-linear-gradient(90deg, var(--nier-scan-ink) 0 var(--nier-scan-line), transparent var(--nier-scan-line) var(--nier-scan-period));
+  --nier-grid-h: repeating-linear-gradient(180deg, var(--nier-scan-ink) 0 var(--nier-scan-line), transparent var(--nier-scan-line) var(--nier-scan-period));
+  --nier-grid-v: repeating-linear-gradient(90deg, var(--nier-scan-ink) 0 var(--nier-scan-line), transparent var(--nier-scan-line) var(--nier-scan-period));
+  --nier-grid: var(--nier-grid-h), var(--nier-grid-v);
+}
+
+/* the quick access menu's title paints the page under it (qam.css): the grid there keeps Big
+   Picture's period, screen height / 170, not the shorter window's */
+.quickaccessmenu_Title,
+.remoteplay_QuickAccessTitle {
+  --nier-scan-period: round(calc(var(--nier-qam-screen-h, 100vh) / 170), var(--nier-dpx));
+  --nier-scan-line: round(calc(var(--nier-scan-period) * 0.22), var(--nier-dpx));
+  --nier-grid-h: repeating-linear-gradient(180deg, var(--nier-scan-ink) 0 var(--nier-scan-line), transparent var(--nier-scan-line) var(--nier-scan-period));
+  --nier-grid-v: repeating-linear-gradient(90deg, var(--nier-scan-ink) 0 var(--nier-scan-line), transparent var(--nier-scan-line) var(--nier-scan-period));
 }

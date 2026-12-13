@@ -18,8 +18,11 @@
 .appdetailsoverview_Backdrop,
 .appdetailsoverview_BackdropGlass {
   background: var(--nier-paper) !important;
-  background-image: var(--nier-vignette), var(--nier-deco), var(--nier-pattern) !important;
-  background-size: 100% 100%, 100% 100%, var(--nier-pattern-size) !important;
+  background-image: var(--nier-grid), var(--nier-vignette), var(--nier-deco), var(--nier-pattern) !important;
+  /* fixed to the screen like the page behind: sized to the box, the vignette darkened its foot
+     and the lines broke at its edge once the page scrolled */
+  background-size: auto, auto, 100vw 100vh, 100vw 100vh, var(--nier-pattern-size) !important;
+  background-attachment: fixed !important;
   backdrop-filter: none !important;
 }
 .sharedappdetailsheader_ImgBlurBackdrop,
@@ -32,13 +35,11 @@
 .sharedappdetailsheader_TopGradient { opacity: 0 !important; }
 
 /* --- play strip -------------------------------------------------------------------- */
+/* no plate of its own: the page behind it (paper, grid, vignette, backdrop art) runs on
+   unbroken across the strip, so the art's lines cross it as they cross the rest of the
+   screen; only the tick ruler and the ink rule at its foot mark the strip */
 .basicappdetailssectionstyler_PlaySection {
-  background: var(--nier-paper) !important;
-  background-image:
-    repeating-linear-gradient(90deg, rgba(74, 71, 64, 0.5) 0 1px, transparent 1px 22px) !important;
-  background-size: 100% 5px !important;
-  background-position: 0 100% !important;
-  background-repeat: no-repeat !important;
+  background: repeating-linear-gradient(90deg, rgba(74, 71, 64, 0.5) 0 1px, transparent 1px 22px) 0 100% / 100% 5px no-repeat !important;
   border-bottom: 1px solid var(--nier-ink);
   box-shadow: none !important;
 }
@@ -125,10 +126,11 @@
   animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1 !important;
 }
 
-/* "Steam Cloud: actualizado" divider */
+/* "Steam Cloud: actualizado": just the centred label, without Steam's rules either side
+   (one divider fewer between the play strip and the tabs) */
 .appdetailsplaysection_CloudStatusRow { color: var(--nier-ink-soft) !important; }
 .appdetailsplaysection_CloudStatusRow::before,
-.appdetailsplaysection_CloudStatusRow::after { background: var(--nier-line) !important; }
+.appdetailsplaysection_CloudStatusRow::after { background: transparent !important; }
 .appdetailsplaysection_CloudStatusLabel,
 .appdetailsplaysection_CloudStatusLabel * {
   color: var(--nier-ink-soft) !important;
@@ -174,6 +176,17 @@
   background: var(--nier-ink);
 }
 
+/* the friends block nests its sub-headings (N friends played it recently, Played before,
+   On their wishlist) under the AMIGOS header: they keep the ■ but lose the rule, so only
+   the section header draws a line instead of a stack of them */
+.appdetailssectionheader_SectionHeader:has(.appdetailsfriendssection_FriendsSectionSubHeading)::after { content: none; }
+/* the game page's tab strip (Actividad, Tus cosas, Comunidad, Información) lies on the page
+   without a rule under it while nothing scrolls beneath; the shared rule (library.css)
+   returns once the contents scroll up under the labels, as the edge they are cut at */
+.basicappdetailssectionstyler_AppDetailsContainer .gamepadtabbedpage_TabHeaderRowWrapper:not(.gamepadtabbedpage_ScrolledDown) .gamepadtabbedpage_TabRow {
+  border-bottom-color: transparent !important;
+}
+
 /* --- content panels ------------------------------------------------------------------ */
 .basicappdetailssectionstyler_AppDetailsContent,
 .basicappdetailssectionstyler_AppDetailsContent * {
@@ -194,6 +207,14 @@
 }
 .appdetailsfriendssection_FriendsPlayingHalfSection,
 .appdetailsfriendssection_FriendsPlayingHalfSection * { color: var(--nier-ink-soft) !important; }
+/* the line under each friend's name ("23,8 h jugadas recientemente", "Jugado por última vez…"):
+   Steam forces it grey with a two-class !important rule; here in ink, in the light weight */
+.appdetailsfriendssection_FriendsContainer .appdetailsfriendssection_AvatarAndLabel .appdetailsfriendssection_PlaytimeStatus,
+.appdetailsfriendssection_FriendsContainer .appdetailsfriendssection_AvatarAndLabel .personanameandstatus_richPresenceContainer,
+.appdetailsfriendssection_FriendsContainer .appdetailsfriendssection_AvatarAndLabel .personanameandstatus_richPresenceContainer * {
+  color: var(--nier-ink) !important;
+  font-weight: 300 !important;
+}
 .appdetailssection_AppDetailsSection.gpfocus,
 .appdetailssection_AppDetailsSection .Panel.Focusable.gpfocus:not(.DialogButton):not(input) {
   box-shadow: 0 0 0 2px var(--nier-paper), 0 0 0 4px var(--nier-ink) !important;
@@ -224,7 +245,19 @@
 .protondb-decky-indicator,
 .protondb-decky-info-button,
 .protondb-decky-submit-button {
-  background: var(--nier-paper-lt) !important;
+  /* a piece of the page over the hero and the capsules: paper with the grid and the backdrop
+     lines fixed to the screen, so they line up with the page around the art */
+  background:
+    var(--nier-grid-h) 0 0 fixed,
+    var(--nier-grid-v) 0 0 fixed,
+    var(--nier-vignette) 0 0 / 100vw 100vh no-repeat fixed,
+    var(--nier-deco) 0 0 / 100vw 100vh no-repeat fixed,
+    var(--nier-pattern) 0 0 / var(--nier-pattern-size) fixed,
+    var(--nier-paper) !important;
+}
+.protondb-decky-indicator,
+.protondb-decky-info-button,
+.protondb-decky-submit-button {
   color: var(--nier-ink) !important;
   border-radius: 0 !important;
   box-shadow: inset 0 0 0 1px var(--nier-ink) !important;
@@ -432,3 +465,68 @@ div.appdetailsachievementssection_Achieved:not(.Panel),
   height: 1px;
   background: var(--nier-line);
 }
+
+/* --- game launch splash (right after JUGAR: logo, controller layout, "Iniciando…") ------------
+   Steam lays it over the game page in white text on the dimmed hero. Here the page keeps the
+   theme's paper, art and grid (the backdrop above); the logo goes through the Carátulas filter
+   with the other /assets/ images (opt/art.css); the dividers are ink rules; the controller
+   layout notice sits on a paper sheet framed like the modals; the status line is ink. */
+.applaunchingdetails_Container { color: var(--nier-ink) !important; }
+.applaunchingdetails_Container .applaunchingdetails_Divider {
+  background: var(--nier-ink) !important;
+  opacity: 0.55; /* not !important: Steam's own fade of the lower rule must still win */
+}
+.applaunchingdetails_ControlOverviewContainer {
+  position: relative;
+  isolation: isolate;
+}
+.applaunchingdetails_ControlOverviewContainer::before {
+  content: "";
+  position: absolute;
+  inset: -14px -44px 6px;
+  z-index: -1;
+  background: var(--nier-paper);
+  background-image: var(--nier-grid), var(--nier-pattern);
+  background-size: auto, auto, var(--nier-pattern-size);
+  border: 1px solid var(--nier-ink);
+  box-shadow: 0 0 0 5px var(--nier-paper), 0 0 0 6px rgba(74, 71, 64, 0.7);
+  pointer-events: none;
+}
+.applaunchingdetails_ConfigurationHeader {
+  color: var(--nier-ink) !important;
+  font-weight: 400 !important;
+  letter-spacing: var(--nier-track) !important;
+}
+.applaunchingdetails_ConfigurationHeaderBold { font-weight: 500 !important; }
+.applaunchingdetails_ConfigurationName {
+  color: var(--nier-ink-soft) !important;
+  letter-spacing: 0.18em !important;
+  text-transform: uppercase;
+}
+.applaunchingdetails_TitleText {
+  color: var(--nier-title) !important;
+  -webkit-text-fill-color: currentColor !important;
+  background: none !important;
+  letter-spacing: 0.18em !important;
+}
+/* status line ("Iniciando…", "Sincronizando con la nube"): ink on a small paper plate, the
+   spinner (currentColor) with it */
+.applaunchingdetails_LaunchStatus {
+  color: var(--nier-ink) !important;
+  font-weight: 400 !important;
+  letter-spacing: var(--nier-track) !important;
+  margin-bottom: 20px;
+  padding: 6px 18px 8px !important;
+  background: var(--nier-paper);
+  border: 1px solid var(--nier-line);
+  box-shadow: var(--nier-shadow);
+}
+
+/* >>> launch splash · controller drawing (swap this block for the controllers-art redesign) <<<
+   Steam plays a looping video of a pad drawn in white lines with the moving buttons in blue.
+   A colour matrix prints it on paper: the white lines in ink (#4a4740), the blue buttons in
+   salmon (#bb9a7e), by how much blue outweighs red; transparency stays as it is. */
+.applaunchingdetails_ControllerInterstitialAnimationContainer :is(video, img, svg) {
+  filter: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='c' color-interpolation-filters='sRGB'%3E%3CfeColorMatrix type='matrix' values='-0.443 0 0.443 0 0.290 -0.326 0 0.326 0 0.278 -0.243 0 0.243 0 0.251 0 0 0 1 0'/%3E%3C/filter%3E%3C/svg%3E#c") !important;
+}
+/* <<< end launch splash · controller drawing >>> */

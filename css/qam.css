@@ -1,17 +1,44 @@
 /* NieR-Automata theme for CSS Loader. Generated from dev/src/qam.css by dev/build.py: edit the source, not this file. */
 .quickaccessmenu_Container { background: transparent !important; }
 .quickaccessmenu_QuickAccessMenu {
+  --nier-qam-screen-h: calc(100vh + 148px);
+  --nier-qam-top: 68px;
+  --nier-rail: linear-gradient(90deg, rgba(74, 71, 64, 0.24) 0 10px, transparent 10px 13px, rgba(74, 71, 64, 0.32) 13px 15px);
   position: relative;
-  background-color: var(--nier-paper) !important;
-  background-image: var(--nier-pattern) !important;
-  background-size: var(--nier-pattern-size) !important;
-  border-left: 1px solid var(--nier-ink);
+  background: transparent !important;
+  border-left: none !important;
   box-shadow: none !important;
   color: var(--nier-ink) !important;
 }
+.quickaccessmenu_Menu,
+.quickaccessmenu_TabGroupPanel,
+.quickaccessmenu_TabContentColumn,
+.quickaccessmenu_AllTabContents { background: transparent !important; box-shadow: none !important; }
+.quickaccessmenu_QuickAccessMenu.quickaccessmenu_HeaderAndFooterVisible {
+  --nier-qam-screen-h: 100vh;
+  --nier-qam-top: 0px;
+  background:
+    var(--nier-grid-h) calc(400px - 100vh * 16 / 9) 0,
+    var(--nier-grid-v) calc(400px - 100vh * 16 / 9) 0,
+    var(--nier-vignette) calc(400px - 100vh * 16 / 9) 0 / calc(100vh * 16 / 9) 100vh no-repeat,
+    var(--nier-deco) calc(400px - 100vh * 16 / 9) 0 / calc(100vh * 16 / 9) 100vh no-repeat,
+    var(--nier-pattern) 0 0 / var(--nier-pattern-size),
+    var(--nier-paper) !important;
+}
+.quickaccessmenu_TabsWithFooter::after,
+.quickaccessmenu_Tabs::after { display: none !important; }
+.quickaccessmenu_TabGroupPanel,
+.RemotePlayTogetherControls,
+#QuickAccess-Menu .GamepadMode.friendlist.FriendsListAnchored { max-width: 352px !important; }
+.quickaccessmenu_HeaderContainer { max-width: 400px !important; }
+.quickaccessmenu_Tabs { scroll-margin-right: 400px !important; }
+.quickaccessmenu_Menu {
+  background: var(--nier-rail) 52px 22px / 15px calc(100% - 44px) no-repeat !important;
+}
 .quickaccessmenu_Tabs {
-  background: var(--nier-panel) !important;
-  border-right: 1px solid var(--nier-ink);
+  background: transparent !important;
+  border-right: none !important;
+  box-shadow: none !important;
 }
 .quickaccessmenu_Tab {
   color: var(--nier-ink) !important;
@@ -25,27 +52,16 @@
 .quickaccessmenu_Tab svg g { fill: currentColor !important; color: inherit !important; }
 .quickaccessmenu_Tab img { filter: grayscale(1) brightness(0.45) sepia(0.3); }
 .quickaccessmenu_Tab.quickaccessmenu_Selected {
-  background: var(--nier-ink) !important;
-  color: var(--nier-paper-hi) !important;
+  background: var(--nier-strip-hi) !important;
+  color: var(--nier-ink) !important;
 }
-.quickaccessmenu_Tab.quickaccessmenu_Selected img { filter: grayscale(1) brightness(2.2) sepia(0.25); }
 .quickaccessmenu_Tab.gpfocus {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
+  box-shadow: var(--nier-shadow) !important;
   animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1 !important;
 }
-.quickaccessmenu_Tab.quickaccessmenu_Selected::after {
-  content: "";
-  position: absolute;
-  right: -6px;
-  top: 50%;
-  width: 7px;
-  height: 7px;
-  margin-top: -4.5px;
-  border: 1px solid var(--nier-ink);
-  background: var(--nier-paper);
-  z-index: 3;
-}
+.quickaccessmenu_Tab.gpfocus img { filter: grayscale(1) brightness(2.2) sepia(0.25); }
 .quickaccessmenu_Tab { position: relative; overflow: visible !important; }
 .quickaccessmenu_KeyboardButton {
   border: 0 !important;
@@ -63,15 +79,30 @@
   box-shadow: var(--nier-shadow) !important;
 }
 .quickaccessmenu_HeaderContainer .header_Header {
-  background: var(--nier-paper) !important;
-  background-image: var(--nier-pattern) !important;
-  background-size: var(--nier-pattern-size) !important;
+  background: transparent !important;
   border-bottom: 2px solid var(--nier-ink) !important;
   box-shadow: none !important;
   color: var(--nier-ink) !important;
 }
 .quickaccessmenu_Menu::before,
 .quickaccessmenu_Menu::after { display: none !important; }
+.quickaccessmenu_HeaderContainer,
+.quickaccessmenu_HeaderContainer .header_Header { border-bottom: none !important; overflow: visible !important; }
+.quickaccessmenu_HeaderContainer { position: relative; z-index: 6; }
+.quickaccessmenu_HeaderContainer .header_Header::after,
+.footer_QuickAccessFooter.footer_BasicFooter::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 24px;
+  pointer-events: none;
+  z-index: 1;
+  background: var(--nier-guard);
+}
+.quickaccessmenu_HeaderContainer .header_Header::after { top: 100%; }
+.footer_QuickAccessFooter.footer_BasicFooter { overflow: visible !important; }
+.footer_QuickAccessFooter.footer_BasicFooter::before { bottom: calc(100% + 4px); transform: scaleY(-1); }
 .quickaccessmenu_HeaderContainer :is(.header_HeaderItem, .header_Clock) { color: var(--nier-ink) !important; }
 .quickaccessmenu_HeaderContainer .header_Clock {
   font-weight: 300 !important;
@@ -105,38 +136,47 @@
 .footer_QuickAccessFooter .actionbuttonlegenditem_ActionButtonLabel * { color: inherit !important; }
 .quickaccessmenu_Tabs,
 .quickaccessmenu_Tabs > * { overflow: visible !important; }
-.quickaccessmenu_Title {
-  background: transparent !important;
+.quickaccessmenu_Title,
+.remoteplay_QuickAccessTitle {
+  --nier-qam-screen-w: calc(var(--nier-qam-screen-h) * 16 / 9);
+  --nier-qam-at: calc(400px - var(--nier-qam-screen-h) * 16 / 9) calc(0px - var(--nier-qam-top));
   box-shadow: none !important;
-  color: var(--nier-ink) !important;
-  font-size: 17px !important;
+  color: var(--nier-title) !important;
+  font-size: 21px !important;
   font-weight: 300 !important;
-  letter-spacing: 0.05em !important;
+  letter-spacing: 0.12em !important;
   line-height: 1.3 !important;
-  text-shadow: -6px 4px 0 rgba(74, 71, 64, 0.16) !important;
+  text-shadow: -8px 6px 0 rgba(74, 71, 64, 0.18) !important;
   text-transform: uppercase;
   white-space: normal !important;
   overflow: visible !important;
   position: relative;
-  padding-left: 16px !important;
-  padding-right: 20px !important;
-  padding-bottom: 14px !important;
+  padding-left: 30px !important;
+  padding-right: 12px !important;
+  padding-top: 12px !important;
+  padding-bottom: 12px !important;
   margin-right: 0 !important;
-  width: 300px !important;
-  max-width: 300px !important;
+  width: 336px !important;
+  max-width: 336px !important;
   box-sizing: border-box !important;
   border-bottom: 1px solid var(--nier-ink);
   background-color: var(--nier-paper) !important;
   background-image:
-    repeating-linear-gradient(90deg, rgba(74, 71, 64, 0.55) 0 1px, transparent 1px 18px),
+    linear-gradient(var(--nier-ink), var(--nier-ink)),
+    repeating-linear-gradient(90deg, rgba(74, 71, 64, 0.55) 0 1px, transparent 1px 22px),
+    var(--nier-grid-h),
+    var(--nier-grid-v),
+    var(--nier-vignette),
+    var(--nier-deco),
     var(--nier-pattern) !important;
-  background-repeat: no-repeat, repeat !important;
-  background-size: 100% 5px, var(--nier-pattern-size) !important;
-  background-position: 0 100%, 0 0 !important;
-  background-attachment: scroll, fixed !important;
+  background-repeat: no-repeat, no-repeat, repeat, repeat, no-repeat, no-repeat, repeat !important;
+  background-size: 13px 13px, 100% 6px, auto, auto, var(--nier-qam-screen-w) var(--nier-qam-screen-h), var(--nier-qam-screen-w) var(--nier-qam-screen-h), var(--nier-pattern-size) !important;
+  background-position: 0 calc(12px + 0.65em - 6.5px), 0 100%, var(--nier-qam-at), var(--nier-qam-at), var(--nier-qam-at), var(--nier-qam-at), 0 0 !important;
+  background-attachment: scroll, scroll, fixed, fixed, fixed, fixed, fixed !important;
   z-index: 5;
 }
-.quickaccessmenu_Title * { color: inherit !important; }
+.quickaccessmenu_Title *,
+.remoteplay_QuickAccessTitle * { color: inherit !important; }
 .quickaccesscontrols_PanelSectionTitle {
   display: flex !important;
   align-items: center;
@@ -232,8 +272,8 @@
 }
 .quickaccessmenu_ViewPlaceholder { background: transparent !important; }
 .FriendsListAndChatsSteamDeck .friendlist.GamepadMode {
-  background: var(--nier-panel) !important;
-  border-right: 1px solid var(--nier-ink);
+  background: transparent !important;
+  border-right: none !important;
   box-shadow: none !important;
 }
 .friendlist.GamepadMode > *,
@@ -543,15 +583,15 @@
   min-width: 0;
   padding-left: 6px; 
 }
-.quickaccessmenu_TabGroupPanel .gamepaddialog_Field:has(.gamepaddialog_FieldChildrenInner > .Panel > .DialogButton + .DialogButton) {
+.quickaccessmenu_TabGroupPanel .gamepaddialog_Field:has(.gamepaddialog_FieldChildrenInner > .Panel:not(.remoteplay_InviteFriendGuestButtons) > .DialogButton + .DialogButton) {
   padding-top: 3px !important;
   padding-bottom: 3px !important;
 }
-.quickaccessmenu_TabGroupPanel .gamepaddialog_FieldChildrenInner > .Panel:has(> .DialogButton + .DialogButton) > .DialogButton:not(:last-child) {
+.quickaccessmenu_TabGroupPanel .gamepaddialog_FieldChildrenInner > .Panel:not(.remoteplay_InviteFriendGuestButtons):has(> .DialogButton + .DialogButton) > .DialogButton:not(:last-child) {
   flex: 1 1 auto !important;
   min-width: 0 !important;
 }
-.quickaccessmenu_TabGroupPanel .gamepaddialog_FieldChildrenInner > .Panel:has(> .DialogButton + .DialogButton) > .DialogButton:last-child {
+.quickaccessmenu_TabGroupPanel .gamepaddialog_FieldChildrenInner > .Panel:not(.remoteplay_InviteFriendGuestButtons):has(> .DialogButton + .DialogButton) > .DialogButton:last-child {
   flex: 0 0 40px !important;
   width: 40px !important;
   min-width: 0 !important;
@@ -561,7 +601,7 @@
   align-items: center;
   justify-content: center !important;
 }
-.quickaccessmenu_TabGroupPanel .gamepaddialog_FieldChildrenInner > .Panel:has(> .DialogButton + .DialogButton) > div:first-child svg {
+.quickaccessmenu_TabGroupPanel .gamepaddialog_FieldChildrenInner > .Panel:not(.remoteplay_InviteFriendGuestButtons):has(> .DialogButton + .DialogButton) > div:first-child svg {
   filter: grayscale(1) brightness(0.45) sepia(0.3);
 }
 .quickaccessmenu_TabGroupPanel .gamepaddialog_Field:has(> ._EifR99lo_FieldLeftColumn:empty) > ._EifR99lo_FieldRightColumn {
@@ -589,3 +629,48 @@
   text-shadow: none !important;
   opacity: 1 !important;
 }
+.quickaccessmenu_TabGroupPanel .gamepaddialog_Field,
+.quickaccessmenu_TabGroupPanel .quickaccesscontrols_PanelSectionRow .DialogButton,
+.quickaccesscontrols_QuickAccessNotifications .standardtemplates_StandardTemplateContainer,
+.FriendsListAndChatsSteamDeck .friendlist :is(.friend, .favoriteElement, .ChatRoomListGroupItem) { --nier-fh: 44px; }
+.quickaccessmenu_TabGroupPanel .quickaccesscontrols_PanelSectionRow + .quickaccesscontrols_PanelSectionRow { margin-top: calc(44px * 0.22) !important; }
+.quickaccessmenu_TabGroupPanel .quickaccesscontrols_PanelSectionRow .DialogButton.gpfocus,
+.quickaccesscontrols_QuickAccessNotifications .standardtemplates_StandardTemplateContainer.gpfocus,
+.FriendsListAndChatsSteamDeck .friendlist :is(.friend, .favoriteElement, .ChatRoomListGroupItem).gpfocus {
+  border-style: solid !important;
+  border-width: 0 !important;
+  border-image: linear-gradient(var(--nier-ink), var(--nier-ink)) 1 0 / calc(var(--nier-fh) / 23) 0 / calc(var(--nier-fh) * 3 / 23) 0 !important;
+}
+.FriendsListAndChatsSteamDeck .friendlist :is(.friend, .favoriteElement, .ChatRoomListGroupItem) { margin-bottom: calc(44px * 0.22) !important; }
+.FriendsListAndChatsSteamDeck :is(.FavoritesTabList, .GroupsTabList, .RecentMessagesTabList) > * {
+  padding-top: 8px !important;
+  padding-bottom: 8px !important;
+  scroll-padding-block: 8px;
+}
+.remoteplay_InviteFriendGuestButtons { flex-direction: column !important; gap: calc(44px * 0.22) !important; }
+.quickaccessmenu_TabGroupPanel .remoteplay_InviteFriendGuestButtons > .DialogButton {
+  flex: none !important;
+  margin-left: 0 !important;
+  width: 100% !important;
+  min-height: 40px;
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+}
+.quickaccessmenu_TabGroupPanel .remoteplay_InviteFriendGuestButtons > .DialogButton.gpfocus {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+}
+.quickaccesscontrols_QuickAccessNotifications { padding-left: 40px !important; box-sizing: border-box !important; }
+.quickaccesscontrols_QuickAccessNotifications .standardtemplates_StandardTemplateContainer { position: relative; overflow: visible !important; }
+.quickaccesscontrols_QuickAccessNotifications .standardtemplates_StandardTemplateContainer.gpfocus::after {
+  content: "";
+  position: absolute;
+  left: -34px;
+  top: 50%;
+  width: 30px;
+  height: 16px;
+  margin-top: -8px;
+  background: var(--nier-cursor) center / 30px 16px no-repeat;
+  z-index: 2;
+}
+.quickaccesscontrols_QuickAccessNotifications .standardtemplates_StandardTemplateContainer.gpfocus { transform: none !important; }

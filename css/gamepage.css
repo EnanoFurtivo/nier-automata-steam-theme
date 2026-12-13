@@ -12,8 +12,9 @@
 .appdetailsoverview_Backdrop,
 .appdetailsoverview_BackdropGlass {
   background: var(--nier-paper) !important;
-  background-image: var(--nier-vignette), var(--nier-deco), var(--nier-pattern) !important;
-  background-size: 100% 100%, 100% 100%, var(--nier-pattern-size) !important;
+  background-image: var(--nier-grid), var(--nier-vignette), var(--nier-deco), var(--nier-pattern) !important;
+  background-size: auto, auto, 100vw 100vh, 100vw 100vh, var(--nier-pattern-size) !important;
+  background-attachment: fixed !important;
   backdrop-filter: none !important;
 }
 .sharedappdetailsheader_ImgBlurBackdrop,
@@ -23,12 +24,7 @@
 }
 .sharedappdetailsheader_TopGradient { opacity: 0 !important; }
 .basicappdetailssectionstyler_PlaySection {
-  background: var(--nier-paper) !important;
-  background-image:
-    repeating-linear-gradient(90deg, rgba(74, 71, 64, 0.5) 0 1px, transparent 1px 22px) !important;
-  background-size: 100% 5px !important;
-  background-position: 0 100% !important;
-  background-repeat: no-repeat !important;
+  background: repeating-linear-gradient(90deg, rgba(74, 71, 64, 0.5) 0 1px, transparent 1px 22px) 0 100% / 100% 5px no-repeat !important;
   border-bottom: 1px solid var(--nier-ink);
   box-shadow: none !important;
 }
@@ -108,7 +104,7 @@
 }
 .appdetailsplaysection_CloudStatusRow { color: var(--nier-ink-soft) !important; }
 .appdetailsplaysection_CloudStatusRow::before,
-.appdetailsplaysection_CloudStatusRow::after { background: var(--nier-line) !important; }
+.appdetailsplaysection_CloudStatusRow::after { background: transparent !important; }
 .appdetailsplaysection_CloudStatusLabel,
 .appdetailsplaysection_CloudStatusLabel * {
   color: var(--nier-ink-soft) !important;
@@ -151,6 +147,10 @@
   height: 9px;
   background: var(--nier-ink);
 }
+.appdetailssectionheader_SectionHeader:has(.appdetailsfriendssection_FriendsSectionSubHeading)::after { content: none; }
+.basicappdetailssectionstyler_AppDetailsContainer .gamepadtabbedpage_TabHeaderRowWrapper:not(.gamepadtabbedpage_ScrolledDown) .gamepadtabbedpage_TabRow {
+  border-bottom-color: transparent !important;
+}
 .basicappdetailssectionstyler_AppDetailsContent,
 .basicappdetailssectionstyler_AppDetailsContent * {
   text-shadow: none !important;
@@ -170,6 +170,12 @@
 }
 .appdetailsfriendssection_FriendsPlayingHalfSection,
 .appdetailsfriendssection_FriendsPlayingHalfSection * { color: var(--nier-ink-soft) !important; }
+.appdetailsfriendssection_FriendsContainer .appdetailsfriendssection_AvatarAndLabel .appdetailsfriendssection_PlaytimeStatus,
+.appdetailsfriendssection_FriendsContainer .appdetailsfriendssection_AvatarAndLabel .personanameandstatus_richPresenceContainer,
+.appdetailsfriendssection_FriendsContainer .appdetailsfriendssection_AvatarAndLabel .personanameandstatus_richPresenceContainer * {
+  color: var(--nier-ink) !important;
+  font-weight: 300 !important;
+}
 .appdetailssection_AppDetailsSection.gpfocus,
 .appdetailssection_AppDetailsSection .Panel.Focusable.gpfocus:not(.DialogButton):not(input) {
   box-shadow: 0 0 0 2px var(--nier-paper), 0 0 0 4px var(--nier-ink) !important;
@@ -196,7 +202,17 @@
 .protondb-decky-indicator,
 .protondb-decky-info-button,
 .protondb-decky-submit-button {
-  background: var(--nier-paper-lt) !important;
+  background:
+    var(--nier-grid-h) 0 0 fixed,
+    var(--nier-grid-v) 0 0 fixed,
+    var(--nier-vignette) 0 0 / 100vw 100vh no-repeat fixed,
+    var(--nier-deco) 0 0 / 100vw 100vh no-repeat fixed,
+    var(--nier-pattern) 0 0 / var(--nier-pattern-size) fixed,
+    var(--nier-paper) !important;
+}
+.protondb-decky-indicator,
+.protondb-decky-info-button,
+.protondb-decky-submit-button {
   color: var(--nier-ink) !important;
   border-radius: 0 !important;
   box-shadow: inset 0 0 0 1px var(--nier-ink) !important;
@@ -376,4 +392,55 @@ div.appdetailsachievementssection_Achieved:not(.Panel),
   flex: 1;
   height: 1px;
   background: var(--nier-line);
+}
+.applaunchingdetails_Container { color: var(--nier-ink) !important; }
+.applaunchingdetails_Container .applaunchingdetails_Divider {
+  background: var(--nier-ink) !important;
+  opacity: 0.55; 
+}
+.applaunchingdetails_ControlOverviewContainer {
+  position: relative;
+  isolation: isolate;
+}
+.applaunchingdetails_ControlOverviewContainer::before {
+  content: "";
+  position: absolute;
+  inset: -14px -44px 6px;
+  z-index: -1;
+  background: var(--nier-paper);
+  background-image: var(--nier-grid), var(--nier-pattern);
+  background-size: auto, auto, var(--nier-pattern-size);
+  border: 1px solid var(--nier-ink);
+  box-shadow: 0 0 0 5px var(--nier-paper), 0 0 0 6px rgba(74, 71, 64, 0.7);
+  pointer-events: none;
+}
+.applaunchingdetails_ConfigurationHeader {
+  color: var(--nier-ink) !important;
+  font-weight: 400 !important;
+  letter-spacing: var(--nier-track) !important;
+}
+.applaunchingdetails_ConfigurationHeaderBold { font-weight: 500 !important; }
+.applaunchingdetails_ConfigurationName {
+  color: var(--nier-ink-soft) !important;
+  letter-spacing: 0.18em !important;
+  text-transform: uppercase;
+}
+.applaunchingdetails_TitleText {
+  color: var(--nier-title) !important;
+  -webkit-text-fill-color: currentColor !important;
+  background: none !important;
+  letter-spacing: 0.18em !important;
+}
+.applaunchingdetails_LaunchStatus {
+  color: var(--nier-ink) !important;
+  font-weight: 400 !important;
+  letter-spacing: var(--nier-track) !important;
+  margin-bottom: 20px;
+  padding: 6px 18px 8px !important;
+  background: var(--nier-paper);
+  border: 1px solid var(--nier-line);
+  box-shadow: var(--nier-shadow);
+}
+.applaunchingdetails_ControllerInterstitialAnimationContainer :is(video, img, svg) {
+  filter: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='c' color-interpolation-filters='sRGB'%3E%3CfeColorMatrix type='matrix' values='-0.443 0 0.443 0 0.290 -0.326 0 0.326 0 0.278 -0.243 0 0.243 0 0.251 0 0 0 1 0'/%3E%3C/filter%3E%3C/svg%3E#c") !important;
 }

@@ -29,6 +29,11 @@
 .gamepaddialog_FieldIcon svg { fill: currentColor !important; }
 .gamepaddialog_FieldIcon { color: inherit !important; }
 
+/* a row's bar height for the focus rules (base.css): Steam's one-line row */
+.gamepaddialog_Field { --nier-fh: 54px; }
+/* bars far enough apart for the focus rules to sit between them */
+.gamepaddialog_Field + .gamepaddialog_Field { margin-top: calc(var(--nier-fh) * 0.22) !important; }
+
 /* separators: hairline ink rules */
 .gamepaddialog_Field.gamepaddialog_WithBottomSeparatorStandard::after,
 .gamepaddialog_Field.gamepaddialog_WithBottomSeparatorThick::after {
@@ -49,6 +54,10 @@
   outline: none !important;
   box-shadow: var(--nier-shadow) !important;
   animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1 !important;
+  /* the NieR focus rules above and below the bar (gap fh*4/46, rule fh*2/46, base.css) */
+  border-style: solid !important;
+  border-width: 0 !important;
+  border-image: linear-gradient(var(--nier-ink), var(--nier-ink)) 1 0 / calc(var(--nier-fh) / 23) 0 / calc(var(--nier-fh) * 3 / 23) 0 !important;
 }
 .gamepaddialog_Field.gamepaddialog_HighlightOnFocus.gpfocus .gamepaddialog_FieldLabel,
 .gamepaddialog_Field.gpfocuswithin .gamepaddialog_FieldLabel,
@@ -309,6 +318,14 @@ input.DialogInput {
   box-shadow: none !important;
 }
 .DialogInput::placeholder { color: var(--nier-ink-soft) !important; font-style: normal !important; }
+/* the focused field: a deeper strip framed in ink inside its own box (no line outside it), so
+   the field being typed into reads at a glance next to the resting ones (Exportar disposición) */
+:is(.DialogInput, .DialogTextInputBase).gpfocus,
+:is(.DialogInput, .DialogTextInputBase):focus {
+  background: var(--nier-strip-hi) !important;
+  box-shadow: inset 0 0 0 2px var(--nier-ink) !important;
+  outline: none !important; /* the browser's own ring on a focused textarea */
+}
 
 /* default-value marker above sliders: a small ink notch instead of the blue triangle */
 .gamepadslider_DefaultValueTick svg,
@@ -392,4 +409,60 @@ body:has(:is(.RadioButton, [role="radiogroup"] > [role="radio"],
   border: none !important;
   box-shadow: none !important;
   background: transparent !important;
+}
+
+/* controller drawings: Steam's pictures of every pad type are dark navy silhouettes with grey
+   lines (Xbox, PlayStation, Switch, generic, Apple, Android, Steam Controller PNGs, Deck SVG),
+   white line art (Steam Controller 2026, Steam Frame, Legion Go S inline SVG) or a light blue
+   touch layout. All printed as NieR line art like Steam's own small outline icons: the body
+   transparent on the paper, lines and an outline in ink (filters in base.css). */
+/* controller summary (in-game menu, Ver disposición, a game's controller settings without
+   Steam Input): the picture is the div's background, per type */
+div.controllerconfiguratorsummary_BackgroundController {
+  filter: var(--nier-ctl-line) !important;
+}
+/* line-art types: no outline (it would only thicken the lines) */
+:is(.controller_steamcontroller_triton, .controller_steamframe_pair) div.controllerconfiguratorsummary_BackgroundController,
+svg.controllerconfiguratorsummary_BackgroundController {
+  filter: var(--nier-ctl-thin) !important;
+}
+.controller_mobile_touch div.controllerconfiguratorsummary_BackgroundController {
+  filter: var(--nier-ctl-touch) !important;
+}
+/* GameCube / 8BitDo styles draw an outline SVG in currentColor: just ink, no filter */
+svg.controllerconfiguratorsummary_OptedOutControllerImg:not(.controllerconfiguratorsummary_BackgroundController) {
+  filter: none !important;
+  color: var(--nier-ink) !important;
+}
+/* Configuración > Control > Calibración (Deck / Steam Controller half pictures, fading out),
+   and the Steam Input interstitials' controller pictures (white line art; the :is() outranks
+   the interstitial's image filter in dialogs.css) */
+:is(.controllersettings_devicecalibration_DeckDeviceLeftImage,
+    .controllersettings_devicecalibration_DeckDeviceRightImage,
+    .controllersettings_devicecalibration_DeckDeviceFullImage),
+:is(body, .controllerconfigurator_interstitial_DialogStyle) img:is([src$="/images/controller_generic.png"],
+  [src$="/images/steam_controller_still.png"]) {
+  filter: var(--nier-ctl-thin) !important;
+}
+
+/* "No hay controles conectados" (the controller drawing crossed out: controller settings of a
+   game with every pad gone, the in-game menu's right panel): an ink line drawing and an ink
+   label instead of Steam's white; on the full page a size larger, readable from the couch */
+.controllerconfigurator_NoControllerLabel {
+  color: var(--nier-ink) !important;
+  font-weight: 400 !important;
+  letter-spacing: var(--nier-track) !important;
+}
+.controllerconfigurator_NoControllerSVG,
+.controllerconfigurator_NoControllerSVG * {
+  color: var(--nier-ink) !important;
+  stroke: var(--nier-ink) !important;
+}
+.controllerconfigurator_Inner > .controllerconfigurator_NoControllerColumn .controllerconfigurator_NoControllerSVG {
+  width: 210px !important;
+  height: auto !important;
+}
+.controllerconfigurator_Inner > .controllerconfigurator_NoControllerColumn .controllerconfigurator_NoControllerLabel {
+  font-size: 28px !important;
+  margin-top: 10px !important;
 }

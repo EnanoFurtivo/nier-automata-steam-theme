@@ -29,11 +29,12 @@
 }
 .gamepadpagedsettings_PagedSettingsDialog_PageListItem {
   position: relative;
-  height: 36px !important;
-  min-height: 36px !important;
-  margin: 0 0 4px !important;
+  --nier-fh: 36px;
+  height: var(--nier-fh) !important;
+  min-height: var(--nier-fh) !important;
+  margin: 0 0 calc(var(--nier-fh) * 0.22) !important;
   padding: 0 12px !important;
-  background: var(--nier-strip) !important;
+  background: rgba(128, 119, 106, 0.35) !important;
   color: var(--nier-ink) !important;
   border: none !important;
   border-radius: 0 !important;
@@ -89,6 +90,11 @@
   background: var(--nier-cursor) center / 34px 18px no-repeat;
 }
 .gamepadpagedsettings_PagedSettingsDialog_PageListItem.gamepadpagedsettings_Active:not(.gpfocus)::after { opacity: 0.35; }
+.gamepadpagedsettings_PagedSettingsDialog_PageListItem.gpfocus {
+  border-style: solid !important;
+  border-width: 0 !important;
+  border-image: linear-gradient(var(--nier-ink), var(--nier-ink)) 1 0 / calc(var(--nier-fh) / 23) 0 / calc(var(--nier-fh) * 3 / 23) 0 !important;
+}
 .gamepadpagedsettings_Separator {
   background: var(--nier-line) !important;
   height: 1px !important;
@@ -600,8 +606,8 @@ div:has(> [role="radiogroup"]) > .settings_SettingsDialogBodyText::after {
 .appproperties_WorkshopItemRow .appproperties_UnsubscribeButton.gpfocus::before { content: none !important; }
 .colorsettings_FloatingControls {
   background: var(--nier-paper) !important;
-  background-image: var(--nier-pattern) !important;
-  background-size: var(--nier-pattern-size) !important;
+  background-image: var(--nier-grid), var(--nier-pattern) !important;
+  background-size: auto, auto, var(--nier-pattern-size) !important;
   color: var(--nier-ink) !important;
   border-top: 1px solid var(--nier-ink);
   padding-bottom: calc(var(--gamepadui-current-footer-height, 40px) + 8px) !important;
@@ -611,3 +617,90 @@ div:has(> [role="radiogroup"]) > .settings_SettingsDialogBodyText::after {
   color: var(--nier-ink) !important;
 }
 .colorsettings_Section .gamepaddialog_Field { padding-left: 16px !important; padding-right: 16px !important; }
+.DialogBody [role="radiogroup"]:not([class~="Shared_Radio_Group"]) > [role="radio"].gpfocus,
+.familysharedcomponents_FamilyMemberRow.gpfocus,
+.contentmanagement_InstallFolder.gpfocus,
+.contentmanagement_AppBody.gpfocus,
+.contentmanagement_AppBody.gpfocuswithin,
+.appproperties_WorkshopItemRow.gpfocuswithin {
+  --nier-fh: 54px;
+  border-style: solid !important;
+  border-width: 0 !important;
+  border-image: linear-gradient(var(--nier-ink), var(--nier-ink)) 1 0 / calc(var(--nier-fh) / 23) 0 / calc(var(--nier-fh) * 3 / 23) 0 !important;
+}
+._PSZey2wn_ControllerConfiguratorMain,
+._PSZey2wn_TopSection,
+._PSZey2wn_BottomSection {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+._PSZey2wn_TopSection { padding-top: 28px !important; }
+._PSZey2wn_TopSectionHeader,
+._PSZey2wn_TopSectionHeader *,
+._PSZey2wn_QuickSettingsHeader,
+._PSZey2wn_QuickSettingsHeader * { color: var(--nier-ink) !important; }
+._PSZey2wn_QuickSettingsHeader,
+._PSZey2wn_TopSectionHeader ._RiDEAdV4_Reset {
+  letter-spacing: 0.22em !important;
+  font-weight: 400 !important;
+}
+._PSZey2wn_QuickSettingsHeader {
+  border-bottom: 1px solid var(--nier-ink);
+  margin-bottom: 8px;
+}
+.gamepadpage_GamepadPage.gamepadpage_PadForHeader:has(._tSXd7x61_PageContainer) { padding-top: var(--basicui-header-height, 68px) !important; }
+._tSXd7x61_ConfigurationListPage :is(h1, h2) { color: var(--nier-ink) !important; letter-spacing: 0.12em; font-weight: 400 !important; }
+._tSXd7x61_ConfigurationListPage p { color: var(--nier-ink-soft) !important; }
+._tSXd7x61_ConfigurationButton {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+._tSXd7x61_ConfigurationButton * { color: inherit !important; }
+._tSXd7x61_ConfigurationButton svg,
+._tSXd7x61_ConfigurationButton svg * { fill: currentColor !important; }
+._tSXd7x61_ConfigurationButton.gpfocus {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  box-shadow: var(--nier-shadow) !important;
+}
+.gamepadpage_GamepadPage.gamepadpage_PadForHeader:has(._C0tg64pn_ChooseBindingContainer) { padding-top: var(--basicui-header-height, 68px) !important; }
+._C0tg64pn_ChooseBindingLabel,
+._C0tg64pn_ChooseBindingLabel * { color: var(--nier-ink) !important; }
+._C0tg64pn_ChooseBindingLabel { letter-spacing: 0.08em; }
+:is(._C0tg64pn_TriggerButton, ._C0tg64pn_BumperButton, ._C0tg64pn_SelectButton, ._C0tg64pn_StartButton, ._C0tg64pn_MouseKey, ._C0tg64pn_KeyboardKey, ._C0tg64pn_ControllerActionKey, ._C0tg64pn_CameraAngleKey) {
+  background: var(--nier-strip) !important;
+  border-color: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  color: var(--nier-ink) !important;
+}
+:is(._C0tg64pn_TriggerButton, ._C0tg64pn_BumperButton, ._C0tg64pn_SelectButton, ._C0tg64pn_StartButton, ._C0tg64pn_MouseKey, ._C0tg64pn_KeyboardKey, ._C0tg64pn_ControllerActionKey, ._C0tg64pn_CameraAngleKey) * { color: inherit !important; }
+:is(._C0tg64pn_TriggerButton, ._C0tg64pn_BumperButton, ._C0tg64pn_SelectButton, ._C0tg64pn_StartButton, ._C0tg64pn_MouseKey, ._C0tg64pn_KeyboardKey, ._C0tg64pn_ControllerActionKey, ._C0tg64pn_CameraAngleKey)._C0tg64pn_SelectedBinding {
+  box-shadow: inset 4px 0 0 var(--nier-salmon) !important;
+}
+:is(._C0tg64pn_TriggerButton, ._C0tg64pn_BumperButton, ._C0tg64pn_SelectButton, ._C0tg64pn_StartButton, ._C0tg64pn_MouseKey, ._C0tg64pn_KeyboardKey, ._C0tg64pn_ControllerActionKey, ._C0tg64pn_CameraAngleKey).gpfocus {
+  filter: none !important;
+  border-color: var(--nier-ink) !important;
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  box-shadow: var(--nier-shadow) !important;
+}
+._C0tg64pn_ControllerActionKey._C0tg64pn_Disabled { opacity: 0.5; }
+._C0tg64pn_KeyboardKeyLabel { color: inherit !important; }
+._C0tg64pn_CardinalButtonGroup { color: var(--nier-ink) !important; }
+._C0tg64pn_CardinalButtonGroupButton > div { color: var(--nier-ink-mute) !important; }
+._C0tg64pn_CardinalButtonGroupButton._C0tg64pn_SelectedBinding > div { color: var(--nier-salmon) !important; }
+._C0tg64pn_CardinalButtonGroupButton.gpfocus { filter: none !important; }
+._C0tg64pn_CardinalButtonGroupButton.gpfocus > div {
+  color: var(--nier-ink) !important;
+  filter: drop-shadow(2px 3px 0 rgba(74, 71, 64, 0.25));
+}
+.gamepadpage_GamepadPage:has(._C0tg64pn_ChooseBindingContainer, ._tSXd7x61_PageContainer) .gamepadtabbedpage_TabHeaderRowWrapper,
+.gamepadpage_GamepadPage:has(._C0tg64pn_ChooseBindingContainer, ._tSXd7x61_PageContainer) .gamepadtabbedpage_TabHeaderRowWrapper::before,
+.gamepadpage_GamepadPage:has(._C0tg64pn_ChooseBindingContainer, ._tSXd7x61_PageContainer) .gamepadtabbedpage_TabHeaderRowWrapper::after {
+  background: transparent !important;
+  box-shadow: none !important;
+}
