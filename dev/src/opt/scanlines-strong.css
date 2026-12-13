@@ -1,0 +1,5 @@
+/* Option "Scanlines" = Marcadas: same lines as Suaves, darker. Loaded on top of
+   scanlines-bigpicture.css / scanlines-menus.css, which read this variable. */
+:root {
+  --nier-scan-alpha: 0.15;
+}

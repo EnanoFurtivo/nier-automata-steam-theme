@@ -78,10 +78,11 @@
       }
     },
     "Scanlines": {
-      "default": "Yes",
-      "type": "checkbox",
+      "default": "Marcadas",
+      "type": "dropdown",
       "values": {
-        "Yes": {
+        "No": {},
+        "Suaves": {
           "css/opt/scanlines-bigpicture.css": [
             "bigpicture"
           ],
@@ -89,7 +90,18 @@
             "menus"
           ]
         },
-        "No": {}
+        "Marcadas": {
+          "css/opt/scanlines-bigpicture.css": [
+            "bigpicture"
+          ],
+          "css/opt/scanlines-menus.css": [
+            "menus"
+          ],
+          "css/opt/scanlines-strong.css": [
+            "bigpicture",
+            "menus"
+          ]
+        }
       }
     },
     "Carátulas en sepia": {

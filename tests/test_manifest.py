@@ -55,6 +55,12 @@ class ManifestTests(unittest.TestCase):
             if patch.get("type") == "checkbox":
                 self.assertEqual(set(patch["values"]), {"Yes", "No"}, name)
 
+    def test_scanlines_dropdown(self):
+        patch = self.manifest["patches"]["Scanlines"]
+        self.assertEqual(patch["type"], "dropdown")
+        self.assertEqual(list(patch["values"]), ["No", "Suaves", "Marcadas"])
+        self.assertEqual(patch["default"], "Marcadas")
+
 
 if __name__ == "__main__":
     unittest.main()

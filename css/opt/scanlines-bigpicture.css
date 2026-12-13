@@ -5,5 +5,7 @@ body::after {
   inset: 0;
   z-index: 2147483000;
   pointer-events: none;
-  background: repeating-linear-gradient(180deg, rgba(40, 38, 32, 0.055) 0 1px, transparent 1px 3px);
+  --nier-scan-period: calc(100vh / 210);
+  --nier-scan-line: calc(var(--nier-scan-period) * 0.4);
+  background: repeating-linear-gradient(180deg, rgba(40, 38, 32, var(--nier-scan-alpha, 0.07)) 0 var(--nier-scan-line), transparent var(--nier-scan-line) var(--nier-scan-period));
 }

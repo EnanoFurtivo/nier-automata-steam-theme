@@ -4,7 +4,7 @@ Tema para [CSS Loader](https://docs.deckthemes.com/) (Decky) que viste el modo j
 (Big Picture / SteamOS) como los menús de NieR:Automata: papel beige con trama de puntos,
 tinta gris oscura, un cuadrado sólido delante de cada opción, la opción enfocada invertida
 con un cursor hueco a la izquierda, reglas de marcas finas, un glitch corto al moverse
-y scanlines muy suaves.
+y scanlines que escalan con la resolución.
 
 Es un tema de fan, sin assets del juego: la tipografía es M PLUS 1p (o Zen Kaku Gothic New),
 las dos libres bajo SIL Open Font License e incluidas en `fonts/`.
@@ -23,7 +23,7 @@ Todas se cambian desde CSS Loader (menú de acceso rápido → CSS Loader → Ni
 |---|---|---|
 | Trama de fondo | Sí / No | Sí |
 | Glitch al enfocar | Sí / No | Sí |
-| Scanlines | Sí / No | Sí |
+| Scanlines | No / Suaves / Marcadas (el grosor y la separación escalan con la altura de la pantalla) | Marcadas |
 | Carátulas en sepia | Sí / No | Sí |
 | Íconos del menú | Cuadrados / Íconos de Steam | Cuadrados |
 | Tipografía | M PLUS 1p / Zen Kaku Gothic / Steam (Motiva Sans) | M PLUS 1p |
