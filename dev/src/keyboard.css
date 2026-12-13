@@ -15,6 +15,8 @@
   border-top: 1px solid var(--nier-ink);
   box-shadow: 0 -1px 0 var(--nier-paper), 0 -3px 0 rgba(74, 71, 64, 0.35) !important;
   padding-top: 8px !important;
+  /* the bottom row sat on the screen's edge (overscan cut it): lift the keys */
+  padding-bottom: 1.6vh !important;
 }
 
 /* --- keys ------------------------------------------------------------------------- */
@@ -42,9 +44,20 @@
   text-transform: uppercase;
   white-space: nowrap;
 }
+/* the space bar is a key like the others: a modifier surface with a clear edge, the
+   Y glyph inside on the left and the layout name centred */
 .virtualkeyboard_KeyboardSpacebar {
-  background: var(--nier-paper) !important;
+  position: relative;
+  background: var(--nier-strip-hi) !important;
+  box-shadow: inset 0 0 0 1px rgba(74, 71, 64, 0.45) !important;
   letter-spacing: 0.2em !important;
+}
+.virtualkeyboard_KeyboardSpacebar .virtualkeyboard_ActionButtonGlyph {
+  position: absolute !important;
+  left: 10px !important;
+  top: 50% !important;
+  transform: translateY(-50%);
+  height: 20px !important;
 }
 .virtualkeyboard_ShiftedLabel,
 .virtualkeyboard_AltGrLabel,
@@ -53,6 +66,16 @@
   font-size: 13px !important;
   opacity: 0.9 !important;
 }
+/* shift layer: Steam slides "!" down onto "1" and they overlap; lay it out like the
+   normal layer instead, the now-inactive "1" small on top, the active "!" as the main label */
+.virtualkeyboard_KeyboardKey > span.virtualkeyboard_ShiftActive,
+.virtualkeyboard_KeyboardKey > span.virtualkeyboard_InactiveLabel {
+  transform: none !important;
+  transition: none !important;
+  line-height: 1.15 !important;
+}
+.virtualkeyboard_KeyboardKey > span.virtualkeyboard_InactiveLabel { order: 1; }
+.virtualkeyboard_KeyboardKey > span.virtualkeyboard_ShiftActive { order: 2; font-size: 18px !important; margin-top: 0.2em; }
 .virtualkeyboard_KeyboardCapsKey {
   font-size: 12px !important;
   letter-spacing: 0.02em !important;
@@ -76,7 +99,8 @@
 .virtualkeyboard_KeyboardKey.virtualkeyboard_Focused {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
-  box-shadow: 0 0 0 2px var(--nier-paper-hi), 0 0 0 3px var(--nier-ink) !important;
+  box-shadow: var(--nier-shadow) !important; /* no extra frame around the focused key (U16) */
+  outline: none !important;
   animation: var(--nier-glitch) 200ms steps(1, end) 1 !important;
   z-index: 2;
 }
@@ -102,7 +126,16 @@
   text-transform: uppercase;
 }
 .virtualkeyboard_KeyboardEmojiCategoryDivider { background: var(--nier-line) !important; }
-.virtualkeyboard_KeyboardCategoryKeyHighlight { background: var(--nier-ink) !important; }
+.virtualkeyboard_KeyboardKey.virtualkeyboard_KeyboardCategoryKeyHighlight {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important; /* the category icon was ink on ink */
+}
+/* the empty slot between the Steam items and the emoji categories is a spacer, not a key:
+   no key surface, just a short divider */
+.virtualkeyboard_KeyboardKey:has(> span:only-child:empty) {
+  background: linear-gradient(var(--nier-line), var(--nier-line)) center / 1px 60% no-repeat !important;
+  box-shadow: none !important;
+}
 
 /* --- universal search results ---------------------------------------------------------- */
 .gamepadsearch_GamepadSearch {
