@@ -7,11 +7,15 @@ __pycache__/
 screenshots/*
 !screenshots/*.jpg
 .shots/
-# Never publish audio (Audio Loader packs live elsewhere, but just in case)
+# Never publish audio, anywhere in the tree (audio/ holds only pack templates; the music is
+# yours and gets installed by dev/tools/audio_pack.py straight into Audio Loader's folder)
 *.mp3
-*.ogg
 *.wav
+*.ogg
 *.flac
+*.m4a
+*.opus
+*.aac
 # Subagent-driven development scratch
 .superpowers/
 

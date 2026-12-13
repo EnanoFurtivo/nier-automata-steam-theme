@@ -86,6 +86,35 @@ class PrivacyTest(unittest.TestCase):
         self.repo.commit({"sonidos/clic.mp3": b"ID3"})
         self.assertIn("archivo de audio", self.repo.rules())
 
+    def test_audio_extensions(self):
+        for ext in ("ogg", "wav", "flac", "m4a", "opus", "aac", "MP3"):
+            self.repo.commit({f"a/pista.{ext}": b"x"})
+        found = [w for w, rule, _ in self.repo.check() if rule == "archivo de audio"]
+        self.assertEqual(len({w for w in found if w.startswith("árbol")}), 7, found)
+
+    def test_audio_content_under_another_name(self):
+        blobs = {
+            "MP3 (ID3)": b"ID3\x04\x00" + b"\x00" * 32,
+            "WAV (RIFF)": b"RIFF\x24\x00\x00\x00WAVEfmt " + b"\x00" * 24,
+            "Ogg": b"OggS\x00\x02" + b"\x00" * 32,
+            "FLAC": b"fLaC\x00\x00\x00\x22" + b"\x00" * 32,
+            "M4A (ftyp)": b"\x00\x00\x00\x20ftypM4A \x00\x00\x02\x00" + b"\x00" * 16,
+        }
+        self.repo.commit({f"datos/{i}.bin": data for i, data in enumerate(blobs.values())})
+        rules = self.repo.rules()
+        for kind in blobs:
+            self.assertIn(f"contenido de audio ({kind})", rules)
+
+    def test_audio_content_untracked_not_ignored(self):
+        self.repo.write({"musica.dat": b"OggS" + b"\x00" * 32})
+        self.assertIn("contenido de audio (Ogg)", self.repo.rules())
+
+    def test_non_audio_bytes_pass(self):
+        self.repo.commit({"x.bin": b"RIFF\x00\x00\x00\x00AVI " + b"\x00" * 8,
+                          "y.mp4": b"\x00\x00\x00\x20ftypisom" + b"\x00" * 8,
+                          "z.json": b'{"ID3": "no"}'})
+        self.assertFalse([r for r in self.repo.rules() if "audio" in r])
+
     def test_denylist_string_in_tree(self):
         self.repo.commit({"notas.txt": f"escribime a {FAKE_EMAIL.upper()}\n"})
         self.assertIn("dato personal de la denylist", self.repo.rules([FAKE_EMAIL]))
