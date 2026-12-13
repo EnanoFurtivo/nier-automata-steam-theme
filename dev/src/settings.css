@@ -231,6 +231,26 @@
     #000 calc(var(--basicui-header-height, 40px) + 12px)) !important;
 }
 
+/* --- rows with no label, only a button on the right ("Ajustar los colores de la pantalla",
+   "Vista avanzada"): the cursor leaves the row's left edge and sits next to the focused
+   button; the row itself does not change */
+.gamepaddialog_Field.gpfocuswithin:has(> ._EifR99lo_FieldLeftColumn:empty):has(.DialogButton.gpfocus)::before { content: none !important; }
+.gamepaddialog_Field:has(> ._EifR99lo_FieldLeftColumn:empty) .DialogButton.gpfocus::before {
+  content: "";
+  position: absolute;
+  left: -44px;
+  top: 50%;
+  width: 34px;
+  height: 18px;
+  margin-top: -9px;
+  background: var(--nier-cursor) center / 34px 18px no-repeat;
+  border: none;
+  box-shadow: none;
+  opacity: 1 !important; /* Steam keeps the button's ::before (its glow) at 0 */
+  transition: none !important;
+  z-index: 2;
+}
+
 /* --- read-only values (OS, kernel, CPU…) and loose page text ------------------------------ */
 .gamepaddialog_LabelFieldValue { color: var(--nier-ink-soft) !important; }
 .gamepaddialog_Field.gpfocus .gamepaddialog_LabelFieldValue,

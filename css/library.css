@@ -589,3 +589,15 @@ body:has(:is(.gamepadhomewhatsnew_LibraryHomeWhatsNew, .homestorecarousel_ItemsC
   letter-spacing: 0.08em !important;
 }
 .gamepadsearch_Title * { color: inherit !important; }
+._mP9RJOCZ_FloatingItemControls {
+  background: var(--nier-panel) !important;
+  background-image: none !important;
+  border-top: 2px solid var(--nier-ink) !important;
+  box-shadow: none !important;
+}
+._mP9RJOCZ_Metadata,
+._mP9RJOCZ_Metadata * {
+  color: var(--nier-ink-soft) !important;
+  text-shadow: none !important;
+  letter-spacing: 0.03em;
+}

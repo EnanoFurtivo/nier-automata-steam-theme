@@ -192,6 +192,22 @@
   mask-image: linear-gradient(to bottom, transparent calc(var(--basicui-header-height, 40px) + 9px),
     #000 calc(var(--basicui-header-height, 40px) + 12px)) !important;
 }
+.gamepaddialog_Field.gpfocuswithin:has(> ._EifR99lo_FieldLeftColumn:empty):has(.DialogButton.gpfocus)::before { content: none !important; }
+.gamepaddialog_Field:has(> ._EifR99lo_FieldLeftColumn:empty) .DialogButton.gpfocus::before {
+  content: "";
+  position: absolute;
+  left: -44px;
+  top: 50%;
+  width: 34px;
+  height: 18px;
+  margin-top: -9px;
+  background: var(--nier-cursor) center / 34px 18px no-repeat;
+  border: none;
+  box-shadow: none;
+  opacity: 1 !important; 
+  transition: none !important;
+  z-index: 2;
+}
 .gamepaddialog_LabelFieldValue { color: var(--nier-ink-soft) !important; }
 .gamepaddialog_Field.gpfocus .gamepaddialog_LabelFieldValue,
 .gamepaddialog_Field.gpfocuswithin .gamepaddialog_LabelFieldValue { color: var(--nier-paper-hi) !important; }
