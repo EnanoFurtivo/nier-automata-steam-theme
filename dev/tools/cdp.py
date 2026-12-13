@@ -29,6 +29,24 @@ class CDPError(Exception):
     pass
 
 
+class CDPClosed(CDPError):
+    """The debugger closed the connection (the page reloaded or went away)."""
+
+
+# Methods safe to send twice: they only read. A request whose reply was lost after it went out
+# is resent only if it is one of these; anything else (Input.*, Runtime.evaluate, which can
+# click or launch things) is never resent, since the first copy may already have acted.
+IDEMPOTENT = frozenset({"Page.captureScreenshot", "Page.getLayoutMetrics", "DOM.getDocument",
+                        "Runtime.getProperties", "Target.getTargets"})
+
+
+def _is_connection_error(exc):
+    """A broken connection, not a timeout: a timed-out request may still be running."""
+    if isinstance(exc, TimeoutError):
+        return False
+    return isinstance(exc, (CDPClosed, OSError))
+
+
 def targets(host=None, port=None):
     host = host or HOST
     port = port or PORT
@@ -52,7 +70,7 @@ class _WebSocket:
         while b"\r\n\r\n" not in buf:
             chunk = self.sock.recv(4096)
             if not chunk:
-                raise CDPError("el depurador cerró la conexión")
+                raise CDPClosed("el depurador cerró la conexión")
             buf += chunk
         head, self.rest = buf.split(b"\r\n\r\n", 1)
         if b" 101 " not in head.split(b"\r\n")[0]:
@@ -69,7 +87,7 @@ class _WebSocket:
         while len(self.rest) < n:
             chunk = self.sock.recv(1 << 20)
             if not chunk:
-                raise CDPError("conexión cerrada")
+                raise CDPClosed("conexión cerrada")
             self.rest += chunk
         out, self.rest = self.rest[:n], self.rest[n:]
         return out
@@ -106,16 +124,39 @@ class _WebSocket:
                     return json.loads(msg)
             # ping/pong/close frames are ignored
 
-    def call(self, method, **params):
+    def stale(self):
+        """True if the debugger already closed this socket (checked without blocking or
+        consuming data), so a request can go on a fresh connection before anything is sent."""
+        if self.rest:
+            return False
+        try:
+            self.sock.setblocking(False)
+            return self.sock.recv(1, socket.MSG_PEEK) == b""
+        except BlockingIOError:
+            return False
+        except OSError:
+            return True
+        finally:
+            try:
+                self.sock.settimeout(30)
+            except OSError:
+                pass
+
+    def send(self, method, **params):
         self.next_id += 1
-        mine = self.next_id
-        self._send({"id": mine, "method": method, "params": params})
+        self._send({"id": self.next_id, "method": method, "params": params})
+        return self.next_id
+
+    def reply(self, mine):
         while True:
             reply = self._recv()
             if reply.get("id") == mine:
                 if "error" in reply:
                     raise CDPError(json.dumps(reply["error"]))
                 return reply.get("result", {})
+
+    def call(self, method, **params):
+        return self.reply(self.send(method, **params))
 
 
 class Page:
@@ -134,14 +175,28 @@ class Page:
         raise CDPError(f"no hay un objetivo que coincida con {self.title_rx!r}")
 
     def call(self, method, **params):
+        """Send one request. Retries are narrow, because a resent Enter is a double Enter:
+        a socket the debugger already closed is replaced before sending; a connection error
+        while sending is retried once (the request never arrived) except for Input.*; a
+        connection error after sending is retried only for IDEMPOTENT reads; a timeout is
+        never retried."""
+        if self._ws is not None and self._ws.stale():
+            self.close()
         if self._ws is None:
             self._ws = self._connect()
         try:
-            return self._ws.call(method, **params)
-        except (OSError, CDPError) as exc:
-            if isinstance(exc, CDPError) and "conexión" not in str(exc):
+            mine = self._ws.send(method, **params)
+        except Exception as exc:
+            if not _is_connection_error(exc) or method.startswith("Input."):
                 raise
-            # stale socket (page reloaded): reconnect once
+            self.close()
+            self._ws = self._connect()
+            return self._ws.call(method, **params)
+        try:
+            return self._ws.reply(mine)
+        except Exception as exc:
+            if not _is_connection_error(exc) or method not in IDEMPOTENT:
+                raise
             self.close()
             self._ws = self._connect()
             return self._ws.call(method, **params)
