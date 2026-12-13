@@ -445,6 +445,34 @@ svg.controllerconfiguratorsummary_OptedOutControllerImg:not(.controllerconfigura
   filter: var(--nier-ctl-thin) !important;
 }
 
+/* Calibración: the stick's dead-zone gauge over the drawing (Steam's navy disc, slate-blue
+   dead zone, white live dot, colours set as SVG attributes) in ink: a faint ink disc with an
+   ink ring, the dead zone a deeper ink, the live stick position a salmon dot. Without the
+   four-way ink drop-shadow of the "add a controller" silhouettes (settings.css), which also
+   catches these svgs and stacks the faint disc to near ink */
+.controllersettings_devicecalibration_VisualizationMainContainer > svg.controllerconfiguratorvisualizer_deadzones_SphereClip:is(
+    .controllersettings_devicecalibration_VizElement, .controllerconfiguratorvisualizer_deadzones_LiveVizElement) {
+  filter: none !important;
+}
+.controllersettings_devicecalibration_VizElement circle[fill="#3D4450"] {
+  fill: rgba(74, 71, 64, 0.1) !important;
+  stroke: var(--nier-ink) !important;
+  stroke-width: 2px !important;
+}
+.controllersettings_devicecalibration_VizElement circle[fill="#5B7E90"] {
+  fill: rgba(74, 71, 64, 0.32) !important;
+  stroke: var(--nier-ink) !important;
+  stroke-width: 2px !important;
+}
+.controllersettings_devicecalibration_VizElement circle[fill="#67707b"] {
+  fill: var(--nier-ink) !important;
+  stroke: var(--nier-ink) !important;
+}
+.controllerconfiguratorvisualizer_deadzones_LiveVizElement circle {
+  fill: var(--nier-salmon) !important;
+  stroke: var(--nier-ink) !important;
+}
+
 /* "No hay controles conectados" (the controller drawing crossed out: controller settings of a
    game with every pad gone, the in-game menu's right panel): an ink line drawing and an ink
    label instead of Steam's white; on the full page a size larger, readable from the couch */

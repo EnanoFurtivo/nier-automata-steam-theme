@@ -364,6 +364,28 @@ svg.controllerconfiguratorsummary_OptedOutControllerImg:not(.controllerconfigura
   [src$="/images/steam_controller_still.png"]) {
   filter: var(--nier-ctl-thin) !important;
 }
+.controllersettings_devicecalibration_VisualizationMainContainer > svg.controllerconfiguratorvisualizer_deadzones_SphereClip:is(
+    .controllersettings_devicecalibration_VizElement, .controllerconfiguratorvisualizer_deadzones_LiveVizElement) {
+  filter: none !important;
+}
+.controllersettings_devicecalibration_VizElement circle[fill="#3D4450"] {
+  fill: rgba(74, 71, 64, 0.1) !important;
+  stroke: var(--nier-ink) !important;
+  stroke-width: 2px !important;
+}
+.controllersettings_devicecalibration_VizElement circle[fill="#5B7E90"] {
+  fill: rgba(74, 71, 64, 0.32) !important;
+  stroke: var(--nier-ink) !important;
+  stroke-width: 2px !important;
+}
+.controllersettings_devicecalibration_VizElement circle[fill="#67707b"] {
+  fill: var(--nier-ink) !important;
+  stroke: var(--nier-ink) !important;
+}
+.controllerconfiguratorvisualizer_deadzones_LiveVizElement circle {
+  fill: var(--nier-salmon) !important;
+  stroke: var(--nier-ink) !important;
+}
 .controllerconfigurator_NoControllerLabel {
   color: var(--nier-ink) !important;
   font-weight: 400 !important;

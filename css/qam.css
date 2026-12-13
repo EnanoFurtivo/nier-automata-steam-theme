@@ -31,6 +31,14 @@
 .RemotePlayTogetherControls,
 #QuickAccess-Menu .GamepadMode.friendlist.FriendsListAnchored { max-width: 352px !important; }
 .QAMFriendExpanded .quickaccessmenu_TabGroupPanel { max-width: none !important; }
+.QAMFriendExpanded .quickaccessmenu_QuickAccessMenu.quickaccessmenu_HeaderAndFooterVisible {
+  background-position: right 0 top 0, right 0 top 0, right 0 top 0, right 0 top 0, 0 0, 0 0 !important;
+}
+.QAMFriendExpanded .quickaccessmenu_HeaderContainer { max-width: none !important; }
+.QAMFriendExpanded .FriendsListAndChatsSteamDeck {
+  padding: 24px 0 28px !important;
+  box-sizing: border-box !important;
+}
 .quickaccessmenu_HeaderContainer { max-width: 400px !important; }
 .quickaccessmenu_Tabs { scroll-margin-right: 400px !important; }
 .quickaccessmenu_Menu {
