@@ -236,6 +236,11 @@
   top: var(--basicui-header-height, 40px) !important;
   margin-top: 8px !important;
 }
+._gFV3re5o_Remainder {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  border-radius: 0 !important;
+}
 .appdetailsachievementssection_AchievementProgressContainer,
 .appdetailsachievementssection_SingleAchievementProgressContainer,
 .achievementspage_ProgressBar,

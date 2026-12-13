@@ -285,6 +285,13 @@
   margin-top: 8px !important;
 }
 
+/* the "+8" square closing a row of friend avatars (played before, wishlisted): Steam's navy
+   tile becomes an ink square like the avatars, with a cream count */
+._gFV3re5o_Remainder {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  border-radius: 0 !important;
+}
 /* --- accents (only on small indicators) ------------------------------------------------ */
 /* achievements: yellow fill on an ink-ruled track */
 .appdetailsachievementssection_AchievementProgressContainer,
