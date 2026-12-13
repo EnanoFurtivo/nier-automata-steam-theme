@@ -1,14 +1,17 @@
-/* Option "Scanlines" (main window): horizontal lines over the UI. 210 lines per
-   screen height, so they keep the same look at 800p and on a 4K TV (about 4
-   device px thick there). "Suaves" uses the base alpha; "Marcadas" also loads
-   scanlines-strong.css, which raises it. */
+/* Option "Scanlines" (main window): a fine grid (horizontal and vertical lines) over
+   the UI, like the screen of NieR's menus. 170 cells per screen height, so it keeps
+   the same look at 800p and on a 4K TV. "Suaves" uses the base alpha; "Marcadas"
+   also loads scanlines-strong.css, which raises it. */
 body::after {
   content: "";
   position: fixed;
   inset: 0;
   z-index: 2147483000;
   pointer-events: none;
-  --nier-scan-period: calc(100vh / 210);
-  --nier-scan-line: calc(var(--nier-scan-period) * 0.4);
-  background: repeating-linear-gradient(180deg, rgba(40, 38, 32, var(--nier-scan-alpha, 0.07)) 0 var(--nier-scan-line), transparent var(--nier-scan-line) var(--nier-scan-period));
+  --nier-scan-period: calc(100vh / 170);
+  --nier-scan-line: calc(var(--nier-scan-period) * 0.22);
+  --nier-scan-ink: rgba(40, 38, 32, var(--nier-scan-alpha, 0.05));
+  background:
+    repeating-linear-gradient(180deg, var(--nier-scan-ink) 0 var(--nier-scan-line), transparent var(--nier-scan-line) var(--nier-scan-period)),
+    repeating-linear-gradient(90deg, var(--nier-scan-ink) 0 var(--nier-scan-line), transparent var(--nier-scan-line) var(--nier-scan-period));
 }

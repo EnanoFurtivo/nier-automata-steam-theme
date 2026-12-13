@@ -2,9 +2,10 @@
 
 Tema para [CSS Loader](https://docs.deckthemes.com/) (Decky) que viste el modo juego de Steam
 (Big Picture / SteamOS) como los menús de NieR:Automata: papel beige con trama de puntos,
-tinta gris oscura, un cuadrado sólido delante de cada opción, la opción enfocada invertida
-con un cursor hueco a la izquierda, reglas de marcas finas, un glitch corto al moverse
-y scanlines que escalan con la resolución.
+diagonales tenues y viñeta, tinta gris oscura, barras de opción con un cuadrado sólido
+delante, la opción enfocada invertida con el cursor de NieR a la izquierda, la guarda de
+puntos arriba y abajo, títulos con su copia "fantasma", un glitch corto al moverse y una
+cuadrícula fina que escala con la resolución.
 
 Es un tema de fan, sin assets del juego: la tipografía es M PLUS 1p (o Zen Kaku Gothic New),
 las dos libres bajo SIL Open Font License e incluidas en `fonts/`.
@@ -23,7 +24,7 @@ Todas se cambian desde CSS Loader (menú de acceso rápido → CSS Loader → Ni
 |---|---|---|
 | Trama de fondo | Sí / No | Sí |
 | Glitch al enfocar | Sí / No | Sí |
-| Scanlines | No / Suaves / Marcadas (el grosor y la separación escalan con la altura de la pantalla) | Marcadas |
+| Scanlines | No / Suaves / Marcadas: una cuadrícula fina (líneas horizontales y verticales) sobre la pantalla; el grosor y la separación escalan con la altura de la pantalla | Marcadas |
 | Carátulas | Color original / Sepia / Paleta NieR (un mapa de gradiente lleva cada imagen a la paleta del menú: tinta en las sombras, papel en las luces). Vale para todas las imágenes de juegos y los avatares, en todas las pantallas, el menú de acceso rápido y el overlay dentro del juego, también lo enfocado | Paleta NieR |
 | Íconos del menú | Cuadrados / Íconos de Steam | Cuadrados |
 | Tipografía | M PLUS 1p / Zen Kaku Gothic / Steam (Motiva Sans) | M PLUS 1p |
