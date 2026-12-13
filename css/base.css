@@ -45,6 +45,7 @@
   --nier-glitch: none;
   --nier-glitch-text: none;
   --nier-glitch-time: 160ms;   
+  --nier-fh: 36px;
   --font-family: var(--nier-font), Twemoji, "Motiva Sans", sans-serif;
   --color-text-light-title: var(--nier-ink);
   --color-text-light-subtitle: var(--nier-ink);

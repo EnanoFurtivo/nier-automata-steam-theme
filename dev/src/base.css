@@ -78,6 +78,12 @@
   --nier-glitch-text: none;
   --nier-glitch-time: 160ms;   /* whole tear: 8 cuts of one frame each, then clean */
 
+  /* focus of a vertical list, as NieR's "Graphics Presets" row (1080p: a 46px ink bar, a
+     4px gap, then 2px rules above and below as wide as the bar). Each list sets --nier-fh
+     to its bar height and the rest is scaled from it where it is used: gap fh*4/46, rule
+     fh*2/46, bars fh*0.22 apart so the rules sit in the gutter. */
+  --nier-fh: 36px;
+
   /* Steam's own variables */
   --font-family: var(--nier-font), Twemoji, "Motiva Sans", sans-serif;
   --color-text-light-title: var(--nier-ink);

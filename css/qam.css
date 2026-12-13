@@ -590,3 +590,21 @@
   text-shadow: none !important;
   opacity: 1 !important;
 }
+.quickaccessmenu_TabGroupPanel .gamepaddialog_Field,
+.quickaccessmenu_TabGroupPanel .quickaccesscontrols_PanelSectionRow .DialogButton,
+.quickaccesscontrols_QuickAccessNotifications .standardtemplates_StandardTemplateContainer,
+.FriendsListAndChatsSteamDeck .friendlist :is(.friend, .favoriteElement, .ChatRoomListGroupItem) { --nier-fh: 44px; }
+.quickaccessmenu_TabGroupPanel .quickaccesscontrols_PanelSectionRow + .quickaccesscontrols_PanelSectionRow { margin-top: calc(44px * 0.22) !important; }
+.quickaccessmenu_TabGroupPanel .quickaccesscontrols_PanelSectionRow .DialogButton.gpfocus,
+.quickaccesscontrols_QuickAccessNotifications .standardtemplates_StandardTemplateContainer.gpfocus,
+.FriendsListAndChatsSteamDeck .friendlist :is(.friend, .favoriteElement, .ChatRoomListGroupItem).gpfocus {
+  border-style: solid !important;
+  border-width: 0 !important;
+  border-image: linear-gradient(var(--nier-ink), var(--nier-ink)) 1 0 / calc(var(--nier-fh) / 23) 0 / calc(var(--nier-fh) * 3 / 23) 0 !important;
+}
+.FriendsListAndChatsSteamDeck .friendlist :is(.friend, .favoriteElement, .ChatRoomListGroupItem) { margin-bottom: calc(44px * 0.22) !important; }
+.FriendsListAndChatsSteamDeck :is(.FavoritesTabList, .GroupsTabList, .RecentMessagesTabList) > * {
+  padding-top: 8px !important;
+  padding-bottom: 8px !important;
+  scroll-padding-block: 8px;
+}

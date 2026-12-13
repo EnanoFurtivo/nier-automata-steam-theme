@@ -29,9 +29,10 @@
 }
 .gamepadpagedsettings_PagedSettingsDialog_PageListItem {
   position: relative;
-  height: 36px !important;
-  min-height: 36px !important;
-  margin: 0 0 4px !important;
+  --nier-fh: 36px;
+  height: var(--nier-fh) !important;
+  min-height: var(--nier-fh) !important;
+  margin: 0 0 calc(var(--nier-fh) * 0.22) !important;
   padding: 0 12px !important;
   background: var(--nier-strip) !important;
   color: var(--nier-ink) !important;
@@ -89,6 +90,11 @@
   background: var(--nier-cursor) center / 34px 18px no-repeat;
 }
 .gamepadpagedsettings_PagedSettingsDialog_PageListItem.gamepadpagedsettings_Active:not(.gpfocus)::after { opacity: 0.35; }
+.gamepadpagedsettings_PagedSettingsDialog_PageListItem.gpfocus {
+  border-style: solid !important;
+  border-width: 0 !important;
+  border-image: linear-gradient(var(--nier-ink), var(--nier-ink)) 1 0 / calc(var(--nier-fh) / 23) 0 / calc(var(--nier-fh) * 3 / 23) 0 !important;
+}
 .gamepadpagedsettings_Separator {
   background: var(--nier-line) !important;
   height: 1px !important;
@@ -611,3 +617,14 @@ div:has(> [role="radiogroup"]) > .settings_SettingsDialogBodyText::after {
   color: var(--nier-ink) !important;
 }
 .colorsettings_Section .gamepaddialog_Field { padding-left: 16px !important; padding-right: 16px !important; }
+.DialogBody [role="radiogroup"]:not([class~="Shared_Radio_Group"]) > [role="radio"].gpfocus,
+.familysharedcomponents_FamilyMemberRow.gpfocus,
+.contentmanagement_InstallFolder.gpfocus,
+.contentmanagement_AppBody.gpfocus,
+.contentmanagement_AppBody.gpfocuswithin,
+.appproperties_WorkshopItemRow.gpfocuswithin {
+  --nier-fh: 54px;
+  border-style: solid !important;
+  border-width: 0 !important;
+  border-image: linear-gradient(var(--nier-ink), var(--nier-ink)) 1 0 / calc(var(--nier-fh) / 23) 0 / calc(var(--nier-fh) * 3 / 23) 0 !important;
+}

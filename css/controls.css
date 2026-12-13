@@ -21,6 +21,8 @@
 }
 .gamepaddialog_FieldIcon svg { fill: currentColor !important; }
 .gamepaddialog_FieldIcon { color: inherit !important; }
+.gamepaddialog_Field { --nier-fh: 54px; }
+.gamepaddialog_Field + .gamepaddialog_Field { margin-top: calc(var(--nier-fh) * 0.22) !important; }
 .gamepaddialog_Field.gamepaddialog_WithBottomSeparatorStandard::after,
 .gamepaddialog_Field.gamepaddialog_WithBottomSeparatorThick::after {
   background-color: var(--nier-line) !important;
@@ -38,6 +40,9 @@
   outline: none !important;
   box-shadow: var(--nier-shadow) !important;
   animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1 !important;
+  border-style: solid !important;
+  border-width: 0 !important;
+  border-image: linear-gradient(var(--nier-ink), var(--nier-ink)) 1 0 / calc(var(--nier-fh) / 23) 0 / calc(var(--nier-fh) * 3 / 23) 0 !important;
 }
 .gamepaddialog_Field.gamepaddialog_HighlightOnFocus.gpfocus .gamepaddialog_FieldLabel,
 .gamepaddialog_Field.gpfocuswithin .gamepaddialog_FieldLabel,

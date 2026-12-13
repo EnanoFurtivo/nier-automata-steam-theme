@@ -55,8 +55,9 @@
   position: relative;
   display: flex !important;
   align-items: center;
-  min-height: 40px !important;
-  margin: 0 0 4px !important;
+  --nier-fh: 40px;
+  min-height: var(--nier-fh) !important;
+  margin: 0 0 calc(var(--nier-fh) * 0.22) !important;
   padding: 0 12px !important;
   background: var(--nier-strip) !important;
   color: var(--nier-ink) !important;
@@ -87,6 +88,10 @@
   color: var(--nier-paper-hi) !important;
   box-shadow: var(--nier-shadow) !important;
   animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1 !important;
+  /* the NieR focus rules above and below the bar (gap fh*4/46, rule fh*2/46, base.css) */
+  border-style: solid !important;
+  border-width: 0 !important;
+  border-image: linear-gradient(var(--nier-ink), var(--nier-ink)) 1 0 / calc(var(--nier-fh) / 23) 0 / calc(var(--nier-fh) * 3 / 23) 0 !important;
 }
 .gamepadcontextmenu_contextMenuItem.gpfocus::after,
 .gamepadcontextmenu_contextMenuItem.gamepadcontextmenu_Focused::after {
@@ -300,9 +305,9 @@
 }
 .gamepadcontextmenu_BasicContextMenuModal:has(> .gamepadcontextmenu_BasicContextMenuContainer > .gamepadcontextmenu_contextMenuContents > [tone="destructive"] + [tone="destructive"] + [role="separator"] + [tone="destructive"] + [tone="destructive"]) .gamepadcontextmenu_contextMenuItem {
   box-sizing: border-box;
+  --nier-fh: 36px;
   width: 316px !important;
-  min-height: 36px !important;
-  height: 36px;
+  height: var(--nier-fh);
   font-size: 15px !important;
 }
 .gamepadcontextmenu_BasicContextMenuModal:has(> .gamepadcontextmenu_BasicContextMenuContainer > .gamepadcontextmenu_contextMenuContents > [tone="destructive"] + [tone="destructive"] + [role="separator"] + [tone="destructive"] + [tone="destructive"]) .gamepadcontextmenu_contextMenuItem::before { width: 10px; height: 10px; }

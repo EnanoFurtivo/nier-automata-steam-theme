@@ -500,10 +500,16 @@ img[src*="steamstatic.com/"] + div:empty {
   background: var(--nier-cursor) center / 34px 18px no-repeat;
 }
 .downloads_SectionItemWrapper.gpfocus .downloads_SectionItem {
+  --nier-fh: 44px;
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
   box-shadow: var(--nier-shadow) !important;
+  /* the NieR focus rules above and below the bar (base.css), scaled like the QAM's rows */
+  border-style: solid !important;
+  border-width: 0 !important;
+  border-image: linear-gradient(var(--nier-ink), var(--nier-ink)) 1 0 / calc(var(--nier-fh) / 23) 0 / calc(var(--nier-fh) * 3 / 23) 0 !important;
 }
+.downloads_SectionItemWrapper + .downloads_SectionItemWrapper { margin-top: calc(44px * 0.22); }
 /* the finished tick: ink (cream on the focused bar), with a small salmon square before the text */
 .downloads_ContentType svg,
 .downloads_ContentType svg path {
