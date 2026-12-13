@@ -39,6 +39,7 @@
   --nier-font: "NieR MPlus";
   --nier-track: 0.06em;         
   --nier-ticks: repeating-linear-gradient(90deg, var(--nier-ink) 0 1px, transparent 1px 22px);
+  --nier-dpx: 0.01px;
   --nier-pattern: none;
   --nier-pattern-size: auto;
   --nier-glitch: none;
@@ -57,6 +58,11 @@
   --box-shadow-elevation-2: none;
   --box-shadow-elevation--1: none;
 }
+@media (resolution: 1dppx) { :root { --nier-dpx: 1px; } }
+@media (resolution: 1.5dppx) { :root { --nier-dpx: calc(1px / 1.5); } }
+@media (resolution: 2dppx) { :root { --nier-dpx: 0.5px; } }
+@media (min-resolution: 2.55dppx) and (max-resolution: 2.57dppx) { :root { --nier-dpx: calc(1px / 2.56); } }
+@media (resolution: 3dppx) { :root { --nier-dpx: calc(1px / 3); } }
 html body,
 html body *:not(svg):not(path) {
   font-family: var(--nier-font), Twemoji, "Motiva Sans", "Noto Sans", sans-serif !important;

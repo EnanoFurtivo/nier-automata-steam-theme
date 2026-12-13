@@ -62,6 +62,10 @@
   /* rulers: tick marks under titles */
   --nier-ticks: repeating-linear-gradient(90deg, var(--nier-ink) 0 1px, transparent 1px 22px);
 
+  /* one device pixel, for patterns that must land on whole pixels (the Scanlines grid);
+     known ratios only: elsewhere it is tiny, i.e. no rounding */
+  --nier-dpx: 0.01px;
+
   /* switched on by options (opt/*.css redefine them with higher specificity) */
   --nier-pattern: none;
   --nier-pattern-size: auto;
@@ -83,6 +87,11 @@
   --box-shadow-elevation-2: none;
   --box-shadow-elevation--1: none;
 }
+@media (resolution: 1dppx) { :root { --nier-dpx: 1px; } }
+@media (resolution: 1.5dppx) { :root { --nier-dpx: calc(1px / 1.5); } }
+@media (resolution: 2dppx) { :root { --nier-dpx: 0.5px; } }
+@media (min-resolution: 2.55dppx) and (max-resolution: 2.57dppx) { :root { --nier-dpx: calc(1px / 2.56); } }
+@media (resolution: 3dppx) { :root { --nier-dpx: calc(1px / 3); } }
 
 /* One light gothic face everywhere (Steam glyphs are SVG, nothing breaks). */
 html body,

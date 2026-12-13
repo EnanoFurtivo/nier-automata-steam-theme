@@ -8,8 +8,10 @@ body::after {
   inset: 0;
   z-index: 2147483000;
   pointer-events: none;
-  --nier-scan-period: calc(100vh / 170);
-  --nier-scan-line: calc(var(--nier-scan-period) * 0.22);
+  /* whole device pixels: a fractional period drew lines 2 and 3px wide, and the menu window
+     (845px tall) drifted against Big Picture (844px), leaving a seam at the panel edge */
+  --nier-scan-period: round(calc(100vh / 170), var(--nier-dpx));
+  --nier-scan-line: round(calc(var(--nier-scan-period) * 0.22), var(--nier-dpx));
   --nier-scan-ink: rgba(40, 38, 32, var(--nier-scan-alpha, 0.05));
   background:
     repeating-linear-gradient(180deg, var(--nier-scan-ink) 0 var(--nier-scan-line), transparent var(--nier-scan-line) var(--nier-scan-period)),
