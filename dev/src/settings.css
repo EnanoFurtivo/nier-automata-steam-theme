@@ -191,6 +191,15 @@
 .gamepadpagedsettings_PagedSettingsDialog_PageListColumn {
   scroll-padding-top: calc(var(--basicui-header-height, 40px) + 12px) !important;
 }
+/* going down, Steam only keeps the focused row above the bottom guard, so the top of the list
+   can stop on a sliver of a row just under the top guard: the list fades out there (the first
+   row starts 12px lower, where the fade is already solid) */
+.gamepadpagedsettings_PagedSettingsDialog_PageList {
+  -webkit-mask-image: linear-gradient(to bottom, transparent calc(var(--basicui-header-height, 40px) + 9px),
+    #000 calc(var(--basicui-header-height, 40px) + 12px)) !important;
+  mask-image: linear-gradient(to bottom, transparent calc(var(--basicui-header-height, 40px) + 9px),
+    #000 calc(var(--basicui-header-height, 40px) + 12px)) !important;
+}
 
 /* --- read-only values (OS, kernel, CPU…) and loose page text ------------------------------ */
 .gamepaddialog_LabelFieldValue { color: var(--nier-ink-soft) !important; }

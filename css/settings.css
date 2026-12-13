@@ -163,6 +163,12 @@
 :is(.gamepadpagedsettings_PagedSettingsDialog_PageListColumn,[class~='_2EZ3ouQtA9IbManxqNnvA1']) {
   scroll-padding-top: calc(var(--basicui-header-height, 40px) + 12px) !important;
 }
+:is(.gamepadpagedsettings_PagedSettingsDialog_PageList,[class~='_3c_Jp_a4-eR0-rTZ4P7Sve']) {
+  -webkit-mask-image: linear-gradient(to bottom, transparent calc(var(--basicui-header-height, 40px) + 9px),
+    #000 calc(var(--basicui-header-height, 40px) + 12px)) !important;
+  mask-image: linear-gradient(to bottom, transparent calc(var(--basicui-header-height, 40px) + 9px),
+    #000 calc(var(--basicui-header-height, 40px) + 12px)) !important;
+}
 :is(.gamepaddialog_LabelFieldValue,[class~='_5MylhHd8PK_zUS95p0n-1']) { color: var(--nier-ink-soft) !important; }
 :is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']).gpfocus :is(.gamepaddialog_LabelFieldValue,[class~='_5MylhHd8PK_zUS95p0n-1']),
 :is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']).gpfocuswithin :is(.gamepaddialog_LabelFieldValue,[class~='_5MylhHd8PK_zUS95p0n-1']) { color: var(--nier-paper-hi) !important; }
