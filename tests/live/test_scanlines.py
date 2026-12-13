@@ -10,7 +10,7 @@ import json
 import re
 import time
 
-from dev.tools import names, steam
+from dev.tools import steam
 from tests.live.base import LiveTestCase
 
 CELLS_MIN, CELLS_MAX = 140, 200    # cells per screen height (the CSS asks for 170)
@@ -18,9 +18,21 @@ MIN_LINE_DEVICE_PX = 2             # thick enough to read on a 4K TV from the co
 
 # computed overlay: content, the two gradients' stop expressions resolved to CSS px, alpha
 OVERLAY_JS = """((sel, pseudo) => {
-  const host = sel ? document.querySelector(sel) : document.body;
-  if (!host) return null;
-  const cs = getComputedStyle(host, pseudo);
+  // without a selector: the first element (or pseudo-element) as wide as half the window
+  // whose background carries both grid layers (the theme paints the grid as background layers)
+  const isGrid = s => s.includes('repeating-linear-gradient(90deg') && /repeating-linear-gradient\\((rgba|transparent|180deg)/.test(s);
+  let cs = null;
+  if (sel) { const host = document.querySelector(sel); if (!host) return null; cs = getComputedStyle(host, pseudo); }
+  else {
+    outer: for (const e of document.querySelectorAll('*')) {
+      if (e.getBoundingClientRect().width < innerWidth / 2) continue;
+      for (const p of [null, '::before', '::after']) {
+        const c = getComputedStyle(e, p);
+        if (isGrid(c.backgroundImage)) { cs = c; break outer; }
+      }
+    }
+    if (!cs) return {content: 'none', image: 'none'};
+  }
   const img = cs.backgroundImage;
   if (img === 'none') return {content: cs.content, image: 'none'};
   const grads = [];
@@ -53,7 +65,7 @@ OVERLAY_JS = """((sel, pseudo) => {
 })(%s, %s)"""
 
 
-def overlay(page, sel=None, pseudo="::after"):
+def overlay(page, sel=None, pseudo=None):
     return page.eval(OVERLAY_JS % (json.dumps(sel), json.dumps(pseudo)))
 
 
@@ -105,7 +117,7 @@ class ScanlinesCase(LiveTestCase):
             steam.open_main_menu()
             mm = steam.page(steam.MAINMENU)
             steam.wait_for(mm, "!!document.querySelector('.gpfocus')")
-            menu = overlay(mm, names.selector(".mainmenu_Menu"))
+            menu = overlay(mm)
             self.assertIsNotNone(menu, "no se encontró el panel del menú")
             self.assertEqual(menu["image"], "grid", "el menú no dibuja la grilla")
             self.assertEqual(grid(menu)["180deg"], bp, "período distinto en el menú")

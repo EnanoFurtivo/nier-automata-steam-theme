@@ -12,12 +12,12 @@ import time
 from pathlib import Path
 
 from dev.tools import crawl, names, png, steam
-from tests.live.base import restore_home
+from tests.live.base import restore_home, token
 from tests.live.test_screens import ScreenCase
 
 INK = "#4a4740"
-PAPER = "#c9c5ac"       # --nier-paper: the rail of a resting row (the row strip is translucent)
-PAPER_HI = "#e9e4d0"    # cream: text and frame on the focused ink bar
+PAPER = token("paper")       # --nier-paper: the rail of a resting row (the row strip is translucent)
+PAPER_HI = token("paper-hi")    # cream: text and frame on the focused ink bar
 RAIL = (68, 30)
 KNOB = 18
 BORDER = 2

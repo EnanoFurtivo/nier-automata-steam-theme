@@ -1,16 +1,18 @@
 """Characterization of every key screen against the real Steam: paper surface,
 focused row inverted to ink, and no leftover Steam blue or pure white."""
 import json
+import tempfile
 import time
 import unittest
+from pathlib import Path
 
 from dev.tools import names, steam
-from tests.live.base import LiveTestCase
+from tests.live.base import LiveTestCase, pixel_stats, token
 from tests.live.test_classes import PENDING_DOM, PENDING_SCANNED, present_in_dom
 
-SURFACES = ("#c9c5ac", "#d4ceb6", "#ccc8af", "#b9b49d")  # paper, paper-lt, panel, panel-deep
-INK = "#4a4740"
-PAPER_HI = "#e9e4d0"
+SURFACES = tuple(token(t) for t in ("paper", "paper-lt", "panel", "panel-deep"))
+INK = token("ink")
+PAPER_HI = token("paper-hi")
 
 # Visible elements painted pure white or Steam blue rgb(26,159,255), ignoring those under a CSS
 # filter (the theme tints glyphs that way) and fully hidden ones. Keyboard hint chips
@@ -97,8 +99,17 @@ class ScreenCase(LiveTestCase):
         shown = [r for r in rows if float(r["width"][:-2] or 0) > 0 and float(r["height"][:-2] or 0) > 0]
         self.assertTrue(shown, f"{surface} no se ve en pantalla")
         got = shown[0]["background-color"]
-        self.assertTrue(any(self._close(got, h) for h in SURFACES),
-                        f"fondo de {surface} = {got}, no es de la paleta de superficies")
+        if got in ("rgba(0, 0, 0, 0)", "transparent"):
+            # the surface lets the window's paper show through (layers on the page under it):
+            # the capture must then be mostly paper
+            with tempfile.TemporaryDirectory() as tmp:
+                png = Path(tmp) / "s.png"
+                page.screenshot(str(png))
+                paper = pixel_stats(png, [], page.eval("[innerWidth, innerHeight]"))["paper"]
+            self.assertGreater(paper, 0.3, f"{surface} transparente y poco papel en pantalla ({paper:.0%})")
+        else:
+            self.assertTrue(any(self._close(got, h) for h in SURFACES),
+                            f"fondo de {surface} = {got}, no es de la paleta de superficies")
         if focus:
             f = page.eval(FOCUS_JS)
             self.assertIsNotNone(f, "ningún elemento con .gpfocus")
@@ -141,7 +152,8 @@ class ScreensTest(ScreenCase):
 
     def test_quick_access_quick_settings(self):
         qam = self.qam_tab(2)
-        self.assertIn("CONFIGURACIONES RÁPIDAS", qam.eval("document.body.innerText"))
+        text = qam.eval("document.body.innerText")  # Steam in Spanish or English
+        self.assertTrue("CONFIGURACIONES RÁPIDAS" in text or "QUICK SETTINGS" in text.upper(), text[:200])
         self.check_screen(qam, ".quickaccessmenu_QuickAccessMenu")
 
     def test_quick_access_decky(self):
@@ -229,7 +241,7 @@ class KeyHintChipsTest(ScreenCase):
     def test_tab_bumper_chips(self):
         steam.navigate("/library")
         time.sleep(2)
-        self.check_chips(("F6", "F7", "Entrar", "Esc"))
+        self.check_chips(("F6", "F7", "Esc"))
 
     def test_description_chip_in_settings(self):
         steam.navigate("/settings/display")

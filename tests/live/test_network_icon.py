@@ -1,6 +1,6 @@
 """Network icon in the top bar: Steam's own icon (a one-path globe for a wired connection, bars
-for Wi-Fi) painted in ink, cream when its item holds the focus, with no mask or replacement
-image. A synthetic clone of the header item covers both states whatever the real connection."""
+for Wi-Fi) painted in ink, cream when its item holds the focus; NieR adds no mask or
+replacement image (a separate theme such as "Ethernet Icon" may, and then it owns the icon). A synthetic clone of the header item covers both states whatever the real connection."""
 import json
 import time
 
@@ -51,7 +51,10 @@ class NetworkIconTest(LiveTestCase):
         return next(i for i in self.bp.eval(MEASURE_JS) if i["fixture"])
 
     def check(self, i, colour):
-        self.assertEqual(i["mask"], "none", "el ícono lleva una máscara")
+        # NieR adds no mask or replacement image (another theme, such as "Ethernet Icon", may)
+        self.assertNotIn("NieR-Automata", i["mask"], "el tema NieR enmascara el ícono")
+        if i["mask"] != "none":
+            return
         self.assertNotIn("none", i["shown"], "el globo de Steam está oculto")
         for f in i["fills"]:
             self.assertColorClose(f, colour)

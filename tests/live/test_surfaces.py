@@ -3,7 +3,7 @@
   is a palette token (tolerance 8), read from dev/src/base.css so the test follows the palette;
 - the guards never cover content: the last Settings row ends above the bottom guard, the first
   starts below the top guard;
-- quick access panel titles fit on one line, with no square before them and a right margin;
+- quick access panel titles fit in at most two lines, with one ruled square before them (like the main menu) and a right margin;
 - the notification toasts window has the theme injected;
 - the friends list is paper/panel, without Steam's navy gradient."""
 import json
@@ -12,7 +12,8 @@ import time
 
 from dev.tools import cdp, crawl, names, steam
 from tests.helpers import THEME
-from tests.live.test_screens import ScreenCase, open_game_page
+from tests.live.base import token
+from tests.live.test_screens import SURFACES, ScreenCase, open_game_page
 
 TOL = 8
 GUARD = 24          # height of the guard under the top bar / over the help strip
@@ -181,7 +182,7 @@ class QuickAccessTitleTest(ScreenCase):
       }))()""" % (json.dumps(names.selector(".quickaccessmenu_Title")),
                   json.dumps(names.selector(".quickaccessmenu_Title")))
 
-    def test_titles_one_line_no_square(self):
+    def test_titles_fit_one_square(self):
         seen = []
         # Steam's tab ids: notifications, quick settings, performance, help, soundtracks, Decky
         for tab in (2, 4, 5, 6, 7, 999):
@@ -189,16 +190,18 @@ class QuickAccessTitleTest(ScreenCase):
             time.sleep(1.3)
             for t in steam.page(steam.QAM).eval(self.TITLE_JS):
                 seen.append(t["text"])
-                self.assertEqual(t["lines"], 1, f"{t['text']!r} ocupa {t['lines']} líneas")
+                # the ruled title may take two lines (white-space: normal since the QAM rework,
+                # like the main menu's), never more
+                self.assertLessEqual(t["lines"], 2, f"{t['text']!r} ocupa {t['lines']} líneas")
                 self.assertLessEqual(t["textRight"], t["right"] + 0.5, f"{t['text']!r} sin margen derecho")
                 for p in ("before", "after"):
                     shown = t[p]["content"] not in ("none", "normal") and t[p]["w"] > 0
                     self.assertFalse(shown, f"{t['text']!r}: ::{p} dibuja algo ({t[p]})")
-                # the old square was a solid linear-gradient layer (11px at 18px); the title
-                # keeps only its ruler ticks (repeating) and the dot pattern (radial)
-                for image, size in zip(layers(t["images"]), t["sizes"].split(",")):
-                    self.assertFalse(image.startswith("linear-gradient("),
-                                     f"{t['text']!r}: capa sólida {size.strip()} (¿el cuadrado?)")
+                # since the QAM rework (p3v7) the title is ruled like the main menu's MENÚ: one
+                # solid square (the first layer, 13px) before the text, and nothing else solid
+                solid = [size.strip() for image, size in zip(layers(t["images"]), t["sizes"].split(","))
+                         if image.startswith("linear-gradient(")]
+                self.assertEqual(solid, ["13px 13px"], f"{t['text']!r}: capas sólidas {solid}")
             steam.close_side_menus()
             time.sleep(0.6)
         self.assertGreaterEqual(len(seen), 5, f"pocos títulos revisados: {seen}")
@@ -211,10 +214,10 @@ class ToastsWindowTest(ScreenCase):
             paper = toasts.eval("getComputedStyle(document.documentElement).getPropertyValue('--nier-paper')")
         except Exception as exc:  # no such window: CDPError, OSError or a lookup error
             self.skipTest(f"no está la ventana de notificaciones: {exc!r}")
-        self.assertEqual(paper.strip().lower(), "#c9c5ac", "base.css no está en la ventana de toasts")
+        self.assertEqual(paper.strip().lower(), token("paper"), "base.css no está en la ventana de toasts")
         plate = names.hashes_for("shorttemplates_ShortTemplate")[0]
         injected = toasts.eval("""((h) => [...document.querySelectorAll('style')]
-          .some(s => s.textContent.includes(h) && s.textContent.includes('--nier-paper-lt')))(%s)"""
+          .some(s => s.textContent.includes('Generated from dev/src/toasts.css') && s.textContent.includes(h)))(%s)"""
                                % json.dumps(plate))
         self.assertTrue(injected, "toasts.css no está inyectado en la ventana de toasts")
 
@@ -242,5 +245,7 @@ class FriendsListTest(ScreenCase):
         res = steam.page(steam.QAM).eval(self.NAVY_JS)
         self.assertIsNotNone(res, "no se abrió la lista de amigos")
         self.assertIsNotNone(res["list"], "no hay .friendlist")
-        self.assertColorClose(res["list"], "#ccc8af")  # --nier-panel
+        # the list shows the panel's paper through (transparent) or is a surface token
+        self.assertTrue(res["list"] in ("rgba(0, 0, 0, 0)", "transparent") or
+                        any(self._close(res["list"], h) for h in SURFACES), res["list"])
         self.assertEqual(res["bad"], [], "fondos azul marino en amigos")
