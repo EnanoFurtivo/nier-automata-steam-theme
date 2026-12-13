@@ -48,7 +48,7 @@
   color: var(--nier-paper-hi) !important;
   outline: none !important;
   box-shadow: var(--nier-shadow) !important;
-  animation: var(--nier-glitch) 240ms steps(1, end) 1 !important;
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1 !important;
 }
 .gamepaddialog_Field.gamepaddialog_HighlightOnFocus.gpfocus .gamepaddialog_FieldLabel,
 .gamepaddialog_Field.gpfocuswithin .gamepaddialog_FieldLabel,
@@ -58,7 +58,7 @@
 }
 .gamepaddialog_Field.gamepaddialog_HighlightOnFocus.gpfocus .gamepaddialog_FieldLabel,
 .gamepaddialog_Field.gpfocuswithin .gamepaddialog_FieldLabel {
-  animation: var(--nier-glitch-text) 240ms steps(1, end) 1 !important;
+  animation: var(--nier-glitch-text) var(--nier-glitch-time) steps(1, end) 1 !important;
 }
 .gamepaddialog_Field.gamepaddialog_HighlightOnFocus.gpfocus::before,
 /* the cursor marks the row even when the focus is on a button or dropdown inside it */
@@ -249,7 +249,7 @@ button.DialogButton.gpfocus,
   box-shadow: var(--nier-shadow) !important;
   outline: none !important;
   transform: none !important;
-  animation: var(--nier-glitch) 240ms steps(1, end) 1 !important;
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1 !important;
 }
 /* rows that hold a focused button stay paper, the button is the ink bar */
 .gamepaddialog_Field.gpfocuswithin:has(.DialogButton.gpfocus, .DialogDropDown.gpfocus) {
@@ -350,7 +350,7 @@ input.DialogInput {
   color: var(--nier-paper-hi) !important;
   box-shadow: var(--nier-shadow) !important;
   outline: none !important;
-  animation: var(--nier-glitch) 240ms steps(1, end) 1 !important;
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1 !important;
 }
 [class~="Shared_Radio_Group"] .RadioButton::before,
 [class~="Shared_Radio_Group"] .RadioButton::after {

@@ -63,7 +63,7 @@
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
   box-shadow: var(--nier-shadow) !important;
-  animation: var(--nier-glitch) 240ms steps(1, end) 1 !important;
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1 !important;
 }
 :is(.gamepadpagedsettings_PagedSettingsDialog_PageListItem,[class~='_1ix7rZL2Pvv5c98VUx91on']).gpfocus::after,
 :is(.gamepadpagedsettings_PagedSettingsDialog_PageListItem,[class~='_1ix7rZL2Pvv5c98VUx91on']):is(.gamepadpagedsettings_Active,[class~='_22LLBKepb_vE9CzP72j37V'])::after {
@@ -306,7 +306,7 @@ div:has(> [role="radiogroup"]) > .settings_SettingsDialogBodyText::after {
   color: var(--nier-paper-hi) !important;
   box-shadow: var(--nier-shadow) !important;
   outline: none !important;
-  animation: var(--nier-glitch) 240ms steps(1, end) 1 !important;
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1 !important;
 }
 .DialogBody [role="radiogroup"]:not([class~="Shared_Radio_Group"]) > [role="radio"].gpfocus::before {
   content: "";
@@ -343,7 +343,7 @@ div:has(> [role="radiogroup"]) > .settings_SettingsDialogBodyText::after {
   color: var(--nier-paper-hi) !important;
   box-shadow: var(--nier-shadow) !important;
   outline: none !important;
-  animation: var(--nier-glitch) 240ms steps(1, end) 1 !important;
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1 !important;
 }
 :is(.familysharedcomponents_FamilyMemberRow,[class~='_3QkkYqYUNkuL-1EOrIbEhB']).gpfocus::before {
   content: "";

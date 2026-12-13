@@ -32,7 +32,7 @@
 .quickaccessmenu_Tab.gpfocus {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
-  animation: var(--nier-glitch) 240ms steps(1, end) 1 !important;
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1 !important;
 }
 .quickaccessmenu_Tab.quickaccessmenu_Selected::after {
   content: "";

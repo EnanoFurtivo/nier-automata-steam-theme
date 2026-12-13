@@ -83,7 +83,7 @@
   color: var(--nier-paper-hi) !important;
   box-shadow: var(--nier-shadow) !important; 
   outline: none !important;
-  animation: var(--nier-glitch) 200ms steps(1, end) 1 !important;
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1 !important;
   z-index: 2;
 }
 .virtualkeyboard_KeyboardKeyHitArea.gpfocus .virtualkeyboard_ShiftedLabel { color: var(--nier-paper-hi) !important; opacity: 0.7; }
@@ -127,7 +127,7 @@
 .gamepadsearch_ResultTemplateImage.gpfocus {
   box-shadow: 0 0 0 3px var(--nier-paper), 0 0 0 5px var(--nier-ink) !important;
   transform: none !important;
-  animation: var(--nier-glitch) 240ms steps(1, end) 1 !important;
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1 !important;
 }
 .gamepadsearch_Description {
   color: var(--nier-ink-soft) !important;

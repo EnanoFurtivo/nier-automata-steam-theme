@@ -37,7 +37,7 @@
   color: var(--nier-paper-hi) !important;
   outline: none !important;
   box-shadow: var(--nier-shadow) !important;
-  animation: var(--nier-glitch) 240ms steps(1, end) 1 !important;
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1 !important;
 }
 :is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']):is(.gamepaddialog_HighlightOnFocus,[class~='wE4V6Ei2Sy2qWDo_XNcwn']).gpfocus :is(.gamepaddialog_FieldLabel,[class~='_3b0U-QDD-uhFpw6xM716fw']),
 :is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']).gpfocuswithin :is(.gamepaddialog_FieldLabel,[class~='_3b0U-QDD-uhFpw6xM716fw']),
@@ -47,7 +47,7 @@
 }
 :is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']):is(.gamepaddialog_HighlightOnFocus,[class~='wE4V6Ei2Sy2qWDo_XNcwn']).gpfocus :is(.gamepaddialog_FieldLabel,[class~='_3b0U-QDD-uhFpw6xM716fw']),
 :is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']).gpfocuswithin :is(.gamepaddialog_FieldLabel,[class~='_3b0U-QDD-uhFpw6xM716fw']) {
-  animation: var(--nier-glitch-text) 240ms steps(1, end) 1 !important;
+  animation: var(--nier-glitch-text) var(--nier-glitch-time) steps(1, end) 1 !important;
 }
 :is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']):is(.gamepaddialog_HighlightOnFocus,[class~='wE4V6Ei2Sy2qWDo_XNcwn']).gpfocus::before,
 :is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']).gpfocuswithin::before {
@@ -209,7 +209,7 @@ button.DialogButton.gpfocus,
   box-shadow: var(--nier-shadow) !important;
   outline: none !important;
   transform: none !important;
-  animation: var(--nier-glitch) 240ms steps(1, end) 1 !important;
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1 !important;
 }
 :is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']).gpfocuswithin:has(.DialogButton.gpfocus, .DialogDropDown.gpfocus) {
   background: transparent !important;
@@ -295,7 +295,7 @@ input.DialogInput {
   color: var(--nier-paper-hi) !important;
   box-shadow: var(--nier-shadow) !important;
   outline: none !important;
-  animation: var(--nier-glitch) 240ms steps(1, end) 1 !important;
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1 !important;
 }
 [class~="Shared_Radio_Group"] .RadioButton::before,
 [class~="Shared_Radio_Group"] .RadioButton::after {

@@ -72,7 +72,7 @@
   color: var(--nier-paper-hi) !important;
   box-shadow: none !important;
   transform: none !important;
-  animation: var(--nier-glitch) 240ms steps(1, end) 1 !important;
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1 !important;
 }
 .appactionbutton_PlayButton::after,
 .appactionbutton_PlayButton.gpfocus::after { content: none !important; display: none !important; }
@@ -104,7 +104,7 @@
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
   transform: none !important;
-  animation: var(--nier-glitch) 240ms steps(1, end) 1 !important;
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1 !important;
 }
 .appdetailsplaysection_CloudStatusRow { color: var(--nier-ink-soft) !important; }
 .appdetailsplaysection_CloudStatusRow::before,
@@ -214,7 +214,7 @@
 .protondb-decky-submit-button.gpfocus {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
-  animation: var(--nier-glitch) 240ms steps(1, end) 1 !important;
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1 !important;
 }
 .protondb-decky-indicator-container {
   top: var(--basicui-header-height, 40px) !important;
@@ -352,7 +352,7 @@ div.appdetailsachievementssection_Achieved:not(.Panel),
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
   box-shadow: var(--nier-shadow) !important;
-  animation: var(--nier-glitch) 240ms steps(1, end) 1 !important;
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1 !important;
 }
 .basicappdetailssectionstyler_CollectionsHeader {
   display: flex !important;

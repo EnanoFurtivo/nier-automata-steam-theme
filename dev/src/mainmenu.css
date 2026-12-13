@@ -113,10 +113,10 @@
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
   box-shadow: var(--nier-shadow) !important;
-  animation: var(--nier-glitch) 240ms steps(1, end) 1 !important;
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1 !important;
 }
 .mainmenu_Item.gpfocus .mainmenu_ItemLabel {
-  animation: var(--nier-glitch-text) 240ms steps(1, end) 1 !important;
+  animation: var(--nier-glitch-text) var(--nier-glitch-time) steps(1, end) 1 !important;
 }
 .mainmenu_Item.gpfocus::after {
   content: "" !important;
@@ -208,7 +208,7 @@
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
   box-shadow: var(--nier-shadow) !important;
-  animation: var(--nier-glitch) 240ms steps(1, end) 1 !important;
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1 !important;
 }
 ._xfZ18oWU_NavigationMenuItem.gpfocus::after {
   content: "";

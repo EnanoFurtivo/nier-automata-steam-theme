@@ -115,7 +115,7 @@ body,
 /* focused capsule: paper gap + ink frame, target brackets, glitch */
 .appportrait_LibraryItemBox.gpfocus {
   box-shadow: 0 0 0 3px var(--nier-paper), 0 0 0 5px var(--nier-ink) !important;
-  animation: var(--nier-glitch) 240ms steps(1, end) 1 !important;
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1 !important;
 }
 /* Steam uses this ::after for its gloss sweep; it becomes the target brackets */
 .appportrait_LibraryItemBox.gpfocus::after {
@@ -207,7 +207,7 @@ body,
   /* the ink bar and a soft shadow, no extra frame around it */
   outline: none !important;
   box-shadow: var(--nier-shadow) !important;
-  animation: var(--nier-glitch) 240ms steps(1, end) 1 !important;
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1 !important;
 }
 .appdetailsfriendssection_FriendsPlayingNowBadge {
   background: transparent !important;
@@ -255,7 +255,7 @@ body,
 .gamepadhomewhatsnew_LibraryHomeWhatsNew .ReactVirtualized__Grid__innerScrollContainer > .Panel > div > .Panel.Focusable.gpfocus {
   box-shadow: 0 0 0 3px var(--nier-paper), 0 0 0 5px var(--nier-ink) !important;
   transform: none !important;
-  animation: var(--nier-glitch) 240ms steps(1, end) 1 !important;
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1 !important;
 }
 .gamepadhomewhatsnew_Empty { color: var(--nier-ink-soft) !important; }
 
@@ -482,7 +482,7 @@ img[src*="steamstatic.com/"] + div:empty {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
   box-shadow: var(--nier-shadow) !important;
-  animation: var(--nier-glitch) 240ms steps(1, end) 1 !important;
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1 !important;
 }
 ._mP9RJOCZ_ButtonBox * { color: inherit !important; }
 
@@ -503,7 +503,7 @@ img[src*="steamstatic.com/"] + div:empty {
 /* focused: the capsules' paper gap and ink frame outside, ink corner brackets inside */
 .allcollections_Collection.gpfocus {
   box-shadow: 0 0 0 3px var(--nier-paper), 0 0 0 5px var(--nier-ink) !important;
-  animation: var(--nier-glitch) 240ms steps(1, end) 1 !important;
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1 !important;
 }
 .allcollections_Collection::after {
   opacity: 0 !important;

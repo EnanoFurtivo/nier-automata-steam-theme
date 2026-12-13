@@ -84,7 +84,7 @@
   color: var(--nier-paper-hi) !important;
   box-shadow: none !important;
   transform: none !important;
-  animation: var(--nier-glitch) 240ms steps(1, end) 1 !important;
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1 !important;
 }
 /* the ink band is the focus: no hollow marker beside it (Steam's own ::after stays off) */
 .appactionbutton_PlayButton::after,
@@ -121,7 +121,7 @@
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
   transform: none !important;
-  animation: var(--nier-glitch) 240ms steps(1, end) 1 !important;
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1 !important;
 }
 
 /* "Steam Cloud: actualizado" divider */
@@ -241,7 +241,7 @@
 .protondb-decky-submit-button.gpfocus {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
-  animation: var(--nier-glitch) 240ms steps(1, end) 1 !important;
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1 !important;
 }
 
 /* the plugin pins the button row 40px from the top (the bar's height): follow the bar plus
@@ -405,7 +405,7 @@ div.appdetailsachievementssection_Achieved:not(.Panel),
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
   box-shadow: var(--nier-shadow) !important;
-  animation: var(--nier-glitch) 240ms steps(1, end) 1 !important;
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1 !important;
 }
 /* "It's in these collections": a section header, ■ LABEL ───── */
 .basicappdetailssectionstyler_CollectionsHeader {
