@@ -52,6 +52,19 @@
    list and the chat side by side across it: the panel takes the window's width again (capped,
    the chat column was squeezed to a 111px sliver with the date broken letter by letter) */
 .QAMFriendExpanded .quickaccessmenu_TabGroupPanel { max-width: none !important; }
+/* over a game the slid-in window is all on screen, its right edge on the screen's: the page's
+   layers (above) anchor there instead of 400px in (the art, grid and vignette stopped at 400px,
+   a darker band over the list and the chat's left edge), and the top bar runs the full width */
+.QAMFriendExpanded .quickaccessmenu_QuickAccessMenu.quickaccessmenu_HeaderAndFooterVisible {
+  background-position: right 0 top 0, right 0 top 0, right 0 top 0, right 0 top 0, 0 0, 0 0 !important;
+}
+.QAMFriendExpanded .quickaccessmenu_HeaderContainer { max-width: none !important; }
+/* the list and the chat start under the top guard and end over the bottom one (the chat's
+   header and the "Favoritos" title ran under the guard's dots, the text field over them) */
+.QAMFriendExpanded .FriendsListAndChatsSteamDeck {
+  padding: 24px 0 28px !important;
+  box-sizing: border-box !important;
+}
 .quickaccessmenu_HeaderContainer { max-width: 400px !important; }
 .quickaccessmenu_Tabs { scroll-margin-right: 400px !important; }
 /* the rail between the tab icons and the panel, in the band between the guards */
