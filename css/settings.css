@@ -8,35 +8,23 @@
   color: var(--nier-ink) !important;
 }
 .gamepadpagedsettings_PagedSettingsDialog_PageListColumn {
-  background: var(--nier-vignette) 0 0 / 100vw 100vh no-repeat, var(--nier-panel) !important;
-  border-right: 1px solid var(--nier-ink);
+  background: transparent !important;
+  border-right: none !important;
   box-shadow: none !important;
 }
-.BasicUI:has(.gamepadui_Content .gamepadpagedsettings_PagedSettingsDialog_PageListColumn) { --nier-listcol: 301px; }
-.BasicUI:has(.gamepadui_Content .appproperties_AppProperties .gamepadpagedsettings_PagedSettingsDialog_PageListColumn) { --nier-listcol: 341px; }
 .gamepadui_Content .gamepadpagedsettings_PagedSettingsDialog_PageListColumn {
-  box-sizing: border-box !important;
-  flex: none !important;
-  width: var(--nier-listcol, 301px) !important;
-  min-width: var(--nier-listcol, 301px) !important;
-  max-width: var(--nier-listcol, 301px) !important;
+  background: var(--nier-rail) 16px var(--nier-rail-top) / 15px var(--nier-rail-h) no-repeat !important;
 }
-.BasicUI:has(.gamepadui_Content .gamepadpagedsettings_PagedSettingsDialog_PageListColumn) .header_Header::after {
-  left: var(--nier-listcol);
+.gamepadui_Content .gamepadpagedsettings_PagedSettingDialog_ContentColumn {
+  background: var(--nier-rail) 14px var(--nier-rail-top) / 15px var(--nier-rail-h) no-repeat !important;
 }
-.BasicUI:has(.gamepadui_Content .gamepadpagedsettings_PagedSettingsDialog_PageListColumn) .footer_BasicFooter::before {
-  left: calc(var(--nier-listcol) - 22px);
-}
-.BasicUI:has(.gamepadui_Content .gamepadpagedsettings_PagedSettingsDialog_PageListColumn) .gamepadui_Content {
-  clip-path: polygon(0 40px, var(--nier-listcol) 40px, var(--nier-listcol) var(--basicui-header-height, 40px),
-    100% var(--basicui-header-height, 40px), 100% calc(100% - var(--gamepadui-current-footer-height, 40px)),
-    var(--nier-listcol) calc(100% - var(--gamepadui-current-footer-height, 40px)), var(--nier-listcol) calc(100% - 51px),
-    0 calc(100% - 51px));
-  -webkit-mask-image: none;
-  mask-image: none;
+.gamepadui_Content {
+  --nier-rail: linear-gradient(90deg, rgba(74, 71, 64, 0.24) 0 10px, transparent 10px 13px, rgba(74, 71, 64, 0.32) 13px 15px);
+  --nier-rail-top: calc(var(--basicui-header-height, 40px) + 22px);
+  --nier-rail-h: calc(100% - var(--basicui-header-height, 40px) - var(--gamepadui-current-footer-height, 40px) - 44px);
 }
 .gamepadpagedsettings_PagedSettingsDialog_PageList {
-  padding: calc(var(--basicui-header-height, 40px) + 12px) 16px 18px 52px !important;
+  padding: calc(var(--basicui-header-height, 40px) + 24px) 16px 30px 52px !important;
   box-sizing: border-box;
 }
 .gamepadpagedsettings_PagedSettingsDialog_PageListItem {
@@ -183,14 +171,20 @@
   border-radius: 0 !important;
 }
 .gamepadpagedsettings_PagedSettingsDialog_PageList,
-.gamepadpagedsettings_PagedSettingsDialog_PageListColumn {
-  scroll-padding-top: calc(var(--basicui-header-height, 40px) + 12px) !important;
+.gamepadpagedsettings_PagedSettingsDialog_PageListColumn,
+.gamepadui_Content .gamepadpagedsettings_PagedSettingsDialog_PageContent {
+  scroll-padding-top: calc(var(--basicui-header-height, 40px) + 24px) !important;
 }
-.gamepadpagedsettings_PagedSettingsDialog_PageList {
-  -webkit-mask-image: linear-gradient(to bottom, transparent calc(var(--basicui-header-height, 40px) + 9px),
-    #000 calc(var(--basicui-header-height, 40px) + 12px)) !important;
-  mask-image: linear-gradient(to bottom, transparent calc(var(--basicui-header-height, 40px) + 9px),
-    #000 calc(var(--basicui-header-height, 40px) + 12px)) !important;
+.gamepadpagedsettings_PagedSettingsDialog_PageList,
+.gamepadui_Content .gamepadpagedsettings_PagedSettingsDialog_PageContent {
+  -webkit-mask-image: linear-gradient(to bottom, transparent var(--basicui-header-height, 40px),
+    #000 calc(var(--basicui-header-height, 40px) + 22px)) !important;
+  mask-image: linear-gradient(to bottom, transparent var(--basicui-header-height, 40px),
+    #000 calc(var(--basicui-header-height, 40px) + 22px)) !important;
+}
+.gamepadui_Content .gamepadpagedsettings_PagedSettingsDialog_PageContent {
+  scroll-padding-bottom: calc(var(--gamepadui-current-footer-height, 40px) + 28px) !important;
+  padding-bottom: calc(var(--gamepadui-current-footer-height, 40px) + 28px) !important;
 }
 .gamepaddialog_Field.gpfocuswithin:has(> ._EifR99lo_FieldLeftColumn:empty):has(.DialogButton.gpfocus)::before { content: none !important; }
 .gamepaddialog_Field:has(> ._EifR99lo_FieldLeftColumn:empty) .DialogButton.gpfocus::before {
@@ -526,17 +520,18 @@ div:has(> [role="radiogroup"]) > .settings_SettingsDialogBodyText::after {
   text-transform: uppercase;
   text-shadow: -7px 5px 0 rgba(74, 71, 64, 0.18) !important;
   overflow-wrap: anywhere;
-  padding: 72px 16px 0 76px !important;
+  padding: calc(var(--basicui-header-height, 40px) + 24px) 16px 0 76px !important;
 }
 .gamepadpagedsettings_PagedSettingsDialog_Title::before {
   content: "";
   position: absolute;
   left: 52px;
-  top: calc(72px + 0.65lh - 10px);
+  top: calc(var(--basicui-header-height, 40px) + 24px + 0.65lh - 10px);
   width: 12px;
   height: 12px;
   background: var(--nier-ink);
 }
+.appproperties_AppProperties .gamepadpagedsettings_PagedSettingsDialog_PageListColumn { max-width: 340px !important; }
 .appproperties_AppProperties .gamepadpagedsettings_PageListItem_Title {
   overflow: hidden;
   text-overflow: ellipsis;

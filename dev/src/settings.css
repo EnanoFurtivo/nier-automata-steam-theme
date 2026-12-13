@@ -15,43 +15,28 @@
 }
 
 /* --- page list column --------------------------------------------------------------- */
+/* no panel of its own: one screen background behind both lists, the guards run edge to edge.
+   Like NieR's settings, each list has a thin vertical double rail at its left (a wide faint
+   bar and a hairline), standing in the band between the guards; the lists themselves scroll
+   in that band and fade out under the guards (see "page list" and the content column below) */
 .gamepadpagedsettings_PagedSettingsDialog_PageListColumn {
-  /* the screen's vignette continues over the panel (it sits at the top left corner) */
-  background: var(--nier-vignette) 0 0 / 100vw 100vh no-repeat, var(--nier-panel) !important;
-  border-right: 1px solid var(--nier-ink);
+  background: transparent !important;
+  border-right: none !important;
   box-shadow: none !important;
 }
-/* a side panel like the main menu: the list column runs from the top bar down to the help
-   strip and the guards only span the content on its right. The column gets a fixed width
-   (Steam's 20% of the 1500px UI, 340px in Properties) so the guards can start at its rule. */
-.BasicUI:has(.gamepadui_Content .gamepadpagedsettings_PagedSettingsDialog_PageListColumn) { --nier-listcol: 301px; }
-.BasicUI:has(.gamepadui_Content .appproperties_AppProperties .gamepadpagedsettings_PagedSettingsDialog_PageListColumn) { --nier-listcol: 341px; }
 .gamepadui_Content .gamepadpagedsettings_PagedSettingsDialog_PageListColumn {
-  box-sizing: border-box !important;
-  flex: none !important;
-  width: var(--nier-listcol, 301px) !important;
-  min-width: var(--nier-listcol, 301px) !important;
-  max-width: var(--nier-listcol, 301px) !important;
+  background: var(--nier-rail) 16px var(--nier-rail-top) / 15px var(--nier-rail-h) no-repeat !important;
 }
-.BasicUI:has(.gamepadui_Content .gamepadpagedsettings_PagedSettingsDialog_PageListColumn) .header_Header::after {
-  left: var(--nier-listcol);
+.gamepadui_Content .gamepadpagedsettings_PagedSettingDialog_ContentColumn {
+  background: var(--nier-rail) 14px var(--nier-rail-top) / 15px var(--nier-rail-h) no-repeat !important;
 }
-.BasicUI:has(.gamepadui_Content .gamepadpagedsettings_PagedSettingsDialog_PageListColumn) .footer_BasicFooter::before {
-  left: calc(var(--nier-listcol) - 22px);
-}
-/* the page layer: the column shows from under the top bar to just above the help strip
-   (51px: 6px offset + 41px strip + 4px gap), the content stays between the guards */
-.BasicUI:has(.gamepadui_Content .gamepadpagedsettings_PagedSettingsDialog_PageListColumn) .gamepadui_Content {
-  clip-path: polygon(0 40px, var(--nier-listcol) 40px, var(--nier-listcol) var(--basicui-header-height, 40px),
-    100% var(--basicui-header-height, 40px), 100% calc(100% - var(--gamepadui-current-footer-height, 40px)),
-    var(--nier-listcol) calc(100% - var(--gamepadui-current-footer-height, 40px)), var(--nier-listcol) calc(100% - 51px),
-    0 calc(100% - 51px));
-  /* no fade at the bottom: it would eat the column below the guard */
-  -webkit-mask-image: none;
-  mask-image: none;
+.gamepadui_Content {
+  --nier-rail: linear-gradient(90deg, rgba(74, 71, 64, 0.24) 0 10px, transparent 10px 13px, rgba(74, 71, 64, 0.32) 13px 15px);
+  --nier-rail-top: calc(var(--basicui-header-height, 40px) + 22px);
+  --nier-rail-h: calc(100% - var(--basicui-header-height, 40px) - var(--gamepadui-current-footer-height, 40px) - 44px);
 }
 .gamepadpagedsettings_PagedSettingsDialog_PageList {
-  padding: calc(var(--basicui-header-height, 40px) + 12px) 16px 18px 52px !important;
+  padding: calc(var(--basicui-header-height, 40px) + 24px) 16px 30px 52px !important;
   box-sizing: border-box;
 }
 .gamepadpagedsettings_PagedSettingsDialog_PageListItem {
@@ -216,19 +201,24 @@
   border-radius: 0 !important;
 }
 
-/* --- page list: rows scrolled into view stop under the top guard ------------------------ */
+/* --- both lists live in the band between the guards: rows scrolled into view stop below
+   the top fade, and whatever scrolls past slides out under a short fade (22px) instead of
+   being cut by the guard (the bottom fade is the page layer's, in shell.css) */
 .gamepadpagedsettings_PagedSettingsDialog_PageList,
-.gamepadpagedsettings_PagedSettingsDialog_PageListColumn {
-  scroll-padding-top: calc(var(--basicui-header-height, 40px) + 12px) !important;
+.gamepadpagedsettings_PagedSettingsDialog_PageListColumn,
+.gamepadui_Content .gamepadpagedsettings_PagedSettingsDialog_PageContent {
+  scroll-padding-top: calc(var(--basicui-header-height, 40px) + 24px) !important;
 }
-/* going down, Steam only keeps the focused row above the bottom guard, so the top of the list
-   can stop on a sliver of a row just under the top guard: the list fades out there (the first
-   row starts 12px lower, where the fade is already solid) */
-.gamepadpagedsettings_PagedSettingsDialog_PageList {
-  -webkit-mask-image: linear-gradient(to bottom, transparent calc(var(--basicui-header-height, 40px) + 9px),
-    #000 calc(var(--basicui-header-height, 40px) + 12px)) !important;
-  mask-image: linear-gradient(to bottom, transparent calc(var(--basicui-header-height, 40px) + 9px),
-    #000 calc(var(--basicui-header-height, 40px) + 12px)) !important;
+.gamepadpagedsettings_PagedSettingsDialog_PageList,
+.gamepadui_Content .gamepadpagedsettings_PagedSettingsDialog_PageContent {
+  -webkit-mask-image: linear-gradient(to bottom, transparent var(--basicui-header-height, 40px),
+    #000 calc(var(--basicui-header-height, 40px) + 22px)) !important;
+  mask-image: linear-gradient(to bottom, transparent var(--basicui-header-height, 40px),
+    #000 calc(var(--basicui-header-height, 40px) + 22px)) !important;
+}
+.gamepadui_Content .gamepadpagedsettings_PagedSettingsDialog_PageContent {
+  scroll-padding-bottom: calc(var(--gamepadui-current-footer-height, 40px) + 28px) !important;
+  padding-bottom: calc(var(--gamepadui-current-footer-height, 40px) + 28px) !important;
 }
 
 /* --- rows with no label, only a button on the right ("Ajustar los colores de la pantalla",
@@ -603,19 +593,20 @@ div:has(> [role="radiogroup"]) > .settings_SettingsDialogBodyText::after {
   text-transform: uppercase;
   text-shadow: -7px 5px 0 rgba(74, 71, 64, 0.18) !important;
   overflow-wrap: anywhere;
-  padding: 72px 16px 0 76px !important;
+  padding: calc(var(--basicui-header-height, 40px) + 24px) 16px 0 76px !important;
 }
 .gamepadpagedsettings_PagedSettingsDialog_Title::before {
   content: "";
   position: absolute;
   left: 52px;
-  top: calc(72px + 0.65lh - 10px);
+  top: calc(var(--basicui-header-height, 40px) + 24px + 0.65lh - 10px);
   width: 12px;
   height: 12px;
   background: var(--nier-ink);
 }
-/* the list is a little wider (340px, see the side panel above), so "Versiones y betas del
-   juego" fits its bar; anything longer ends in an ellipsis instead of crossing the column rule */
+/* a slightly wider list, so "Versiones y betas del juego" fits its bar; anything longer
+   ends in an ellipsis instead of crossing the column rule */
+.appproperties_AppProperties .gamepadpagedsettings_PagedSettingsDialog_PageListColumn { max-width: 340px !important; }
 .appproperties_AppProperties .gamepadpagedsettings_PageListItem_Title {
   overflow: hidden;
   text-overflow: ellipsis;
