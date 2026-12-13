@@ -286,9 +286,18 @@
   min-height: var(--nier-fh);
   margin: 0 0 calc(var(--nier-fh) * 0.22) !important;
   padding: 0 10px !important;
-  /* the resting bar as it composites on the first column's paper (#b1aa97), solid: over Big
-     Picture's page behind this column the translucent strip came out darker */
-  background: color-mix(in srgb, rgb(128, 119, 106) 40%, var(--nier-paper)) !important;
+  /* the translucent strip over the page's own layers, fixed to the screen so they line up
+     with the page around the bar (grid and art run through it as in the first column). Left
+     transparent over Big Picture's window instead, gamescope blends the two windows with the
+     strip's colour already multiplied by its alpha and the bar came out dark (#938e7e) */
+  background:
+    linear-gradient(rgba(128, 119, 106, 0.35), rgba(128, 119, 106, 0.35)) fixed, /* -> #b1aa97 */
+    var(--nier-grid-h) 0 0 fixed,
+    var(--nier-grid-v) 0 0 fixed,
+    var(--nier-vignette) 0 0 / 100vw 100vh no-repeat fixed,
+    var(--nier-deco) 0 0 / 100vw 100vh no-repeat fixed,
+    var(--nier-pattern) 0 0 / var(--nier-pattern-size) fixed,
+    var(--nier-paper) !important;
   color: var(--nier-ink) !important;
   font-size: 16px !important;
   letter-spacing: 0.04em;

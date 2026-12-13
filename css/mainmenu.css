@@ -207,7 +207,14 @@
   min-height: var(--nier-fh);
   margin: 0 0 calc(var(--nier-fh) * 0.22) !important;
   padding: 0 10px !important;
-  background: color-mix(in srgb, rgb(128, 119, 106) 40%, var(--nier-paper)) !important;
+  background:
+    linear-gradient(rgba(128, 119, 106, 0.35), rgba(128, 119, 106, 0.35)) fixed, 
+    var(--nier-grid-h) 0 0 fixed,
+    var(--nier-grid-v) 0 0 fixed,
+    var(--nier-vignette) 0 0 / 100vw 100vh no-repeat fixed,
+    var(--nier-deco) 0 0 / 100vw 100vh no-repeat fixed,
+    var(--nier-pattern) 0 0 / var(--nier-pattern-size) fixed,
+    var(--nier-paper) !important;
   color: var(--nier-ink) !important;
   font-size: 16px !important;
   letter-spacing: 0.04em;
