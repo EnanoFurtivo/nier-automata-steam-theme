@@ -35,7 +35,7 @@
   --nier-ink-soft: #55524a;     /* secondary text                           */
   --nier-ink-mute: #858170;     /* disabled, decoration only                */
   --nier-title: #5d5b4e;        /* big page titles (with their ghost copy)  */
-  --nier-strip: rgba(130, 124, 103, 0.4);   /* resting option bar, darker than the paper (~#aea995) */
+  --nier-strip: rgba(128, 119, 106, 0.4);   /* resting option bar, darker and a touch redder than the paper (on screen ~#b1aa97, NieR's) */
   --nier-strip-hi: rgba(110, 105, 88, 0.55); /* hovered / current page                */
   --nier-active: #6e6a5c;       /* selected item of a column that lost focus */
   --nier-line: rgba(74, 71, 64, 0.55);
@@ -56,6 +56,15 @@
   /* darker screen edges, strong like the game's: ~#a8a18e at the left and right borders,
      milder at the top and bottom, darkest in the corners */
   --nier-vignette: radial-gradient(50% 75% at 50% 50%, transparent 50%, rgba(74, 71, 64, 0.12) 80%, rgba(74, 71, 64, 0.3) 100%, rgba(74, 71, 64, 0.48) 125%);
+
+  /* NieR guard (top bar, help strip, power menu): 2px rule, blocks hanging from it and a
+     three-dot triangle between them; 24px tall, drawn flipped over the help strip */
+  --nier-guard:
+    linear-gradient(var(--nier-ink), var(--nier-ink)) 0 0 / 100% 2px no-repeat,
+    repeating-linear-gradient(90deg, transparent 0 30px, var(--nier-ink) 30px 46px, transparent 46px 78px) 0 1px / 100% 6px no-repeat,
+    radial-gradient(circle at 64px 11px, var(--nier-ink) 2.3px, transparent 2.9px) 0 0 / 78px 24px repeat-x,
+    radial-gradient(circle at 74px 11px, var(--nier-ink) 2.3px, transparent 2.9px) 0 0 / 78px 24px repeat-x,
+    radial-gradient(circle at 69px 19px, var(--nier-ink) 2.3px, transparent 2.9px) 0 0 / 78px 24px repeat-x;
 
   --nier-font: "NieR MPlus";
   --nier-track: 0.06em;         /* default letter spacing      */

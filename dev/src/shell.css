@@ -6,7 +6,7 @@
 /* --- top bar -------------------------------------------------------------- */
 .header_Header {
   /* the screen's vignette continues over the bar, so it never reads lighter than the page */
-  background: var(--nier-grid), var(--nier-vignette) 0 0 / 100vw 100vh no-repeat, var(--nier-paper) !important;
+  background: var(--nier-grid), var(--nier-vignette) 0 0 / 100vw 100vh no-repeat, var(--nier-pattern) 0 0 / var(--nier-pattern-size), var(--nier-paper) !important;
   border-bottom: none !important;
   box-shadow: none !important;
   color: var(--nier-ink) !important;
@@ -27,12 +27,7 @@
   height: 24px;
   pointer-events: none;
   z-index: 1;
-  background:
-    linear-gradient(var(--nier-ink), var(--nier-ink)) 0 0 / 100% 2px no-repeat,
-    repeating-linear-gradient(90deg, transparent 0 30px, var(--nier-ink) 30px 46px, transparent 46px 78px) 0 1px / 100% 6px no-repeat,
-    radial-gradient(circle at 64px 11px, var(--nier-ink) 2.3px, transparent 2.9px) 0 0 / 78px 24px repeat-x,
-    radial-gradient(circle at 74px 11px, var(--nier-ink) 2.3px, transparent 2.9px) 0 0 / 78px 24px repeat-x,
-    radial-gradient(circle at 69px 19px, var(--nier-ink) 2.3px, transparent 2.9px) 0 0 / 78px 24px repeat-x;
+  background: var(--nier-guard);
 }
 .header_Header::after { top: 100%; }
 /* 40px bar + 24px guard + 4px gap; 6px offset + 42px strip + 4px gap + 24px guard + 4px gap.
@@ -65,7 +60,7 @@
   scroll-padding-bottom: calc(var(--gamepadui-current-footer-height, 40px) + 16px) !important;
 }
 .header_Header.header_OverrideHeaderBackground,
-.header_Header.header_SuppressInteraction { background: var(--nier-grid), var(--nier-vignette) 0 0 / 100vw 100vh no-repeat, var(--nier-paper) !important; }
+.header_Header.header_SuppressInteraction { background: var(--nier-grid), var(--nier-vignette) 0 0 / 100vw 100vh no-repeat, var(--nier-pattern) 0 0 / var(--nier-pattern-size), var(--nier-paper) !important; }
 
 .header_HeaderItem,
 .header_Clock {
@@ -77,6 +72,8 @@
   letter-spacing: 0.12em !important;
 }
 .header_Header svg,
+/* the page title Steam writes in the bar on some pages (Configuraciones del control para…) */
+._GXJzUoT6_SearchAndTitleContainer._GXJzUoT6_ShowingTitle { color: var(--nier-ink) !important; }
 .header_Header svg path { fill: var(--nier-ink) !important; color: var(--nier-ink) !important; }
 .header_Header .gpfocus:not(input),
 .header_HeaderItem.gpfocus {
@@ -193,8 +190,10 @@
 /* behind the main menu (guide button) the veil becomes the page background itself (paper,
    grid, backdrop art, vignette: the layers of library.css), so the menu column (its own
    window, mainmenu.css, painting the same layers) and the guards share one background.
-   No blur: cheaper, and nothing of the page shows through. */
-.backgroundglass_BackgroundGlass.backgroundglass_DrawBackground:has(> .mainmenu_ViewPlaceholder:not(.mainmenu_Fullscreen)) {
+   No blur: cheaper, and nothing of the page shows through. With a game running too (the
+   placeholder is Fullscreen there): the menu's columns are transparent over it, so the page
+   art, the guards and the whole help strip show behind every column and every state. */
+.backgroundglass_BackgroundGlass.backgroundglass_DrawBackground:has(> .mainmenu_ViewPlaceholder) {
   background: var(--nier-grid), var(--nier-vignette) 0 0 / 100% 100% no-repeat,
     var(--nier-deco) 0 0 / 100% 100% no-repeat, var(--nier-pattern) 0 0 / var(--nier-pattern-size),
     var(--nier-paper) !important;

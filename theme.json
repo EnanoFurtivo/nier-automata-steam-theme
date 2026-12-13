@@ -27,7 +27,8 @@
     ],
     "css/controls.css": [
       "bigpicture",
-      "QuickAccess"
+      "QuickAccess",
+      "MainMenu"
     ],
     "css/shell.css": [
       "bigpicture"
@@ -61,7 +62,7 @@
   },
   "patches": {
     "Trama de fondo": {
-      "default": "Yes",
+      "default": "No",
       "type": "checkbox",
       "values": {
         "Yes": {

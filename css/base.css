@@ -21,7 +21,7 @@
   --nier-ink-soft: #55524a;     
   --nier-ink-mute: #858170;     
   --nier-title: #5d5b4e;        
-  --nier-strip: rgba(130, 124, 103, 0.4);   
+  --nier-strip: rgba(128, 119, 106, 0.4);   
   --nier-strip-hi: rgba(110, 105, 88, 0.55); 
   --nier-active: #6e6a5c;       
   --nier-line: rgba(74, 71, 64, 0.55);
@@ -33,6 +33,12 @@
   --nier-cursor: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='18' viewBox='0 0 34 18'%3E%3Cpath fill='%234a4740' fill-rule='evenodd' d='M1 9L8 3L24 9L8 15Z M6.2 9a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0Z'/%3E%3Crect x='28' y='2' width='3.5' height='3.5' fill='%234a4740'/%3E%3Crect x='28' y='12.5' width='3.5' height='3.5' fill='%234a4740'/%3E%3C/svg%3E");
   --nier-deco: url("/themes_custom/NieR-Automata/art/backdrop.svg");
   --nier-vignette: radial-gradient(50% 75% at 50% 50%, transparent 50%, rgba(74, 71, 64, 0.12) 80%, rgba(74, 71, 64, 0.3) 100%, rgba(74, 71, 64, 0.48) 125%);
+  --nier-guard:
+    linear-gradient(var(--nier-ink), var(--nier-ink)) 0 0 / 100% 2px no-repeat,
+    repeating-linear-gradient(90deg, transparent 0 30px, var(--nier-ink) 30px 46px, transparent 46px 78px) 0 1px / 100% 6px no-repeat,
+    radial-gradient(circle at 64px 11px, var(--nier-ink) 2.3px, transparent 2.9px) 0 0 / 78px 24px repeat-x,
+    radial-gradient(circle at 74px 11px, var(--nier-ink) 2.3px, transparent 2.9px) 0 0 / 78px 24px repeat-x,
+    radial-gradient(circle at 69px 19px, var(--nier-ink) 2.3px, transparent 2.9px) 0 0 / 78px 24px repeat-x;
   --nier-font: "NieR MPlus";
   --nier-track: 0.06em;         
   --nier-ticks: repeating-linear-gradient(90deg, var(--nier-ink) 0 1px, transparent 1px 22px);

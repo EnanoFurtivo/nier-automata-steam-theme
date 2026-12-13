@@ -220,13 +220,15 @@
 }
 
 /* --- power menu (main menu › Encender/Apagar) ----------------------------------------------
-   Steam opens it as a modal context menu of Big Picture and hides the main menu's window, so
-   the menu entries themselves cannot stay on screen. It becomes the second column of the
-   main menu screen instead, like a page of Configuración: the left column keeps the MENÚ
-   title and its double rail, and the options stand in the content column on the right (a
-   ruled title at x 400, bars from x 444 with the pod at their left), all on the shared page
-   background without blur. Told apart from other context menus by its option pattern (two
-   destructive, separator, two destructive), the same test used for its squares above. */
+   Steam opens it as a modal context menu of Big Picture and hides the main menu's window. It
+   takes the main menu's place: the same screen (page background without blur, guards, help
+   strip), its ruled title where MENÚ stood (x 52, y 92) and its options as the menu's bars
+   (36px from x 52, the pod at their left), the double rail at x 16. No content rail: there
+   is no second column. The modal box is fixed to the screen (Steam places it under the top
+   bar out of game and at the very top in game, where the bar is gone), and it draws the top
+   guard itself at y 40 (in game the bar is not there to draw it). Told apart from other
+   context menus by its option pattern (two destructive, separator, two destructive), the
+   same test used for its squares above. */
 .FullModalOverlay:has(.gamepadcontextmenu_contextMenuContents > [tone="destructive"] + [tone="destructive"] + [role="separator"] + [tone="destructive"] + [tone="destructive"]) > .ModalOverlayBackground {
   background: var(--nier-grid), var(--nier-vignette) 0 0 / 100% 100% no-repeat,
     var(--nier-deco) 0 0 / 100% 100% no-repeat, var(--nier-pattern) 0 0 / var(--nier-pattern-size),
@@ -234,43 +236,35 @@
   backdrop-filter: none !important;
 }
 .gamepadcontextmenu_BasicContextMenuModal:has(> .gamepadcontextmenu_BasicContextMenuContainer > .gamepadcontextmenu_contextMenuContents > [tone="destructive"] + [tone="destructive"] + [role="separator"] + [tone="destructive"] + [tone="destructive"]) {
-  --nier-pm-top: 68px; /* the modal box starts under the top guard */
   --nier-rail: linear-gradient(90deg, rgba(74, 71, 64, 0.24) 0 10px, transparent 10px 13px, rgba(74, 71, 64, 0.32) 13px 15px);
   display: block !important;
-  position: relative;
-  width: 100% !important;
-  height: 100% !important;
-  background:
-    var(--nier-rail) 16px calc(90px - var(--nier-pm-top)) / 15px calc(100vh - 90px - 102px) no-repeat,
-    var(--nier-rail) 354px calc(90px - var(--nier-pm-top)) / 15px calc(100vh - 90px - 102px) no-repeat !important;
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  max-width: none !important;
+  max-height: none !important;
+  background: var(--nier-rail) 16px 90px / 15px calc(100vh - 90px - 102px) no-repeat !important;
 }
-/* the main menu's title, where it stood */
+/* the top guard, where Big Picture's bar puts it */
 .gamepadcontextmenu_BasicContextMenuModal:has(> .gamepadcontextmenu_BasicContextMenuContainer > .gamepadcontextmenu_contextMenuContents > [tone="destructive"] + [tone="destructive"] + [role="separator"] + [tone="destructive"] + [tone="destructive"])::before {
-  content: "MENÚ";
+  content: "";
   position: absolute;
-  top: calc(92px - var(--nier-pm-top));
-  left: 52px;
-  width: 272px;
-  box-sizing: border-box;
-  padding: 0 0 12px 30px;
-  border-bottom: 1px solid var(--nier-ink);
-  color: var(--nier-title);
-  font-size: 30px;
-  font-weight: 300;
-  letter-spacing: 0.3em;
-  line-height: 1.3;
-  text-shadow: -10px 7px 0 rgba(74, 71, 64, 0.18);
-  background:
-    linear-gradient(var(--nier-ink), var(--nier-ink)) left 13px / 13px 13px no-repeat,
-    repeating-linear-gradient(90deg, rgba(74, 71, 64, 0.55) 0 1px, transparent 1px 22px) left bottom / 100% 6px no-repeat;
+  top: 40px;
+  left: 0;
+  right: 0;
+  height: 24px;
+  pointer-events: none;
+  background: var(--nier-guard);
 }
 .gamepadcontextmenu_BasicContextMenuModal:has(> .gamepadcontextmenu_BasicContextMenuContainer > .gamepadcontextmenu_contextMenuContents > [tone="destructive"] + [tone="destructive"] + [role="separator"] + [tone="destructive"] + [tone="destructive"]) > .gamepadcontextmenu_BasicContextMenuHeader {
   position: absolute !important;
-  top: calc(92px - var(--nier-pm-top));
-  left: 400px;
+  top: 92px;
+  left: 52px;
   width: max-content !important;
-  min-width: 360px;
+  min-width: 272px;
   max-width: none;
+  box-sizing: border-box;
   margin: 0 !important;
   padding: 0 0 12px 30px !important;
   text-align: left;
@@ -290,24 +284,52 @@
 }
 .gamepadcontextmenu_BasicContextMenuModal:has(> .gamepadcontextmenu_BasicContextMenuContainer > .gamepadcontextmenu_contextMenuContents > [tone="destructive"] + [tone="destructive"] + [role="separator"] + [tone="destructive"] + [tone="destructive"]) > .gamepadcontextmenu_BasicContextMenuContainer {
   position: absolute !important;
-  top: calc(176px - var(--nier-pm-top));
+  top: 176px;
   left: 0;
-  width: 760px !important;
+  width: 340px !important;
   margin: 0 !important;
   background: transparent !important;
   border: none !important;
   box-shadow: none !important;
 }
 .gamepadcontextmenu_BasicContextMenuModal:has(> .gamepadcontextmenu_BasicContextMenuContainer > .gamepadcontextmenu_contextMenuContents > [tone="destructive"] + [tone="destructive"] + [role="separator"] + [tone="destructive"] + [tone="destructive"]) .gamepadcontextmenu_contextMenuContents {
-  width: 760px !important;
+  width: 340px !important;
   box-sizing: border-box;
-  padding: 0 0 0 444px !important;
+  padding: 0 16px 0 52px !important;
 }
 .gamepadcontextmenu_BasicContextMenuModal:has(> .gamepadcontextmenu_BasicContextMenuContainer > .gamepadcontextmenu_contextMenuContents > [tone="destructive"] + [tone="destructive"] + [role="separator"] + [tone="destructive"] + [tone="destructive"]) .gamepadcontextmenu_contextMenuItem {
   box-sizing: border-box;
   --nier-fh: 36px;
-  width: 316px !important;
+  width: 272px !important;
+  min-width: 0 !important;
+  max-width: 272px !important;
   height: var(--nier-fh);
   font-size: 15px !important;
 }
 .gamepadcontextmenu_BasicContextMenuModal:has(> .gamepadcontextmenu_BasicContextMenuContainer > .gamepadcontextmenu_contextMenuContents > [tone="destructive"] + [tone="destructive"] + [role="separator"] + [tone="destructive"] + [tone="destructive"]) .gamepadcontextmenu_contextMenuItem::before { width: 10px; height: 10px; }
+
+/* --- controller summary (main menu › game › Configuración del control, and its Ver disposición
+   page): the drawing, labels and section titles in ink on the page background instead of
+   Steam's navy sheet and white text; the focused input is the ink bar with cream text. Steam
+   zooms the sheet to fill its box: the box keeps to the band between the guards. */
+._zjA7UbA1_ControllerConfiguratorSummary { background: transparent !important; color: var(--nier-ink) !important; }
+._zjA7UbA1_ControllerConfiguratorSummary :is(._zjA7UbA1_TitleLabel, ._zjA7UbA1_Title, ._zjA7UbA1_ControllerInputDisplay, ._zjA7UbA1_ActivatorText, ._zjA7UbA1_InputGlyph, ._zjA7UbA1_StandardControl) {
+  color: var(--nier-ink) !important;
+}
+._zjA7UbA1_ControllerConfiguratorSummary :is(._zjA7UbA1_Title, ._zjA7UbA1_TitleLabel) { letter-spacing: 0.18em !important; }
+._zjA7UbA1_ControllerConfiguratorSummary ._zjA7UbA1_DirectAccessButton {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+._zjA7UbA1_ControllerConfiguratorSummary ._zjA7UbA1_DirectAccessButton.gpfocus {
+  background: var(--nier-ink) !important;
+  box-shadow: var(--nier-shadow) !important;
+}
+._zjA7UbA1_ControllerConfiguratorSummary ._zjA7UbA1_DirectAccessButton.gpfocus :is(._zjA7UbA1_ControllerInputDisplay, ._zjA7UbA1_ActivatorText, ._zjA7UbA1_InputGlyph, ._zjA7UbA1_StandardControl, ._zjA7UbA1_Title) {
+  color: var(--nier-paper-hi) !important;
+}
+._KalshGOI_GamepadPage._KalshGOI_PadForHeader > ._zjA7UbA1_FlexColumn {
+  top: 92px !important;
+  height: calc(100% - 92px - 88px) !important;
+}

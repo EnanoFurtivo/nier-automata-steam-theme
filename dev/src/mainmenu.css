@@ -12,11 +12,13 @@
    own (a soft alpha fade composited darker on the TV, so the column simply ends at the
    content rail); in game the game stays visible right of it. The window follows
    mainmenu_ViewPlaceholder, widened in shell.css to 372px for both rails. */
-.mainmenu_Container { background: transparent !important; }
+.mainmenu_Container {
+  --nier-rail: linear-gradient(90deg, rgba(74, 71, 64, 0.24) 0 10px, transparent 10px 13px, rgba(74, 71, 64, 0.32) 13px 15px);
+  background: transparent !important;
+}
 
 .mainmenu_Menu {
   --nier-mm-top: 40px;   /* where Steam places the column: under its 40px top bar */
-  --nier-rail: linear-gradient(90deg, rgba(74, 71, 64, 0.24) 0 10px, transparent 10px 13px, rgba(74, 71, 64, 0.32) 13px 15px);
   --nier-screen: calc(100vh * 16 / 9) 100vh;
   position: relative;
   justify-content: flex-start !important;
@@ -27,7 +29,6 @@
      layers placed against the screen's corner, not the column's */
   background:
     var(--nier-rail) 16px calc(90px - var(--nier-mm-top)) / 15px calc(100vh - 90px - 102px) no-repeat,
-    var(--nier-rail) 354px calc(90px - var(--nier-mm-top)) / 15px calc(100vh - 90px - 102px) no-repeat,
     var(--nier-grid-h) 0 calc(0px - var(--nier-mm-top)),
     var(--nier-grid-v) 0 calc(0px - var(--nier-mm-top)),
     var(--nier-vignette) 0 calc(0px - var(--nier-mm-top)) / var(--nier-screen) no-repeat,
@@ -44,6 +45,23 @@
   max-height: calc(100% - var(--nier-mm-top)) !important;
 }
 .mainmenu_Menu:not(.mainmenu_Collapsed) { width: 372px !important; min-width: 372px !important; }
+/* the content rail at x 354 only while the focused entry opens a second column (the running
+   game: Steam then adds the ScrollMask next to the menu); drawn on the footer shadow element,
+   unused otherwise */
+.mainmenu_Container > .mainmenu_Menu > .mainmenu_FooterBoxShadow { display: none !important; }
+.mainmenu_Container:has(> ._xfZ18oWU_ScrollMask) > .mainmenu_Menu:not(.mainmenu_Collapsed) > .mainmenu_FooterBoxShadow {
+  display: block !important;
+  position: absolute !important;
+  left: 354px !important;
+  top: calc(90px - var(--nier-mm-top)) !important;
+  width: 15px !important;
+  height: calc(100vh - 90px - 102px) !important;
+  margin: 0 !important;
+  transform: none !important;
+  opacity: 1 !important;
+  box-shadow: none !important;
+  background: var(--nier-rail) !important;
+}
 /* closed, Steam slides the column 240px out (its own width): slide the wider column fully out */
 .mainmenu_Menu:not(.mainmenu_Open) { transform: translateX(-100%) !important; }
 /* the grid is a background layer here (above): no overlay on top of the bars */
@@ -162,8 +180,6 @@
   background: var(--nier-cursor) center / 34px 18px no-repeat;
 }
 
-/* footer gradient Steam paints under the list */
-.mainmenu_FooterBoxShadow { display: none !important; }
 
 /* --- running game -------------------------------------------------------------
    With a game running, the STEAM menu gets a second column (Resume, Controller
@@ -195,21 +211,22 @@
 
 /* collapsed first column: no title or ruler spilling into the second column */
 .mainmenu_Menu.mainmenu_Collapsed::before { display: none !important; }
-/* With a game running the window is the whole screen and the three columns share one
-   background: the page's layers fixed to the screen's corner (the window does not scroll), so
-   the column edges never show. The first column reaches down to the second's bottom. */
+/* With a game running the window is the whole screen. Big Picture's veil behind it is the
+   page itself (shell.css: paper, art, grid, guards, help strip), so the columns are
+   transparent and only the open first column paints its own (identical) paper, clipped
+   between the guards as out of game: nothing changes colour while Steam slides and
+   resizes the columns. The collapsed first column (a strip while the focus is further
+   right) shows nothing: the second column brings its own rail and pod. */
 .mainmenu_Menu.mainmenu_Collapsed,
 ._xfZ18oWU_NavigationColumn,
 ._xfZ18oWU_AppColumn {
-  background:
-    var(--nier-grid-h) fixed, var(--nier-grid-v) fixed,
-    var(--nier-vignette) 0 0 / calc(100vh * 16 / 9) 100vh no-repeat fixed,
-    var(--nier-deco) 0 0 / calc(100vh * 16 / 9) 100vh no-repeat fixed,
-    var(--nier-pattern) 0 0 / var(--nier-pattern-size) fixed,
-    var(--nier-paper) !important;
+  background: transparent !important;
+  transition: none !important;
 }
-.mainmenu_Container:has(._xfZ18oWU_AppRunningControls) .mainmenu_Menu { clip-path: inset(0 0 40px 0); }
-
+.mainmenu_Menu.mainmenu_Collapsed > .mainmenu_ItemOuter { visibility: hidden !important; }
+._xfZ18oWU_AppRunningControls._xfZ18oWU_Collapsed > ._xfZ18oWU_NavigationColumn {
+  background: var(--nier-rail) 12px 50px / 15px calc(100vh - 90px - 102px) no-repeat !important;
+}
 ._xfZ18oWU_ScrollMask { background: transparent !important; }
 
 /* second column: the game logo and option bars, on the shared background */
@@ -237,6 +254,14 @@
   box-shadow: none !important;
   outline: none !important;
   mix-blend-mode: normal !important; /* Steam screens the focused item over the column */
+}
+/* the panel shown on the right: underlined like the main menu's current page, no blue dot */
+._xfZ18oWU_NavigationMenuItem ._xfZ18oWU_ActiveDot,
+._xfZ18oWU_ActiveDot { display: none !important; }
+._xfZ18oWU_NavigationMenuItem._xfZ18oWU_Active:not(.gpfocus) {
+  background: var(--nier-strip-hi) !important;
+  text-decoration: underline 1px;
+  text-underline-offset: 5px;
 }
 ._xfZ18oWU_NavigationMenuItem::before {
   content: "";
@@ -266,9 +291,9 @@
   margin-top: -9px;
   background: var(--nier-cursor) center / 34px 18px no-repeat;
 }
-/* the game logo (white, made for dark panels) sits on paper: flatten it to ink, over the art filters */
+/* the game logo: printed like the rest of the game art (Carátulas option), never flattened */
 html body img._xfZ18oWU_CurrentGameLogo {
-  filter: brightness(0) invert(0.27) sepia(0.3) !important;
+  filter: var(--nier-art-filter, none) !important;
   mix-blend-mode: normal !important;
   opacity: 1 !important;
 }
@@ -300,3 +325,70 @@ html body img._xfZ18oWU_CurrentGameLogo {
   color: var(--nier-paper-hi) !important;
   box-shadow: var(--nier-shadow) !important;
 }
+
+/* the summary is zoomed by Steam to fill its box: the box keeps to the band between the guards,
+   so the title and the button never sit on the dots */
+._xfZ18oWU_AppColumn ._zjA7UbA1_FlexColumn {
+  top: 44px !important;
+  height: calc(100% - 44px - 70px) !important;
+}
+
+/* --- in-game pages of the right panel (Grabación de partidas, Logros, Guías, Notas) -----------
+   They keep to the band between the guards and lie on the shared background: Steam's navy
+   sheets go, rows become option bars, text is ink (cream on the focused ink bar). Logros,
+   Guías and Notas are newer Steam modules with no names in CSS Loader's list, so their few
+   surfaces are matched by Steam's class hash ([class~=…]); after a Steam update that renames
+   them they simply fall back to Steam's look. Buttons and toggles come from controls.css. */
+._xfZ18oWU_AppColumnContent > .gamepadpage_GamepadPage {
+  box-sizing: border-box !important;
+  padding-top: 28px !important;
+  padding-bottom: 40px !important;
+}
+._xfZ18oWU_AppColumnContent * { color: var(--nier-ink) !important; }
+._xfZ18oWU_AppColumnContent .gpfocus,
+._xfZ18oWU_AppColumnContent .gpfocus * { color: var(--nier-paper-hi) !important; }
+._xfZ18oWU_AppColumnContent :is(
+  [class~="_1NBFz9qQu7S4tSVNyypXBZ"], [class~="_1R9r2OBCxAmtuUVrgBEUBw"],
+  [class~="_3p2SRI_6Rzc0L-pOB8YxtU"], [class~="_33vqr13-jdnjTkKKTh414f"],
+  .DialogContentTransition) {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+._xfZ18oWU_AppColumnContent :is(
+  [class~="_1i6AhxSEgz1FAUyiEt1Xsk"], [class~="_1etIudziHyGlyIvr-p4RKq"],
+  [class~="_1d6VIquCc410kNE7rDAje6"], [class~="_5M5Lie39nD-dFXuQVd96I"],
+  [class~="_3Sjbkvk647UKKVLX6J7gsW"], [class~="_1cWmu5TUWFAVHlv1EVaF8e"],
+  [class~="_1Ve4VFO2EEkeNZdel_Asky"], [class~="_1cd-wdIp5lIWsydAxII-vY"]) {
+  background: var(--nier-strip) !important;
+  border-color: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+._xfZ18oWU_AppColumnContent :is(
+  [class~="_1i6AhxSEgz1FAUyiEt1Xsk"], [class~="_1etIudziHyGlyIvr-p4RKq"],
+  [class~="_5M5Lie39nD-dFXuQVd96I"], [class~="_3Sjbkvk647UKKVLX6J7gsW"]).gpfocus,
+._xfZ18oWU_AppColumnContent [class~="_4niDTAfIpKQoRx-CR_3K"].gpfocus {
+  background: var(--nier-ink) !important;
+  box-shadow: var(--nier-shadow) !important;
+}
+/* Logros: the toggles' rail and knob, the global % in ink instead of Steam's yellow */
+._xfZ18oWU_AppColumnContent [class~="wCPKWvwCOuo-4mHzhEcBW"] { background: var(--nier-ink-mute) !important; }
+._xfZ18oWU_AppColumnContent [class~="_14qr0P2xMoRiEbcekixcZh"] { background: var(--nier-paper-hi) !important; }
+._xfZ18oWU_AppColumnContent [class~="e7973cA3wCnzPWJJJJ1Hn"] { color: var(--nier-ink-soft) !important; }
+
+/* the game logo and the option bars share one centre axis */
+._xfZ18oWU_NavigationColumn > ._hZCRXDi9_Container {
+  box-sizing: border-box !important;
+  display: flex !important;
+  justify-content: center !important;
+  padding: 0 14px 0 46px !important;
+}
+/* Notas: the note list's rows (Steam's blue gradient for the open note) */
+._xfZ18oWU_AppColumnContent [class~="_2mL2HfT5AkDXRi1YBnRWKa"] { background: transparent !important; border-radius: 0 !important; }
+._xfZ18oWU_AppColumnContent [class~="_2mL2HfT5AkDXRi1YBnRWKa"][class~="_1ELdDY5kb5jxjXe-FpWBo5"] { background: var(--nier-strip-hi) !important; }
+._xfZ18oWU_AppColumnContent [class~="_2mL2HfT5AkDXRi1YBnRWKa"].gpfocus { background: var(--nier-ink) !important; box-shadow: var(--nier-shadow) !important; }
+/* Guías: the "No se han encontrado guías" box */
+._xfZ18oWU_AppColumnContent [class~="_1vQ-fSp5czxt2XsVy2T0JO"] { border-color: var(--nier-line) !important; border-radius: 0 !important; }
+._xfZ18oWU_AppColumnContent [class~="_1vQ-fSp5czxt2XsVy2T0JO"].gpfocus { background: var(--nier-ink) !important; border-color: var(--nier-ink) !important; box-shadow: var(--nier-shadow) !important; }
+/* the ink bars mark the focus: Steam's floating white ring off here too */
+._xfZ18oWU_AppColumnContent ._0Zy52zRT_FocusRing { display: none !important; }
