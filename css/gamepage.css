@@ -13,7 +13,8 @@
 .appdetailsoverview_BackdropGlass {
   background: var(--nier-paper) !important;
   background-image: var(--nier-grid), var(--nier-vignette), var(--nier-deco), var(--nier-pattern) !important;
-  background-size: auto, auto, 100% 100%, 100% 100%, var(--nier-pattern-size) !important;
+  background-size: auto, auto, 100vw 100vh, 100vw 100vh, var(--nier-pattern-size) !important;
+  background-attachment: fixed !important;
   backdrop-filter: none !important;
 }
 .sharedappdetailsheader_ImgBlurBackdrop,
