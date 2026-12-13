@@ -1,0 +1,5 @@
+/* Option "Trama de fondo": dot grid on every paper surface. */
+html:root {
+  --nier-pattern: radial-gradient(circle, rgba(78, 75, 66, 0.22) 0.9px, transparent 1.5px);
+  --nier-pattern-size: 18px 18px;
+}

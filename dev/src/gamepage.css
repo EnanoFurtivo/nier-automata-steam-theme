@@ -1,0 +1,262 @@
+/* ==========================================================================
+   NieR-Automata · game page                                 tab: bigpicture
+   Hero framed by an ink rule, play strip on paper, JUGAR as an option band
+   that inverts on focus, ruled section headers, recessed panels.
+   ========================================================================== */
+
+/* --- backgrounds ---------------------------------------------------------------- */
+.appdetails_Container,
+.appdetails_ScrollContainer,
+.appdetails_ScrollContainer.appdetails_Glassy,
+.appdetails_InnerContainer,
+.appdetailsoverview_Container,
+.appdetailsoverview_Container.appdetailsoverview_Glassy,
+.basicappdetailssectionstyler_AppDetailsRoot {
+  background: transparent !important;
+  color: var(--nier-ink) !important;
+}
+.appdetailsoverview_Backdrop,
+.appdetailsoverview_BackdropGlass {
+  background: var(--nier-paper) !important;
+  background-image: var(--nier-pattern) !important;
+  background-size: var(--nier-pattern-size) !important;
+  backdrop-filter: none !important;
+}
+.sharedappdetailsheader_ImgBlurBackdrop,
+.sharedappdetailsheader_ImgBlur { display: none !important; }
+
+/* --- hero ---------------------------------------------------------------------- */
+.sharedappdetailsheader_TopCapsule {
+  border-bottom: 1px solid var(--nier-ink);
+}
+.sharedappdetailsheader_ImgContainer img.sharedappdetailsheader_ImgSrc {
+  filter: var(--nier-hero-filter, none);
+}
+.sharedappdetailsheader_TopGradient { opacity: 0 !important; }
+
+/* --- play strip -------------------------------------------------------------------- */
+.basicappdetailssectionstyler_PlaySection {
+  background: var(--nier-paper) !important;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(78, 75, 66, 0.5) 0 1px, transparent 1px 22px) !important;
+  background-size: 100% 5px !important;
+  background-position: 0 100% !important;
+  background-repeat: no-repeat !important;
+  border-bottom: 1px solid var(--nier-ink);
+  box-shadow: none !important;
+}
+
+/* JUGAR / INSTALAR / ACTUALIZAR: one band style for every state */
+.appactionbutton_PlayButtonContainer,
+.appactionbutton_PlayButtonContainer.appactionbutton_Green,
+.basicappdetailssectionstyler_AppActionButton {
+  background: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+.appactionbutton_PlayButton {
+  position: relative;
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 0 0 1px var(--nier-ink) !important;
+  transition: none !important;
+  overflow: visible !important;
+}
+.appactionbutton_PlayButton::before {
+  content: "";
+  flex: none;
+  width: 11px;
+  height: 11px;
+  margin: 0 16px 0 8px;
+  background: currentColor;
+}
+.appactionbutton_PlayButton > svg { display: none !important; }
+.appactionbutton_ButtonText,
+.appactionbutton_ButtonText * {
+  color: inherit !important;
+  font-size: 17px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.3em !important;
+  text-transform: uppercase !important;
+}
+.appactionbutton_PlayButton.gpfocus,
+.appactionbutton_PlayButtonContainer .appactionbutton_PlayButton.gpfocus {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  box-shadow: none !important;
+  transform: none !important;
+  animation: var(--nier-glitch) 240ms steps(1, end) 1 !important;
+}
+.appactionbutton_PlayButton.gpfocus::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: auto !important;
+  left: -22px !important;
+  top: 50% !important;
+  width: 9px !important;
+  height: 9px !important;
+  margin-top: -6.5px !important;
+  border: 2px solid var(--nier-ink) !important;
+  border-radius: 0 !important;
+  background: var(--nier-paper) !important;
+  opacity: 1 !important;
+  animation: none !important;
+  transform: none !important;
+}
+
+/* stats next to the button */
+.appdetailsplaysection_PlayBarLabel {
+  color: var(--nier-ink-soft) !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.2em !important;
+  text-transform: uppercase;
+}
+.appdetailsplaysection_PlayBarDetailLabel {
+  color: var(--nier-ink) !important;
+  font-size: 17px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.06em;
+}
+.appdetailsplaysection_GameStat svg,
+.appdetailsplaysection_GameStatIcon svg { fill: var(--nier-ink) !important; }
+.appdetailsplaysection_PlayBarGameName { color: var(--nier-ink) !important; }
+
+/* controller / gear buttons */
+.appdetailsplaysection_MenuButton {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.appdetailsplaysection_MenuButton svg,
+.appdetailsplaysection_MenuButton svg path { fill: currentColor !important; }
+.appdetailsplaysection_MenuButton.gpfocus {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  transform: none !important;
+  animation: var(--nier-glitch) 240ms steps(1, end) 1 !important;
+}
+
+/* "Steam Cloud: actualizado" divider */
+.appdetailsplaysection_CloudStatusRow { color: var(--nier-ink-soft) !important; }
+.appdetailsplaysection_CloudStatusRow::before,
+.appdetailsplaysection_CloudStatusRow::after { background: var(--nier-line) !important; }
+.appdetailsplaysection_CloudStatusLabel,
+.appdetailsplaysection_CloudStatusLabel * {
+  color: var(--nier-ink-soft) !important;
+  letter-spacing: 0.18em;
+}
+.appdetailsplaysection_CloudStatusIcon svg,
+.appdetailsplaysection_CloudIconSVG { fill: var(--nier-ink-soft) !important; }
+
+/* --- section headers: ■ LABEL ───── ---------------------------------------------- */
+.appdetailssectionheader_SectionHeader {
+  display: flex !important;
+  align-items: center;
+  gap: 12px;
+  color: var(--nier-ink) !important;
+}
+.appdetailssectionheader_SectionHeader::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--nier-line);
+}
+.appdetailssectionheader_Label {
+  display: flex !important;
+  align-items: center;
+  gap: 12px;
+  color: var(--nier-ink) !important;
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.24em !important;
+  text-transform: uppercase;
+}
+.appdetailssectionheader_Label * {
+  color: inherit !important;
+  font: inherit !important;
+  letter-spacing: inherit !important;
+  text-transform: inherit !important;
+}
+.appdetailssectionheader_Label::before {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  background: var(--nier-ink);
+}
+
+/* --- content panels ------------------------------------------------------------------ */
+.basicappdetailssectionstyler_AppDetailsContent,
+.basicappdetailssectionstyler_AppDetailsContent * {
+  text-shadow: none !important;
+}
+.basicappdetailssectionstyler_AppDetailsContent {
+  color: var(--nier-ink) !important;
+}
+.appdetailssection_AppDetailsSectionContainer,
+.appdetailsfriendssection_FriendsPlayingHalfSection > div:last-child,
+.appdetailssection_Body {
+  border-radius: 0 !important;
+}
+.appdetailsfriendssection_FriendsPlayingHalfSection > div:last-child,
+.appdetailsfriendssection_FriendsPlayingHalfSection [class*="Avatars"] {
+  background: var(--nier-panel) !important;
+  box-shadow: inset 0 0 0 1px rgba(78, 75, 66, 0.3) !important;
+}
+.appdetailsfriendssection_FriendsPlayingHalfSection,
+.appdetailsfriendssection_FriendsPlayingHalfSection * { color: var(--nier-ink-soft) !important; }
+.appdetailssection_AppDetailsSection.gpfocus,
+.appdetailssection_AppDetailsSection .Panel.Focusable.gpfocus:not(.DialogButton):not(input) {
+  box-shadow: 0 0 0 2px var(--nier-paper), 0 0 0 4px var(--nier-ink) !important;
+  background-color: transparent;
+}
+.basicappdetailssectionstyler_AppDetailsContent img { border-radius: 0 !important; }
+.basicappdetailssectionstyler_AppDetailsContent textarea,
+.basicappdetailssectionstyler_AppDetailsContent input {
+  background: var(--nier-paper-hi) !important;
+  color: var(--nier-ink) !important;
+  border: none !important;
+  border-bottom: 1px solid var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+.basicappdetailssectionstyler_AppDetailsContent textarea::placeholder,
+.basicappdetailssectionstyler_AppDetailsContent input::placeholder { color: var(--nier-ink-soft) !important; font-style: normal !important; }
+
+/* scroll-to-top pill */
+.smartscrollcontainer_ScrollToTopButton,
+.smartscrollcontainer_ScrollToTopButton * {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  border-radius: 0 !important;
+  letter-spacing: 0.12em;
+}
+
+/* --- ProtonDB Badges plugin indicator, restyled from here (its files untouched) ---- */
+.protondb-decky-indicator,
+.protondb-decky-info-button,
+.protondb-decky-submit-button {
+  background: var(--nier-paper-hi) !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 0 0 1px var(--nier-ink) !important;
+  font-family: var(--nier-font) !important;
+  letter-spacing: 0.16em !important;
+}
+.protondb-decky-indicator svg,
+.protondb-decky-info-button svg,
+.protondb-decky-submit-button svg { fill: currentColor !important; color: inherit !important; }
+.protondb-decky-indicator svg *,
+.protondb-decky-info-button svg *,
+.protondb-decky-submit-button svg * { fill: currentColor !important; }
+.protondb-decky-indicator.gpfocus,
+.protondb-decky-info-button.gpfocus,
+.protondb-decky-submit-button.gpfocus {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  animation: var(--nier-glitch) 240ms steps(1, end) 1 !important;
+}
+.protondb-grid-dot { filter: grayscale(1) brightness(0.55) contrast(1.4) sepia(0.3); }

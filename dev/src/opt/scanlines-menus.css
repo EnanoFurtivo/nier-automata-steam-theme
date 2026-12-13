@@ -1,0 +1,11 @@
+/* Option "Scanlines" (side menus): drawn on the panels only, so nothing is
+   painted where a closed menu's window would sit. */
+.mainmenu_Menu::after,
+.quickaccessmenu_QuickAccessMenu::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  background: repeating-linear-gradient(180deg, rgba(40, 38, 32, 0.055) 0 1px, transparent 1px 3px);
+}

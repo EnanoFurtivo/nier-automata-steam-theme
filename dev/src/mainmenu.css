@@ -1,0 +1,124 @@
+/* ==========================================================================
+   NieR-Automata · main menu (STEAM button, left)          tab: MainMenu
+   Paper column, ruled title, item bands with a solid square; the focused
+   item inverts to an ink bar with a hollow cursor square outside it.
+   ========================================================================== */
+
+.mainmenu_Container { background: transparent !important; }
+
+.mainmenu_Menu {
+  position: relative;
+  justify-content: flex-start !important;
+  padding: 96px 0 24px !important;
+  box-sizing: border-box;
+  background-color: var(--nier-paper) !important;
+  /* layer 1: ruler ticks under the title, layer 2: optional dot pattern */
+  background-image:
+    repeating-linear-gradient(90deg, rgba(78, 75, 66, 0.55) 0 1px, transparent 1px 22px),
+    var(--nier-pattern) !important;
+  background-position: 22px 71px, 0 0 !important;
+  background-size: calc(100% - 40px) 6px, var(--nier-pattern-size) !important;
+  background-repeat: no-repeat, repeat !important;
+  border-right: 1px solid var(--nier-ink);
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+
+/* title + ruler */
+.mainmenu_Menu::before {
+  content: "MENÚ";
+  position: absolute;
+  top: 30px;
+  left: 22px;
+  right: 18px;
+  padding: 0 0 8px 24px;
+  border-bottom: 1px solid var(--nier-ink);
+  color: var(--nier-ink);
+  font-size: 26px;
+  font-weight: 300;
+  letter-spacing: 0.32em;
+  line-height: 1;
+  background:
+    linear-gradient(var(--nier-ink), var(--nier-ink)) left 4px / 13px 13px no-repeat;
+}
+
+/* rows */
+.mainmenu_ItemOuter {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  padding: 0 14px 0 34px !important;
+  margin: 0 0 6px !important;
+  height: auto !important;
+}
+
+.mainmenu_Item {
+  position: relative;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  height: 42px !important;
+  padding: 0 12px !important;
+  margin: 0 !important;
+  transform: none !important;
+  transition: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  overflow: visible !important;
+}
+
+/* the solid square in front of every option */
+.mainmenu_Item::before {
+  content: "";
+  flex: none;
+  width: 11px;
+  height: 11px;
+  margin-right: 12px;
+  background: currentColor;
+}
+
+.mainmenu_ItemIcon { display: none !important; }
+.mainmenu_ActiveDot { display: none !important; }
+
+.mainmenu_ItemLabel {
+  margin: 0 !important;
+  transform: none !important;
+  color: inherit !important;
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.04em;
+}
+.mainmenu_ItemLabel * { color: inherit !important; }
+
+/* page you are on */
+.mainmenu_Item.mainmenu_Active {
+  background: var(--nier-strip-hi) !important;
+}
+.mainmenu_Item.mainmenu_Active:not(.gpfocus) .mainmenu_ItemLabel {
+  text-decoration: underline 1px;
+  text-underline-offset: 5px;
+}
+
+/* focus: inverted ink bar + hollow cursor square outside, short glitch */
+.mainmenu_Item.gpfocus {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  animation: var(--nier-glitch) 240ms steps(1, end) 1 !important;
+}
+.mainmenu_Item.gpfocus .mainmenu_ItemLabel {
+  animation: var(--nier-glitch-text) 240ms steps(1, end) 1 !important;
+}
+.mainmenu_Item.gpfocus::after {
+  content: "";
+  position: absolute;
+  left: -25px;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  margin-top: -6.5px;
+  border: 2px solid var(--nier-ink);
+  background: var(--nier-paper);
+}
+
+/* footer gradient Steam paints under the list */
+.mainmenu_FooterBoxShadow { display: none !important; }

@@ -1,0 +1,67 @@
+/* NieR-Automata theme for CSS Loader. Generated from dev/src/base.css by dev/build.py: edit the source, not this file. */
+@font-face { font-family: "NieR MPlus"; font-weight: 100 349; font-display: block;
+  src: url("/themes_custom/NieR-Automata/fonts/MPLUS1p-Light.ttf") format("truetype"); }
+@font-face { font-family: "NieR MPlus"; font-weight: 350 449; font-display: block;
+  src: url("/themes_custom/NieR-Automata/fonts/MPLUS1p-Regular.ttf") format("truetype"); }
+@font-face { font-family: "NieR MPlus"; font-weight: 450 1000; font-display: block;
+  src: url("/themes_custom/NieR-Automata/fonts/MPLUS1p-Medium.ttf") format("truetype"); }
+@font-face { font-family: "NieR Zen"; font-weight: 100 349; font-display: block;
+  src: url("/themes_custom/NieR-Automata/fonts/ZenKakuGothicNew-Light.ttf") format("truetype"); }
+@font-face { font-family: "NieR Zen"; font-weight: 350 449; font-display: block;
+  src: url("/themes_custom/NieR-Automata/fonts/ZenKakuGothicNew-Regular.ttf") format("truetype"); }
+@font-face { font-family: "NieR Zen"; font-weight: 450 1000; font-display: block;
+  src: url("/themes_custom/NieR-Automata/fonts/ZenKakuGothicNew-Medium.ttf") format("truetype"); }
+:root {
+  --nier-paper: #d3cfb9;        
+  --nier-paper-hi: #dad4bb;     
+  --nier-panel: #c8c3ac;        
+  --nier-panel-deep: #bcb7a0;   
+  --nier-ink: #4e4b42;          
+  --nier-ink-soft: #57534a;     
+  --nier-ink-mute: #858170;     
+  --nier-strip: rgba(78, 75, 66, 0.13);     
+  --nier-strip-hi: rgba(78, 75, 66, 0.24);  
+  --nier-line: rgba(78, 75, 66, 0.55);
+  --nier-red: #b0483a;
+  --nier-font: "NieR MPlus";
+  --nier-track: 0.06em;         
+  --nier-ticks: repeating-linear-gradient(90deg, var(--nier-ink) 0 1px, transparent 1px 22px);
+  --nier-pattern: none;
+  --nier-pattern-size: auto;
+  --nier-glitch: none;
+  --nier-glitch-text: none;
+  --font-family: var(--nier-font), Twemoji, "Motiva Sans", sans-serif;
+  --color-text-light-title: var(--nier-ink);
+  --color-text-light-subtitle: var(--nier-ink);
+  --color-text-light-body: var(--nier-ink-soft);
+  --color-text-light-description: var(--nier-ink-soft);
+  --color-text-light-note: var(--nier-ink-mute);
+  --color-accent-contrast: var(--nier-paper-hi);
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --box-shadow-elevation-1: none;
+  --box-shadow-elevation-2: none;
+  --box-shadow-elevation--1: none;
+}
+html body,
+html body *:not(svg):not(path) {
+  font-family: var(--nier-font), Twemoji, "Motiva Sans", "Noto Sans", sans-serif !important;
+}
+@keyframes nier-glitch {
+  0%   { clip-path: inset(0 0 0 0);       translate: 0 0; }
+  18%  { clip-path: inset(0 0 54% 0);     translate: -6px 0; }
+  36%  { clip-path: inset(46% 0 0 0);     translate: 5px 0; }
+  54%  { clip-path: inset(22% 0 30% 0);   translate: -2px 0; }
+  72%  { clip-path: inset(0 0 0 0);       translate: 1px 0; }
+  100% { clip-path: inset(0 0 0 0);       translate: 0 0; }
+}
+@keyframes nier-glitch-text {
+  0%, 70% { text-shadow: 2px 0 0 rgba(176, 72, 58, 0.85), -2px 0 0 rgba(84, 118, 122, 0.7); }
+  100%    { text-shadow: none; }
+}
+@keyframes nier-blink { 50% { opacity: 0.25; } }
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-thumb { background: var(--nier-ink) !important; border-radius: 0 !important; }
+::-webkit-scrollbar-track { background: transparent !important; }
+::selection { background: var(--nier-ink); color: var(--nier-paper-hi); }

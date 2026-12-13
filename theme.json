@@ -1,0 +1,138 @@
+{
+  "name": "NieR-Automata",
+  "display_name": "NieR:Automata",
+  "author": "enano",
+  "version": "v1.0",
+  "description": "Paper, ink and squares: makes Steam's game mode feel like the NieR:Automata menus. Fan theme; bundles the free M PLUS 1p and Zen Kaku Gothic New fonts (SIL OFL).",
+  "target": "System-Wide",
+  "manifest_version": 9,
+  "tabs": {
+    "everywhere": [
+      "bigpicture",
+      "QuickAccess",
+      "MainMenu"
+    ],
+    "menus": [
+      "QuickAccess",
+      "MainMenu"
+    ]
+  },
+  "inject": {
+    "css/base.css": [
+      "everywhere"
+    ],
+    "css/controls.css": [
+      "bigpicture",
+      "QuickAccess"
+    ],
+    "css/shell.css": [
+      "bigpicture"
+    ],
+    "css/mainmenu.css": [
+      "MainMenu"
+    ],
+    "css/qam.css": [
+      "QuickAccess"
+    ],
+    "css/library.css": [
+      "bigpicture"
+    ],
+    "css/gamepage.css": [
+      "bigpicture"
+    ],
+    "css/settings.css": [
+      "bigpicture"
+    ],
+    "css/keyboard.css": [
+      "bigpicture"
+    ],
+    "css/dialogs.css": [
+      "bigpicture",
+      "QuickAccess",
+      "MainMenu"
+    ]
+  },
+  "patches": {
+    "Trama de fondo": {
+      "default": "Yes",
+      "type": "checkbox",
+      "values": {
+        "Yes": {
+          "css/opt/pattern.css": [
+            "everywhere"
+          ]
+        },
+        "No": {}
+      }
+    },
+    "Glitch al enfocar": {
+      "default": "Yes",
+      "type": "checkbox",
+      "values": {
+        "Yes": {
+          "css/opt/glitch.css": [
+            "everywhere"
+          ]
+        },
+        "No": {}
+      }
+    },
+    "Scanlines": {
+      "default": "Yes",
+      "type": "checkbox",
+      "values": {
+        "Yes": {
+          "css/opt/scanlines-bigpicture.css": [
+            "bigpicture"
+          ],
+          "css/opt/scanlines-menus.css": [
+            "menus"
+          ]
+        },
+        "No": {}
+      }
+    },
+    "Carátulas en sepia": {
+      "default": "Yes",
+      "type": "checkbox",
+      "values": {
+        "Yes": {
+          "css/opt/sepia-art.css": [
+            "bigpicture"
+          ]
+        },
+        "No": {}
+      }
+    },
+    "Íconos del menú": {
+      "default": "Cuadrados",
+      "type": "dropdown",
+      "values": {
+        "Cuadrados": {},
+        "Íconos de Steam": {
+          "css/opt/icons-steam.css": [
+            "MainMenu",
+            "bigpicture"
+          ]
+        }
+      }
+    },
+    "Tipografía": {
+      "default": "M PLUS 1p",
+      "type": "dropdown",
+      "values": {
+        "M PLUS 1p": {},
+        "Zen Kaku Gothic": {
+          "css/opt/font-zen.css": [
+            "everywhere"
+          ]
+        },
+        "Steam (Motiva Sans)": {
+          "css/opt/font-steam.css": [
+            "everywhere"
+          ]
+        }
+      }
+    }
+  }
+}

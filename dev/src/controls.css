@@ -1,0 +1,256 @@
+/* ==========================================================================
+   NieR-Automata · controls                   tabs: bigpicture, QuickAccess
+   Field rows, toggles, segmented sliders, buttons and dropdowns. Shared by
+   the quick access menu, Settings and dialogs. Every control is drawn in
+   currentColor, so a focused (inverted) row inverts its controls too.
+   ========================================================================== */
+
+/* --- field rows ------------------------------------------------------------ */
+.gamepaddialog_Field {
+  --nier-row-bg: var(--nier-paper);
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+  position: relative;
+}
+.gamepaddialog_FieldLabel,
+.gamepaddialog_FieldLabelRow,
+._EifR99lo_FieldLeftColumn {
+  color: inherit !important;
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.04em;
+}
+.gamepaddialog_FieldDescription {
+  color: inherit !important;
+  opacity: 0.82;
+  font-size: 14px !important;
+  letter-spacing: 0.03em;
+}
+.gamepaddialog_FieldIcon svg { fill: currentColor !important; }
+.gamepaddialog_FieldIcon { color: inherit !important; }
+
+/* separators: hairline ink rules */
+.gamepaddialog_Field.gamepaddialog_WithBottomSeparatorStandard::after,
+.gamepaddialog_Field.gamepaddialog_WithBottomSeparatorThick::after {
+  background-color: var(--nier-line) !important;
+  height: 1px !important;
+}
+.gamepaddialog_StandaloneFieldSeparator {
+  background: var(--nier-line) !important;
+  height: 1px !important;
+}
+
+/* focused row: inverted ink bar + hollow cursor square in the gutter */
+.gamepaddialog_Field.gamepaddialog_HighlightOnFocus.gpfocus,
+.gamepaddialog_Field.gamepaddialog_HighlightOnFocus.gpfocuswithin:not(:has(.DialogButton.gpfocus, .DialogDropDown.gpfocus)) {
+  --nier-row-bg: var(--nier-ink);
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  outline: none !important;
+  box-shadow: none !important;
+  animation: var(--nier-glitch) 240ms steps(1, end) 1 !important;
+}
+.gamepaddialog_Field.gamepaddialog_HighlightOnFocus.gpfocus .gamepaddialog_FieldLabel,
+.gamepaddialog_Field.gamepaddialog_HighlightOnFocus.gpfocuswithin .gamepaddialog_FieldLabel,
+.gamepaddialog_Field.gamepaddialog_HighlightOnFocus.gpfocus .gamepaddialog_FieldDescription,
+.gamepaddialog_Field.gamepaddialog_HighlightOnFocus.gpfocuswithin .gamepaddialog_FieldDescription {
+  color: inherit !important;
+}
+.gamepaddialog_Field.gamepaddialog_HighlightOnFocus.gpfocus .gamepaddialog_FieldLabel,
+.gamepaddialog_Field.gamepaddialog_HighlightOnFocus.gpfocuswithin .gamepaddialog_FieldLabel {
+  animation: var(--nier-glitch-text) 240ms steps(1, end) 1 !important;
+}
+.gamepaddialog_Field.gamepaddialog_HighlightOnFocus.gpfocus::before,
+.gamepaddialog_Field.gamepaddialog_HighlightOnFocus.gpfocuswithin:not(:has(.DialogButton.gpfocus, .DialogDropDown.gpfocus))::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin-top: -4px;
+  border: 1px solid var(--nier-paper-hi);
+  background: transparent;
+  z-index: 2;
+}
+/* Steam paints its own focus glow in ::after on classic rows */
+.gamepaddialog_Field.gamepaddialog_HighlightOnFocus.gpfocus::after,
+.gamepaddialog_Field.gamepaddialog_HighlightOnFocus.gpfocuswithin::after {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.gamepaddialog_Field.gamepaddialog_Disabled { opacity: 0.55; }
+
+/* --- toggle: rectangular rail, square block ------------------------------- */
+.gamepaddialog_Toggle { color: inherit !important; border-radius: 0 !important; }
+/* Steam's rounded focus ring -> thin square frame */
+.gamepaddialog_Toggle::after {
+  background: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: 0 0 0 1px currentColor !important;
+  inset: -4px !important;
+}
+.gamepaddialog_Toggle:not(.gpfocus)::after { box-shadow: none !important; }
+.gamepaddialog_ToggleRail {
+  background: transparent !important;
+  border: 1.5px solid currentColor !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  box-sizing: border-box;
+}
+.gamepaddialog_ToggleRail::before {
+  background: currentColor !important;
+  border-radius: 0 !important;
+}
+.gamepaddialog_ToggleSwitch {
+  background: currentColor !important;
+  border: 3px solid var(--nier-row-bg) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  box-sizing: border-box;
+}
+.gamepaddialog_Toggle.gamepaddialog_On .gamepaddialog_ToggleSwitch {
+  background: var(--nier-row-bg) !important;
+  border-color: currentColor !important;
+}
+
+/* --- slider: ten blocks, filled ones solid -------------------------------- */
+.gamepadslider_SliderControl { color: inherit !important; }
+.gamepadslider_SliderTrack {
+  height: 12px !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  /* empty blocks faint; Steam's ::before fill drawn solid on top */
+  background: color-mix(in srgb, currentColor 24%, transparent) !important;
+  -webkit-mask-image: repeating-linear-gradient(90deg, #000 0 calc(10% - 3px), transparent calc(10% - 3px) 10%);
+  mask-image: repeating-linear-gradient(90deg, #000 0 calc(10% - 3px), transparent calc(10% - 3px) 10%);
+}
+.gamepadslider_SliderTrack::before {
+  background: currentColor !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  height: 100% !important;
+  top: 0 !important;
+}
+.gamepadslider_SliderHandle {
+  width: 6px !important;
+  height: 22px !important;
+  margin: -1px 0 0 7px;
+  border-radius: 0 !important;
+  background: currentColor !important;
+  border: 2px solid var(--nier-row-bg) !important;
+  box-shadow: none !important;
+  box-sizing: content-box;
+}
+.gamepadslider_SliderNotch { background: transparent !important; }
+.gamepadslider_SliderNotchTick {
+  background: currentColor !important;
+  border-radius: 0 !important;
+  width: 2px !important;
+}
+.gamepadslider_SliderNotchLabel {
+  color: inherit !important;
+  opacity: 0.85;
+  font-size: 12px !important;
+  letter-spacing: 0 !important;
+}
+
+/* --- buttons ---------------------------------------------------------------- */
+.DialogButton,
+button.DialogButton {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.06em !important;
+  text-shadow: none !important;
+}
+.DialogButton svg { color: inherit !important; }
+.DialogButton.Primary,
+button.DialogButton.Primary {
+  background: var(--nier-panel) !important;
+  box-shadow: inset 0 0 0 1px var(--nier-ink) !important;
+}
+.DialogButton:disabled,
+.DialogButton.Disabled { opacity: 0.5; }
+
+.DialogButton.gpfocus,
+.DialogButton:enabled.gpfocus,
+.DialogButton.gpfocus:hover,
+button.DialogButton.gpfocus,
+.gamepaddialog_Field button.DialogButton.gpfocus,
+.gamepaddialog_Field button.DialogButton:enabled.gpfocus {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  box-shadow: none !important;
+  outline: none !important;
+  transform: none !important;
+  animation: var(--nier-glitch) 240ms steps(1, end) 1 !important;
+}
+/* rows that hold a focused button stay paper, the button is the ink bar */
+.gamepaddialog_Field.gamepaddialog_HighlightOnFocus.gpfocuswithin:has(.DialogButton.gpfocus, .DialogDropDown.gpfocus) {
+  background: transparent !important;
+  color: var(--nier-ink) !important;
+  animation: none !important;
+}
+.gamepaddialog_Field.gpfocuswithin:has(.DialogButton.gpfocus) .DialogButton:not(.gpfocus) {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+}
+/* hollow cursor square left of a focused button */
+.DialogButton.gpfocus { position: relative; overflow: visible !important; }
+.gamepaddialog_Field .DialogButton.gpfocus::before {
+  content: "";
+  position: absolute;
+  left: -13px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin-top: -4px;
+  border: 1px solid var(--nier-ink);
+  background: var(--nier-paper);
+}
+
+/* --- dropdowns --------------------------------------------------------------- */
+.DialogDropDown,
+.gamepaddialog_Field .DialogDropDown {
+  background: transparent !important;
+  color: inherit !important;
+  border: none !important;
+  border-bottom: 1px solid currentColor !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.DialogDropDown svg,
+.DialogDropDown svg path { fill: currentColor !important; }
+.DialogDropDown.gpfocus {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+}
+
+
+/* --- text inputs ------------------------------------------------------------- */
+.DialogInput,
+.DialogTextInputBase,
+input.DialogInput {
+  background: var(--nier-paper-hi) !important;
+  color: var(--nier-ink) !important;
+  border: none !important;
+  border-bottom: 2px solid var(--nier-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.DialogInput::placeholder { color: var(--nier-ink-soft) !important; font-style: normal !important; }
+
+/* default-value marker above sliders: a small ink notch instead of the blue triangle */
+.gamepadslider_DefaultValueTick svg,
+.gamepadslider_DefaultValueTick svg * {
+  fill: currentColor !important;
+  color: inherit !important;
+}
+.gamepadslider_DefaultValueTick { color: var(--nier-ink-soft) !important; }
+.gamepaddialog_Field.gpfocus .gamepadslider_DefaultValueTick,
+.gamepaddialog_Field.gpfocuswithin .gamepadslider_DefaultValueTick { color: var(--nier-paper-hi) !important; }

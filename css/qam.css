@@ -1,0 +1,125 @@
+/* NieR-Automata theme for CSS Loader. Generated from dev/src/qam.css by dev/build.py: edit the source, not this file. */
+.quickaccessmenu_Container { background: transparent !important; }
+.quickaccessmenu_QuickAccessMenu {
+  position: relative;
+  background-color: var(--nier-paper) !important;
+  background-image: var(--nier-pattern) !important;
+  background-size: var(--nier-pattern-size) !important;
+  border-left: 1px solid var(--nier-ink);
+  box-shadow: none !important;
+  color: var(--nier-ink) !important;
+}
+.quickaccessmenu_Tabs {
+  background: var(--nier-panel) !important;
+  border-right: 1px solid var(--nier-ink);
+}
+.quickaccessmenu_Tab {
+  color: var(--nier-ink) !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  transition: none !important;
+}
+.quickaccessmenu_Tab svg,
+.quickaccessmenu_Tab svg path,
+.quickaccessmenu_Tab svg g { fill: currentColor !important; color: inherit !important; }
+.quickaccessmenu_Tab img { filter: grayscale(1) brightness(0.45) sepia(0.3); }
+.quickaccessmenu_Tab.quickaccessmenu_Selected {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+}
+.quickaccessmenu_Tab.quickaccessmenu_Selected img { filter: grayscale(1) brightness(2.2) sepia(0.25); }
+.quickaccessmenu_Tab.gpfocus {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  animation: var(--nier-glitch) 240ms steps(1, end) 1 !important;
+}
+.quickaccessmenu_Tab.quickaccessmenu_Selected::after {
+  content: "";
+  position: absolute;
+  right: -6px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin-top: -4.5px;
+  border: 1px solid var(--nier-ink);
+  background: var(--nier-paper);
+  z-index: 3;
+}
+.quickaccessmenu_Tab { position: relative; overflow: visible !important; }
+.quickaccessmenu_Tabs,
+.quickaccessmenu_Tabs > * { overflow: visible !important; }
+.quickaccessmenu_Title {
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--nier-ink) !important;
+  font-size: 16px !important;
+  font-weight: 300 !important;
+  letter-spacing: 0.1em !important;
+  line-height: 1.3 !important;
+  text-transform: uppercase;
+  white-space: normal !important;
+  overflow: visible !important;
+  position: relative;
+  padding-left: 40px !important;
+  padding-bottom: 14px !important;
+  margin-right: 0 !important;
+  width: 300px !important;
+  max-width: 300px !important;
+  box-sizing: border-box !important;
+  border-bottom: 1px solid var(--nier-ink);
+  background-image:
+    linear-gradient(var(--nier-ink), var(--nier-ink)),
+    repeating-linear-gradient(90deg, rgba(78, 75, 66, 0.55) 0 1px, transparent 1px 18px) !important;
+  background-repeat: no-repeat !important;
+  background-size: 11px 11px, 100% 5px !important;
+  background-position: 18px 11px, 0 100% !important;
+}
+.quickaccessmenu_Title * { color: inherit !important; }
+:is(.quickaccesscontrols_PanelSectionTitle,[class~='_2iFf9Ep0S0da4zR3A2sn5k']) {
+  display: flex !important;
+  align-items: center;
+  gap: 10px;
+  color: var(--nier-ink) !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.22em !important;
+  text-transform: uppercase;
+  padding-bottom: 6px !important;
+}
+:is(.quickaccesscontrols_PanelSectionTitle,[class~='_2iFf9Ep0S0da4zR3A2sn5k'])::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  background: var(--nier-ink);
+}
+:is(.quickaccesscontrols_PanelSectionTitle,[class~='_2iFf9Ep0S0da4zR3A2sn5k'])::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--nier-line);
+}
+:is(.quickaccesscontrols_Text,[class~='_1hJkBXOg_2s6K-PEiLIlc']),
+:is(.quickaccesscontrols_PanelSectionTitle,[class~='_2iFf9Ep0S0da4zR3A2sn5k']) * { color: inherit !important; }
+:is(.quickaccesscontrols_PanelSectionTitle,[class~='_2iFf9Ep0S0da4zR3A2sn5k']) > :is(.quickaccesscontrols_Text,[class~='_1hJkBXOg_2s6K-PEiLIlc']) {
+  flex: 0 1 auto !important;
+  width: auto !important;
+}
+:is(.quickaccesscontrols_PanelSection,[class~='_2C0g0iG5dUfQ1LijT3sbjn']) { color: var(--nier-ink) !important; }
+:is(.quickaccesscontrols_EmptyNotifications,[class~='_1g1_nHy971OKj5lU_kDAq2']),
+:is(.quickaccesscontrols_QuickAccessNotifications,[class~='_2HCcxNFk58WVRCaX-uG_2a']) { color: var(--nier-ink-soft) !important; }
+.quickaccessmenu_TabGroupPanel :is(.quickaccesscontrols_PanelSectionRow,[class~='_2VQ88_HJ8jqJWMhO_qwGwj']) .DialogButton {
+  min-height: 40px;
+  text-align: left !important;
+  justify-content: flex-start !important;
+}
+.quickaccessmenu_TabGroupPanel :is(.quickaccesscontrols_PanelSectionRow,[class~='_2VQ88_HJ8jqJWMhO_qwGwj']) .DialogButton > div {
+  justify-content: flex-start !important;
+  gap: 12px;
+}
+.quickaccessmenu_TabGroupPanel :is(.quickaccesscontrols_PanelSectionRow,[class~='_2VQ88_HJ8jqJWMhO_qwGwj']) .DialogButton > div > div {
+  text-align: left !important;
+  margin-left: 0 !important;
+}
+.quickaccessmenu_ViewPlaceholder { background: transparent !important; }

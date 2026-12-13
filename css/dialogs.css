@@ -1,0 +1,123 @@
+/* NieR-Automata theme for CSS Loader. Generated from dev/src/dialogs.css by dev/build.py: edit the source, not this file. */
+.ModalOverlayBackground {
+  background: rgba(78, 75, 66, 0.55) !important;
+  backdrop-filter: blur(4px) grayscale(0.8) sepia(0.25) !important;
+}
+:is(.gamepadcontextmenu_BasicContextMenuHeader,[class~='_2Jp8BDwgO-UBblFHIRJJCJ']) {
+  color: var(--nier-paper-hi) !important;
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.28em !important;
+  text-transform: uppercase;
+  text-shadow: none !important;
+  margin-bottom: 10px !important;
+}
+:is(.gamepadcontextmenu_BasicContextMenuContainer,[class~='_2ZDB68s0nwpd-ww-M4WXfa']),
+:is(.gamepadcontextmenu_contextMenu,[class~='x13bNBuBUPKDebZAIInQb']) {
+  position: relative;
+  background: var(--nier-paper) !important;
+  background-image: var(--nier-pattern) !important;
+  background-size: var(--nier-pattern-size) !important;
+  border-radius: 0 !important;
+  border: 1px solid var(--nier-ink) !important;
+  box-shadow: 0 0 0 4px var(--nier-paper), 0 0 0 5px rgba(78, 75, 66, 0.7) !important;
+  overflow: visible !important;
+}
+:is(.gamepadcontextmenu_contextMenuContents,[class~='sIgB-Ym9BCGONmDUz_XUW']) {
+  padding: 10px 12px 10px 30px !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+  overflow: visible !important;
+}
+:is(.gamepadcontextmenu_contextMenuItem,[class~='_1sdvoquNUMKb-NNY0a_gjX']) {
+  position: relative;
+  display: flex !important;
+  align-items: center;
+  min-height: 40px !important;
+  margin: 0 0 4px !important;
+  padding: 0 12px !important;
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.04em !important;
+  text-transform: none !important;
+  transition: none !important;
+  overflow: visible !important;
+}
+:is(.gamepadcontextmenu_contextMenuItem,[class~='_1sdvoquNUMKb-NNY0a_gjX'])::before {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin-right: 12px;
+  background: currentColor;
+}
+:is(.gamepadcontextmenu_contextMenuItem,[class~='_1sdvoquNUMKb-NNY0a_gjX']) > svg { display: none !important; }
+:is(.gamepadcontextmenu_Label,[class~='_1WqSgURiPIav8273oCt-ms']) { color: inherit !important; flex: 1; }
+:is(.gamepadcontextmenu_Arrow,[class~='_2EDBbj7YpXO6u9jrkGAzod']) svg,
+:is(.gamepadcontextmenu_Arrow,[class~='_2EDBbj7YpXO6u9jrkGAzod']) svg * { fill: currentColor !important; }
+:is(.gamepadcontextmenu_contextMenuItem,[class~='_1sdvoquNUMKb-NNY0a_gjX']).gpfocus,
+:is(.gamepadcontextmenu_contextMenuItem,[class~='_1sdvoquNUMKb-NNY0a_gjX']):is(.gamepadcontextmenu_Focused,[class~='X813rH7Ns5knT--YPnHvb']) {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  animation: var(--nier-glitch) 240ms steps(1, end) 1 !important;
+}
+:is(.gamepadcontextmenu_contextMenuItem,[class~='_1sdvoquNUMKb-NNY0a_gjX']).gpfocus::after,
+:is(.gamepadcontextmenu_contextMenuItem,[class~='_1sdvoquNUMKb-NNY0a_gjX']):is(.gamepadcontextmenu_Focused,[class~='X813rH7Ns5knT--YPnHvb'])::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: auto !important;
+  left: -22px !important;
+  top: 50% !important;
+  width: 8px !important;
+  height: 8px !important;
+  margin-top: -6px !important;
+  border: 2px solid var(--nier-ink) !important;
+  border-radius: 0 !important;
+  background: var(--nier-paper) !important;
+  opacity: 1 !important;
+  animation: none !important;
+}
+:is(.gamepadcontextmenu_contextMenuItem,[class~='_1sdvoquNUMKb-NNY0a_gjX']):is(.gamepadcontextmenu_Destructive,[class~='_3aIFvGweOy28vYEoJ9r9DK']):not(.gpfocus) { color: var(--nier-red) !important; }
+:is(.gamepadcontextmenu_contextMenuItem,[class~='_1sdvoquNUMKb-NNY0a_gjX']):is(.gamepadcontextmenu_Destructive,[class~='_3aIFvGweOy28vYEoJ9r9DK']).gpfocus { background: var(--nier-red) !important; }
+:is(.gamepadcontextmenu_contextMenuItem,[class~='_1sdvoquNUMKb-NNY0a_gjX']):is(.gamepadcontextmenu_Selected,[class~='_1PnETr0dHMlZfYZFdQDIRr']):not(.gpfocus) :is(.gamepadcontextmenu_Label,[class~='_1WqSgURiPIav8273oCt-ms']),
+:is(.gamepadcontextmenu_contextMenuItem,[class~='_1sdvoquNUMKb-NNY0a_gjX']):is(.gamepadcontextmenu_Selected,[class~='_1PnETr0dHMlZfYZFdQDIRr']):not(.gpfocus) {
+  text-decoration: underline 1px;
+  text-underline-offset: 5px;
+}
+:is(.gamepadcontextmenu_ContextMenuSeparator,[class~='_1KL6nJ26YGTHf7lVcq-ueN']) {
+  height: 1px !important;
+  margin: 8px 0 10px !important;
+  background: var(--nier-line) !important;
+  border: none !important;
+}
+:is(.gamepadcontextmenu_MenuSectionHeader,[class~='_1EMaMb9bJrlRqu0HIfXdRH']) {
+  color: var(--nier-ink-soft) !important;
+  font-size: 12px !important;
+  letter-spacing: 0.22em !important;
+  text-transform: uppercase;
+}
+.ModalOverlayContent :is(.gamepaddialog_ModalPosition,[class~='_30VHlA4G1lPFjpUGGpt8iu']) > .DialogContent,
+.ModalOverlayContent :is(.gamepaddialog_ModalPosition,[class~='_30VHlA4G1lPFjpUGGpt8iu']) .GenericConfirmDialog,
+.ModalOverlayContent .GenericConfirmDialog {
+  background: var(--nier-paper) !important;
+  background-image: var(--nier-pattern) !important;
+  background-size: var(--nier-pattern-size) !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+  border: 1px solid var(--nier-ink) !important;
+  box-shadow: 0 0 0 5px var(--nier-paper), 0 0 0 6px rgba(78, 75, 66, 0.7) !important;
+}
+.ModalOverlayContent .DialogHeader {
+  font-size: 20px !important;
+  letter-spacing: 0.26em !important;
+}
+.ModalOverlayContent .DialogBodyText,
+.ModalOverlayContent .DialogBody { color: var(--nier-ink) !important; }
+.ModalOverlayContent .DialogFooter,
+.ModalOverlayContent .DialogTwoColLayout {
+  border-color: var(--nier-line) !important;
+}

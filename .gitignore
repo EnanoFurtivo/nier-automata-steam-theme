@@ -1,0 +1,18 @@
+# CSS Loader writes the user's option choices here
+config_USER.json
+# Python
+__pycache__/
+*.pyc
+# Screenshots: only privacy-mode captures are published (see dev/tools/privacy_check.py)
+screenshots/
+.shots/
+# Never publish audio (Audio Loader packs live elsewhere, but just in case)
+*.mp3
+*.ogg
+*.wav
+*.flac
+# Subagent-driven development scratch
+.superpowers/
+
+# Local personal-data denylist for the privacy check (never committed)
+dev/tools/privacy_denylist.local

@@ -1,0 +1,9 @@
+/* Option "Íconos del menú" = "Íconos de Steam": keep Steam's icons, drop the squares. */
+.mainmenu_Item .mainmenu_ItemIcon { display: flex !important; margin-right: 14px; }
+.mainmenu_Item .mainmenu_ItemIcon svg,
+.mainmenu_Item .mainmenu_ItemIcon svg path { fill: currentColor !important; }
+.mainmenu_Menu .mainmenu_Item::before { display: none !important; }
+/* Settings page list */
+.gamepadpagedsettings_PagedSettingsDialog_PageListItem .gamepadpagedsettings_PageListItem_Icon { display: flex !important; margin-right: 12px; color: inherit !important; }
+.gamepadpagedsettings_PageListItem_Icon svg { fill: currentColor !important; }
+.gamepadpagedsettings_PagedSettingsDialog_PageList .gamepadpagedsettings_PagedSettingsDialog_PageListItem::before { display: none !important; }

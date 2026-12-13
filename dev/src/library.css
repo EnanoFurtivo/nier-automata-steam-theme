@@ -1,0 +1,272 @@
+/* ==========================================================================
+   NieR-Automata · library                                   tab: bigpicture
+   Paper pages, section headings with a square and hairline, capsules framed
+   by target brackets when focused, tabs as ink bars.
+   ========================================================================== */
+
+/* --- paper everywhere --------------------------------------------------------- */
+body,
+.gamepadui_BasicHome,
+.gamepadui_BasicHome.gamepadui_OpaqueBackground {
+  background-color: var(--nier-paper) !important;
+  background-image: var(--nier-pattern) !important;
+  background-size: var(--nier-pattern-size) !important;
+  color: var(--nier-ink) !important;
+}
+.gamepadpage_GamepadPage,
+.gamepadpage_DialogBackground,
+.gamepadlibrary_GamepadLibrary,
+.gamepadhome_BackstackRootTest {
+  background: transparent !important;
+  color: var(--nier-ink) !important;
+}
+
+/* --- section headings: ■ LABEL ───────── ------------------------------------- */
+.gamepadhomerecentgames_RecentGamesHeader,
+.homestorecarousel_Header,
+.appgrid_AppGridSectionHeader {
+  display: flex !important;
+  align-items: center;
+  gap: 12px;
+  color: var(--nier-ink) !important;
+}
+.gamepadhomerecentgames_RecentGamesHeaderLabel,
+.homestorecarousel_Header {
+  color: var(--nier-ink) !important;
+  font-size: 15px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.24em !important;
+  text-transform: uppercase;
+}
+.gamepadhomerecentgames_RecentGamesHeaderLabel {
+  display: flex !important;
+  align-items: center;
+  gap: 12px;
+}
+.gamepadhomerecentgames_RecentGamesHeaderLabel::before,
+.homestorecarousel_Header::before {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  background: var(--nier-ink);
+}
+.gamepadhomerecentgames_Spacer {
+  height: 1px !important;
+  align-self: center;
+  background: var(--nier-line);
+  margin: 0 0 0 4px;
+}
+.homestorecarousel_Header::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--nier-line);
+}
+
+/* --- recent games: blurred hero becomes a faded print -------------------------- */
+.gamepadhomerecentgames_RecentGamesBackgroundContainer {
+  opacity: 0.2 !important;
+  filter: grayscale(1) sepia(0.4) contrast(0.9) !important;
+  mix-blend-mode: multiply;
+}
+.basicgamecarousel_CarouselCapsuleBackgroundGlow { display: none !important; }
+
+.basicgamecarousel_CarouselGameLabel,
+.basicgamecarousel_CarouselGameLabel * {
+  color: var(--nier-ink) !important;
+  text-shadow: none !important;
+}
+.basicgamecarousel_CarouselGameLabel .appportrait_Message {
+  font-size: 20px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.06em;
+}
+.basicgamecarousel_SubMessage {
+  font-size: 13px !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase;
+  color: var(--nier-ink-soft) !important;
+}
+.basicgamecarousel_ActionIcon svg,
+.basicgamecarousel_ActionIcon svg path { fill: var(--nier-ink) !important; }
+
+/* --- capsules -------------------------------------------------------------------- */
+.appportrait_LibraryItemBox,
+.libraryassetimage_Container {
+  border-radius: 0 !important;
+}
+.appportrait_LibraryItemBox {
+  overflow: visible !important;
+  box-shadow: 0 0 0 1px rgba(78, 75, 66, 0.45) !important;
+}
+.libraryassetimage_GreyBackground { background-color: var(--nier-panel) !important; }
+.libraryassetimage_Image { border-radius: 0 !important; }
+
+/* optional sepia art (option "Carátulas en sepia"): colour returns on focus */
+.appportrait_LibraryItemBox .libraryassetimage_Image,
+.gamepadhomewhatsnew_LibraryHomeWhatsNew img,
+.homestorecarousel_ItemsCarousel img {
+  filter: var(--nier-art-filter, none);
+  transition: filter 0.18s steps(3, end);
+}
+.appportrait_LibraryItemBox.gpfocus .libraryassetimage_Image,
+.gamepadhomewhatsnew_LibraryHomeWhatsNew .gpfocus img,
+.gamepadhomewhatsnew_LibraryHomeWhatsNew .gpfocuswithin img,
+.homestorecarousel_ItemsCarousel .gpfocus img {
+  filter: none;
+}
+
+/* focused capsule: paper gap + ink frame, target brackets, glitch */
+.appportrait_LibraryItemBox.gpfocus {
+  box-shadow: 0 0 0 3px var(--nier-paper), 0 0 0 5px var(--nier-ink) !important;
+  animation: var(--nier-glitch) 240ms steps(1, end) 1 !important;
+}
+/* Steam uses this ::after for its gloss sweep; it becomes the target brackets */
+.appportrait_LibraryItemBox.gpfocus::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: -8px -10px !important;
+  width: auto !important;
+  height: auto !important;
+  pointer-events: none;
+  z-index: 5 !important;
+  opacity: 1 !important;
+  animation: none !important;
+  transform: none !important;
+  mix-blend-mode: normal !important;
+  border-radius: 0 !important;
+  background-color: transparent !important;
+  background-image:
+    linear-gradient(var(--nier-ink), var(--nier-ink)), linear-gradient(var(--nier-ink), var(--nier-ink)),
+    linear-gradient(var(--nier-ink), var(--nier-ink)), linear-gradient(var(--nier-ink), var(--nier-ink)),
+    linear-gradient(var(--nier-ink), var(--nier-ink)), linear-gradient(var(--nier-ink), var(--nier-ink)),
+    linear-gradient(var(--nier-ink), var(--nier-ink)), linear-gradient(var(--nier-ink), var(--nier-ink)) !important;
+  background-position:
+    left top, left top, right top, right top,
+    left bottom, left bottom, right bottom, right bottom !important;
+  background-size:
+    14px 2px, 2px 14px, 14px 2px, 2px 14px,
+    14px 2px, 2px 14px, 14px 2px, 2px 14px !important;
+  background-repeat: no-repeat !important;
+}
+.appportrait_LibraryItemBox:not(.gpfocus)::after { opacity: 0 !important; animation: none !important; }
+/* Steam's own glow and gloss layers on focus */
+.appportrait_LibraryItemBox .appportrait_LibraryItemOverlayOuterArea { border-radius: 0 !important; }
+.appportrait_Draggable { border-radius: 0 !important; }
+
+/* name strip under capsules in the grid ("En la biblioteca" etc.) */
+.appportrait_PortraitMessage,
+.appportrait_Message,
+.appportrait_SubMessage { color: var(--nier-ink) !important; text-shadow: none !important; }
+
+/* --- tabs: Novedades / Amigos / ..., library collections ---------------------------- */
+.gamepadtabbedpage_TabHeaderRowWrapper {
+  background: var(--nier-paper) !important;
+  box-shadow: none !important;
+}
+.gamepadtabbedpage_GamepadTabbedPage.gamepadtabbedpage_IsUnderHeader .gamepadtabbedpage_TabHeaderRowWrapper,
+.gamepadtabbedpage_TabHeaderRowWrapper::before,
+.gamepadtabbedpage_TabHeaderRowWrapper::after { background: var(--nier-paper) !important; box-shadow: none !important; }
+.gamepadtabbedpage_TabRow {
+  border-bottom: 1px solid var(--nier-ink);
+}
+.gamepadtabbedpage_Tab {
+  background: transparent !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  transition: none !important;
+}
+.gamepadtabbedpage_TabTitle {
+  color: inherit !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.18em !important;
+  text-transform: uppercase;
+}
+.gamepadtabbedpage_TabCount {
+  color: inherit !important;
+  opacity: 0.7;
+  font-weight: 400 !important;
+}
+.gamepadtabbedpage_Tab.gamepadtabbedpage_Selected {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+}
+.gamepadtabbedpage_Tab.gpfocus {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  outline: 1px solid var(--nier-ink);
+  outline-offset: 3px;
+  animation: var(--nier-glitch) 240ms steps(1, end) 1 !important;
+}
+.gamepadtabbedpage_Glyphs img { filter: grayscale(1) brightness(0.42) contrast(1.6) sepia(0.35); }
+.appdetailsfriendssection_FriendsPlayingNowBadge {
+  background: transparent !important;
+  color: inherit !important;
+  border: 1px solid currentColor;
+  border-radius: 0 !important;
+}
+.appdetailsfriendssection_FriendsPlayingNowBadge svg { fill: currentColor !important; }
+.appdetailsfriendssection_Count { color: inherit !important; }
+
+/* --- what's new cards (module not in the translation list: structural) ------------- */
+.gamepadhomewhatsnew_LibraryHomeWhatsNew { color: var(--nier-ink) !important; }
+.gamepadhomewhatsnew_LibraryHomeWhatsNew .ReactVirtualized__Grid__innerScrollContainer > .Panel > div > div:first-child {
+  color: var(--nier-ink-soft) !important;
+  font-size: 13px !important;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.gamepadhomewhatsnew_LibraryHomeWhatsNew .ReactVirtualized__Grid__innerScrollContainer > .Panel > div > .Panel.Focusable {
+  background: var(--nier-panel) !important;
+  border-radius: 0 !important;
+  box-shadow: 0 0 0 1px rgba(78, 75, 66, 0.35) !important;
+  overflow: visible !important;
+}
+.gamepadhomewhatsnew_LibraryHomeWhatsNew .ReactVirtualized__Grid__innerScrollContainer > .Panel > div > .Panel.Focusable * {
+  border-radius: 0 !important;
+}
+.gamepadhomewhatsnew_LibraryHomeWhatsNew .ReactVirtualized__Grid__innerScrollContainer > .Panel > div > .Panel.Focusable > div:last-child,
+.gamepadhomewhatsnew_LibraryHomeWhatsNew .ReactVirtualized__Grid__innerScrollContainer > .Panel > div > .Panel.Focusable > div:last-child * {
+  color: var(--nier-ink) !important;
+  background-color: transparent !important;
+}
+/* event type tag over the image: small ink label */
+.gamepadhomewhatsnew_LibraryHomeWhatsNew h6 {
+  display: inline-block !important;
+  width: auto !important;
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  padding: 2px 8px !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase;
+}
+.gamepadhomewhatsnew_LibraryHomeWhatsNew .ReactVirtualized__Grid__innerScrollContainer > .Panel > div > .Panel.Focusable.gpfocus {
+  box-shadow: 0 0 0 3px var(--nier-paper), 0 0 0 5px var(--nier-ink) !important;
+  transform: none !important;
+  animation: var(--nier-glitch) 240ms steps(1, end) 1 !important;
+}
+.gamepadhomewhatsnew_Empty { color: var(--nier-ink-soft) !important; }
+
+/* store carousel ("Popular entre tus amigos") */
+.homestorecarousel_ItemsCarousel .Panel.Focusable,
+.homestorecarousel_ItemsCarousel .Panel.Focusable * { border-radius: 0 !important; }
+.homestorecarousel_ItemsCarousel .Panel.Focusable.gpfocus {
+  box-shadow: 0 0 0 3px var(--nier-paper), 0 0 0 5px var(--nier-ink) !important;
+}
+.homestorecarousel_StoreCarouselCtn,
+.homestorecarousel_StoreCarouselCtn * { color: var(--nier-ink); }
+
+/* --- library grid page ---------------------------------------------------------- */
+.appgrid_AppGridSectionHeader {
+  color: var(--nier-ink) !important;
+  font-weight: 300 !important;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.appgrid_CompatFooterDescription { color: inherit !important; }
+.fastscrolloverlay_FastScrollOverlay * { color: var(--nier-ink) !important; }

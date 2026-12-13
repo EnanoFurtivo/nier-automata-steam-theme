@@ -1,0 +1,93 @@
+/* ==========================================================================
+   NieR-Automata · base
+   Shared by every window (Big Picture, MainMenu, QuickAccess):
+   typefaces, palette tokens, Steam variable overrides, glitch keyframes.
+   ========================================================================== */
+
+/* --- Typefaces (SIL Open Font License, bundled in fonts/) ----------------- */
+@font-face { font-family: "NieR MPlus"; font-weight: 100 349; font-display: block;
+  src: url("/themes_custom/NieR-Automata/fonts/MPLUS1p-Light.ttf") format("truetype"); }
+@font-face { font-family: "NieR MPlus"; font-weight: 350 449; font-display: block;
+  src: url("/themes_custom/NieR-Automata/fonts/MPLUS1p-Regular.ttf") format("truetype"); }
+@font-face { font-family: "NieR MPlus"; font-weight: 450 1000; font-display: block;
+  src: url("/themes_custom/NieR-Automata/fonts/MPLUS1p-Medium.ttf") format("truetype"); }
+
+@font-face { font-family: "NieR Zen"; font-weight: 100 349; font-display: block;
+  src: url("/themes_custom/NieR-Automata/fonts/ZenKakuGothicNew-Light.ttf") format("truetype"); }
+@font-face { font-family: "NieR Zen"; font-weight: 350 449; font-display: block;
+  src: url("/themes_custom/NieR-Automata/fonts/ZenKakuGothicNew-Regular.ttf") format("truetype"); }
+@font-face { font-family: "NieR Zen"; font-weight: 450 1000; font-display: block;
+  src: url("/themes_custom/NieR-Automata/fonts/ZenKakuGothicNew-Medium.ttf") format("truetype"); }
+
+/* --- Tokens ---------------------------------------------------------------- */
+:root {
+  --nier-paper: #d3cfb9;        /* background paper            */
+  --nier-paper-hi: #dad4bb;     /* light paper / text on ink   */
+  --nier-panel: #c8c3ac;        /* recessed panel              */
+  --nier-panel-deep: #bcb7a0;   /* deeper recess, tracks       */
+  --nier-ink: #4e4b42;          /* ink: text, rules, focus bar */
+  --nier-ink-soft: #57534a;     /* secondary text (4.8:1)      */
+  --nier-ink-mute: #858170;     /* disabled, decoration only   */
+  --nier-strip: rgba(78, 75, 66, 0.13);     /* resting item band */
+  --nier-strip-hi: rgba(78, 75, 66, 0.24);  /* hovered / current */
+  --nier-line: rgba(78, 75, 66, 0.55);
+  --nier-red: #b0483a;
+
+  --nier-font: "NieR MPlus";
+  --nier-track: 0.06em;         /* default letter spacing      */
+
+  /* rulers: tick marks under titles */
+  --nier-ticks: repeating-linear-gradient(90deg, var(--nier-ink) 0 1px, transparent 1px 22px);
+
+  /* switched on by options (opt/*.css redefine them with higher specificity) */
+  --nier-pattern: none;
+  --nier-pattern-size: auto;
+  --nier-glitch: none;
+  --nier-glitch-text: none;
+
+  /* Steam's own variables */
+  --font-family: var(--nier-font), Twemoji, "Motiva Sans", sans-serif;
+  --color-text-light-title: var(--nier-ink);
+  --color-text-light-subtitle: var(--nier-ink);
+  --color-text-light-body: var(--nier-ink-soft);
+  --color-text-light-description: var(--nier-ink-soft);
+  --color-text-light-note: var(--nier-ink-mute);
+  --color-accent-contrast: var(--nier-paper-hi);
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --box-shadow-elevation-1: none;
+  --box-shadow-elevation-2: none;
+  --box-shadow-elevation--1: none;
+}
+
+/* One light gothic face everywhere (Steam glyphs are SVG, nothing breaks). */
+html body,
+html body *:not(svg):not(path) {
+  font-family: var(--nier-font), Twemoji, "Motiva Sans", "Noto Sans", sans-serif !important;
+}
+
+/* --- Glitch: a short tear when something takes focus ---------------------- */
+/* uses the standalone `translate` property so it still runs on elements whose
+   `transform` the theme pins with !important (Steam zooms focused items). */
+@keyframes nier-glitch {
+  0%   { clip-path: inset(0 0 0 0);       translate: 0 0; }
+  18%  { clip-path: inset(0 0 54% 0);     translate: -6px 0; }
+  36%  { clip-path: inset(46% 0 0 0);     translate: 5px 0; }
+  54%  { clip-path: inset(22% 0 30% 0);   translate: -2px 0; }
+  72%  { clip-path: inset(0 0 0 0);       translate: 1px 0; }
+  100% { clip-path: inset(0 0 0 0);       translate: 0 0; }
+}
+/* chromatic split on the label while it tears (muted red / slate) */
+@keyframes nier-glitch-text {
+  0%, 70% { text-shadow: 2px 0 0 rgba(176, 72, 58, 0.85), -2px 0 0 rgba(84, 118, 122, 0.7); }
+  100%    { text-shadow: none; }
+}
+/* tiny blink for status squares */
+@keyframes nier-blink { 50% { opacity: 0.25; } }
+
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-thumb { background: var(--nier-ink) !important; border-radius: 0 !important; }
+::-webkit-scrollbar-track { background: transparent !important; }
+
+::selection { background: var(--nier-ink); color: var(--nier-paper-hi); }

@@ -1,0 +1,5 @@
+/* Option "Carátulas en sepia": game art printed in sepia until focused. */
+html:root {
+  --nier-art-filter: grayscale(0.6) sepia(0.45) contrast(0.92) brightness(1.03);
+  --nier-hero-filter: grayscale(0.45) sepia(0.35) contrast(0.95);
+}
