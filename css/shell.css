@@ -57,6 +57,16 @@
 }
 .header_HeaderItem.gpfocus svg,
 .header_HeaderItem.gpfocus svg path { fill: var(--nier-paper-hi) !important; }
+.header_WirelessIcon > svg:has(> :last-child:nth-child(1)) {
+  -webkit-mask: url("/themes_custom/NieR-Automata/icons/network-wired.svg") center / contain no-repeat;
+  mask: url("/themes_custom/NieR-Automata/icons/network-wired.svg") center / contain no-repeat;
+  background-color: var(--nier-ink) !important;
+}
+.header_WirelessIcon > svg:has(> :last-child:nth-child(1)) > path { display: none !important; }
+.header_WirelessIcon.gpfocus > svg:has(> :last-child:nth-child(1)),
+.header_WirelessIcon.gpfocuswithin > svg:has(> :last-child:nth-child(1)) {
+  background-color: var(--nier-paper-hi) !important;
+}
 .header_CurrentUserAvatar img,
 .header_Avatar img { border-radius: 0 !important; }
 :is(.steamavatar_avatarFrame,[class~='_3atbNcPD1_nRVTjOvryjWe']) { display: none !important; }
