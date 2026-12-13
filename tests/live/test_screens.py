@@ -6,6 +6,7 @@ import unittest
 
 from dev.tools import names, steam
 from tests.live.base import LiveTestCase
+from tests.live.test_classes import PENDING_DOM, present_in_dom
 
 SURFACES = ("#d3cfb9", "#dad4bb", "#c8c3ac", "#bcb7a0")  # paper, paper-hi, panel, panel-deep
 INK = "#4e4b42"
@@ -74,6 +75,7 @@ class ScreenCase(LiveTestCase):
             self.assertColorClose(f["bg"], INK)
             self.assertColorClose(f["color"], PAPER_HI)
         self.assertEqual(page.eval(OFFENDERS_JS), [], "elementos azules o blancos visibles")
+        PENDING_DOM.difference_update(present_in_dom(page, PENDING_DOM))
 
     def _close(self, rgb_str, hex_color, tol=6):
         try:
@@ -168,6 +170,12 @@ class ScreensTest(ScreenCase):
         steam.page(steam.SHARED).eval("DFL.Navigation.OpenPowerMenu()")
         time.sleep(1.5)
         self.check_screen(self.bp, ".gamepadcontextmenu_BasicContextMenuContainer")
+
+    def test_zz_deferred_classes(self):
+        """Classes absent from Steam's stylesheets must at least appear in some screen's DOM
+        (runs last in this class, after the other screens recorded what they showed)."""
+        self.assertEqual(sorted(PENDING_DOM), [],
+                         "clases sin hash en el CSS de Steam ni en el DOM de ninguna pantalla")
 
 
 class KeyHintChipsTest(ScreenCase):
