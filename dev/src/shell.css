@@ -200,6 +200,21 @@
     var(--nier-paper) !important;
   backdrop-filter: none !important;
 }
+/* the quick access menu (right) mirrors the main menu: the veil behind it is the page too, and
+   its window (qam.css) is transparent over it, so paper, art, grid and guards run on unbroken
+   under the panel at any width Steam gives it (348px, 854px with a chat open). The window
+   follows this placeholder: it ends above the bottom guard instead of on the help strip. */
+.backgroundglass_BackgroundGlass.backgroundglass_DrawBackground:has(> .quickaccessmenu_ViewPlaceholder) {
+  background: var(--nier-grid), var(--nier-vignette) 0 0 / 100% 100% no-repeat,
+    var(--nier-deco) 0 0 / 100% 100% no-repeat, var(--nier-pattern) 0 0 / var(--nier-pattern-size),
+    var(--nier-paper) !important;
+  backdrop-filter: none !important;
+}
+.BasicUI:not([style*="--gamepadui-current-footer-height: 0px"]) .quickaccessmenu_ViewPlaceholder { bottom: 80px !important; }
+/* and it shows 52px more of its 854px window than Steam's 348 (a 352px panel, qam.css), except
+   while a chat is open, when Steam slides the whole window in (its class has no name in CSS
+   Loader's list, hence the hash) */
+.quickaccessmenu_ViewPlaceholder:not([class~="O_8CAFWLuCw8vwTgsYBIb"]) { transform: translateX(454px) !important; }
 /* the menu window takes this box: the list and both rails (with a game running Steam makes
    it full screen for the second column, left alone) */
 .mainmenu_ViewPlaceholder:not(.mainmenu_Fullscreen) { width: 372px !important; }

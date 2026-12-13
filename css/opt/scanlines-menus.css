@@ -7,3 +7,10 @@ html:root {
   --nier-grid-v: repeating-linear-gradient(90deg, var(--nier-scan-ink) 0 var(--nier-scan-line), transparent var(--nier-scan-line) var(--nier-scan-period));
   --nier-grid: var(--nier-grid-h), var(--nier-grid-v);
 }
+.quickaccessmenu_Title,
+.remoteplay_QuickAccessTitle {
+  --nier-scan-period: round(calc(var(--nier-qam-screen-h, 100vh) / 170), var(--nier-dpx));
+  --nier-scan-line: round(calc(var(--nier-scan-period) * 0.22), var(--nier-dpx));
+  --nier-grid-h: repeating-linear-gradient(180deg, var(--nier-scan-ink) 0 var(--nier-scan-line), transparent var(--nier-scan-line) var(--nier-scan-period));
+  --nier-grid-v: repeating-linear-gradient(90deg, var(--nier-scan-ink) 0 var(--nier-scan-line), transparent var(--nier-scan-line) var(--nier-scan-period));
+}

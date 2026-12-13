@@ -146,6 +146,14 @@
     var(--nier-paper) !important;
   backdrop-filter: none !important;
 }
+.backgroundglass_BackgroundGlass.backgroundglass_DrawBackground:has(> .quickaccessmenu_ViewPlaceholder) {
+  background: var(--nier-grid), var(--nier-vignette) 0 0 / 100% 100% no-repeat,
+    var(--nier-deco) 0 0 / 100% 100% no-repeat, var(--nier-pattern) 0 0 / var(--nier-pattern-size),
+    var(--nier-paper) !important;
+  backdrop-filter: none !important;
+}
+.BasicUI:not([style*="--gamepadui-current-footer-height: 0px"]) .quickaccessmenu_ViewPlaceholder { bottom: 80px !important; }
+.quickaccessmenu_ViewPlaceholder:not([class~="O_8CAFWLuCw8vwTgsYBIb"]) { transform: translateX(454px) !important; }
 .mainmenu_ViewPlaceholder:not(.mainmenu_Fullscreen) { width: 372px !important; }
 .header_Header::before {
   background: transparent !important;
