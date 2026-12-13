@@ -385,6 +385,11 @@
 .chatRoomGroupHeaderBottomRow > .Panel > .Panel svg :is(path, circle, rect) { fill: currentColor !important; }
 .chatRoomGroupHeaderBottomRow > .Panel > .Panel.gpfocus { box-shadow: var(--nier-shadow) !important; }
 .FriendsListAndChatsSteamDeck .chatUnreadCircle { background: var(--nier-yellow) !important; color: var(--nier-ink) !important; border-radius: 0 !important; }
+.chatRoomGroupStats .statCircle {
+  background: var(--nier-ink-mute) !important;
+  border-radius: 0 !important;
+}
+.chatRoomGroupStats .statMembersOnline .statCircle { background: var(--nier-mint) !important; }
 .FriendsListAndChatsSteamDeck .msg.timeDivision {
   color: var(--nier-ink-soft) !important;
   font-size: 13px !important;
