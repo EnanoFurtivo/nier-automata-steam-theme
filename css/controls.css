@@ -120,7 +120,8 @@
   height: 12px !important;
   border-radius: 0 !important;
   box-shadow: none !important;
-  background: color-mix(in srgb, currentColor 24%, transparent) !important;
+  background: var(--nier-panel-deep) !important;
+  transition: none !important;
   -webkit-mask-image: repeating-linear-gradient(90deg, #000 0 calc(10% - 3px), transparent calc(10% - 3px) 10%);
   mask-image: repeating-linear-gradient(90deg, #000 0 calc(10% - 3px), transparent calc(10% - 3px) 10%);
 }
@@ -133,11 +134,12 @@
 }
 :is(.gamepadslider_SliderHandle,[class~='_2yVKjlAVW3txkGmVpX9G8i']) {
   width: 6px !important;
-  height: 22px !important;
-  margin: -1px 0 0 7px;
+  height: 12px !important;
+  margin: 6px 0 0 3px !important;
   border-radius: 0 !important;
   background: currentColor !important;
-  border: 2px solid var(--nier-row-bg) !important;
+  border: solid var(--nier-row-bg) !important;
+  border-width: 0 2px !important;
   box-shadow: none !important;
   box-sizing: content-box;
 }
@@ -147,6 +149,10 @@
   border-radius: 0 !important;
   width: 2px !important;
 }
+:is(.gamepadslider_SliderNotch,[class~='_3x6veTpXM67YGCg0y5gfOl']):first-child { align-items: flex-start !important; }
+:is(.gamepadslider_SliderNotch,[class~='_3x6veTpXM67YGCg0y5gfOl']):first-child .gamepadslider_SliderNotchLabel { transform: translateX(max(-12px, calc(12px - 50%))); }
+:is(.gamepadslider_SliderNotch,[class~='_3x6veTpXM67YGCg0y5gfOl']):last-child { align-items: flex-end !important; }
+:is(.gamepadslider_SliderNotch,[class~='_3x6veTpXM67YGCg0y5gfOl']):last-child .gamepadslider_SliderNotchLabel { transform: translateX(min(8px, calc(50% - 12px))); }
 .gamepadslider_SliderNotchLabel {
   color: inherit !important;
   opacity: 0.85;

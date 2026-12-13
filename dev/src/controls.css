@@ -143,8 +143,11 @@
   height: 12px !important;
   border-radius: 0 !important;
   box-shadow: none !important;
-  /* empty blocks faint; Steam's ::before fill drawn solid on top */
-  background: color-mix(in srgb, currentColor 24%, transparent) !important;
+  /* empty blocks sunk into the paper (the "track" surface); Steam's ::before fill drawn
+     solid on top. Not a mix of currentColor: this Chromium keeps the colour the row had
+     when it was focused, so the empty blocks stayed cream and read as disabled. */
+  background: var(--nier-panel-deep) !important;
+  transition: none !important;
   -webkit-mask-image: repeating-linear-gradient(90deg, #000 0 calc(10% - 3px), transparent calc(10% - 3px) 10%);
   mask-image: repeating-linear-gradient(90deg, #000 0 calc(10% - 3px), transparent calc(10% - 3px) 10%);
 }
@@ -155,13 +158,15 @@
   height: 100% !important;
   top: 0 !important;
 }
+/* the thumb: an ink block as tall as the track (border included), 3px past the fill */
 .gamepadslider_SliderHandle {
   width: 6px !important;
-  height: 22px !important;
-  margin: -1px 0 0 7px;
+  height: 12px !important;
+  margin: 6px 0 0 3px !important;
   border-radius: 0 !important;
   background: currentColor !important;
-  border: 2px solid var(--nier-row-bg) !important;
+  border: solid var(--nier-row-bg) !important;
+  border-width: 0 2px !important;
   box-shadow: none !important;
   box-sizing: content-box;
 }
@@ -171,6 +176,12 @@
   border-radius: 0 !important;
   width: 2px !important;
 }
+/* end labels stay centred on their notch, but a long one ("INACTIVO") is held back so it
+   spills at most 12px (left) / 8px (right) past the track: still inside the row */
+.gamepadslider_SliderNotch:first-child { align-items: flex-start !important; }
+.gamepadslider_SliderNotch:first-child .gamepadslider_SliderNotchLabel { transform: translateX(max(-12px, calc(12px - 50%))); }
+.gamepadslider_SliderNotch:last-child { align-items: flex-end !important; }
+.gamepadslider_SliderNotch:last-child .gamepadslider_SliderNotchLabel { transform: translateX(min(8px, calc(50% - 12px))); }
 .gamepadslider_SliderNotchLabel {
   color: inherit !important;
   opacity: 0.85;
