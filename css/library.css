@@ -170,8 +170,8 @@ body,
 .gamepadtabbedpage_Tab.gpfocus {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
-  outline: 1px solid var(--nier-ink);
-  outline-offset: 3px;
+  outline: none !important;
+  box-shadow: var(--nier-shadow) !important;
   animation: var(--nier-glitch) 240ms steps(1, end) 1 !important;
 }
 .appdetailsfriendssection_FriendsPlayingNowBadge {
@@ -414,12 +414,6 @@ img[src*="steamstatic.com/"] + div:empty {
   animation: var(--nier-glitch) 240ms steps(1, end) 1 !important;
 }
 ._mP9RJOCZ_ButtonBox * { color: inherit !important; }
-body:has(._mP9RJOCZ_ButtonBox.gpfocus) :is(.focusring_FocusRing,[class~='_1sTuvqUAeproqHEae5sn9z']) {
-  outline: none !important;
-  border: none !important;
-  box-shadow: none !important;
-  background: transparent !important;
-}
 .allcollections_Collection,
 .allcollections_Collection.gpfocus {
   background: var(--nier-panel-deep) !important;
@@ -461,12 +455,6 @@ body:has(._mP9RJOCZ_ButtonBox.gpfocus) :is(.focusring_FocusRing,[class~='_1sTuvq
     14px 2px, 2px 14px, 14px 2px, 2px 14px !important;
   background-repeat: no-repeat !important;
 }
-body:has(.allcollections_Collection.gpfocus) :is(.focusring_FocusRing,[class~='_1sTuvqUAeproqHEae5sn9z']) {
-  outline: none !important;
-  border: none !important;
-  box-shadow: none !important;
-  background: transparent !important;
-}
 .allcollections_CollectionLabel {
   background: rgba(74, 71, 64, 0.82) !important;
   color: var(--nier-paper-hi) !important;
@@ -498,4 +486,13 @@ body:has(.allcollections_Collection.gpfocus) :is(.focusring_FocusRing,[class~='_
   flex: 1;
   height: 1px;
   background: var(--nier-line);
+}
+body:has(:is(.gamepadhomewhatsnew_LibraryHomeWhatsNew, .homestorecarousel_ItemsCarousel) .gpfocus,
+  .appportrait_LibraryItemBox.gpfocus, .allcollections_Collection.gpfocus, .gamepadtabbedpage_Tab.gpfocus,
+  ._mP9RJOCZ_ButtonBox.gpfocus, .downloads_SectionItemWrapper.gpfocus,
+  .appdetailssection_AppDetailsSection .gpfocus, .appdetailssection_AppDetailsSection.gpfocus) :is(.focusring_FocusRing,[class~='_1sTuvqUAeproqHEae5sn9z']) {
+  outline: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
 }
