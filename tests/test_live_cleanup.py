@@ -24,5 +24,20 @@ class RestoreHomeTest(unittest.TestCase):
         nav.assert_called_once_with("/library/home")
 
 
+class ComputedEmptyTest(unittest.TestCase):
+    class _Case(base.LiveTestCase):
+        def runTest(self):
+            pass
+
+    def test_empty_result_fails_unless_allowed(self):
+        case = self._Case()
+        page = mock.Mock()
+        page.eval.return_value = []
+        with mock.patch.object(base.names, "selector", return_value=".x"):
+            with self.assertRaises(AssertionError):
+                case.computed(page, ".x", ["color"])
+            self.assertEqual(case.computed(page, ".x", ["color"], allow_empty=True), [])
+
+
 if __name__ == "__main__":
     unittest.main()

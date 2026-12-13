@@ -1,6 +1,12 @@
 """Translate CSS Loader friendly class names to the hashes Steam really uses."""
 import functools
 import re
+import sys
+from pathlib import Path
+
+_DEV = str(Path(__file__).resolve().parents[1])
+if _DEV not in sys.path:
+    sys.path.insert(0, _DEV)
 
 from build import CLASS_TOKEN, DEFAULT_TRANSLATIONS, load_lists, previous_hash
 
@@ -27,6 +33,8 @@ def selector(friendly_css):
     def rep(m):
         vals = _lists().get(m.group(1))
         if not vals:
-            return m.group(0)
+            if re.match(r"^_?[A-Za-z0-9]+_[A-Z]", m.group(1)):
+                raise KeyError(f"nombre de clase de Steam desconocido: {m.group(1)}")
+            return m.group(0)  # plain class such as .gpfocus
         return ":is(" + ",".join("." + h for h in hashes_for(m.group(1))) + ")"
     return CLASS_TOKEN.sub(rep, friendly_css)

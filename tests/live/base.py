@@ -48,15 +48,21 @@ class LiveTestCase(unittest.TestCase):
     def tearDown(self):
         # runs even when the test failed: leave Steam on the home screen, menus closed
         restore_home(self.bp)
+        time.sleep(1.5)  # let Steam finish the transition before the next test navigates
 
-    def computed(self, page, friendly_selector, props):
-        """Computed style `props` of every element matching a friendly selector."""
+    def computed(self, page, friendly_selector, props, allow_empty=False):
+        """Computed style `props` of every element matching a friendly selector.
+        An empty result fails (a typo or a renamed class would pass vacuously)
+        unless `allow_empty` is set."""
         sel = json.dumps(names.selector(friendly_selector))
         js = f"""[...document.querySelectorAll({sel})].map(e => {{
           const cs = getComputedStyle(e);
           return Object.fromEntries({json.dumps(list(props))}.map(p => [p, cs.getPropertyValue(p)]));
         }})"""
-        return page.eval(js)
+        result = page.eval(js)
+        if not result and not allow_empty:
+            self.fail(f"ningún elemento coincide con {friendly_selector!r}")
+        return result
 
     def assertColorClose(self, rgb_str, hex_color, tol=6):
         m = re.match(r"rgba?\(\s*(\d+)[,\s]+(\d+)[,\s]+(\d+)", rgb_str or "")
