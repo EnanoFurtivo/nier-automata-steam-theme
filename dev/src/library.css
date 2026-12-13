@@ -4,9 +4,12 @@
    by target brackets when focused, tabs as ink bars.
    ========================================================================== */
 
-/* --- paper everywhere --------------------------------------------------------- */
-body,
-.gamepadui_BasicHome,
+/* --- paper everywhere ---------------------------------------------------------
+   The page root paints the paper, not body: with a game running Steam marks the root
+   TransparentBackground and shows this window over the game for toasts (the toast is a
+   view inside it), so then the whole window must stay see-through. */
+body { color: var(--nier-ink) !important; }
+.gamepadui_BasicHome:not(.gamepadui_TransparentBackground),
 .gamepadui_BasicHome.gamepadui_OpaqueBackground {
   background-color: var(--nier-paper) !important;
   /* vignette, diagonals + arcs, optional dot pattern */
