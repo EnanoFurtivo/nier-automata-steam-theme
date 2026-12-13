@@ -65,6 +65,12 @@ body,
   background: var(--nier-line);
 }
 
+/* the row's own top padding (54px) assumes Steam's 40px bar: below our taller bar + guard the
+   "recently played" heading was clipped by the page band, so it starts under the guard */
+.gamepadhomerecentgames_RecentGamesContainer {
+  padding-top: calc(var(--basicui-header-height, 40px) + 6px) !important;
+}
+
 /* --- recent games: blurred hero becomes a faded print -------------------------- */
 .gamepadhomerecentgames_RecentGamesBackgroundContainer {
   opacity: 0.2 !important;
@@ -344,4 +350,138 @@ body,
 img[src*="steamstatic.com/"] + div:empty {
   background-color: rgba(212, 206, 182, 0.88) !important;
   mix-blend-mode: normal !important;
+}
+
+/* --- Downloads ------------------------------------------------------------------- */
+/* the page and the band at the top (current download, empty most of the time) are paper */
+.downloads_DownloadsPage {
+  background: transparent !important;
+  color: var(--nier-ink) !important;
+}
+._o3QomEE0_TopSection,
+.downloads_DownloadsPage .downloads_Section {
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--nier-ink) !important;
+}
+._o3QomEE0_TopSection { border-bottom: 1px solid var(--nier-line); }
+/* "Up next (0)" / "Completed (1)": ■ LABEL ───── like the game page sections */
+.downloads_SectionTitle {
+  display: flex !important;
+  align-items: center;
+  gap: 12px;
+}
+.downloads_SectionTitle::before {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  background: var(--nier-ink);
+}
+.downloads_Title {
+  color: var(--nier-ink) !important;
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.24em !important;
+  text-transform: uppercase;
+}
+.downloads_Count,
+.downloads_AutoUpdateHours,
+.downloads_Text,
+.downloads_ContentTypes,
+.downloads_Value.downloads_Denominator { color: var(--nier-ink-soft) !important; }
+.downloads_Rule { background: var(--nier-line) !important; }
+/* each download is an option bar; focused, the ink bar with cream text */
+.downloads_SectionItem {
+  background: var(--nier-strip) !important;
+  border-radius: 0 !important;
+  color: var(--nier-ink) !important;
+}
+.downloads_SectionItem *:not(.appportrait_LibraryItemBox, .appportrait_LibraryItemBox *),
+.downloads_SectionItem .downloads_SectionItemCenter :is(.downloads_Value.downloads_Denominator, .downloads_ContentTypes, .downloads_Text) {
+  color: inherit !important;
+}
+.downloads_SectionItem :is(.downloads_Value.downloads_Denominator, .downloads_ContentTypes, .downloads_Text) { opacity: 0.85; }
+.downloads_SectionList { padding-left: 44px !important; }
+.downloads_SectionItemWrapper { position: relative; }
+/* a vertical list: the cursor pod marks the focused download from outside, on the left */
+.downloads_SectionItemWrapper.gpfocus::before {
+  content: "";
+  position: absolute;
+  left: -44px;
+  top: 50%;
+  width: 34px;
+  height: 18px;
+  margin-top: -9px;
+  background: var(--nier-cursor) center / 34px 18px no-repeat;
+}
+.downloads_SectionItemWrapper.gpfocus .downloads_SectionItem {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  box-shadow: var(--nier-shadow) !important;
+}
+/* the finished tick: ink (cream on the focused bar), with a small salmon square before the text */
+.downloads_ContentType svg,
+.downloads_ContentType svg path {
+  color: currentColor !important;
+  fill: currentColor !important;
+}
+.downloads_SectionItem .downloads_ContentType.downloads_Highlight::after {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-left: 8px;
+  vertical-align: middle;
+  background: var(--nier-salmon);
+}
+
+/* --- Media (screenshots and recordings) ------------------------------------------ */
+._mP9RJOCZ_ExplainerBox {
+  background: transparent !important;
+  color: var(--nier-ink) !important;
+}
+._mP9RJOCZ_ExplainerBox * { color: var(--nier-ink-soft) !important; }
+._mP9RJOCZ_Header,
+._mP9RJOCZ_HeaderSmall,
+._mP9RJOCZ_HeaderSmall * { color: var(--nier-ink) !important; }
+._mP9RJOCZ_Header { letter-spacing: var(--nier-track) !important; }
+._mP9RJOCZ_Divider { background: var(--nier-line) !important; }
+/* "NEW!": ink, led by the yellow square of novelties */
+._mP9RJOCZ_NewCallout {
+  color: var(--nier-ink) !important;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+._mP9RJOCZ_NewCallout::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 8px;
+  vertical-align: middle;
+  background: var(--nier-yellow);
+  box-shadow: 0 0 0 1px var(--nier-ink);
+}
+/* "Get started…": the theme's button, the ink bar when focused, no white frame */
+._mP9RJOCZ_ButtonBox {
+  background: var(--nier-panel) !important;
+  color: var(--nier-ink) !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 0 0 1px var(--nier-ink) !important;
+  letter-spacing: 0.06em;
+}
+._mP9RJOCZ_ButtonBox.gpfocus {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  box-shadow: var(--nier-shadow) !important;
+  animation: var(--nier-glitch) 240ms steps(1, end) 1 !important;
+}
+._mP9RJOCZ_ButtonBox * { color: inherit !important; }
+body:has(._mP9RJOCZ_ButtonBox.gpfocus) .focusring_FocusRing {
+  outline: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
 }
