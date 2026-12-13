@@ -12,16 +12,22 @@
   padding: 96px 0 24px !important;
   box-sizing: border-box;
   background-color: var(--nier-paper) !important;
-  /* layer 1: ruler ticks under the title, layer 2: optional dot pattern */
+  /* layer 1: ruler ticks under the title, layer 2: optional dot pattern, layer 3: the
+     screen's vignette (the window is only the panel wide: sized to a 16:9 screen) */
   background-image:
     repeating-linear-gradient(90deg, rgba(74, 71, 64, 0.55) 0 1px, transparent 1px 22px),
-    var(--nier-pattern) !important;
-  background-position: 22px 71px, 0 0 !important;
-  background-size: calc(100% - 40px) 6px, var(--nier-pattern-size) !important;
-  background-repeat: no-repeat, repeat !important;
+    var(--nier-pattern),
+    var(--nier-vignette) !important;
+  background-position: 22px 71px, 0 0, 0 0 !important;
+  background-size: calc(100% - 40px) 6px, var(--nier-pattern-size), calc(100vh * 16 / 9) 100vh !important;
+  background-repeat: no-repeat, repeat, no-repeat !important;
   border-right: 1px solid var(--nier-ink);
   box-shadow: none !important;
   overflow: visible !important;
+  /* starts under the 40px top bar and ends just above the help strip of the page behind
+     (6px offset + 41px strip + 4px gap) instead of running over it */
+  height: calc(100% - 40px - 51px) !important;
+  max-height: calc(100% - 40px - 51px) !important;
 }
 
 /* title + ruler */
