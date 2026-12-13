@@ -8,9 +8,9 @@ from dev.tools import names, steam
 from tests.live.base import LiveTestCase
 from tests.live.test_classes import PENDING_DOM, present_in_dom
 
-SURFACES = ("#d3cfb9", "#dad4bb", "#c8c3ac", "#bcb7a0")  # paper, paper-hi, panel, panel-deep
-INK = "#4e4b42"
-PAPER_HI = "#dad4bb"
+SURFACES = ("#c9c5ac", "#d4ceb6", "#ccc8af", "#b9b49d")  # paper, paper-lt, panel, panel-deep
+INK = "#4a4740"
+PAPER_HI = "#e9e4d0"
 
 # Visible elements painted pure white or Steam blue rgb(26,159,255), ignoring those under a CSS
 # filter (the theme tints glyphs that way) and fully hidden ones. Keyboard hint chips

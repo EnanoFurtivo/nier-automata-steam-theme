@@ -6,7 +6,7 @@
 
 /* --- veil behind every modal ------------------------------------------------------ */
 .ModalOverlayBackground {
-  background: rgba(78, 75, 66, 0.55) !important;
+  background: rgba(74, 71, 64, 0.55) !important;
   backdrop-filter: blur(4px) grayscale(0.8) sepia(0.25) !important;
 }
 
@@ -28,11 +28,11 @@
   background-size: var(--nier-pattern-size) !important;
   border-radius: 0 !important;
   border: 1px solid var(--nier-ink) !important;
-  box-shadow: 0 0 0 4px var(--nier-paper), 0 0 0 5px rgba(78, 75, 66, 0.7) !important;
+  box-shadow: 0 0 0 4px var(--nier-paper), 0 0 0 5px rgba(74, 71, 64, 0.7) !important;
   overflow: visible !important;
 }
 .gamepadcontextmenu_contextMenuContents {
-  padding: 10px 12px 10px 30px !important;
+  padding: 10px 14px 10px 50px !important;
   background: transparent !important;
   border-radius: 0 !important;
   overflow: visible !important;
@@ -71,6 +71,7 @@
 .gamepadcontextmenu_contextMenuItem.gamepadcontextmenu_Focused {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
+  box-shadow: var(--nier-shadow) !important;
   animation: var(--nier-glitch) 240ms steps(1, end) 1 !important;
 }
 .gamepadcontextmenu_contextMenuItem.gpfocus::after,
@@ -78,14 +79,14 @@
   content: "" !important;
   position: absolute !important;
   inset: auto !important;
-  left: -22px !important;
+  left: -44px !important;
   top: 50% !important;
-  width: 8px !important;
-  height: 8px !important;
-  margin-top: -6px !important;
-  border: 2px solid var(--nier-ink) !important;
+  width: 34px !important;
+  height: 18px !important;
+  margin-top: -9px !important;
+  border: none !important;
   border-radius: 0 !important;
-  background: var(--nier-paper) !important;
+  background: var(--nier-cursor) center / 34px 18px no-repeat !important;
   opacity: 1 !important;
   animation: none !important;
 }
@@ -119,7 +120,7 @@
   color: var(--nier-ink) !important;
   border-radius: 0 !important;
   border: 1px solid var(--nier-ink) !important;
-  box-shadow: 0 0 0 5px var(--nier-paper), 0 0 0 6px rgba(78, 75, 66, 0.7) !important;
+  box-shadow: 0 0 0 5px var(--nier-paper), 0 0 0 6px rgba(74, 71, 64, 0.7) !important;
 }
 .ModalOverlayContent .DialogHeader {
   font-size: 20px !important;

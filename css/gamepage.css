@@ -12,8 +12,8 @@
 .appdetailsoverview_Backdrop,
 .appdetailsoverview_BackdropGlass {
   background: var(--nier-paper) !important;
-  background-image: var(--nier-pattern) !important;
-  background-size: var(--nier-pattern-size) !important;
+  background-image: var(--nier-deco), var(--nier-pattern) !important;
+  background-size: auto, auto, auto, var(--nier-pattern-size) !important;
   backdrop-filter: none !important;
 }
 :is(.sharedappdetailsheader_ImgBlurBackdrop,[class~='ooM_c2DA3hF8Wg7zbpK5x']),
@@ -25,7 +25,7 @@
 .basicappdetailssectionstyler_PlaySection {
   background: var(--nier-paper) !important;
   background-image:
-    repeating-linear-gradient(90deg, rgba(78, 75, 66, 0.5) 0 1px, transparent 1px 22px) !important;
+    repeating-linear-gradient(90deg, rgba(74, 71, 64, 0.5) 0 1px, transparent 1px 22px) !important;
   background-size: 100% 5px !important;
   background-position: 0 100% !important;
   background-repeat: no-repeat !important;
@@ -180,7 +180,7 @@
 .appdetailsfriendssection_FriendsPlayingHalfSection > div:last-child,
 .appdetailsfriendssection_FriendsPlayingHalfSection [class*="Avatars"] {
   background: var(--nier-panel) !important;
-  box-shadow: inset 0 0 0 1px rgba(78, 75, 66, 0.3) !important;
+  box-shadow: inset 0 0 0 1px rgba(74, 71, 64, 0.3) !important;
 }
 .appdetailsfriendssection_FriendsPlayingHalfSection,
 .appdetailsfriendssection_FriendsPlayingHalfSection * { color: var(--nier-ink-soft) !important; }
@@ -192,7 +192,7 @@
 .basicappdetailssectionstyler_AppDetailsContent img { border-radius: 0 !important; }
 .basicappdetailssectionstyler_AppDetailsContent textarea,
 .basicappdetailssectionstyler_AppDetailsContent input {
-  background: var(--nier-paper-hi) !important;
+  background: var(--nier-paper-lt) !important;
   color: var(--nier-ink) !important;
   border: none !important;
   border-bottom: 1px solid var(--nier-ink) !important;
@@ -210,7 +210,7 @@
 .protondb-decky-indicator,
 .protondb-decky-info-button,
 .protondb-decky-submit-button {
-  background: var(--nier-paper-hi) !important;
+  background: var(--nier-paper-lt) !important;
   color: var(--nier-ink) !important;
   border-radius: 0 !important;
   box-shadow: inset 0 0 0 1px var(--nier-ink) !important;
@@ -231,3 +231,25 @@
   animation: var(--nier-glitch) 240ms steps(1, end) 1 !important;
 }
 .protondb-decky-indicator-container { margin-top: 12px !important; }
+.appdetailsachievementssection_AchievementProgressContainer,
+.appdetailsachievementssection_SingleAchievementProgressContainer,
+.achievementspage_ProgressBar,
+.achievementslist_ProgressBar {
+  background: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 0 0 1px var(--nier-ink) !important;
+}
+.appdetailsachievementssection_AchievementProgress,
+.appdetailsachievementssection_SingleAchievementProgressBar,
+.achievementspage_ProgressFill,
+.achievementslist_ProgressFill {
+  background: var(--nier-yellow) !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 0 0 1px var(--nier-ink) !important;
+}
+.appdetailsplaysection_DownloadProgressBar,
+.downloads_ProgressBar {
+  border-radius: 0 !important;
+}
+.appdetailsplaysection_DownloadProgressBar > *,
+.downloads_ProgressBar > * { background: var(--nier-salmon) !important; border-radius: 0 !important; }

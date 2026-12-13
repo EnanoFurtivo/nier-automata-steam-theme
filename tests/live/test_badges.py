@@ -8,10 +8,10 @@ from dev.tools import names, steam
 from tests.live.base import LiveTestCase
 from tests.live.test_screens import first_installed_appid
 
-INK = "#4e4b42"
+INK = "#4a4740"
 INK_MUTED = "#858170"
 RED = "#b0483a"
-PAPER_HI = "#dad4bb"
+PAPER_HI = "#d4ceb6"  # chips use the light strip colour (--nier-paper-lt)
 ROW_GAP = 12  # px between the top bar rule and the ProtonDB button row
 
 FIXTURE_ID = "nier-test-fixture"

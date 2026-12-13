@@ -3,8 +3,8 @@ body,
 .gamepadui_BasicHome,
 .gamepadui_BasicHome.gamepadui_OpaqueBackground {
   background-color: var(--nier-paper) !important;
-  background-image: var(--nier-pattern) !important;
-  background-size: var(--nier-pattern-size) !important;
+  background-image: var(--nier-vignette), var(--nier-deco), var(--nier-pattern) !important;
+  background-size: auto, auto, auto, auto, var(--nier-pattern-size) !important;
   color: var(--nier-ink) !important;
 }
 .gamepadpage_GamepadPage,
@@ -85,7 +85,7 @@ body,
 }
 .appportrait_LibraryItemBox {
   overflow: visible !important;
-  box-shadow: 0 0 0 1px rgba(78, 75, 66, 0.45) !important;
+  box-shadow: 0 0 0 1px rgba(74, 71, 64, 0.45) !important;
 }
 .libraryassetimage_GreyBackground { background-color: var(--nier-panel) !important; }
 .libraryassetimage_Image { border-radius: 0 !important; }
@@ -185,7 +185,7 @@ body,
 .gamepadhomewhatsnew_LibraryHomeWhatsNew .ReactVirtualized__Grid__innerScrollContainer > .Panel > div > .Panel.Focusable {
   background: var(--nier-panel) !important;
   border-radius: 0 !important;
-  box-shadow: 0 0 0 1px rgba(78, 75, 66, 0.35) !important;
+  box-shadow: 0 0 0 1px rgba(74, 71, 64, 0.35) !important;
   overflow: visible !important;
 }
 .gamepadhomewhatsnew_LibraryHomeWhatsNew .ReactVirtualized__Grid__innerScrollContainer > .Panel > div > .Panel.Focusable * {
@@ -229,7 +229,7 @@ body,
 .appgrid_CompatFooterDescription { color: inherit !important; }
 .fastscrolloverlay_FastScrollOverlay * { color: var(--nier-ink) !important; }
 .protondb-grid-dot {
-  background: var(--nier-paper-hi) !important;
+  background: var(--nier-paper-lt) !important;
   border: 1px solid var(--nier-ink) !important;
   border-radius: 0 !important;
   box-sizing: border-box !important;
@@ -243,7 +243,7 @@ body,
 .protondb-grid-dot[data-status="unknown"] circle { fill: var(--nier-ink-mute) !important; }
 .protondb-grid-dot[data-status="unknown"] ellipse { stroke: var(--nier-ink-mute) !important; }
 .appportrait_SteamDeckCompatIcon {
-  background: var(--nier-paper-hi) !important;
+  background: var(--nier-paper-lt) !important;
   border-radius: 0 !important;
   box-shadow: inset 0 0 0 1px var(--nier-ink) !important;
   color: var(--nier-ink) !important;
@@ -253,7 +253,7 @@ body,
 :is(._LnXLZIZz_SteamDeckCompatIcon,[class~='_2hEWYXcqrdo3PPQfF5ldF4']),
 :is(._LnXLZIZz_SteamDeckCompatIcon,[class~='_2hEWYXcqrdo3PPQfF5ldF4']) * { fill: var(--nier-ink) !important; color: var(--nier-ink) !important; }
 ._E9TkPRCA_NumberOfCopies {
-  background: var(--nier-paper-hi) !important;
+  background: var(--nier-paper-lt) !important;
   border: 1px solid var(--nier-ink) !important;
   border-radius: 0 !important;
   box-sizing: border-box !important;
