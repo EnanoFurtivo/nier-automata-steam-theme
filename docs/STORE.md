@@ -21,7 +21,7 @@ el código del sitio ([DeckThemes/DeckThemes](https://github.com/DeckThemes/Deck
 
 | Requisito | Cómo está el tema |
 |---|---|
-| Tema descomprimido ≤ 10 MiB (el backend lo mide y lo rechaza si pasa) y zip ≤ 10 MiB | 7,2 MiB / 7,0 MiB. Las tipografías pasaron de TTF a WOFF (sin pérdida: todas las tablas quedan idénticas byte a byte); con TTF eran 12,4 MiB y la tienda lo rechazaba |
+| Tema descomprimido ≤ 10 MiB (el backend lo mide y lo rechaza si pasa) y zip ≤ 10 MiB | 5,1 MiB / 4,9 MiB. Las tipografías van en WOFF2 (sin pérdida: cada glifo y cada tabla quedan idénticos al descomprimir; solo se cae la firma DSIG); con TTF eran 12,4 MiB y la tienda lo rechazaba. La conversión la hizo una vez `dev/tools/fonts_woff2.py`, que necesita `brotli` |
 | `manifest_version` 1–9 | 9 (lo máximo que aceptan CSS Loader y la tienda; `display_name` necesita 9) |
 | `name` sin `/`, ≤ 100 caracteres, no usado por otro tema | `NieR-Automata` (en la tienda no hay otro tema CSS con ese nombre) |
 | `author` ≤ 100, `version` ≤ 16, `description` ≤ 1000 | `EnanoFurtivo`, `v1.0.0` (semver, como recomienda la documentación), descripción en inglés de 221 caracteres |

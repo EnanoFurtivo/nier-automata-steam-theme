@@ -1,16 +1,16 @@
 /* NieR-Automata theme for CSS Loader. Generated from dev/src/base.css by dev/build.py: edit the source, not this file. */
 @font-face { font-family: "NieR MPlus"; font-weight: 100 349; font-display: block;
-  src: url("/themes_custom/NieR-Automata/fonts/MPLUS1p-Light.woff") format("woff"); }
+  src: url("/themes_custom/NieR-Automata/fonts/MPLUS1p-Light.woff2") format("woff2"); }
 @font-face { font-family: "NieR MPlus"; font-weight: 350 449; font-display: block;
-  src: url("/themes_custom/NieR-Automata/fonts/MPLUS1p-Regular.woff") format("woff"); }
+  src: url("/themes_custom/NieR-Automata/fonts/MPLUS1p-Regular.woff2") format("woff2"); }
 @font-face { font-family: "NieR MPlus"; font-weight: 450 1000; font-display: block;
-  src: url("/themes_custom/NieR-Automata/fonts/MPLUS1p-Medium.woff") format("woff"); }
+  src: url("/themes_custom/NieR-Automata/fonts/MPLUS1p-Medium.woff2") format("woff2"); }
 @font-face { font-family: "NieR Zen"; ascent-override: 107.4%; descent-override: 37.4%; line-gap-override: 0%; font-weight: 100 349; font-display: block;
-  src: url("/themes_custom/NieR-Automata/fonts/ZenKakuGothicNew-Light.woff") format("woff"); }
+  src: url("/themes_custom/NieR-Automata/fonts/ZenKakuGothicNew-Light.woff2") format("woff2"); }
 @font-face { font-family: "NieR Zen"; ascent-override: 107.4%; descent-override: 37.4%; line-gap-override: 0%; font-weight: 350 449; font-display: block;
-  src: url("/themes_custom/NieR-Automata/fonts/ZenKakuGothicNew-Regular.woff") format("woff"); }
+  src: url("/themes_custom/NieR-Automata/fonts/ZenKakuGothicNew-Regular.woff2") format("woff2"); }
 @font-face { font-family: "NieR Zen"; ascent-override: 107.4%; descent-override: 37.4%; line-gap-override: 0%; font-weight: 450 1000; font-display: block;
-  src: url("/themes_custom/NieR-Automata/fonts/ZenKakuGothicNew-Medium.woff") format("woff"); }
+  src: url("/themes_custom/NieR-Automata/fonts/ZenKakuGothicNew-Medium.woff2") format("woff2"); }
 :root {
   --nier-paper: #d2ccb5;        
   --nier-paper-hi: #ece6d2;     

@@ -37,7 +37,7 @@ SHIP_FILES = ["theme.json", "LICENSE", "NOTICE.txt"]
 SHIP_DIRS = ["css", "fonts", "art"]
 # Never shipped, even if it sits inside a shipped folder.
 EXCLUDE_NAMES = {"config_USER.json", "config_ROOT.json", "__pycache__", ".DS_Store"}
-EXCLUDE_SUFFIXES = (".pyc", ".mp3", ".ogg", ".wav", ".flac", ".local", ".ttf")
+EXCLUDE_SUFFIXES = (".pyc", ".mp3", ".ogg", ".wav", ".flac", ".local", ".ttf", ".woff")
 
 # Limits from DeckThemes (appsettings.example.json and the submit page).
 MAX_THEME_BYTES = 10 * 1024 * 1024      # MaxCssThemeSize: unpacked folder

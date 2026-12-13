@@ -70,9 +70,9 @@ class StoreBranchTests(unittest.TestCase):
 
     def test_blob_contents_match(self):
         sha = store_branch.release(self.root, log=quiet)
-        shown = subprocess.run(["git", "-C", self.root, "show", f"{sha}:fonts/MPLUS1p-Regular.woff"],
+        shown = subprocess.run(["git", "-C", self.root, "show", f"{sha}:fonts/MPLUS1p-Regular.woff2"],
                                check=True, capture_output=True).stdout
-        with open(os.path.join(self.root, "fonts/MPLUS1p-Regular.woff"), "rb") as fh:
+        with open(os.path.join(self.root, "fonts/MPLUS1p-Regular.woff2"), "rb") as fh:
             self.assertEqual(shown, fh.read())
 
     def test_unchanged_tree_reuses_commit(self):

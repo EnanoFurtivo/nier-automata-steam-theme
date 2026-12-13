@@ -39,10 +39,19 @@ class CollectTests(unittest.TestCase):
         self.assertTrue(any(f.startswith("fonts/MPLUS1p-") for f in self.files))
         self.assertTrue(any(f.startswith("fonts/ZenKakuGothicNew-") for f in self.files))
 
+    def test_fonts_are_woff2(self):
+        # "uses the least disk space possible": fonts ship as WOFF2 only.
+        fonts = [f for f in self.files if f.startswith("fonts/") and not f.endswith(".txt")]
+        self.assertEqual(len(fonts), 6)
+        for f in fonts:
+            self.assertTrue(f.endswith(".woff2"), f)
+            with open(os.path.join(ROOT, f), "rb") as fh:
+                self.assertEqual(fh.read(4), b"wOF2", f)
+
     def test_excludes_user_config_and_hidden(self):
         with tempfile.TemporaryDirectory() as tmp:
             for rel in ("theme.json", "LICENSE", "css/a.css", "css/config_USER.json", "css/.hidden",
-                        "fonts/old.ttf", "dev/build.py", "config_USER.json"):
+                        "fonts/old.ttf", "fonts/old.woff", "dev/build.py", "config_USER.json"):
                 path = os.path.join(tmp, rel)
                 os.makedirs(os.path.dirname(path), exist_ok=True)
                 open(path, "w").close()

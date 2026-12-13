@@ -11,10 +11,11 @@ Source: https://github.com/EnanoFurtivo/nier-automata-steam-theme
 
 Bundled third-party files, each under its own licence:
 
-- fonts/MPLUS1p-*.woff: M PLUS 1p, Copyright 2016 The M+ Project Authors.
+- fonts/MPLUS1p-*.woff2: M PLUS 1p, Copyright 2016 The M+ Project Authors.
   SIL Open Font License 1.1 (fonts/OFL-MPLUS1p.txt).
-- fonts/ZenKakuGothicNew-*.woff: Zen Kaku Gothic New, Copyright 2022 The Zen
+- fonts/ZenKakuGothicNew-*.woff2: Zen Kaku Gothic New, Copyright 2022 The Zen
   Kaku Gothic Project Authors. SIL Open Font License 1.1
   (fonts/OFL-ZenKakuGothicNew.txt).
-  Both fonts are the unmodified upstream TrueType files repackaged as WOFF
-  (lossless; every font table is byte-identical).
+  Both fonts are the unmodified upstream TrueType files repackaged as WOFF2
+  (lossless: every glyph outline and every other table is identical after
+  decompression; only the DSIG signature table is dropped, as WOFF2 requires).
