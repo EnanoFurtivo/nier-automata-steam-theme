@@ -367,8 +367,10 @@
 /* rows sit indented under their group label, leaving room for the NieR cursor inside
    the panel (the panel clips anything outside it); the labels keep the full width.
    (The four tab panels are named by their own classes: CSS Loader rewrites the shared
-   "FriendsListTabPanel" to another module's hash.) */
-.FriendsListAndChatsSteamDeck :is(.FavoritesTabList, .GroupsTabList, .RecentMessagesTabList),
+   "FriendsListTabPanel" to another module's hash.) The padding goes on the scroller itself
+   (the panel's only child in Favorites, Groups and Recent): padding outside it would leave
+   the cursor in the scroller's clipped margin. */
+.FriendsListAndChatsSteamDeck :is(.FavoritesTabList, .GroupsTabList, .RecentMessagesTabList) > *,
 .FriendsListAndChatsSteamDeck .FriendsTabList :is(.friendsContainer, .groupList) {
   padding-left: 30px !important;
   box-sizing: border-box !important;
