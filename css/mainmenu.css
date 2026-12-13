@@ -1,6 +1,12 @@
 /* NieR-Automata theme for CSS Loader. Generated from dev/src/mainmenu.css by dev/build.py: edit the source, not this file. */
 @media (max-height: 600px) {
-  html { zoom: 0.5; --nier-vh100: 200vh; }
+  html { zoom: 0.5; --nier-vh100: 200vh; --nier-vw100: 200vw; }
+}
+._xfZ18oWU_ScrollMask._xfZ18oWU_Collapsible {
+  flex-basis: calc(var(--nier-vw100, 100vw) - 44px) !important;
+}
+.controllerconfigurator_NoControllerColumn .controllerconfigurator_NoControllerSVG.controllerconfigurator_Wide {
+  width: calc(var(--nier-vh100, 100vh) * 0.4) !important;
 }
 .mainmenu_Container {
   --nier-rail: linear-gradient(90deg, rgba(74, 71, 64, 0.24) 0 10px, transparent 10px 13px, rgba(74, 71, 64, 0.32) 13px 15px);

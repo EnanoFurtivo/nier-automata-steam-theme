@@ -16,9 +16,18 @@
    size, 750x423 CSS px, and gamescope scales it up 2x: every bar, guard offset and the
    controller panel came out twice as big and cut off (the logo and half the lists missing).
    The window is then zoomed back to a 1500x846 layout, so it looks exactly as at full size;
-   heights written in vh use --nier-vh100 (vh ignores zoom). */
+   heights written in vh use --nier-vh100 and widths in vw --nier-vw100 (viewport units ignore
+   zoom). Steam's own vw/vh sizes inside the window go through them too: the in-game page panel
+   (Logros, Guías, Notas…: calc(100vw - 44px)) and the "no controllers" drawing (40vh) came out
+   at half size in the top-left quarter of the screen. */
 @media (max-height: 600px) {
-  html { zoom: 0.5; --nier-vh100: 200vh; }
+  html { zoom: 0.5; --nier-vh100: 200vh; --nier-vw100: 200vw; }
+}
+._xfZ18oWU_ScrollMask._xfZ18oWU_Collapsible {
+  flex-basis: calc(var(--nier-vw100, 100vw) - 44px) !important;
+}
+.controllerconfigurator_NoControllerColumn .controllerconfigurator_NoControllerSVG.controllerconfigurator_Wide {
+  width: calc(var(--nier-vh100, 100vh) * 0.4) !important;
 }
 .mainmenu_Container {
   --nier-rail: linear-gradient(90deg, rgba(74, 71, 64, 0.24) 0 10px, transparent 10px 13px, rgba(74, 71, 64, 0.32) 13px 15px);
