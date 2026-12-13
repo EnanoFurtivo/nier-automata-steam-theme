@@ -334,7 +334,7 @@ div:has(> [role="radiogroup"]) > .settings_SettingsDialogBodyText::after {
   box-shadow: none !important;
   transition: none !important;
 }
-.DialogBody [role="radiogroup"]:not([class~="Shared_Radio_Group"]) > [role="radio"] > div:first-child {
+.DialogBody [role="radiogroup"]:not([class~="Shared_Radio_Group"]) > [role="radio"]:not(.gamepaddialog_Field) > div:first-child {
   width: 14px !important;
   height: 14px !important;
   box-sizing: border-box;
@@ -343,7 +343,7 @@ div:has(> [role="radiogroup"]) > .settings_SettingsDialogBodyText::after {
   border-radius: 0 !important;
   box-shadow: none !important;
 }
-.DialogBody [role="radiogroup"]:not([class~="Shared_Radio_Group"]) > [role="radio"][aria-checked="true"] > div:first-child {
+.DialogBody [role="radiogroup"]:not([class~="Shared_Radio_Group"]) > [role="radio"][aria-checked="true"]:not(.gamepaddialog_Field) > div:first-child {
   background: currentColor !important;
 }
 .DialogBody [role="radiogroup"]:not([class~="Shared_Radio_Group"]) > [role="radio"] > div:nth-child(2),
