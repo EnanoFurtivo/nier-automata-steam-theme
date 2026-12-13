@@ -376,6 +376,19 @@
   letter-spacing: 0.26em !important;
   text-transform: inherit !important;
 }
+.controllerconfigurator_interstitial_ContainerInner .DialogHeader:has(> .controllerconfigurator_interstitial_DialogHeader) {
+  padding-left: 0 !important;
+  background: repeating-linear-gradient(90deg, rgba(74, 71, 64, 0.55) 0 1px, transparent 1px 22px) left bottom / 100% 6px no-repeat !important;
+}
+.controllerconfigurator_interstitial_ContainerInner .controllerconfigurator_interstitial_DialogHeader::before {
+  content: "";
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  margin-right: 0.7em;
+  vertical-align: 0.12em;
+  background: var(--nier-ink);
+}
 .controllerconfigurator_interstitial_ContainerInner .controllerconfigurator_interstitial_DialogBody { padding-left: 30px !important; padding-right: 30px !important; box-sizing: border-box; }
 .controllerconfigurator_interstitial_ContainerInner .controllerconfigurator_interstitial_Highlight { font-weight: 500 !important; }
 .controllerconfigurator_interstitial_ContainerInner img:not([src*="steaminputglyphs"]) { filter: var(--nier-art-filter, none) !important; }
