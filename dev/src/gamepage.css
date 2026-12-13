@@ -434,3 +434,68 @@ div.appdetailsachievementssection_Achieved:not(.Panel),
   height: 1px;
   background: var(--nier-line);
 }
+
+/* --- game launch splash (right after JUGAR: logo, controller layout, "Iniciando…") ------------
+   Steam lays it over the game page in white text on the dimmed hero. Here the page keeps the
+   theme's paper, art and grid (the backdrop above); the logo goes through the Carátulas filter
+   with the other /assets/ images (opt/art.css); the dividers are ink rules; the controller
+   layout notice sits on a paper sheet framed like the modals; the status line is ink. */
+.applaunchingdetails_Container { color: var(--nier-ink) !important; }
+.applaunchingdetails_Container .applaunchingdetails_Divider {
+  background: var(--nier-ink) !important;
+  opacity: 0.55; /* not !important: Steam's own fade of the lower rule must still win */
+}
+.applaunchingdetails_ControlOverviewContainer {
+  position: relative;
+  isolation: isolate;
+}
+.applaunchingdetails_ControlOverviewContainer::before {
+  content: "";
+  position: absolute;
+  inset: -14px -44px 6px;
+  z-index: -1;
+  background: var(--nier-paper);
+  background-image: var(--nier-grid), var(--nier-pattern);
+  background-size: auto, auto, var(--nier-pattern-size);
+  border: 1px solid var(--nier-ink);
+  box-shadow: 0 0 0 5px var(--nier-paper), 0 0 0 6px rgba(74, 71, 64, 0.7);
+  pointer-events: none;
+}
+.applaunchingdetails_ConfigurationHeader {
+  color: var(--nier-ink) !important;
+  font-weight: 400 !important;
+  letter-spacing: var(--nier-track) !important;
+}
+.applaunchingdetails_ConfigurationHeaderBold { font-weight: 500 !important; }
+.applaunchingdetails_ConfigurationName {
+  color: var(--nier-ink-soft) !important;
+  letter-spacing: 0.18em !important;
+  text-transform: uppercase;
+}
+.applaunchingdetails_TitleText {
+  color: var(--nier-title) !important;
+  -webkit-text-fill-color: currentColor !important;
+  background: none !important;
+  letter-spacing: 0.18em !important;
+}
+/* status line ("Iniciando…", "Sincronizando con la nube"): ink on a small paper plate, the
+   spinner (currentColor) with it */
+.applaunchingdetails_LaunchStatus {
+  color: var(--nier-ink) !important;
+  font-weight: 400 !important;
+  letter-spacing: var(--nier-track) !important;
+  margin-bottom: 20px;
+  padding: 6px 18px 8px !important;
+  background: var(--nier-paper);
+  border: 1px solid var(--nier-line);
+  box-shadow: var(--nier-shadow);
+}
+
+/* >>> launch splash · controller drawing (swap this block for the controllers-art redesign) <<<
+   Steam plays a looping video of a pad drawn in white lines with the moving buttons in blue.
+   A colour matrix prints it on paper: the white lines in ink (#4a4740), the blue buttons in
+   salmon (#bb9a7e), by how much blue outweighs red; transparency stays as it is. */
+.applaunchingdetails_ControllerInterstitialAnimationContainer :is(video, img, svg) {
+  filter: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='c' color-interpolation-filters='sRGB'%3E%3CfeColorMatrix type='matrix' values='-0.443 0 0.443 0 0.290 -0.326 0 0.326 0 0.278 -0.243 0 0.243 0 0.251 0 0 0 1 0'/%3E%3C/filter%3E%3C/svg%3E#c") !important;
+}
+/* <<< end launch splash · controller drawing >>> */

@@ -379,3 +379,54 @@ div.appdetailsachievementssection_Achieved:not(.Panel),
   height: 1px;
   background: var(--nier-line);
 }
+.applaunchingdetails_Container { color: var(--nier-ink) !important; }
+.applaunchingdetails_Container .applaunchingdetails_Divider {
+  background: var(--nier-ink) !important;
+  opacity: 0.55; 
+}
+.applaunchingdetails_ControlOverviewContainer {
+  position: relative;
+  isolation: isolate;
+}
+.applaunchingdetails_ControlOverviewContainer::before {
+  content: "";
+  position: absolute;
+  inset: -14px -44px 6px;
+  z-index: -1;
+  background: var(--nier-paper);
+  background-image: var(--nier-grid), var(--nier-pattern);
+  background-size: auto, auto, var(--nier-pattern-size);
+  border: 1px solid var(--nier-ink);
+  box-shadow: 0 0 0 5px var(--nier-paper), 0 0 0 6px rgba(74, 71, 64, 0.7);
+  pointer-events: none;
+}
+.applaunchingdetails_ConfigurationHeader {
+  color: var(--nier-ink) !important;
+  font-weight: 400 !important;
+  letter-spacing: var(--nier-track) !important;
+}
+.applaunchingdetails_ConfigurationHeaderBold { font-weight: 500 !important; }
+.applaunchingdetails_ConfigurationName {
+  color: var(--nier-ink-soft) !important;
+  letter-spacing: 0.18em !important;
+  text-transform: uppercase;
+}
+.applaunchingdetails_TitleText {
+  color: var(--nier-title) !important;
+  -webkit-text-fill-color: currentColor !important;
+  background: none !important;
+  letter-spacing: 0.18em !important;
+}
+.applaunchingdetails_LaunchStatus {
+  color: var(--nier-ink) !important;
+  font-weight: 400 !important;
+  letter-spacing: var(--nier-track) !important;
+  margin-bottom: 20px;
+  padding: 6px 18px 8px !important;
+  background: var(--nier-paper);
+  border: 1px solid var(--nier-line);
+  box-shadow: var(--nier-shadow);
+}
+.applaunchingdetails_ControllerInterstitialAnimationContainer :is(video, img, svg) {
+  filter: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='c' color-interpolation-filters='sRGB'%3E%3CfeColorMatrix type='matrix' values='-0.443 0 0.443 0 0.290 -0.326 0 0.326 0 0.278 -0.243 0 0.243 0 0.251 0 0 0 1 0'/%3E%3C/filter%3E%3C/svg%3E#c") !important;
+}
