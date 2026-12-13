@@ -51,19 +51,12 @@ The setup the screenshots were taken with (`~/homebrew/sounds/config.json`):
 At 15 % the music sits under the UI sounds instead of over them; on a TV, start there and
 adjust.
 
-## 4. Extra: no menu music on the desktop
+## 4. Known issue: menu music on the desktop
 
-Decky also runs while Steam is open on the KDE desktop, so the menu music keeps playing there.
-`dev/extras/nier-desktop-mute` is a small script that runs only in the desktop session and pauses
-Audio Loader's menu music every 2 s through Steam's CEF debugger (`localhost:8080`); it does
-nothing in game mode and touches no Steam or Audio Loader files. Install:
-
-```sh
-install -Dm755 dev/extras/nier-desktop-mute ~/.local/bin/nier-desktop-mute
-mkdir -p ~/.config/autostart && sed "s|@HOME@|$HOME|" dev/extras/nier-desktop-mute.desktop > ~/.config/autostart/nier-desktop-mute.desktop
-```
-
-Details, checks and uninstall: [dev/extras/README.md](../dev/extras/README.md).
+Audio Loader currently also plays its menu music in the KDE desktop session when Steam is open
+there (Decky runs in both sessions). This is an upstream Audio Loader issue and is being
+investigated; until it is fixed, set the music volume to 0 or pick "None" under **Music Pack**
+if it bothers you on the desktop.
 
 ## Why no audio is committed
 

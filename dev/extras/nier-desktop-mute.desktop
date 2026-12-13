@@ -1,9 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=NieR: silenciar música de menú en escritorio
-Comment=Pausa la música de menú de Audio Loader cuando Steam corre en el escritorio de KDE
-Exec=@HOME@/.local/bin/nier-desktop-mute
-OnlyShowIn=KDE;
-X-KDE-autostart-phase=2
-NoDisplay=true
-Terminal=false

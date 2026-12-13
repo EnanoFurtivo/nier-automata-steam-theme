@@ -162,5 +162,5 @@ Sounds and menu music come from the [Audio Loader](https://github.com/DeckThemes
 Decky plugin, not from this theme, and this repository contains no audio. Recommended setup:
 the [NieR Perfect YoRHa OS Sound FX](https://deckthemes.com/themes/view?themeId=622f7fe1-9984-4383-9964-03e3177c5b7c)
 pack by Who!#6464, plus City Ruins as menu music from a file you own, installed with
-`python3 -m dev.tools.audio_pack --music <your-file>` (music volume 0.15). Details, and how to
-mute the menu music on the desktop: [docs/AUDIO.md](docs/AUDIO.md).
+`python3 -m dev.tools.audio_pack --music <your-file>` (music volume 0.15). Details and known
+issues: [docs/AUDIO.md](docs/AUDIO.md).
