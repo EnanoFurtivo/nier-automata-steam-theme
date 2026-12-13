@@ -15,6 +15,11 @@
 .gamepadcontextmenu_BasicContextMenuHeader {
   width: fit-content;
   box-sizing: border-box;
+  /* a long game title wraps on two lines instead of stretching past the menu
+     (the plate cannot see the menu's width: its parent spans the whole screen) */
+  max-width: 340px;
+  overflow-wrap: anywhere;
+  text-align: center;
   margin: 0 auto 4px !important;
   padding: 0.35em 0.75em 0.35em 1.03em !important; /* + the trailing tracking on the left */
   background: var(--nier-ink) !important;
@@ -110,6 +115,23 @@
   > [role="separator"] + [tone="destructive"]:not(.gpfocus)::before { background: currentColor; }
 .gamepadcontextmenu_contextMenuContents:has(> [tone="destructive"] + [tone="destructive"] + [role="separator"] + [tone="destructive"] + [tone="destructive"] + [role="separator"] + [tone="destructive"])
   > [role="separator"] + [tone="destructive"].gpfocus::before { background: var(--nier-paper-hi); }
+/* parent of an open sub menu: the "column that lost the focus" state, a dimmer bar with
+   a faded cursor, so the path into the sub menu stays readable */
+.gamepadcontextmenu_contextMenuItem.gamepadcontextmenu_active:not(.gpfocus) {
+  background: var(--nier-active) !important;
+  color: var(--nier-paper-hi) !important;
+}
+.gamepadcontextmenu_contextMenuItem.gamepadcontextmenu_active:not(.gpfocus)::after {
+  content: "";
+  position: absolute;
+  left: -44px;
+  top: 50%;
+  width: 34px;
+  height: 18px;
+  margin-top: -9px;
+  background: var(--nier-cursor) center / 34px 18px no-repeat;
+  opacity: 0.35;
+}
 .gamepadcontextmenu_contextMenuItem.gamepadcontextmenu_Selected:not(.gpfocus) .gamepadcontextmenu_Label,
 .gamepadcontextmenu_contextMenuItem.gamepadcontextmenu_Selected:not(.gpfocus) {
   text-decoration: underline 1px;
