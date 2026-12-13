@@ -149,13 +149,17 @@
   content: "";
   display: block;
   flex: none;
-  align-self: center;
+  /* level with the first line, also when the label holds two (startup movies, friend
+     preview, hidden games) */
+  align-self: flex-start;
   width: 10px;
   height: 10px;
-  margin: 0 12px 0 0;
+  margin: calc(0.5lh - 5px) 12px 0 0;
   background: currentColor;
 }
 .gamepaddialog_Field .gamepaddialog_FieldDescription { padding-left: 22px; }
+/* a description inside the label already sits after the ■: no second indent */
+.gamepaddialog_Field .gamepaddialog_FieldLabel .gamepaddialog_FieldDescription { padding-left: 0; }
 ._EifR99lo_Background,
 .gamepaddialog_Field._EifR99lo_Background {
   background: var(--nier-strip) !important;
@@ -179,3 +183,337 @@
   border: 1px solid var(--nier-ink) !important;
   border-radius: 0 !important;
 }
+
+/* --- page list: rows scrolled into view stop under the top guard ------------------------ */
+.gamepadpagedsettings_PagedSettingsDialog_PageList,
+.gamepadpagedsettings_PagedSettingsDialog_PageListColumn {
+  scroll-padding-top: calc(var(--basicui-header-height, 40px) + 12px) !important;
+}
+
+/* --- read-only values (OS, kernel, CPU…) and loose page text ------------------------------ */
+.gamepaddialog_LabelFieldValue { color: var(--nier-ink-soft) !important; }
+.gamepaddialog_Field.gpfocus .gamepaddialog_LabelFieldValue,
+.gamepaddialog_Field.gpfocuswithin .gamepaddialog_LabelFieldValue { color: var(--nier-paper-hi) !important; }
+.customizationsettings_StartupMoviesSelectionDesc {
+  color: var(--nier-ink-soft) !important;
+  padding-left: 22px;
+  font-size: 14px !important;
+  letter-spacing: 0.03em;
+}
+
+/* --- Customisation: startup movie rows ------------------------------------------------------ */
+/* the chosen tick goes after the title instead of pushing it right */
+.gamepaddialog_FieldLabel > .gamepaddialog_FieldIcon:has(> .customizationsettings_Checkmark) {
+  order: 2;
+  align-self: flex-start;
+  margin-left: 12px;
+}
+/* thumbnails: a sunk placeholder while they load, a cream edge on the focused ink bar */
+.customizationsettings_StartupMovieOption {
+  background: var(--nier-panel-deep) !important;
+  border-radius: 0 !important;
+}
+.gamepaddialog_Field.gpfocus .customizationsettings_StartupMovieOption,
+.gamepaddialog_Field.gpfocuswithin .customizationsettings_StartupMovieOption,
+.customizationsettings_StartupMovieOption.gpfocus {
+  box-shadow: 0 0 0 2px var(--nier-paper-hi) !important;
+}
+/* Steam's own movie ("Inicio", black with a white logo): printed as a paper card with an ink logo */
+img.customizationsettings_PreviewImage[src^="/images/"] {
+  filter: invert(1) var(--nier-art-filter, sepia(0.4)) !important;
+}
+
+/* --- Home page settings --------------------------------------------------------------------- */
+.homesettings_GameCount {
+  color: inherit !important;
+  font-weight: 700 !important;
+}
+.homesettings_Description { color: inherit !important; opacity: 0.82; }
+.homesettings_Instructions { color: var(--nier-ink-soft) !important; }
+.homesettings_Instructions svg { fill: currentColor !important; }
+.gamepaddialog_Field.gpfocus .homesettings_Instructions { color: inherit !important; }
+
+/* --- Notifications: column headings over the two toggles ------------------------------------ */
+/* each heading centred over its toggle column (toggles 152px apart, the last one 24px in
+   from the row edge), wrapping to two short lines at most */
+.SettingsDialogSubHeader + .notificationssettings_Toggles { justify-content: flex-end !important; align-items: flex-end; }
+.SettingsDialogSubHeader + .notificationssettings_Toggles > div {
+  flex: none;
+  width: 152px !important;
+  margin: 0 !important;
+  color: var(--nier-ink-soft) !important;
+  font-size: 10px !important;
+  line-height: 1.2 !important;
+  letter-spacing: 0.04em !important;
+  text-align: center !important;
+}
+.SettingsDialogSubHeader + .notificationssettings_Toggles > div:last-child { margin-right: -18px !important; }
+
+/* --- Downloads: "game update time" block, drawn as one more option bar ---------------------- */
+.DialogControlsSection > div:has(> .settings_SettingsDialogBodyText + .settings_SettingsDialogDescriptionText) {
+  position: relative;
+  background: var(--nier-strip) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 12px 20px !important;
+  color: var(--nier-ink) !important;
+}
+.DialogControlsSection > div > .settings_SettingsDialogBodyText:has(+ .settings_SettingsDialogDescriptionText) {
+  display: flex;
+  align-items: center;
+  color: var(--nier-ink) !important;
+  font-size: 16px !important;
+  letter-spacing: 0.04em;
+}
+.DialogControlsSection > div > .settings_SettingsDialogBodyText:has(+ .settings_SettingsDialogDescriptionText)::before {
+  content: "";
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin-right: 12px;
+  background: currentColor;
+}
+.settings_SettingsDialogDescriptionText {
+  color: var(--nier-ink-soft) !important;
+  font-size: 14px !important;
+  letter-spacing: 0.03em;
+  padding-left: 22px;
+}
+.DialogControlsSection > div:has(> .settings_SettingsDialogBodyText + .settings_SettingsDialogDescriptionText):has(.gpfocus)::before {
+  content: "";
+  position: absolute;
+  left: -44px;
+  top: 21px;
+  width: 34px;
+  height: 18px;
+  background: var(--nier-cursor) center / 34px 18px no-repeat;
+}
+
+/* --- Game recording: the mode cards are option bars, the chosen one a filled ink ■ ----------- */
+div:has(> [role="radiogroup"]) > .settings_SettingsDialogBodyText {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+  color: var(--nier-ink) !important;
+  font-size: 14px !important;
+  letter-spacing: 0.22em !important;
+  text-transform: uppercase;
+}
+div:has(> [role="radiogroup"]) > .settings_SettingsDialogBodyText::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  background: var(--nier-ink);
+}
+div:has(> [role="radiogroup"]) > .settings_SettingsDialogBodyText::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--nier-line);
+}
+.DialogBody [role="radiogroup"]:not([class~="Shared_Radio_Group"]) > [role="radio"] {
+  position: relative;
+  overflow: visible !important;
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  transition: none !important;
+}
+.DialogBody [role="radiogroup"]:not([class~="Shared_Radio_Group"]) > [role="radio"] > div:first-child {
+  width: 14px !important;
+  height: 14px !important;
+  box-sizing: border-box;
+  background: transparent !important;
+  border: 2px solid currentColor !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.DialogBody [role="radiogroup"]:not([class~="Shared_Radio_Group"]) > [role="radio"][aria-checked="true"] > div:first-child {
+  background: currentColor !important;
+}
+.DialogBody [role="radiogroup"]:not([class~="Shared_Radio_Group"]) > [role="radio"] > div:nth-child(2),
+.DialogBody [role="radiogroup"]:not([class~="Shared_Radio_Group"]) > [role="radio"] > div:nth-child(2) > div:first-child {
+  color: inherit !important;
+}
+.DialogBody [role="radiogroup"]:not([class~="Shared_Radio_Group"]) > [role="radio"] > div:nth-child(2) > div:nth-child(2),
+.DialogBody [role="radiogroup"]:not([class~="Shared_Radio_Group"]) > [role="radio"] > div:nth-child(2) > div:nth-child(2) * {
+  color: inherit !important;
+}
+.DialogBody [role="radiogroup"]:not([class~="Shared_Radio_Group"]) > [role="radio"] > div:nth-child(2) > div:nth-child(2) { opacity: 0.82; }
+.DialogBody [role="radiogroup"]:not([class~="Shared_Radio_Group"]) > [role="radio"].gpfocus {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  box-shadow: var(--nier-shadow) !important;
+  outline: none !important;
+  animation: var(--nier-glitch) 240ms steps(1, end) 1 !important;
+}
+.DialogBody [role="radiogroup"]:not([class~="Shared_Radio_Group"]) > [role="radio"].gpfocus::before {
+  content: "";
+  position: absolute;
+  left: -44px;
+  top: 50%;
+  width: 34px;
+  height: 18px;
+  margin-top: -9px;
+  background: var(--nier-cursor) center / 34px 18px no-repeat;
+}
+
+/* --- Family ----------------------------------------------------------------------------------- */
+.familysettings_FamilyName {
+  color: var(--nier-ink) !important;
+  letter-spacing: 0.22em !important;
+}
+.familysettings_YourFamily svg,
+.familysettings_YourFamily svg * { fill: var(--nier-ink) !important; color: var(--nier-ink) !important; }
+.familysharedcomponents_FamilyMemberRow {
+  position: relative;
+  overflow: visible !important;
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.familysharedcomponents_RoleName {
+  color: var(--nier-ink-soft) !important;
+  letter-spacing: 0.14em !important;
+}
+.familysharedcomponents_RoleIcon svg,
+.familysharedcomponents_RoleIcon svg * { fill: currentColor !important; }
+.familysharedcomponents_FamilyMemberRow.gpfocus {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  box-shadow: var(--nier-shadow) !important;
+  outline: none !important;
+  animation: var(--nier-glitch) 240ms steps(1, end) 1 !important;
+}
+.familysharedcomponents_FamilyMemberRow.gpfocus::before {
+  content: "";
+  position: absolute;
+  left: -44px;
+  top: 50%;
+  width: 34px;
+  height: 18px;
+  margin-top: -9px;
+  background: var(--nier-cursor) center / 34px 18px no-repeat;
+}
+.familysharedcomponents_FamilyMemberRow.gpfocus :is(.personanameandstatus_statusAndName, .personanameandstatus_playerName,
+  .personanameandstatus_richPresenceContainer, .personanameandstatus_richPresenceContainer *,
+  .familysharedcomponents_RoleName, .friendsnooze_SnoozeZ) {
+  color: var(--nier-paper-hi) !important;
+}
+
+/* --- Controller › add a new controller: the pad silhouettes ---------------------------------- */
+.gamepadpagedsettings_PagedSettingDialog_ContentColumn div:has(> svg + svg + svg) > svg {
+  color: var(--nier-panel-deep) !important;
+  filter: drop-shadow(1px 0 0 var(--nier-ink)) drop-shadow(-1px 0 0 var(--nier-ink))
+          drop-shadow(0 1px 0 var(--nier-ink)) drop-shadow(0 -1px 0 var(--nier-ink));
+}
+
+/* --- Storage ---------------------------------------------------------------------------------- */
+/* drive tabs */
+.contentmanagement_InstallFolder {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  margin-right: 6px;
+}
+.contentmanagement_InstallFolder.contentmanagement_IsSelected {
+  background: var(--nier-active) !important;
+  color: var(--nier-paper-hi) !important;
+}
+.contentmanagement_InstallFolder.gpfocus {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  box-shadow: var(--nier-shadow) !important;
+  outline: none !important;
+}
+.contentmanagement_InstallFolder :is(.contentmanagement_FolderInfo, .contentmanagement_DriveName, .contentmanagement_DriveSize) {
+  color: inherit !important;
+}
+.contentmanagement_InstallFolder .contentmanagement_DriveSize { opacity: 0.8; }
+.contentmanagement_InstallFolder svg,
+.contentmanagement_InstallFolder svg * { fill: currentColor !important; color: inherit !important; }
+/* usage bar: ink / soft ink / mute / salmon ("not Steam") on a sunk rail */
+.contentmanagement_DriveUsage .contentmanagement_DriveName { color: var(--nier-ink-soft) !important; }
+.contentmanagement_DriveUsageIndicator {
+  background: var(--nier-panel-deep) !important;
+  border-radius: 0 !important;
+}
+.contentmanagement_DriveUsageBar { border-radius: 0 !important; }
+.contentmanagement_DriveUsageGames { background: var(--nier-ink) !important; }
+.contentmanagement_DriveUsageDLC { background: var(--nier-ink-soft) !important; }
+.contentmanagement_DriveUsageBar.contentmanagement_DriveUsageDLC { box-shadow: inset 2px 0 0 var(--nier-panel-deep); }
+.contentmanagement_DriveUsageShader { background: var(--nier-ink-mute) !important; }
+.contentmanagement_DriveUsageOther,
+/* the "not Steam" legend item is the one with the ⓘ (four children) */
+.contentmanagement_AppUsageItem:has(> :nth-child(4)) > .contentmanagement_DriveUsageDot { background: var(--nier-salmon) !important; }
+.contentmanagement_DriveUsageFreeSpace { background: var(--nier-panel-deep) !important; box-shadow: inset 0 0 0 1px var(--nier-ink-mute); }
+.contentmanagement_DriveUsageDot { border-radius: 0 !important; }
+.contentmanagement_DriveUsageText { color: var(--nier-ink) !important; }
+.contentmanagement_DriveUsageNumber { color: var(--nier-ink-soft) !important; }
+.contentmanagement_AppUsageItem svg,
+.contentmanagement_AppUsageItem svg * { fill: var(--nier-ink-soft) !important; }
+/* list heading and rows */
+.contentmanagement_AppHeader { color: var(--nier-ink) !important; letter-spacing: 0.06em; }
+.contentmanagement_AppHeaderValue { color: var(--nier-ink-soft) !important; }
+.contentmanagement_Rule { background: var(--nier-line) !important; height: 1px !important; }
+.sortingdropdowncontrolbutton_BasicHomeDropDownControlButton {
+  background: transparent !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.sortingdropdowncontrolbutton_BasicHomeDropDownControlButton.gpfocus {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  box-shadow: var(--nier-shadow) !important;
+}
+.sortingdropdowncontrolbutton_BasicHomeDropDownControlButton svg,
+.sortingdropdowncontrolbutton_BasicHomeDropDownControlButton svg * { fill: currentColor !important; }
+/* the list scrolls inside its own boxes, all clipped: room on the left for the cursor */
+.contentmanagement_LibraryContent,
+.contentmanagement_AppList {
+  margin-left: -48px !important;
+  padding-left: 48px !important;
+  box-sizing: content-box !important;
+}
+.contentmanagement_AppList > .ReactVirtualized__Grid__innerScrollContainer { overflow: visible !important; }
+/* rows: option bars with a 4px paper gap (painted, Steam positions the rows itself) */
+.contentmanagement_AppBody {
+  position: relative;
+  overflow: visible !important;
+  color: var(--nier-ink) !important;
+  background: linear-gradient(var(--nier-strip), var(--nier-strip)) top / 100% calc(100% - 4px) no-repeat !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.contentmanagement_AppBody.gpfocus,
+.contentmanagement_AppBody.gpfocuswithin {
+  color: var(--nier-paper-hi) !important;
+  background: linear-gradient(var(--nier-ink), var(--nier-ink)) top / 100% calc(100% - 4px) no-repeat !important;
+  outline: none !important;
+}
+.contentmanagement_AppBody.gpfocus::before,
+.contentmanagement_AppBody.gpfocuswithin::before {
+  content: "";
+  position: absolute;
+  left: -44px;
+  top: calc(50% - 2px);
+  width: 34px;
+  height: 18px;
+  margin-top: -9px;
+  background: var(--nier-cursor) center / 34px 18px no-repeat;
+}
+.contentmanagement_AppBody :is(.contentmanagement_AppBodyInfo, .contentmanagement_AppBodyLeft, .contentmanagement_AppBodyRight,
+  .contentmanagement_AppName, .contentmanagement_AppSize, .contentmanagement_AppInfo, .contentmanagement_AppInfoItem,
+  .contentmanagement_AppUsageValue) {
+  color: inherit !important;
+}
+.contentmanagement_AppBody .contentmanagement_AppInfo { opacity: 0.8; }
+.contentmanagement_AppBody svg,
+.contentmanagement_AppBody svg * { fill: currentColor !important; color: inherit !important; }
