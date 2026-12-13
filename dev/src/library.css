@@ -168,21 +168,35 @@ body { color: var(--nier-ink) !important; }
 .appportrait_Message,
 .appportrait_SubMessage { color: var(--nier-ink) !important; text-shadow: none !important; }
 
-/* --- tabs: Novedades / Amigos / ..., library collections ---------------------------- */
-.gamepadtabbedpage_TabHeaderRowWrapper {
-  /* the screen's vignette continues under the strip (it sits right under the 68px header) */
-  background: var(--nier-grid-h) 0 -68px, var(--nier-grid-v) 0 -68px, var(--nier-vignette) 0 -68px / 100vw 100vh no-repeat, var(--nier-pattern) 0 -68px / var(--nier-pattern-size), var(--nier-paper) !important;
-  box-shadow: none !important;
-}
-.gamepadtabbedpage_GamepadTabbedPage.gamepadtabbedpage_IsUnderHeader .gamepadtabbedpage_TabHeaderRowWrapper { background: var(--nier-grid-h) 0 -68px, var(--nier-grid-v) 0 -68px, var(--nier-vignette) 0 -68px / 100vw 100vh no-repeat, var(--nier-pattern) 0 -68px / var(--nier-pattern-size), var(--nier-paper) !important; box-shadow: none !important; }
+/* --- tab strips: Novedades / Amigos / Recomendados, Biblioteca (Todos los juegos,
+   Colecciones…), Logros, Configuración del control… ------------------------------------
+   Every strip lies on the page itself, as Inicio's and the controller pages' do: no band of
+   its own (neither paper nor Steam's dark blurred band, which Steam shows while the strip
+   sits under the top bar or the list has scrolled under it), so the page's paper, art,
+   vignette and grid run on behind the labels. Tabs: ink text, ink bar when selected/focused. */
+.gamepadtabbedpage_TabHeaderRowWrapper,
 .gamepadtabbedpage_TabHeaderRowWrapper::before,
-.gamepadtabbedpage_TabHeaderRowWrapper::after { background: var(--nier-paper) !important; box-shadow: none !important; }
-/* on Inicio the strip lies on the page itself (backdrop, grid and dots show through); only
-   once it sticks under the top bar does it need paper to hide what scrolls beneath */
-.gamepadhome_TabbedContent > .gamepadtabbedpage_GamepadTabbedPage:not(.gamepadtabbedpage_IsUnderHeader) > .gamepadtabbedpage_TabHeaderRowWrapper,
-.gamepadhome_TabbedContent > .gamepadtabbedpage_GamepadTabbedPage:not(.gamepadtabbedpage_IsUnderHeader) > .gamepadtabbedpage_TabHeaderRowWrapper::before,
-.gamepadhome_TabbedContent > .gamepadtabbedpage_GamepadTabbedPage:not(.gamepadtabbedpage_IsUnderHeader) > .gamepadtabbedpage_TabHeaderRowWrapper::after,
+.gamepadtabbedpage_TabHeaderRowWrapper::after {
+  background: transparent !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.gamepadtabbedpage_TabHeaderRowWrapper::before { animation: none !important; }
 .gamepadhome_TabbedContent > .gamepadtabbedpage_GamepadTabbedPage { background: transparent !important; }
+/* with the band gone, what scrolls up is cut at the strip's ink rule instead of sliding under
+   the labels: the list's box is clipped by the strip's height (Steam's 58px, plus the top bar
+   while the page sits under it). Only once the list has scrolled: unscrolled, the brackets
+   of a focused capsule in the first row reach a little above it and must stay whole. */
+.gamepadtabbedpage_TabHeaderRowWrapper.gamepadtabbedpage_ScrolledDown ~ * .gamepadtabbedpage_TabContentsScroll:not(.gamepadtabbedpage_TabContentsScroll .gamepadtabbedpage_TabContentsScroll) {
+  clip-path: inset(58px 0 0 0);
+}
+.gamepadtabbedpage_IsUnderHeader > .gamepadtabbedpage_TabHeaderRowWrapper.gamepadtabbedpage_ScrolledDown ~ * .gamepadtabbedpage_TabContentsScroll:not(.gamepadtabbedpage_TabContentsScroll .gamepadtabbedpage_TabContentsScroll) {
+  clip-path: inset(calc(var(--basicui-header-height, 68px) + 58px) 0 0 0);
+}
+/* the pager squares of an update's event strip: NieR squares in ink */
+.libraryhomemajorupdates_TopBarTabs .libraryhomemajorupdates_TopBarTab { background-color: rgba(74, 71, 64, 0.25) !important; border-radius: 0 !important; }
+.libraryhomemajorupdates_TopBarTabs .libraryhomemajorupdates_TopBarTab.libraryhomemajorupdates_Selected { background-color: var(--nier-ink) !important; }
 .gamepadtabbedpage_TabRow {
   border-bottom: 1px solid var(--nier-ink);
 }
