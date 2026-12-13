@@ -83,19 +83,11 @@
 }
 .header_HeaderItem.gpfocus svg,
 .header_HeaderItem.gpfocus svg path { fill: var(--nier-paper-hi) !important; }
-/* wired connection: Steam draws a globe there (an svg with a single path; Wi-Fi has four
-   bars). Paint the KDE Breeze wired-network icon instead, as an ink mask, same trick as the
-   "Ethernet Icon" theme. */
-.header_WirelessIcon > svg:has(> :last-child:nth-child(1)) {
-  -webkit-mask: url("/themes_custom/NieR-Automata/icons/network-wired.svg") center / contain no-repeat;
-  mask: url("/themes_custom/NieR-Automata/icons/network-wired.svg") center / contain no-repeat;
-  background-color: var(--nier-ink) !important;
-}
-.header_WirelessIcon > svg:has(> :last-child:nth-child(1)) > path { display: none !important; }
-.header_WirelessIcon.gpfocus > svg:has(> :last-child:nth-child(1)),
-.header_WirelessIcon.gpfocuswithin > svg:has(> :last-child:nth-child(1)) {
-  background-color: var(--nier-paper-hi) !important;
-}
+/* network icon (Steam's globe for a wired connection, bars for Wi-Fi): the ink of the bar's
+   icons above; cream when its item holds the focus */
+.header_WirelessIcon.gpfocus svg path,
+.header_WirelessIcon.gpfocuswithin svg path,
+.gpfocus > .header_WirelessIcon svg path { fill: var(--nier-paper-hi) !important; }
 .header_CurrentUserAvatar img,
 .header_Avatar img { border-radius: 0 !important; }
 .steamavatar_avatarFrame { display: none !important; }
