@@ -14,7 +14,7 @@ Instalación:
 
 ```sh
 install -Dm755 dev/extras/nier-desktop-mute ~/.local/bin/nier-desktop-mute
-install -Dm644 dev/extras/nier-desktop-mute.desktop ~/.config/autostart/nier-desktop-mute.desktop
+mkdir -p ~/.config/autostart && sed "s|@HOME@|$HOME|" dev/extras/nier-desktop-mute.desktop > ~/.config/autostart/nier-desktop-mute.desktop
 ```
 
 Comprobación (en el escritorio, con Steam abierto): la música de menú deja de sonar a los pocos segundos de que Steam termina de cargar. A mano: `~/.local/bin/nier-desktop-mute --once` imprime `instalado` (o `ya estaba`). Si cerrás un juego en el escritorio, la música puede asomar hasta 2 s y vuelve a pausarse.

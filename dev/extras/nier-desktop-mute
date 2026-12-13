@@ -11,7 +11,7 @@ if Steam restarts and exits when the desktop session ends. It changes no file of
 any plugin; game mode is untouched (the guard only lives in the desktop Steam client).
 
 Install: copy to ~/.local/bin/nier-desktop-mute (chmod +x) and copy
-nier-desktop-mute.desktop to ~/.config/autostart/. Stop it: `pkill -f nier-desktop-mute`.
+nier-desktop-mute.desktop to ~/.config/autostart/ replacing @HOME@ with your home (see dev/extras/README.md). Stop it: `pkill -f nier-desktop-mute`.
 """
 import base64
 import json

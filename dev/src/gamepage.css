@@ -469,29 +469,12 @@ div.appdetailsachievementssection_Achieved:not(.Panel),
 /* --- game launch splash (right after JUGAR: logo, controller layout, "Iniciando…") ------------
    Steam lays it over the game page in white text on the dimmed hero. Here the page keeps the
    theme's paper, art and grid (the backdrop above); the logo goes through the Carátulas filter
-   with the other /assets/ images (opt/art.css); the dividers are ink rules; the controller
-   layout notice sits on a paper sheet framed like the modals; the status line is ink. */
+   with the other /assets/ images (opt/art.css); the dividers are hidden and the controller
+   drawing has no sheet behind it (user); the status line is ink on a small paper plate. */
 .applaunchingdetails_Container { color: var(--nier-ink) !important; }
-.applaunchingdetails_Container .applaunchingdetails_Divider {
-  background: var(--nier-ink) !important;
-  opacity: 0.55; /* not !important: Steam's own fade of the lower rule must still win */
-}
-.applaunchingdetails_ControlOverviewContainer {
-  position: relative;
-  isolation: isolate;
-}
-.applaunchingdetails_ControlOverviewContainer::before {
-  content: "";
-  position: absolute;
-  inset: -14px -44px 6px;
-  z-index: -1;
-  background: var(--nier-paper);
-  background-image: var(--nier-grid), var(--nier-pattern);
-  background-size: auto, auto, var(--nier-pattern-size);
-  border: 1px solid var(--nier-ink);
-  box-shadow: 0 0 0 5px var(--nier-paper), 0 0 0 6px rgba(74, 71, 64, 0.7);
-  pointer-events: none;
-}
+/* no rules above and below the controller notice (user): hidden, their space kept */
+.applaunchingdetails_Container .applaunchingdetails_Divider { visibility: hidden !important; }
+/* the controller drawing stands alone on the page, no sheet behind it (user) */
 .applaunchingdetails_ConfigurationHeader {
   color: var(--nier-ink) !important;
   font-weight: 400 !important;
