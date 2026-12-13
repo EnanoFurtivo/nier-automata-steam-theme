@@ -93,6 +93,11 @@
   background: var(--nier-ink-soft) !important;
   color: var(--nier-paper-hi) !important;
 }
+/* the controller chip on a toggled or pressed key (L2 on Shift, L3 on Caps) turns cream too */
+.virtualkeyboard_KeyboardKey:is(.virtualkeyboard_ToggleOn, .virtualkeyboard_ToggleOneShot, .virtualkeyboard_ShiftActive,
+  .virtualkeyboard_PressedDown, .virtualkeyboard_Touched) img[src*="steaminputglyphs"] {
+  filter: brightness(0) invert(0.83) sepia(0.29) !important;
+}
 
 /* key under the cursor */
 .virtualkeyboard_KeyboardKeyHitArea.gpfocus .virtualkeyboard_KeyboardKey,

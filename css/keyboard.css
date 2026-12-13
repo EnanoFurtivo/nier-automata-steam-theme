@@ -77,6 +77,10 @@
   background: var(--nier-ink-soft) !important;
   color: var(--nier-paper-hi) !important;
 }
+.virtualkeyboard_KeyboardKey:is(.virtualkeyboard_ToggleOn, .virtualkeyboard_ToggleOneShot, .virtualkeyboard_ShiftActive,
+  .virtualkeyboard_PressedDown, .virtualkeyboard_Touched) img[src*="steaminputglyphs"] {
+  filter: brightness(0) invert(0.83) sepia(0.29) !important;
+}
 .virtualkeyboard_KeyboardKeyHitArea.gpfocus .virtualkeyboard_KeyboardKey,
 .virtualkeyboard_KeyboardKey.virtualkeyboard_Focused {
   background: var(--nier-ink) !important;
