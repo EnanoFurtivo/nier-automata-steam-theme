@@ -591,6 +591,8 @@ div:has(> [role="radiogroup"]) > .settings_SettingsDialogBodyText::after {
 .contentmanagement_AppBody .contentmanagement_AppInfo { opacity: 0.8; }
 .contentmanagement_AppBody svg,
 .contentmanagement_AppBody svg * { fill: currentColor !important; color: inherit !important; }
+/* "Total de grabaciones en el disco": Steam's grey-blue note, in the soft ink */
+._tTQwnZZA_SpecialSectionText { color: var(--nier-ink-soft) !important; }
 
 /* --- game Properties (same paged layout) ------------------------------------------------- */
 /* game name over the page list: a ruled title like MENÚ, not Steam's bold white */
@@ -694,6 +696,64 @@ div:has(> [role="radiogroup"]) > .settings_SettingsDialogBodyText::after {
 }
 .appproperties_WorkshopItemRow .appproperties_UnsubscribeButton.gpfocus svg * { fill: var(--nier-ink) !important; }
 .appproperties_WorkshopItemRow .appproperties_UnsubscribeButton.gpfocus::before { content: none !important; }
+
+/* --- Properties › Contenido descargable: the DLC table ------------------------------------
+   Steam's navy table and slate column headers become the page's paper with option-bar
+   headers; the cells are ink, the checkbox the Workshop one (ink-ruled box, ink tick) and the
+   focused cell the ink bar. */
+._zzZzSSlx_DlcGrid { background: transparent !important; box-shadow: none !important; color: var(--nier-ink) !important; }
+._zzZzSSlx_DlcGrid [role="cell"] { color: var(--nier-ink) !important; background: transparent !important; }
+._zzZzSSlx_DlcGrid [role="cell"] * { color: inherit !important; }
+._zzZzSSlx_DlcHeader {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+._zzZzSSlx_DlcHeader.gpfocus,
+._zzZzSSlx_DlcGrid [role="cell"].gpfocus { background: var(--nier-ink) !important; color: var(--nier-paper-hi) !important; }
+._zzZzSSlx_DlcGrid .DialogCheckbox {
+  background: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 0 0 2px currentColor !important;
+}
+._zzZzSSlx_DlcGrid .DialogCheckbox path { stroke: currentColor !important; filter: none !important; }
+._zzZzSSlx_DlcGrid .DialogCheckbox.gpfocus { background: var(--nier-ink) !important; color: var(--nier-paper-hi) !important; outline: none !important; }
+._zzZzSSlx_DlcGrid .DialogCheckbox::before,
+._zzZzSSlx_DlcGrid .DialogCheckbox::after { content: none !important; }
+
+/* --- Properties › Versiones y betas: the branch table -------------------------------------
+   slate header and navy rows become option bars, the chosen branch the deeper bar; the blue
+   radio ring an ink-ruled square, filled when chosen */
+._zzZzSSlx_BetaHeaderRow { background: var(--nier-strip) !important; color: var(--nier-ink) !important; }
+._zzZzSSlx_BetaRow { background: var(--nier-strip) !important; color: var(--nier-ink) !important; }
+._zzZzSSlx_BetaRow._zzZzSSlx_Selected { background: var(--nier-strip-hi) !important; }
+._zzZzSSlx_BetaRow *,
+._zzZzSSlx_BetaHeaderRow * { color: inherit !important; }
+._zzZzSSlx_BetaRow.gpfocus,
+._zzZzSSlx_BetaRow.gpfocuswithin { background: var(--nier-ink) !important; color: var(--nier-paper-hi) !important; }
+._zzZzSSlx_BetaRadioButton { border-color: currentColor !important; border-radius: 0 !important; box-shadow: none !important; }
+._zzZzSSlx_BetaRadioButton * { border-radius: 0 !important; }
+._zzZzSSlx_BetaLabel { color: var(--nier-ink-soft) !important; }
+/* the branch's own radio is a native <input>: Chromium paints it in its blue accent */
+._zzZzSSlx_BetaRow input[type="radio"] {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  border: 2px solid currentColor;
+  border-radius: 0;
+  background: transparent;
+}
+._zzZzSSlx_BetaRow input[type="radio"]:checked { background: currentColor; }
+
+/* --- Properties: Steam's pale grey-blue notes and statuses (Updates build info, the
+   "use the global setting" option, Steam Input "Activado", the private DLC note) in ink */
+._zzZzSSlx_SteamInputStatus,
+._zzZzSSlx_DefaultOptionText { color: var(--nier-ink) !important; }
+._zzZzSSlx_BuildInfo,
+._zzZzSSlx_BuildInfo *,
+._zzZzSSlx_PrivacyDLCDescription { color: var(--nier-ink-soft) !important; }
 
 /* --- Display › adjust colours: the floating panel under the test picture ------------------- */
 /* paper with ink text instead of Steam's navy and white; the panel ends above the bottom
