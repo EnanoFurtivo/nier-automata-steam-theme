@@ -12,8 +12,8 @@
 .appdetailsoverview_Backdrop,
 .appdetailsoverview_BackdropGlass {
   background: var(--nier-paper) !important;
-  background-image: var(--nier-deco), var(--nier-pattern) !important;
-  background-size: auto, auto, auto, var(--nier-pattern-size) !important;
+  background-image: var(--nier-vignette), var(--nier-deco), var(--nier-pattern) !important;
+  background-size: 100% 100%, 100% 100%, var(--nier-pattern-size) !important;
   backdrop-filter: none !important;
 }
 .sharedappdetailsheader_ImgBlurBackdrop,
@@ -99,7 +99,7 @@
   box-shadow: none !important;
 }
 .appdetailsplaysection_MenuButton svg,
-.appdetailsplaysection_MenuButton svg path { fill: currentColor !important; }
+.appdetailsplaysection_MenuButton svg path { color: inherit !important; fill: currentColor !important; }
 .appdetailsplaysection_MenuButton.gpfocus {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
@@ -178,7 +178,7 @@
 .basicappdetailssectionstyler_AppDetailsContent img { border-radius: 0 !important; }
 .basicappdetailssectionstyler_AppDetailsContent textarea,
 .basicappdetailssectionstyler_AppDetailsContent input {
-  background: var(--nier-paper-lt) !important;
+  background: var(--nier-strip) !important;
   color: var(--nier-ink) !important;
   border: none !important;
   border-bottom: 1px solid var(--nier-ink) !important;
@@ -318,10 +318,10 @@ div.appdetailsachievementssection_Achieved:not(.Panel),
   border-radius: 0 !important;
 }
 .appdetailscommunityfeed_BottomSection {
-  background: rgba(212, 206, 182, 0.88) !important;
+  background: rgba(206, 200, 176, 0.9) !important;
 }
 .appdetailscommunityfeed_MenuButton {
-  background: var(--nier-paper-lt) !important;
+  background: var(--nier-panel) !important;
   border-radius: 0 !important;
 }
 .appdetailscommunityfeed_MenuButton svg,

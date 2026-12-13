@@ -405,7 +405,7 @@
 }
 .chatEntry .chatentry_chatEntryControls,
 .chatEntry .compactableHeight {
-  background: var(--nier-paper-lt) !important;
+  background: var(--nier-strip) !important;
   border: 2px solid var(--nier-line) !important;
   border-radius: 0 !important;
   box-shadow: none !important;
