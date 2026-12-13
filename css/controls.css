@@ -165,10 +165,11 @@
 :is(.gamepadslider_SliderNotch,[class~='_3x6veTpXM67YGCg0y5gfOl']):last-child .gamepadslider_SliderNotchLabel { transform: translateX(min(8px, calc(50% - 12px))); }
 .gamepadslider_SliderNotchLabel {
   color: inherit !important;
-  opacity: 0.85;
-  font-size: 12px !important;
-  letter-spacing: 0 !important;
+  font-size: 14px !important;
+  letter-spacing: 0.04em !important;
 }
+.quickaccessmenu_TabGroupPanel .gamepadslider_SliderNotchLabel { font-size: 13px !important; letter-spacing: 0.02em !important; }
+.quickaccessmenu_TabGroupPanel :is(.gamepadslider_SliderNotch,[class~='_3x6veTpXM67YGCg0y5gfOl']):first-child .gamepadslider_SliderNotchLabel { transform: translateX(max(-22px, calc(12px - 50%))); }
 .DialogButton,
 button.DialogButton {
   background: var(--nier-strip) !important;

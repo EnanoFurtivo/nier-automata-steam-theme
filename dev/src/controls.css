@@ -196,10 +196,14 @@
 .gamepadslider_SliderNotch:last-child .gamepadslider_SliderNotchLabel { transform: translateX(min(8px, calc(50% - 12px))); }
 .gamepadslider_SliderNotchLabel {
   color: inherit !important;
-  opacity: 0.85;
-  font-size: 12px !important;
-  letter-spacing: 0 !important;
+  /* end labels and notch numbers have to read from the couch (they were ~10px at 1600) */
+  font-size: 14px !important;
+  letter-spacing: 0.04em !important;
 }
+/* the QAM track is narrow and its notches sit ~55px apart: "INACTIVO" may spill a bit
+   further left (the panel has the room) so it clears the "1" */
+.quickaccessmenu_TabGroupPanel .gamepadslider_SliderNotchLabel { font-size: 13px !important; letter-spacing: 0.02em !important; }
+.quickaccessmenu_TabGroupPanel .gamepadslider_SliderNotch:first-child .gamepadslider_SliderNotchLabel { transform: translateX(max(-22px, calc(12px - 50%))); }
 
 /* --- buttons ---------------------------------------------------------------- */
 .DialogButton,
