@@ -309,3 +309,39 @@ body,
   padding: 0 !important;
   margin-left: 30px !important;
 }
+
+/* --- store capsules on Home (friends' picks, recommended): no Steam blue/green --- */
+.gamecapsule_BottomBar { background: var(--nier-panel-deep) !important; }
+.gamecapsule_InLibrary {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  border-radius: 0 !important;
+}
+.gamecapsule_InLibrary svg { fill: currentColor !important; }
+/* Steam's plain class names here (StoreSalePriceWidgetContainer, Discounted,
+   StoreSaleDiscountBox) are also keys of CSS Loader's translations, which would
+   swap them for another module's hash, so they are matched by a substring. */
+[class*="StoreSalePriceWidgetContain"],
+[class*="StoreSalePriceWidgetContain"] * { color: var(--nier-ink) !important; }
+/* the original price, struck through */
+[class*="StoreSalePriceWidgetContain"][class*="Discounte"] > div:last-child > div:first-child { color: var(--nier-ink-soft) !important; }
+/* "New": the yellow accent, small, on an ink chip */
+[class*="StoreSalePriceWidgetContain"] > div:first-child:not([class*="StoreSaleDiscountBo"]):not(:last-child) {
+  background: var(--nier-ink) !important;
+  color: var(--nier-yellow) !important;
+  border-radius: 0 !important;
+}
+/* discount: ink chip, cream figure */
+[class*="StoreSalePriceWidgetContain"] [class*="StoreSaleDiscountBo"] {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  border-radius: 0 !important;
+}
+
+/* news cards on Home: on hover/focus Steam multiplies the art with blue so the
+   summary shows on top; here a paper veil instead, so that summary reads in ink.
+   (The overlay has no named class: it is the empty div right after the event image.) */
+img[src*="steamstatic.com/"] + div:empty {
+  background-color: rgba(212, 206, 182, 0.88) !important;
+  mix-blend-mode: normal !important;
+}

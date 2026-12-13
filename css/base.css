@@ -85,6 +85,10 @@ img[src*="steaminputglyphs"] { filter: brightness(0) invert(0.26) sepia(0.35) !i
   --keycap-fg: var(--nier-paper-hi) !important;
   --keycap-bg: var(--nier-ink) !important;
 }
+:is(.footericons_Background,[class~='I3P4egf0HS1dH4Qr3vAoV']) { fill: var(--nier-ink) !important; }
+:is(.footericons_Foreground,[class~='_39K5gSyYSvElXia1c4nZ0v']) { fill: var(--nier-paper-hi) !important; }
+.gpfocus :is(.footericons_Background,[class~='I3P4egf0HS1dH4Qr3vAoV']) { fill: var(--nier-paper-hi) !important; }
+.gpfocus :is(.footericons_Foreground,[class~='_39K5gSyYSvElXia1c4nZ0v']) { fill: var(--nier-ink) !important; }
 [role="img"] > [aria-hidden="true"]:has(> div) {
   border-radius: 0 !important;
   border-bottom-color: transparent !important;
@@ -94,4 +98,10 @@ img[src*="steaminputglyphs"] { filter: brightness(0) invert(0.26) sepia(0.35) !i
 ::-webkit-scrollbar-track { background: transparent !important; }
 .avatarHolder .avatarStatus { background: var(--nier-ink-mute) !important; }
 .avatarHolder:is(.online, .ingame) .avatarStatus { background: var(--nier-mint) !important; }
+a:not([class]),
+.DialogBody a {
+  color: var(--nier-ink) !important;
+  text-decoration: underline 1px var(--nier-line) !important;
+  text-underline-offset: 0.18em;
+}
 ::selection { background: var(--nier-ink); color: var(--nier-paper-hi); }

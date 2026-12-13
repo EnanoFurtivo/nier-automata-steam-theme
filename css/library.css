@@ -270,3 +270,27 @@ body,
   padding: 0 !important;
   margin-left: 30px !important;
 }
+.gamecapsule_BottomBar { background: var(--nier-panel-deep) !important; }
+.gamecapsule_InLibrary {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  border-radius: 0 !important;
+}
+.gamecapsule_InLibrary svg { fill: currentColor !important; }
+[class*="StoreSalePriceWidgetContain"],
+[class*="StoreSalePriceWidgetContain"] * { color: var(--nier-ink) !important; }
+[class*="StoreSalePriceWidgetContain"][class*="Discounte"] > div:last-child > div:first-child { color: var(--nier-ink-soft) !important; }
+[class*="StoreSalePriceWidgetContain"] > div:first-child:not([class*="StoreSaleDiscountBo"]):not(:last-child) {
+  background: var(--nier-ink) !important;
+  color: var(--nier-yellow) !important;
+  border-radius: 0 !important;
+}
+[class*="StoreSalePriceWidgetContain"] [class*="StoreSaleDiscountBo"] {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  border-radius: 0 !important;
+}
+img[src*="steamstatic.com/"] + div:empty {
+  background-color: rgba(212, 206, 182, 0.88) !important;
+  mix-blend-mode: normal !important;
+}

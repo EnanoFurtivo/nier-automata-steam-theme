@@ -122,3 +122,7 @@
 .ModalOverlayContent .DialogTwoColLayout {
   border-color: var(--nier-line) !important;
 }
+.appproperties_BlueHighlight { color: var(--nier-ink) !important; font-weight: 500 !important; }
+.activateproductdialog_InfoIcon { color: var(--nier-ink) !important; fill: currentColor !important; }
+.gpfocus .activateproductdialog_InfoIcon,
+.activateproductdialog_InfoIconContainer.gpfocus .activateproductdialog_InfoIcon { color: var(--nier-paper-hi) !important; }
