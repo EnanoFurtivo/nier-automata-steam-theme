@@ -1,0 +1,164 @@
+/* ==========================================================================
+   NieR-Automata Desktop · shell               tab: desktop (main window)
+   The window itself: paper page with the grid and the backdrop arcs, the title
+   bar with Steam's root menus, the super-nav (STORE / LIBRARY / ...), the URL
+   bar and the bottom bar. Bars are translucent strips over the paper.
+   ========================================================================== */
+
+/* --- page ------------------------------------------------------------------ */
+.steamdesktop_OuterFrame {
+  background:
+    var(--nier-grid),
+    var(--nier-vignette) 0 0 / 100% 100% no-repeat,
+    var(--nier-deco) 0 0 / 100% 100% no-repeat,
+    var(--nier-pattern) 0 0 / var(--nier-pattern-size),
+    var(--nier-paper) !important;
+  color: var(--nier-ink) !important;
+}
+.steamdesktop_ContentFrame,
+.steamdesktop_LocalContentContainer,
+.steamdesktop_BrowserWrapper {
+  background: transparent !important;
+}
+
+/* --- title bar ------------------------------------------------------------- */
+.steamdesktop_TopBar {
+  background: var(--nier-strip) !important;
+  /* a hairline under the bars, then the 2px rule of NieR's guard */
+  box-shadow: 0 1px 0 var(--nier-line), 0 4px 0 -1px var(--nier-ink) !important;
+  position: relative;
+  z-index: 2;
+}
+.steamdesktop_TitleBar,
+.steamdesktop_SuperNavBar {
+  background: transparent !important;
+}
+
+/* root menus (Steam, View, Friends, Games, Help) */
+.rootmenu_RootMenuButton {
+  color: var(--nier-ink) !important;
+  letter-spacing: var(--nier-track);
+  border-radius: 0 !important;
+}
+.rootmenu_RootMenuButton:hover,
+.rootmenu_RootMenuButton.gpfocus {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+}
+.rootmenu_SteamButton svg,
+.rootmenu_Logo svg,
+.rootmenu_Icon svg { fill: currentColor !important; }
+
+/* account, notifications, announcements, Big Picture toggle */
+.titlebarcontrols_TitleBarControls { color: var(--nier-ink) !important; }
+.titlebarcontrols_Button,
+.titlebarcontrols_AccountMenu {
+  background: transparent !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 0 0 1px var(--nier-line) !important;
+}
+.titlebarcontrols_Button:hover,
+.titlebarcontrols_AccountMenu:hover {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+}
+/* the announcements button is solid Steam blue when there is news: a salmon square instead */
+.titlebarcontrols_AnnouncementsButton.titlebarcontrols_HasNew {
+  background: transparent !important;
+  box-shadow: inset 0 0 0 1px var(--nier-ink), inset 4px 0 0 var(--nier-salmon) !important;
+}
+.titlebarcontrols_TitleBarControls svg,
+.titlebarcontrols_TitleBarControls svg * { fill: currentColor !important; }
+.titlebarcontrols_AccountName,
+.titlebarcontrols_AccountMenu.online .titlebarcontrols_AccountName { color: inherit !important; }
+.titlebarcontrols_WalletBalance { color: var(--nier-ink-soft) !important; }
+
+/* window controls (minimise, maximise, close) */
+.steamdesktop_WindowControls .title-bar-actions .title-area-icon,
+.steamdesktop_WindowControls .title-bar-actions > * {
+  color: var(--nier-ink) !important;
+}
+.steamdesktop_WindowControls .title-bar-actions > *:hover {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+}
+.steamdesktop_WindowControls svg,
+.steamdesktop_WindowControls svg * { fill: currentColor !important; stroke: currentColor; }
+.steamdesktop_WindowControls .title-area-highlight { background: transparent !important; }
+
+/* --- super-nav: STORE  LIBRARY  COMMUNITY  <PROFILE> ------------------------ */
+.supernav_SuperNavMenu {
+  --nier-fh: 26px;
+  position: relative;
+}
+.supernav_MenuButton {
+  color: var(--nier-ink) !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.16em !important;
+  border-radius: 0 !important;
+  padding: 0 14px !important;
+  border-bottom: 0 !important;
+  text-shadow: none !important;
+}
+/* the open page and the hovered item: the NieR focus bar with its two rules */
+.supernav_SuperNavMenu.supernav_Selected .supernav_MenuButton,
+.supernav_SuperNavMenu:hover .supernav_MenuButton {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  border-style: solid !important;
+  border-width: 0 !important;
+  border-image: linear-gradient(var(--nier-ink), var(--nier-ink)) 1 0 / 1px 0 / 3px 0 !important;
+}
+/* the tear runs on the button inside, never on the menu that holds :hover (see library.css) */
+.supernav_SuperNavMenu:is(:hover, .supernav_Selected) .supernav_MenuButton {
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1, var(--nier-glitch-text) var(--nier-glitch-time) steps(1, end) 1;
+}
+/* Steam's blue underline under the open page */
+.supernav_SuperNavMenu .supernav_MenuButton::after,
+.supernav_Selected::after { display: none !important; }
+/* back / forward arrows */
+.supernav_Arrow svg,
+.supernav_Arrow svg * { fill: var(--nier-ink) !important; }
+.supernav_Arrow.supernav_Disabled { opacity: 0.35 !important; }
+
+/* --- URL bar (store and community pages) ------------------------------------ */
+.steamdesktop_URLBar {
+  background: transparent !important;
+  color: var(--nier-ink-soft) !important;
+}
+.steamdesktop_URLBarText,
+.steamdesktop_URL { color: var(--nier-ink-soft) !important; }
+.steamdesktop_URLBar svg,
+.steamdesktop_URLBar svg * { fill: var(--nier-ink-soft) !important; }
+
+/* --- bottom bar: Add a Game / downloads / Friends & Chat --------------------- */
+.bottombar_BottomBarContainer,
+.bottombar_BottomBar {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+}
+.bottombar_BottomBarContainer {
+  box-shadow: 0 -1px 0 var(--nier-line), 0 -4px 0 -1px var(--nier-ink) !important;
+}
+.bottombar_AddGameButton,
+.bottombar_FriendsButton,
+.bottombar_DownloadStatus {
+  color: var(--nier-ink) !important;
+  letter-spacing: var(--nier-track);
+  border-radius: 0 !important;
+}
+.bottombar_AddGameButton:hover,
+.bottombar_FriendsButton:hover,
+.bottombar_DownloadStatus:hover {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+}
+.bottombar_BottomBar svg,
+.bottombar_BottomBar svg * { fill: currentColor !important; }
+.bottombar_IconBevel { background: transparent !important; box-shadow: none !important; }
+.bottombar_ProgressBarWrapper { background: var(--nier-panel-deep) !important; border-radius: 0 !important; }
+.bottombar_ProgressBar { background: var(--nier-salmon) !important; border-radius: 0 !important; }
+.bottombar_Text,
+.bottombar_StatusLine,
+.bottombar_Percentage { color: inherit !important; }

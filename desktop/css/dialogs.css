@@ -1,0 +1,522 @@
+/* NieR-Automata Desktop theme for CSS Loader. Generated from desktop/dev/src/dialogs.css by desktop/dev/build.py: edit the source, not this file. */
+html.ModalDialogPopup body,
+html.ModalDialogPopup .PopupFullWindow {
+  background:
+    var(--nier-grid),
+    var(--nier-vignette) 0 0 / 100% 100% no-repeat,
+    var(--nier-deco) 0 0 / 100% 100% no-repeat,
+    var(--nier-pattern) 0 0 / var(--nier-pattern-size),
+    var(--nier-paper) !important;
+  color: var(--nier-ink) !important;
+}
+html:not(.ModalDialogPopup) .ModalPosition_Content > .DialogContent {
+  background:
+    var(--nier-grid),
+    var(--nier-vignette) 0 0 / 100% 100% no-repeat,
+    var(--nier-pattern) 0 0 / var(--nier-pattern-size),
+    var(--nier-paper) !important;
+  box-shadow: 0 0 0 1px var(--nier-ink), var(--nier-shadow) !important;
+}
+:is(.PopupFullWindow, .ModalPosition) :is(
+  .ModalPosition_Content,
+  .DialogContent,
+  .DialogContentTransition,
+  .DialogBody,
+  .pagedsettings_PagedSettingsDialog,
+  ._tUHXoALI_PagedSettingDialog_ContentColumn) {
+  background: transparent !important;
+  color: var(--nier-ink) !important;
+}
+.PopupFullWindow .TitleBar.title-area,
+.PopupFullWindow .title-area-highlight {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.PopupFullWindow .title-area-children {
+  color: var(--nier-ink) !important;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.PopupFullWindow .title-bar-actions .windowControlButton {
+  color: var(--nier-ink) !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+}
+.PopupFullWindow .title-bar-actions .windowControlButton:hover {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+}
+.PopupFullWindow .title-bar-actions .windowControlButton svg * {
+  stroke: currentColor !important;
+}
+.PopupFullWindow .title-bar-actions .windowControlButton svg rect { fill: none !important; }
+.ModalPosition_TopBar { background: var(--nier-line) !important; }
+:is(.PopupFullWindow, .ModalPosition) .ModalPosition_Content { box-shadow: none !important; }
+.pagedsettings_PagedSettingsDialog_PageListColumn {
+  background:
+    linear-gradient(90deg, var(--nier-line) 0 1px, transparent 1px 4px, var(--nier-ink) 4px 6px)
+      right 0 top 24px / 6px calc(100% - 48px) no-repeat !important;
+  border: none !important;
+  box-shadow: none !important;
+  min-width: 212px !important;
+}
+.pagedsettings_PagedSettingsDialog_Title {
+  color: var(--nier-title) !important;
+  font-size: 17px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.22em !important;
+  text-transform: uppercase;
+  text-shadow: -5px 4px 0 rgba(74, 71, 64, 0.16) !important;
+  padding-left: 30px !important;
+  padding-right: 18px !important;
+}
+.pagedsettings_PagedSettingsDialog_PageList {
+  padding: 4px 18px 24px 30px !important;
+  box-sizing: border-box;
+}
+.pagedsettings_PagedSettingsDialog_PageList::-webkit-scrollbar { width: 0 !important; }
+.pagedsettings_PagedSettingsDialog_PageListItem {
+  --nier-fh: 28px;
+  position: relative;
+  display: flex !important;
+  align-items: center;
+  box-sizing: border-box;
+  width: auto !important;
+  height: var(--nier-fh) !important;
+  min-height: var(--nier-fh) !important;
+  margin: 0 0 8px !important;
+  padding: 0 10px !important;
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  transition: none !important;
+  overflow: visible !important;
+}
+.pagedsettings_PagedSettingsDialog_PageListItem::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-right: 10px;
+  background: currentColor;
+}
+.pagedsettings_PageListItem_Icon { display: none !important; }
+.pagedsettings_PageListItem_Title {
+  color: inherit !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.06em;
+  margin: 0 !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pagedsettings_PagedSettingsDialog_PageListItem:hover,
+.pagedsettings_PagedSettingsDialog_PageListItem.gpfocus,
+.pagedsettings_PagedSettingsDialog_PageListItem:focus-visible,
+.pagedsettings_PagedSettingsDialog_PageListItem.pagedsettings_Active {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  border-style: solid !important;
+  border-width: 0 !important;
+  border-image: linear-gradient(var(--nier-ink), var(--nier-ink)) 1 0 / 1px 0 / 3px 0 !important;
+}
+.pagedsettings_PagedSettingsDialog_PageListItem:is(:hover, .gpfocus, :focus-visible, .pagedsettings_Active) .pagedsettings_PageListItem_Title {
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1, var(--nier-glitch-text) var(--nier-glitch-time) steps(1, end) 1;
+}
+.pagedsettings_PagedSettingsDialog_PageListItem:is(:hover, .gpfocus, :focus-visible, .pagedsettings_Active)::after {
+  content: "" !important;
+  position: absolute;
+  left: -26px;
+  top: 50%;
+  width: 22px;
+  height: 12px;
+  margin-top: -6px;
+  background: var(--nier-cursor) center / 22px 12px no-repeat;
+  pointer-events: none;
+}
+.pagedsettings_PagedSettingsDialog_PageList:hover .pagedsettings_PagedSettingsDialog_PageListItem.pagedsettings_Active:not(:hover) {
+  background: var(--nier-active) !important;
+  border-image: none !important;
+}
+.pagedsettings_PagedSettingsDialog_PageList:hover .pagedsettings_PagedSettingsDialog_PageListItem.pagedsettings_Active:not(:hover)::after { opacity: 0.4; }
+.pagedsettings_PageListSeparator {
+  background: var(--nier-line) !important;
+  height: 1px !important;
+  margin: 2px 0 10px !important;
+}
+.pagedsettings_PagedSettingsDialog_PageContent {
+  padding-left: 14px !important;
+  padding-right: 14px !important;
+}
+.pagedsettings_PagedSettingsDialog .DialogBody { padding-left: 28px !important; }
+.pagedsettings_PagedSettingsDialog .DialogHeader { margin-left: 28px !important; margin-right: 12px !important; }
+:is(.PopupFullWindow, .ModalPosition) .DialogHeader {
+  position: relative;
+  color: var(--nier-title) !important;
+  font-size: 20px !important;
+  font-weight: 300 !important;
+  letter-spacing: 0.24em !important;
+  text-transform: uppercase !important;
+  padding: 0 0 8px 22px !important;
+  margin-bottom: 6px !important;
+  border-bottom: 1px solid var(--nier-ink) !important;
+  background:
+    linear-gradient(var(--nier-ink), var(--nier-ink)) left 0 top 0.42em / 10px 10px no-repeat,
+    repeating-linear-gradient(90deg, rgba(74, 71, 64, 0.55) 0 1px, transparent 1px 22px) left bottom / 100% 5px no-repeat !important;
+  text-shadow: -7px 5px 0 rgba(74, 71, 64, 0.16) !important;
+}
+:is(.PopupFullWindow, .ModalPosition) :is(.SettingsDialogSubHeader, .DialogControlsSectionHeader, ._PxFNrUxD_NotificationSectionHeader) {
+  display: flex !important;
+  align-items: center;
+  gap: 10px;
+  color: var(--nier-ink) !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase;
+  text-shadow: none !important;
+  margin-right: 0 !important;
+}
+:is(.PopupFullWindow, .ModalPosition) :is(.SettingsDialogSubHeader, .DialogControlsSectionHeader)::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  background: var(--nier-ink);
+}
+:is(.PopupFullWindow, .ModalPosition) :is(.SettingsDialogSubHeader, .DialogControlsSectionHeader)::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--nier-line);
+}
+:is(.PopupFullWindow, .ModalPosition) .gamepaddialog_Field {
+  --nier-tg-b: var(--nier-paper-hi);
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+  position: relative;
+  overflow: visible !important;
+}
+:is(.PopupFullWindow, .ModalPosition) :is(._EifR99lo_Background, .gamepaddialog_Field._EifR99lo_Background) {
+  background: var(--nier-strip) !important;
+  border-radius: 0 !important;
+}
+:is(.PopupFullWindow, .ModalPosition) .gamepaddialog_Field + .gamepaddialog_Field { margin-top: 6px !important; }
+:is(.PopupFullWindow, .ModalPosition) .gamepaddialog_Field:is(.gamepaddialog_WithBottomSeparatorStandard, .gamepaddialog_WithBottomSeparatorThick)::after {
+  background: transparent !important;
+  height: 0 !important;
+}
+:is(.PopupFullWindow, .ModalPosition) .gamepaddialog_StandaloneFieldSeparator {
+  background: var(--nier-line) !important;
+  height: 1px !important;
+}
+:is(.PopupFullWindow, .ModalPosition) :is(.gamepaddialog_FieldLabel, .gamepaddialog_FieldLabelRow, ._EifR99lo_FieldLeftColumn) {
+  color: inherit !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.04em;
+}
+:is(.PopupFullWindow, .ModalPosition) .gamepaddialog_FieldDescription {
+  color: var(--nier-ink-soft) !important;
+  letter-spacing: 0.02em;
+}
+:is(.PopupFullWindow, .ModalPosition) .gamepaddialog_FieldIcon { color: inherit !important; }
+:is(.PopupFullWindow, .ModalPosition) .gamepaddialog_FieldIcon svg { fill: currentColor !important; }
+:is(.PopupFullWindow, .ModalPosition) .gamepaddialog_Field._EifR99lo_Background .gamepaddialog_FieldLabelRow > .gamepaddialog_FieldLabel::before {
+  content: "";
+  display: block;
+  flex: none;
+  align-self: flex-start;
+  width: 7px;
+  height: 7px;
+  margin: calc(0.5lh - 3.5px) 9px 0 0;
+  background: currentColor;
+}
+:is(.PopupFullWindow, .ModalPosition) .gamepaddialog_Field._EifR99lo_Background ._EifR99lo_FieldLeftColumn > .gamepaddialog_FieldDescription { padding-left: 16px; }
+:is(.PopupFullWindow, .ModalPosition) .gamepaddialog_Field.gamepaddialog_HighlightOnFocus:is(:hover, .gpfocus, .gpfocuswithin, :has(:focus-visible)):not(.gamepaddialog_Disabled) {
+  --nier-tg-b: var(--nier-ink);
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  outline: none !important;
+  border-style: solid !important;
+  border-width: 0 !important;
+  border-image: linear-gradient(var(--nier-ink), var(--nier-ink)) 1 0 / 1px 0 / 3px 0 !important;
+}
+:is(.PopupFullWindow, .ModalPosition) .gamepaddialog_Field.gamepaddialog_HighlightOnFocus:is(:hover, .gpfocus, .gpfocuswithin, :has(:focus-visible)):not(.gamepaddialog_Disabled) :is(.gamepaddialog_FieldDescription, .gamepadslider_DescriptionValue, .gamepadslider_LabelText) {
+  color: var(--nier-paper-hi) !important;
+  opacity: 0.8;
+}
+:is(.PopupFullWindow, .ModalPosition) .gamepaddialog_Field.gamepaddialog_HighlightOnFocus:is(:hover, .gpfocus, .gpfocuswithin, :has(:focus-visible)):not(.gamepaddialog_Disabled) .gamepaddialog_FieldLabel {
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1, var(--nier-glitch-text) var(--nier-glitch-time) steps(1, end) 1;
+}
+:is(.PopupFullWindow, .ModalPosition) .gamepaddialog_Field.gamepaddialog_HighlightOnFocus:is(:hover, .gpfocus, .gpfocuswithin, :has(:focus-visible)):not(.gamepaddialog_Disabled)::before {
+  content: "" !important;
+  position: absolute;
+  left: -26px;
+  top: 50%;
+  width: 22px;
+  height: 12px;
+  margin-top: -6px;
+  border: none !important;
+  background: var(--nier-cursor) center / 22px 12px no-repeat !important;
+  pointer-events: none;
+  z-index: 2;
+}
+:is(.PopupFullWindow, .ModalPosition) .gamepaddialog_Field.gamepaddialog_HighlightOnFocus:is(.gpfocus, .gpfocuswithin, :has(:focus-visible))::after {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+:is(.PopupFullWindow, .ModalPosition) .gamepaddialog_Field.gamepaddialog_Disabled { opacity: 0.5; }
+:is(.PopupFullWindow, .ModalPosition) .gamepaddialog_Field.gamepaddialog_HighlightOnFocus:is(:hover, .gpfocus, .gpfocuswithin, :has(:focus-visible)) :is(.DialogButton, .DialogDropDown) {
+  background: transparent !important;
+  color: var(--nier-paper-hi) !important;
+  box-shadow: inset 0 0 0 1px var(--nier-paper-hi) !important;
+}
+:is(.PopupFullWindow, .ModalPosition) .gamepaddialog_Field.gamepaddialog_HighlightOnFocus:is(:hover, .gpfocus, .gpfocuswithin, :has(:focus-visible)) :is(.DialogButton:not(:disabled):hover, .DialogButton.gpfocus, .DialogButton:focus-visible, .DialogDropDown:not(.Disabled):hover, .DialogDropDown.gpfocus, .DialogDropDown:focus-visible, .DialogDropDown.Active) {
+  background: var(--nier-paper-hi) !important;
+  color: var(--nier-ink) !important;
+  box-shadow: none !important;
+}
+:is(.PopupFullWindow, .ModalPosition) :is(.gamepaddialog_Toggle, .settings_SettingsLink, .gamepadslider_SliderControlAndNotches):focus-visible {
+  outline: none !important;
+  box-shadow: 0 3px 0 -1px var(--nier-paper-hi) !important;
+}
+:is(.PopupFullWindow, .ModalPosition) :is(.DialogButton, .DialogDropDown, .pagedsettings_PagedSettingsDialog_PageListItem):focus-visible { outline: none !important; }
+:is(.PopupFullWindow, .ModalPosition) .gamepaddialog_Toggle {
+  width: 40px !important;
+  height: 20px !important;
+  flex: none;
+  color: inherit !important;
+  border-radius: 0 !important;
+}
+:is(.PopupFullWindow, .ModalPosition) .gamepaddialog_Toggle::after {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+:is(.PopupFullWindow, .ModalPosition) .gamepaddialog_ToggleRail {
+  box-sizing: border-box;
+  width: 40px !important;
+  height: 20px !important;
+  border: 2px solid currentColor !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+:is(.PopupFullWindow, .ModalPosition) .gamepaddialog_Toggle.gamepaddialog_On .gamepaddialog_ToggleRail { background: currentColor !important; }
+:is(.PopupFullWindow, .ModalPosition) .gamepaddialog_ToggleRail::before { content: none !important; display: none !important; }
+:is(.PopupFullWindow, .ModalPosition) .gamepaddialog_ToggleSwitch {
+  box-sizing: border-box;
+  position: absolute !important;
+  top: 5px !important;
+  bottom: auto !important;
+  left: 5px !important;
+  right: auto !important;
+  width: 10px !important;
+  height: 10px !important;
+  margin: 0 !important;
+  transform: none !important;
+  transition: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: currentColor !important;
+}
+:is(.PopupFullWindow, .ModalPosition) .gamepaddialog_Toggle.gamepaddialog_On .gamepaddialog_ToggleSwitch {
+  left: auto !important;
+  right: 5px !important;
+  background: var(--nier-tg-b) !important;
+}
+:is(.PopupFullWindow, .ModalPosition) .gamepadslider_SliderControl { color: inherit !important; }
+:is(.PopupFullWindow, .ModalPosition) .gamepadslider_SliderTrack {
+  height: 8px !important;
+  margin: 8px 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: var(--nier-panel-deep) !important;
+  transition: none !important;
+  -webkit-mask-image: repeating-linear-gradient(90deg, #000 0 calc(10% - 3px), transparent calc(10% - 3px) 10%);
+  mask-image: repeating-linear-gradient(90deg, #000 0 calc(10% - 3px), transparent calc(10% - 3px) 10%);
+}
+:is(.PopupFullWindow, .ModalPosition) .gamepadslider_SliderTrack::before {
+  background: currentColor !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  height: 100% !important;
+  top: 0 !important;
+}
+:is(.PopupFullWindow, .ModalPosition) .gamepadslider_SliderHandle {
+  box-sizing: border-box;
+  width: 8px !important;
+  height: 18px !important;
+  margin: 3px 0 0 8px !important;
+  border-radius: 0 !important;
+  background: currentColor !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+:is(.PopupFullWindow, .ModalPosition) .gamepadslider_DefaultValueTick,
+:is(.PopupFullWindow, .ModalPosition) .gamepadslider_DefaultValueTick svg { color: inherit !important; fill: currentColor !important; opacity: 0.7; }
+:is(.PopupFullWindow, .ModalPosition) .gamepadslider_SliderNotch { background: transparent !important; }
+:is(.PopupFullWindow, .ModalPosition) .gamepadslider_SliderNotchTick { background: currentColor !important; border-radius: 0 !important; }
+:is(.PopupFullWindow, .ModalPosition) :is(.gamepadslider_SliderNotchLabel, .gamepadslider_SliderNotch > div) {
+  color: inherit !important;
+  opacity: 0.85;
+  letter-spacing: 0.04em;
+}
+:is(.PopupFullWindow, .ModalPosition) :is(.gamepadslider_DescriptionValue, .gamepadslider_LabelText) { color: var(--nier-ink-soft) !important; }
+:is(.PopupFullWindow, .ModalPosition) .Shared_Radio_Group {
+  background: var(--nier-strip) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+:is(.PopupFullWindow, .ModalPosition) .Shared_Radio_Group .RadioButton {
+  background: transparent !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  letter-spacing: 0.06em;
+}
+:is(.PopupFullWindow, .ModalPosition) .Shared_Radio_Group .RadioButton:hover {
+  background: var(--nier-strip-hi) !important;
+}
+:is(.PopupFullWindow, .ModalPosition) .Shared_Radio_Group .RadioButton[aria-checked="true"] {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+}
+:is(.PopupFullWindow, .ModalPosition) .DialogCheckbox {
+  background: var(--nier-paper-lt) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 0 0 1px var(--nier-ink) !important;
+}
+:is(.PopupFullWindow, .ModalPosition) .DialogCheckbox.Active,
+:is(.PopupFullWindow, .ModalPosition) .DialogCheckbox[aria-checked="true"] { background: var(--nier-ink) !important; }
+:is(.PopupFullWindow, .ModalPosition) .DialogCheckbox svg,
+:is(.PopupFullWindow, .ModalPosition) .DialogCheckbox svg * { fill: var(--nier-paper-hi) !important; stroke: var(--nier-paper-hi) !important; }
+:is(.PopupFullWindow, .ModalPosition) :is(.DialogBodyText, .DialogLabel, .settings_SettingsDialogBodyText, .librarysettings_DescriptionText) {
+  color: var(--nier-ink) !important;
+}
+:is(.PopupFullWindow, .ModalPosition) :is(.settings_SettingsDialogDescriptionText, .accountsettings_EntryValue, .desktopsecuritysettings_EntryValue, ._L9JpLJcP_ModeDescriptionText) {
+  color: var(--nier-ink-soft) !important;
+}
+:is(.PopupFullWindow, .ModalPosition) .gamepaddialog_Field:is(:hover, .gpfocus, .gpfocuswithin, :has(:focus-visible)) :is(.accountsettings_EntryValue, .desktopsecuritysettings_EntryValue) {
+  color: var(--nier-paper-hi) !important;
+  opacity: 0.8;
+}
+:is(.PopupFullWindow, .ModalPosition) .settings_SettingsLink,
+:is(.PopupFullWindow, .ModalPosition) .gamepaddialog_FieldDescription a {
+  color: inherit !important;
+  text-decoration: underline 1px !important;
+  text-underline-offset: 0.18em;
+}
+:is(.PopupFullWindow, .ModalPosition) .gamepaddialog_FieldLabel :is(.personanameandstatus_playerName, .personanameandstatus_statusAndName) { color: inherit !important; }
+:is(.PopupFullWindow, .ModalPosition) .gamepaddialog_FieldLabel :is(.personanameandstatus_gameName, .personanameandstatus_richPresenceLabel) { color: inherit !important; opacity: 0.75; }
+.accountpanel_FatButton svg,
+.accountpanel_FatButton svg * { fill: currentColor !important; }
+.accountpanel_FatButton :is(.accountpanel_Label, .accountpanel_Label_) { color: inherit !important; letter-spacing: 0.08em; }
+.accountpanel_FatButton .accountpanel_Details { color: inherit !important; opacity: 0.75; }
+.contentmanagement_ContentManagement { color: var(--nier-ink) !important; }
+.contentmanagement_ContentManagement :is(.contentmanagement_DriveName, .contentmanagement_DriveSize, .contentmanagement_InstallDropdownOption) { color: inherit !important; }
+.contentmanagement_LibraryHeader .contentmanagement_DriveName {
+  color: var(--nier-ink-soft) !important;
+  letter-spacing: 0.08em;
+}
+.contentmanagement_ContentManagement :is(.contentmanagement_DriveUsageText, .contentmanagement_AppHeader, .contentmanagement_AppName, .contentmanagement_AppSize, .contentmanagement_AppUsageValue) {
+  color: var(--nier-ink) !important;
+}
+.contentmanagement_ContentManagement :is(.contentmanagement_DriveUsageNumber, .contentmanagement_AppHeaderValue, .contentmanagement_AppUsageText) {
+  color: var(--nier-ink-soft) !important;
+}
+.contentmanagement_ContentManagement :is(.contentmanagement_AppInfoItem, ._tTQwnZZA_OtherInfo) :is(svg, svg *) { fill: var(--nier-ink-soft) !important; }
+.contentmanagement_ContentManagement .contentmanagement_AppHeader {
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.contentmanagement_ContentManagement .contentmanagement_Rule { background: var(--nier-line) !important; height: 1px !important; }
+.contentmanagement_ContentManagement .sortingdropdowncontrolbutton_SortingDropDownControlButton { color: var(--nier-ink) !important; }
+.contentmanagement_ContentManagement .sortingdropdowncontrolbutton_SortingDropDownControlButton svg,
+.contentmanagement_ContentManagement .sortingdropdowncontrolbutton_SortingDropDownControlButton svg * { fill: currentColor !important; }
+.contentmanagement_DriveSettingsButton {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+.contentmanagement_DriveSettingsButton:hover { background: var(--nier-ink) !important; color: var(--nier-paper-hi) !important; }
+.contentmanagement_DriveSettingsButton svg,
+.contentmanagement_DriveSettingsButton svg * { fill: currentColor !important; }
+.contentmanagement_DriveUsageIndicator { background: var(--nier-panel-deep) !important; border-radius: 0 !important; }
+.contentmanagement_DriveUsageBar,
+.contentmanagement_DriveUsageDot { border-radius: 0 !important; }
+.contentmanagement_DriveUsageGames { background: var(--nier-ink) !important; }
+.contentmanagement_DriveUsageDLC { background: var(--nier-active) !important; }
+.contentmanagement_DriveUsageWorkshop { background: var(--nier-ink-mute) !important; }
+.contentmanagement_DriveUsageShader { background: #a49e88 !important; }
+.contentmanagement_DriveUsageUpdates { background: var(--nier-red) !important; }
+._tTQwnZZA_DriveUsageMedia { background: var(--nier-yellow) !important; }
+.contentmanagement_DriveUsageOther,
+._tTQwnZZA_DriveUsageOtherDot { background: var(--nier-salmon) !important; }
+.contentmanagement_DriveUsageFreeSpace { background: var(--nier-panel-deep) !important; box-shadow: inset 0 0 0 1px var(--nier-line); }
+.contentmanagement_DriveUsageBar.contentmanagement_DriveUsageFreeSpace { box-shadow: none; }
+.contentmanagement_AppBody:hover { background: var(--nier-strip) !important; }
+:is(.PopupFullWindow, .ModalPosition) :is(.appproperties_BlueHighlight, .broadcastsettings_ConfigureMic, ._cUqvpUrs_LearnMore) {
+  color: var(--nier-ink) !important;
+  text-decoration: underline 1px var(--nier-line) !important;
+  text-underline-offset: 0.18em;
+}
+:is(.PopupFullWindow, .ModalPosition) :is(.dropdownlabel_DropDownLabelTitle, .appproperties_NameText, .appproperties_BetaLabel,
+  .appproperties_SteamInputStatus, ._zzZzSSlx_BetaName, ._zzZzSSlx_DescText, .familysettings_FamilyName,
+  .familysharedcomponents_RoleName, .notificationssettings_Sound, ._L9JpLJcP_Header) {
+  color: var(--nier-ink) !important;
+}
+:is(.PopupFullWindow, .ModalPosition) :is(._zzZzSSlx_DefaultOptionText, .appproperties_PrivacyDLCDescription) { color: var(--nier-ink-soft) !important; }
+:is(.PopupFullWindow, .ModalPosition) :is(._zzZzSSlx_BetaRow, .familysharedcomponents_FamilyMemberRow, ._ZSDYGBEE_FakeContainer, ._L9JpLJcP_RecordingModeOption) {
+  background: var(--nier-strip) !important;
+  border-radius: 0 !important;
+}
+:is(.PopupFullWindow, .ModalPosition) .appproperties_DlcGrid { background: transparent !important; }
+:is(.PopupFullWindow, .ModalPosition) ._zzZzSSlx_BetaRow.appproperties_Selected { background: var(--nier-ink) !important; }
+:is(.PopupFullWindow, .ModalPosition) ._zzZzSSlx_BetaRow.appproperties_Selected :is(._zzZzSSlx_BetaName, ._zzZzSSlx_DescText, .appproperties_NameText) { color: var(--nier-paper-hi) !important; }
+:is(.PopupFullWindow, .ModalPosition) ._L9JpLJcP_ActivePip { background: var(--nier-ink) !important; }
+:is(.PopupFullWindow, .ModalPosition) ._L9JpLJcP_IntroContainer { background: rgba(210, 204, 181, 0.82) !important; }
+:is(.PopupFullWindow, .ModalPosition) ._I9WnwGLI_SinglePageIntro {
+  background: var(--nier-grid), var(--nier-paper) !important;
+  box-shadow: inset 0 0 0 1px var(--nier-ink), var(--nier-shadow) !important;
+  border-radius: 0 !important;
+}
+:is(.PopupFullWindow, .ModalPosition) ._I9WnwGLI_SinglePageIntro :is(._I9WnwGLI_SinglePageHeading, ._I9WnwGLI_Title) {
+  color: var(--nier-ink) !important;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+:is(.PopupFullWindow, .ModalPosition) ._I9WnwGLI_SinglePageIntro :is(._I9WnwGLI_Tagline, ._I9WnwGLI_Slug, ._I9WnwGLI_Content, ._I9WnwGLI_Bullet) { color: var(--nier-ink-soft) !important; }
+:is(.PopupFullWindow, .ModalPosition) ._I9WnwGLI_SinglePageIntro :is(svg, svg *) { fill: var(--nier-ink) !important; }
+:is(.PopupFullWindow, .ModalPosition) ._I9WnwGLI_IconCircle {
+  background: var(--nier-ink) !important;
+  border-radius: 0 !important;
+  color: var(--nier-paper-hi) !important;
+}
+:is(.PopupFullWindow, .ModalPosition) ._I9WnwGLI_IconCircle._I9WnwGLI_Muted { background: var(--nier-ink-mute) !important; }
+:is(.PopupFullWindow, .ModalPosition) ._I9WnwGLI_SinglePageIntro ._I9WnwGLI_IconCircle :is(svg, svg *) { fill: var(--nier-paper-hi) !important; }
+:is(.PopupFullWindow, .ModalPosition) .dropdownlabel_DropDownLabelDescription { color: inherit !important; opacity: 0.75; }
+:is(.PopupFullWindow, .ModalPosition) .appproperties_BuildInfo { color: var(--nier-ink-soft) !important; letter-spacing: 0.04em; }
+:is(.PopupFullWindow, .ModalPosition) ._zzZzSSlx_BetaHeaderRow {
+  background: transparent !important;
+  box-shadow: inset 0 -1px 0 var(--nier-line) !important;
+  color: var(--nier-ink-soft) !important;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 12px !important;
+}
+:is(.PopupFullWindow, .ModalPosition) ._zzZzSSlx_BetaHeaderRow ._zzZzSSlx_BetaName { color: inherit !important; }
+:is(.PopupFullWindow, .ModalPosition) ._zzZzSSlx_BetaRow { border-color: transparent !important; accent-color: var(--nier-ink); }
+:is(.PopupFullWindow, .ModalPosition) ._zzZzSSlx_BetaRow.appproperties_Selected { accent-color: var(--nier-paper-hi); }
+:is(.PopupFullWindow, .ModalPosition) ._zzZzSSlx_BetaRow.appproperties_Selected ._zzZzSSlx_BetaLastUpdated { color: var(--nier-paper-hi) !important; }
+:is(.PopupFullWindow, .ModalPosition) ._zzZzSSlx_BetasTable { border-color: var(--nier-line) !important; box-shadow: none !important; }
+:is(.PopupFullWindow, .ModalPosition) ._zzZzSSlx_BetaRow ._zzZzSSlx_BetaRadioButton { border-color: transparent !important; }
+:is(.PopupFullWindow, .ModalPosition) ._I9WnwGLI_CloseContainer :is(svg, svg *) { stroke: var(--nier-ink) !important; }
+:is(.PopupFullWindow, .ModalPosition) ._I9WnwGLI_CloseContainer svg { opacity: 0.65 !important; }
+:is(.PopupFullWindow, .ModalPosition) ._I9WnwGLI_CloseContainer:hover svg { opacity: 1 !important; }

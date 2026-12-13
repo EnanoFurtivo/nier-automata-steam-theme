@@ -1,0 +1,47 @@
+/* ==========================================================================
+   NieR-Automata Desktop · controls                tabs: every desktop window
+   Buttons, dropdowns and text inputs shared by the library, dialogs and
+   Settings. Resting: a translucent option strip; hover/focus: the ink bar.
+   ========================================================================== */
+
+.DialogButton,
+.DialogDropDown {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  letter-spacing: var(--nier-track);
+  text-shadow: none !important;
+}
+.DialogButton:not(:disabled):hover,
+.DialogButton.gpfocus,
+.DialogDropDown:not(.Disabled):hover,
+.DialogDropDown.gpfocus,
+.DialogDropDown.Active {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  box-shadow: var(--nier-shadow) !important;
+}
+/* the primary action: ink frame and a solid square before the label */
+.DialogButton.Primary {
+  box-shadow: inset 0 0 0 1px var(--nier-ink) !important;
+}
+.DialogButton:disabled { opacity: 0.45 !important; }
+.DialogButton svg,
+.DialogButton svg *,
+.DialogDropDown svg,
+.DialogDropDown svg * { fill: currentColor !important; }
+.DialogDropDown_CurrentDisplay { color: inherit !important; }
+
+.DialogInput,
+.DialogTextInputBase {
+  background: var(--nier-paper-lt) !important;
+  color: var(--nier-ink) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 0 0 1px var(--nier-line) !important;
+}
+.DialogInput:focus,
+.DialogTextInputBase:focus { box-shadow: inset 0 0 0 1px var(--nier-ink) !important; }
+.DialogInput::placeholder { color: var(--nier-ink-mute) !important; }

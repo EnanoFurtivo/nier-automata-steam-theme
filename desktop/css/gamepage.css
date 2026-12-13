@@ -1,0 +1,128 @@
+/* NieR-Automata Desktop theme for CSS Loader. Generated from desktop/dev/src/gamepage.css by desktop/dev/build.py: edit the source, not this file. */
+.appdetails_ScrollContainer,
+.appdetails_Glassy,
+.appdetailsoverview_BackdropGlass {
+  background: transparent !important;
+}
+.appdetails_ScrollContainer :is(div, span, a, p, h1, h2, h3, h4, li, label) {
+  color: var(--nier-ink) !important;
+  text-shadow: none !important;
+}
+.appdetails_ScrollContainer :is(
+  .appdetailsplaysection_PlayBarLabel,
+  .appdetailsplaysection_PlayBarDetailLabel,
+  .appdetailsgameinfopanel_GameDescription,
+  .appdetailsgameinfopanel_Label,
+  .appdetailsgameinfopanel_CompatToolContainer,
+  .appdetailsgameinfopanel_CompatToolContainer *,
+  .appdetailsfeatureicon_Label,
+  .appdetailsachievementssection_Desc,
+  .appdetailsachievementssection_UnlockedLabelPercent,
+  .appactivityday_AppActivityDate,
+  .appactivityday_SpanEvent,
+  .posttextentry_Label) {
+  color: var(--nier-ink-soft) !important;
+}
+.appdetails_ScrollContainer svg:not([class*="Spinner"]),
+.appdetails_ScrollContainer svg:not([class*="Spinner"]) * { fill: currentColor; }
+.appdetailssectionheader_LabelText,
+.appactivityday_AppActivityDate {
+  text-transform: uppercase;
+  letter-spacing: 0.14em !important;
+  font-weight: 400 !important;
+}
+.appdetailsplaysection_PlayBar,
+.appdetailsplaysection_Glassy {
+  background: var(--nier-grid), linear-gradient(var(--nier-strip), var(--nier-strip)), var(--nier-paper) !important;
+  box-shadow: 0 1px 0 var(--nier-line), 0 -1px 0 var(--nier-line) !important;
+  backdrop-filter: none !important;
+}
+.appdetailsplaysection_PlayBarLabel {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+.appactionbutton_PlayButton,
+.appactionbutton_PlayButton.appactionbutton_ButtonChild {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  border-radius: 0 !important;
+  box-shadow: var(--nier-shadow) !important;
+  border-style: solid !important;
+  border-width: 0 !important;
+  border-image: linear-gradient(var(--nier-ink), var(--nier-ink)) 1 0 / 1px 0 / 4px 0 !important;
+}
+.appdetails_ScrollContainer .appactionbutton_PlayButton *,
+.appdetails_ScrollContainer .appactionbutton_ButtonText {
+  color: var(--nier-paper-hi) !important;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.appactionbutton_PlayButton svg,
+.appactionbutton_PlayButton svg * { fill: var(--nier-paper-hi) !important; }
+.appactionbutton_PlayButton:hover .appactionbutton_ButtonText {
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1, var(--nier-glitch-text) var(--nier-glitch-time) steps(1, end) 1;
+}
+.appactionbutton_PlayButton:hover { background: var(--nier-ink-soft) !important; }
+.appdetailssection_AppDetailsSectionContainer,
+.appdetailssection_RightColumnSection,
+.appdetailsgameinfopanel_Container,
+.appdetailsspotlight_ReviewContainer,
+.writereview_RatingContainer,
+.appdetailssection_Highlight,
+.appdetailsachievementssection_HighlightDiv {
+  background: var(--nier-strip) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.appactivityday_EventBody {
+  background: transparent !important;
+  box-shadow: inset 0 0 0 1px var(--nier-line) !important;
+}
+.posttextentry_PostTextEntryArea {
+  background: var(--nier-paper-lt) !important;
+  box-shadow: inset 0 0 0 1px var(--nier-line) !important;
+}
+.posttextentry_PostButton { background: var(--nier-strip) !important; }
+.writereview_ReviewThumbButton,
+.writereview_ReviewThumbButton * {
+  color: var(--nier-ink) !important;
+}
+.writereview_ReviewThumbButton {
+  background: transparent !important;
+  box-shadow: inset 0 0 0 1px var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+.writereview_ReviewThumbButton:hover { background: var(--nier-ink) !important; }
+.writereview_ReviewThumbButton:hover,
+.writereview_ReviewThumbButton:hover * { color: var(--nier-paper-hi) !important; }
+.appdetailsprimarylinkssection_Text { letter-spacing: 0.08em; }
+.appactionbutton_StreamingSelector {
+  background: var(--nier-ink-soft) !important;
+  border-radius: 0 !important;
+}
+.appactionbutton_StreamingSelector:hover { background: var(--nier-ink) !important; }
+.appactionbutton_StreamingSelector svg,
+.appactionbutton_StreamingSelector svg * { fill: var(--nier-paper-hi) !important; color: var(--nier-paper-hi) !important; }
+.appdetailsplaysection_MenuButton {
+  background: transparent !important;
+  box-shadow: inset 0 0 0 1px var(--nier-line) !important;
+  border-radius: 0 !important;
+}
+.appdetailsplaysection_MenuButton:hover { background: var(--nier-ink) !important; }
+.appdetailsplaysection_MenuButton svg,
+.appdetailsplaysection_MenuButton svg * { fill: var(--nier-ink) !important; }
+.appdetailsplaysection_MenuButton:hover svg,
+.appdetailsplaysection_MenuButton:hover svg * { fill: var(--nier-paper-hi) !important; }
+.appdetailsplaysection_FavoriteButton.appdetailsplaysection_Favorited svg,
+.appdetailsplaysection_FavoriteButton.appdetailsplaysection_Favorited svg * { fill: var(--nier-salmon) !important; }
+.appdetails_ScrollContainer [style*="--grid-columns"][style*="--background"] {
+  --background: var(--nier-panel-deep) !important;
+  border-radius: 0 !important;
+}
+.appdetails_ScrollContainer [style*="--grid-columns"][style*="--background"] > :first-child {
+  background: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+.appdetailsplaysection_AchievementSVG { filter: grayscale(1) brightness(0.42) sepia(0.25) !important; }
+.appdetailsplaysection_DetailsProgressContainer { background: var(--nier-panel-deep) !important; border-radius: 0 !important; }
+.appdetailsplaysection_DetailsProgressBar { background: var(--nier-ink) !important; border-radius: 0 !important; }
