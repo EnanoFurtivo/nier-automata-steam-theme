@@ -30,6 +30,13 @@ class ButtonNames(unittest.TestCase):
     def test_device_ids_are_xbox360(self):
         self.assertEqual((gamepad.VENDOR, gamepad.PRODUCT), (0x045E, 0x028E))
 
+    def test_profiles(self):
+        self.assertEqual(gamepad.PROFILES["xbox360"]["vendor"], 0x045E)
+        self.assertEqual((gamepad.PROFILES["ps4"]["vendor"], gamepad.PROFILES["ps4"]["product"]),
+                         (0x054C, 0x09CC))
+        with self.assertRaises(KeyError):
+            gamepad.Gamepad(profile="n64")
+
     def test_every_code_exists_in_evdev(self):
         try:
             from evdev import ecodes

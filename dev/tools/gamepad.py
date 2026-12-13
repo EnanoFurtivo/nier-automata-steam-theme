@@ -9,6 +9,7 @@ a controller and switches the help strip to controller glyphs. Needs read/write 
     python3 -m dev.tools.gamepad dpad down
     python3 -m dev.tools.gamepad stick left 0 -1    # left stick fully up, then centred
     python3 -m dev.tools.gamepad press a --hold-open 20   # keep the device alive 20 s after
+    python3 -m dev.tools.gamepad chord rb --profile ps4  # Steam screenshot while a game runs
 
 From Python:
 
@@ -27,6 +28,16 @@ PRODUCT = 0x028E
 VERSION = 0x0110
 NAME = "Microsoft X-Box 360 pad"
 BUS_USB = 0x03
+
+# Device identities. "xbox360" (default) is what Steam shows glyphs for. "ps4" exists because,
+# with Steam's default settings, Steam Input is OFF for Xbox pads (xinput passthrough), so the
+# guide-button chords (Guide + RB = screenshot) only work on a pad Steam Input handles: with
+# PlayStation support on, a PS4-looking pad gets them.
+PROFILES = {
+    "xbox360": dict(name=NAME, vendor=VENDOR, product=PRODUCT, version=VERSION),
+    "ps4": dict(name="Sony Interactive Entertainment Wireless Controller",
+                vendor=0x054C, product=0x09CC, version=0x8111),
+}
 
 # friendly name -> evdev key code name (Linux xpad layout)
 BUTTONS = {
@@ -88,7 +99,8 @@ def capabilities(ecodes):
 class Gamepad:
     """A virtual Xbox 360 pad. Use as a context manager, or call open()/close()."""
 
-    def __init__(self, settle=1.0, tap=0.08):
+    def __init__(self, settle=1.0, tap=0.08, profile="xbox360"):
+        self.ident = PROFILES[profile]
         self.settle = settle    # seconds to let Steam pick the device up after creation
         self.tap = tap          # how long a press is held down
         self.dev = None
@@ -96,8 +108,7 @@ class Gamepad:
     def open(self):
         from evdev import UInput, ecodes
         self._ec = ecodes
-        self.dev = UInput(capabilities(ecodes), name=NAME, vendor=VENDOR, product=PRODUCT,
-                          version=VERSION, bustype=BUS_USB)
+        self.dev = UInput(capabilities(ecodes), bustype=BUS_USB, **self.ident)
         time.sleep(self.settle)
         return self
 
@@ -144,6 +155,17 @@ class Gamepad:
         time.sleep(seconds)
         self.up(button)
 
+    def chord(self, button, guide_hold=1.0):
+        """Hold Guide, tap `button`, release Guide: a Steam guide chord (needs Steam Input on
+        for this pad, e.g. profile="ps4"). chord("rb") takes a Steam screenshot in a game."""
+        self.down("guide")
+        time.sleep(guide_hold)
+        self.down(button)
+        time.sleep(0.3)
+        self.up(button)
+        time.sleep(0.3)
+        self.up("guide")
+
     def trigger(self, name, value=1.0, hold=None):
         """Set a trigger (0..1); with `hold`, release it after that many seconds."""
         code = TRIGGERS[name.lower()]
@@ -178,6 +200,7 @@ def main(argv=None):
     common.add_argument("--hold-open", type=float, default=0.0, metavar="S",
                         help="keep the device alive S seconds after the input")
     common.add_argument("--settle", type=float, default=1.0, help="wait after creating the device")
+    common.add_argument("--profile", choices=sorted(PROFILES), default="xbox360")
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("press", parents=[common], help="tap one or more buttons (a b x y lb rb lt rt back start guide ls rs)")
     p.add_argument("buttons", nargs="+")
@@ -191,9 +214,11 @@ def main(argv=None):
     p.add_argument("x", type=float)
     p.add_argument("y", type=float)
     p.add_argument("--time", type=float, default=0.2)
+    p = sub.add_parser("chord", parents=[common], help="hold Guide and tap a button (rb = screenshot, with --profile ps4)")
+    p.add_argument("button")
     sub.add_parser("idle", parents=[common], help="create the device and send nothing")
     args = ap.parse_args(argv)
-    with Gamepad(settle=args.settle) as pad:
+    with Gamepad(settle=args.settle, profile=args.profile) as pad:
         if args.cmd == "press":
             for b in args.buttons:
                 pad.press(b)
@@ -202,6 +227,8 @@ def main(argv=None):
         elif args.cmd == "dpad":
             for d in args.dirs:
                 pad.dpad(d)
+        elif args.cmd == "chord":
+            pad.chord(args.button)
         elif args.cmd == "stick":
             pad.stick(args.which, args.x, args.y, hold=args.time)
         if args.hold_open:
