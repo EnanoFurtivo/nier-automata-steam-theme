@@ -1,16 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
-  <!-- NieR backdrop: long 45 degree segments in three parallel groups and a few huge arcs,
-       sparse and asymmetric (after the game's settings screen). Drawn at 1080p. -->
-  <g fill="none" stroke="#4a4740" stroke-opacity="0.24" stroke-width="2.4">
-    <path d="M-20 70L380 470M70 0L560 490M230 10L470 250"/>
-    <path d="M880 160L1540 820M1050 140L1990 1080M1220 130L1600 510"/>
-    <path d="M110 640L520 1050M300 720L560 980"/>
-    <circle cx="-670" cy="-100" r="1237"/>
-    <circle cx="1980" cy="1200" r="660"/>
-    <circle cx="1980" cy="1200" r="720"/>
-  </g>
-  <g fill="none" stroke="#efe9d4" stroke-opacity="0.45" stroke-width="2.2">
-    <path d="M940 120L1240 420M1120 560L1500 940"/>
-    <circle cx="820" cy="1640" r="900"/>
+  <!-- NieR backdrop, measured on the game's settings screen (1920x1080): two pairs of close
+       circles (upper left, lower right) and two trios of 45 degree lines. Every stroke darkens
+       the paper by the same amount in R, G and B (~16 levels on the game's paper), so the
+       colour is the paper minus a constant, translucent. -->
+  <g fill="none" stroke="#8e8871" stroke-opacity="0.25" stroke-width="2.6">
+    <!-- upper-left trio: from the top-left corner down to the right (y = x + k, k = -82, 6, 85) -->
+    <path d="M62 -20L928 846M-20 -14L1094 1100M-20 65L1015 1100"/>
+    <!-- lower-right trio: from the lower-right circle up to the left (k = -902, -824, -737) -->
+    <path d="M1058 156L1990 1088M846 22L1924 1100M893 156L1837 1100"/>
+    <!-- upper-left pair: gap ~12 px at the top edge, ~17 px at the left edge -->
+    <circle cx="-5.7" cy="-2.8" r="582.4"/>
+    <circle cx="-11" cy="-3.2" r="599.8"/>
+    <!-- lower-right pair: gap ~19 px -->
+    <circle cx="1909.5" cy="1088.2" r="580"/>
+    <circle cx="1912.9" cy="1084.3" r="599"/>
   </g>
 </svg>
