@@ -12,6 +12,14 @@
    own (a soft alpha fade composited darker on the TV, so the column simply ends at the
    content rail); in game the game stays visible right of it. The window follows
    mainmenu_ViewPlaceholder, widened in shell.css to 372px for both rails. */
+/* With a game running at a low resolution (e.g. 960x540) Steam renders this window at half
+   size, 750x423 CSS px, and gamescope scales it up 2x: every bar, guard offset and the
+   controller panel came out twice as big and cut off (the logo and half the lists missing).
+   The window is then zoomed back to a 1500x846 layout, so it looks exactly as at full size;
+   heights written in vh use --nier-vh100 (vh ignores zoom). */
+@media (max-height: 600px) {
+  html { zoom: 0.5; --nier-vh100: 200vh; }
+}
 .mainmenu_Container {
   --nier-rail: linear-gradient(90deg, rgba(74, 71, 64, 0.24) 0 10px, transparent 10px 13px, rgba(74, 71, 64, 0.32) 13px 15px);
   background: transparent !important;
@@ -19,7 +27,7 @@
 
 .mainmenu_Menu {
   --nier-mm-top: 40px;   /* where Steam places the column: under its 40px top bar */
-  --nier-screen: calc(100vh * 16 / 9) 100vh;
+  --nier-screen: calc(var(--nier-vh100, 100vh) * 16 / 9) var(--nier-vh100, 100vh);
   position: relative;
   justify-content: flex-start !important;
   box-sizing: border-box;
@@ -28,7 +36,7 @@
   /* rails in the band between the guards (screen 68 + 22 to 844 - 80 - 22), then the page's
      layers placed against the screen's corner, not the column's */
   background:
-    var(--nier-rail) 16px calc(90px - var(--nier-mm-top)) / 15px calc(100vh - 90px - 102px) no-repeat,
+    var(--nier-rail) 16px calc(90px - var(--nier-mm-top)) / 15px calc(var(--nier-vh100, 100vh) - 90px - 102px) no-repeat,
     var(--nier-grid-h) 0 calc(0px - var(--nier-mm-top)),
     var(--nier-grid-v) 0 calc(0px - var(--nier-mm-top)),
     var(--nier-vignette) 0 calc(0px - var(--nier-mm-top)) / var(--nier-screen) no-repeat,
@@ -55,7 +63,7 @@
   left: 354px !important;
   top: calc(90px - var(--nier-mm-top)) !important;
   width: 15px !important;
-  height: calc(100vh - 90px - 102px) !important;
+  height: calc(var(--nier-vh100, 100vh) - 90px - 102px) !important;
   margin: 0 !important;
   transform: none !important;
   opacity: 1 !important;
@@ -225,7 +233,7 @@
 }
 .mainmenu_Menu.mainmenu_Collapsed > .mainmenu_ItemOuter { visibility: hidden !important; }
 ._xfZ18oWU_AppRunningControls._xfZ18oWU_Collapsed > ._xfZ18oWU_NavigationColumn {
-  background: var(--nier-rail) 12px 50px / 15px calc(100vh - 90px - 102px) no-repeat !important;
+  background: var(--nier-rail) 12px 50px / 15px calc(var(--nier-vh100, 100vh) - 90px - 102px) no-repeat !important;
 }
 ._xfZ18oWU_ScrollMask { background: transparent !important; }
 
@@ -235,6 +243,10 @@
   border-left: none !important; /* Steam's grey hairline at the far left, down to the help strip */
   box-shadow: none !important;
 }
+/* Steam centres the logo and the bars vertically in the column; when they are taller than it
+   (the enlarged in-game view of a low-resolution game, ~750x423) the logo's top went above the
+   column, out of reach of its scroll: centred only while they fit, from the top otherwise */
+._xfZ18oWU_NavigationColumn { justify-content: safe center !important; }
 /* Steam lights the focused second column with a bluish radial glow: off */
 ._xfZ18oWU_NavigationColumn::before { display: none !important; }
 ._xfZ18oWU_NavigationBox { padding: 0 14px 0 46px !important; box-sizing: border-box; }
