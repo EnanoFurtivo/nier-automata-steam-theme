@@ -21,6 +21,9 @@ RUNNING = f"SteamUIStore.RunningApps.some(a => a.appid == {ISAAC})"
 EXIT_RX = r"/^(salir del juego|exit game)$/i"
 CONFIRM_RX = r"/^(salir del juego|exit game|salir|exit|confirmar|confirm|aceptar|ok)$/i"
 LOW = {"width": 750, "height": 423}
+# over the game the menu windows are transparent (the game shows through, the window's CDP
+# capture is black there): no paper fraction nor page grid to ask of them, the rest holds
+OVER_GAME = {"paper": 0, "grid": False}
 
 
 def running():
@@ -55,6 +58,8 @@ def quit_game():
 
 
 class InGameTest(ThemeCase):
+    # test_a/b/c run first: once a page of the right panel has been opened, the menu reopens
+    # on that page with its own column folded away
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
@@ -71,7 +76,7 @@ class InGameTest(ThemeCase):
         try:  # the launch splash lasts a few seconds: catch it as it appears
             steam.wait_for(bp, f"!!document.querySelector({json.dumps(SPLASH)})", timeout=20)
             inject_privacy()
-            cls.splash = inspect(bp, "ingametest--arranque", settle=1.2, paper=0.15)
+            cls.splash = inspect(bp, "ingametest--arranque", settle=1.2, paper=0)  # the art fills it
         except TimeoutError:
             cls.splash = None
         steam.wait_for(shared, RUNNING, timeout=120)
@@ -104,7 +109,7 @@ class InGameTest(ThemeCase):
 
     # ---------------------------------------------------------------- helpers
     def open_menu(self):
-        self.shared.eval("SteamUIStore.ActiveWindowInstance.OnHomeButtonPressed()")
+        steam.open_main_menu()  # opens (never toggles closed, unlike the home button)
         steam.wait_for(self.mm, f"!!document.querySelector({json.dumps(MENU_ITEM)})", timeout=8)
         time.sleep(1.2)
         return self.mm
@@ -131,11 +136,11 @@ class InGameTest(ThemeCase):
         # (inspected in setUpClass, while it was on screen)
         self.assertEqual(self.splash["problems"], [], self.splash["shot"])
 
-    def test_main_menu_over_game(self):
+    def test_b_main_menu_over_game(self):
         mm = self.open_menu()
         items = self.items()
         self.assertGreaterEqual(len(items), 4, items)
-        self.check_surface(mm, "juego menú principal", paper=0.15)
+        self.check_surface(mm, "juego menú principal", **OVER_GAME)
 
     def check_pages(self, suffix):
         mm = self.open_menu()
@@ -149,7 +154,7 @@ class InGameTest(ThemeCase):
                 if not self.click_item(rx):
                     self.skipTest(f"{name}: no está en el menú ({self.items()})")
                 seen += 1
-                self.check_surface(mm, f"juego {name}{suffix}", paper=0.15)
+                self.check_surface(mm, f"juego {name}{suffix}", **OVER_GAME)
                 steam.close_side_menus()
                 time.sleep(1)
         self.assertGreater(seen, 0)
@@ -161,20 +166,20 @@ class InGameTest(ThemeCase):
         self.low_res()
         self.check_pages(" baja resolución")
 
-    def test_main_menu_low_res(self):
+    def test_c_main_menu_low_res(self):
         self.low_res()
         mm = self.open_menu()
-        self.check_surface(mm, "juego menú principal baja resolución", paper=0.15)
+        self.check_surface(mm, "juego menú principal baja resolución", **OVER_GAME)
 
     def test_controller_configuration(self):
         self.open_menu()
         if not self.click_item(r"/^(configuración del control|controller settings|controller configuration)/i"):
             self.skipTest("sin entrada de configuración del control")
         time.sleep(1.5)
-        page = self.bp if self.exists(self.bp, ".controllerconfigurator_ControllerConfigurator") else self.mm
-        self.check_surface(page, "juego configuración del control", paper=0.15)
+        page = self.bp if self.exists(self.bp, "._PSZey2wn_ControllerConfiguratorMain") else self.mm
+        self.check_surface(page, "juego configuración del control", **OVER_GAME)
 
     def test_quick_access_over_game(self):
         self.shared.eval("SteamUIStore.ActiveWindowInstance.OnQuickAccessButtonPressed()")
         time.sleep(1.8)
-        self.check_surface(steam.page(steam.QAM), "juego acceso rápido", paper=0.15)
+        self.check_surface(steam.page(steam.QAM), "juego acceso rápido", **OVER_GAME)
