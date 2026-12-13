@@ -1,0 +1,57 @@
+"""Base class for live tests: they run against the real Steam debugger, only with NIER_LIVE=1."""
+import json
+import os
+import re
+import time
+import unittest
+
+import tests.helpers  # noqa: F401  (puts dev/ on sys.path)
+from dev.tools import cdp, names, steam
+
+
+def _steam_reachable():
+    try:
+        cdp.targets()
+        return True
+    except OSError:
+        return False
+
+
+class LiveTestCase(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        if os.environ.get("NIER_LIVE") != "1":
+            raise unittest.SkipTest("tests vivos: definir NIER_LIVE=1")
+        if not _steam_reachable():
+            raise unittest.SkipTest("el depurador de Steam no responde")
+        if not steam.theme_active():
+            raise AssertionError("el tema NieR-Automata no está activo")
+        cls.bp = steam.page(steam.BP)
+
+    def tearDown(self):
+        # runs even when the test failed: leave Steam on the home screen, menus closed
+        try:
+            steam.close_side_menus()
+            for _ in range(2):
+                self.bp.key("esc")
+            steam.navigate("/library/home")
+        except Exception:
+            pass
+
+    def computed(self, page, friendly_selector, props):
+        """Computed style `props` of every element matching a friendly selector."""
+        sel = json.dumps(names.selector(friendly_selector))
+        js = f"""[...document.querySelectorAll({sel})].map(e => {{
+          const cs = getComputedStyle(e);
+          return Object.fromEntries({json.dumps(list(props))}.map(p => [p, cs.getPropertyValue(p)]));
+        }})"""
+        return page.eval(js)
+
+    def assertColorClose(self, rgb_str, hex_color, tol=6):
+        m = re.match(r"rgba?\(\s*(\d+)[,\s]+(\d+)[,\s]+(\d+)", rgb_str or "")
+        self.assertIsNotNone(m, f"no es un color rgb: {rgb_str!r}")
+        got = tuple(int(g) for g in m.groups())
+        h = hex_color.lstrip("#")
+        want = tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+        self.assertTrue(all(abs(a - b) <= tol for a, b in zip(got, want)),
+                        f"{rgb_str} no está a ±{tol} de {hex_color}")
