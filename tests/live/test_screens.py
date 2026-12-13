@@ -106,6 +106,12 @@ class ScreenCase(LiveTestCase):
                 png = Path(tmp) / "s.png"
                 page.screenshot(str(png))
                 paper = pixel_stats(png, [], page.eval("[innerWidth, innerHeight]"))["paper"]
+                if paper <= 0.3:
+                    # a side-menu window is transparent all over: the paper under it is Big
+                    # Picture's page, composited by gamescope, so look at the screen instead
+                    screen = Path(tmp) / "screen.png"
+                    steam.gamescope_shot(screen)
+                    paper = pixel_stats(screen, [], [1280, 720])["paper"]
             self.assertGreater(paper, 0.3, f"{surface} transparente y poco papel en pantalla ({paper:.0%})")
         else:
             self.assertTrue(any(self._close(got, h) for h in SURFACES),
