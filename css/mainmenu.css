@@ -301,6 +301,10 @@ html body img._xfZ18oWU_CurrentGameLogo {
 ._xfZ18oWU_AppColumnContent * { color: var(--nier-ink) !important; }
 ._xfZ18oWU_AppColumnContent .gpfocus,
 ._xfZ18oWU_AppColumnContent .gpfocus * { color: var(--nier-paper-hi) !important; }
+._xfZ18oWU_AppColumnContent .gamepaddialog_Field.gpfocuswithin * { color: var(--nier-paper-hi) !important; }
+.controllerconfigurator_ControllerSupportInfoSection .gamepaddialog_Field:not(.gpfocus, .gpfocuswithin) {
+  background: linear-gradient(rgba(128, 119, 106, 0.35), rgba(128, 119, 106, 0.35)) fixed, var(--nier-onpage) !important;
+}
 ._xfZ18oWU_AppColumnContent :is(
   [class~="_1NBFz9qQu7S4tSVNyypXBZ"], [class~="_1R9r2OBCxAmtuUVrgBEUBw"],
   [class~="_3p2SRI_6Rzc0L-pOB8YxtU"], [class~="_33vqr13-jdnjTkKKTh414f"],
