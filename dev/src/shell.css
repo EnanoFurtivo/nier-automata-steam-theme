@@ -115,6 +115,23 @@
     var(--nier-paper-lt) !important;
   box-shadow: 2px 3px 0 rgba(74, 71, 64, 0.25) !important;
 }
+/* web pages opened from Settings (FAQ, account, family): Steam lays the strip out in the flow
+   (footer_Relative), where left/right only shift it; inset it with margins instead */
+.footer_BasicFooter.footer_Relative {
+  left: 0 !important;
+  right: 0 !important;
+  margin: 0 22px !important;
+}
+/* and the web view stops above the bottom guard (80px reserved, 41px are the strip's own) */
+.mainbrowser_MainBrowserContainer { bottom: 39px !important; }
+.mainbrowser_MainBrowserContainer,
+.mainbrowser_Browser { background: var(--nier-paper) !important; }
+/* the address bar: ink, never Steam's grey-blue */
+.mainbrowser_URL,
+.mainbrowser_StatusIcon { color: var(--nier-ink-soft) !important; }
+.mainbrowser_StatusIcon.mainbrowser_Disabled { color: var(--nier-ink-mute) !important; }
+.mainbrowser_StatusIcon svg,
+.mainbrowser_StatusIcon svg * { fill: currentColor !important; }
 /* the guard sits on top of the strip, flipped (rule at the bottom, dots hanging up),
    spanning the whole screen width */
 .footer_BasicFooter::before {

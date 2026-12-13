@@ -92,6 +92,19 @@
     var(--nier-paper-lt) !important;
   box-shadow: 2px 3px 0 rgba(74, 71, 64, 0.25) !important;
 }
+.footer_BasicFooter.footer_Relative {
+  left: 0 !important;
+  right: 0 !important;
+  margin: 0 22px !important;
+}
+.mainbrowser_MainBrowserContainer { bottom: 39px !important; }
+.mainbrowser_MainBrowserContainer,
+.mainbrowser_Browser { background: var(--nier-paper) !important; }
+.mainbrowser_URL,
+.mainbrowser_StatusIcon { color: var(--nier-ink-soft) !important; }
+.mainbrowser_StatusIcon.mainbrowser_Disabled { color: var(--nier-ink-mute) !important; }
+.mainbrowser_StatusIcon svg,
+.mainbrowser_StatusIcon svg * { fill: currentColor !important; }
 .footer_BasicFooter::before {
   bottom: calc(100% + 4px);
   left: -22px;
