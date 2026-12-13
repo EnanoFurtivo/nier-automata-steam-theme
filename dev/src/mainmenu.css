@@ -22,6 +22,11 @@
    at half size in the top-left quarter of the screen. */
 @media (max-height: 600px) {
   html { zoom: 0.5; --nier-vh100: 200vh; --nier-vw100: 200vw; }
+  ._kVI5IYSD_NoteEditorArea {
+    min-height: 150vh !important; max-height: 150vh !important; max-width: 150vw !important;
+  }
+  .gamepaddialog_GamepadDialogContent { padding: calc(12px + 4.5vh) 5.6vw !important; }
+  .gamepadpagedsettings_PagedSettingsDialog_PageListItem { padding: 10px calc(12px + 2.8vw) !important; }
 }
 ._xfZ18oWU_ScrollMask._xfZ18oWU_Collapsible {
   flex-basis: calc(var(--nier-vw100, 100vw) - 44px) !important;
@@ -162,10 +167,8 @@
 }
 .mainmenu_ItemLabel * { color: inherit !important; }
 
-/* page you are on */
-.mainmenu_Item.mainmenu_Active {
-  background: var(--nier-strip-hi) !important;
-}
+/* page you are on: same bar as the others (a darker bar read as a second focus), only the
+   label underlined */
 .mainmenu_Item.mainmenu_Active:not(.gpfocus) .mainmenu_ItemLabel {
   text-decoration: underline 1px;
   text-underline-offset: 5px;
@@ -245,6 +248,20 @@
   background: var(--nier-rail) 12px 50px / 15px calc(var(--nier-vh100, 100vh) - 90px - 102px) no-repeat !important;
 }
 ._xfZ18oWU_ScrollMask { background: transparent !important; }
+/* with the first column open (focus on the game entry) Steam lays the second column and the
+   controller summary out from x 372 with the full page width (100vw - 44px - the 360px of the
+   second column), so the summary ran 330px past the right edge (the drawing and the layout
+   name cut off). The summary column ends 24px before the screen edge; Steam's own fit zoom
+   then shrinks the drawing into it, for every controller type. */
+._xfZ18oWU_AppRunningControls:not(._xfZ18oWU_Collapsed) > ._xfZ18oWU_AppColumn {
+  max-width: calc(var(--nier-vw100, 100vw) - 732px - 24px) !important;
+}
+._xfZ18oWU_AppColumn .controllerconfiguratorsummary_TitleLabel {
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
 
 /* second column: the game logo and option bars, on the shared background */
 ._xfZ18oWU_NavigationColumn {
@@ -269,7 +286,9 @@
   min-height: var(--nier-fh);
   margin: 0 0 calc(var(--nier-fh) * 0.22) !important;
   padding: 0 10px !important;
-  background: var(--nier-strip) !important;
+  /* the resting bar as it composites on the first column's paper (#b1aa97), solid: over Big
+     Picture's page behind this column the translucent strip came out darker */
+  background: color-mix(in srgb, rgb(128, 119, 106) 40%, var(--nier-paper)) !important;
   color: var(--nier-ink) !important;
   font-size: 16px !important;
   letter-spacing: 0.04em;

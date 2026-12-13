@@ -403,15 +403,38 @@ body:has(:is(.RadioButton, [role="radiogroup"] > [role="radio"],
   background: transparent !important;
 }
 
-/* controller drawing of the controller summary (in-game menu, Ver disposición): Steam paints a
-   picture of the connected pad (Xbox / PlayStation / Switch / generic PNG, Deck SVG) dark
-   navy or grey. Printed as a NieR line drawing for every type: the picture inverted to paper
-   with its inner lines in soft ink, and an ink outline around the silhouette. */
-.controllerconfiguratorsummary_BackgroundController,
-.controllerconfiguratorsummary_OptedOutControllerImg {
-  filter: grayscale(1) invert(1) contrast(2.2) brightness(0.72) sepia(0.35)
-    drop-shadow(1.5px 0 0 var(--nier-ink)) drop-shadow(-1.5px 0 0 var(--nier-ink))
-    drop-shadow(0 1.5px 0 var(--nier-ink)) drop-shadow(0 -1.5px 0 var(--nier-ink)) !important;
+/* controller drawings: Steam's pictures of every pad type are dark navy silhouettes with grey
+   lines (Xbox, PlayStation, Switch, generic, Apple, Android, Steam Controller PNGs, Deck SVG),
+   white line art (Steam Controller 2026, Steam Frame, Legion Go S inline SVG) or a light blue
+   touch layout. All printed as NieR line art like Steam's own small outline icons: the body
+   transparent on the paper, lines and an outline in ink (filters in base.css). */
+/* controller summary (in-game menu, Ver disposición, a game's controller settings without
+   Steam Input): the picture is the div's background, per type */
+div.controllerconfiguratorsummary_BackgroundController {
+  filter: var(--nier-ctl-line) !important;
+}
+/* line-art types: no outline (it would only thicken the lines) */
+:is(.controller_steamcontroller_triton, .controller_steamframe_pair) div.controllerconfiguratorsummary_BackgroundController,
+svg.controllerconfiguratorsummary_BackgroundController {
+  filter: var(--nier-ctl-thin) !important;
+}
+.controller_mobile_touch div.controllerconfiguratorsummary_BackgroundController {
+  filter: var(--nier-ctl-touch) !important;
+}
+/* GameCube / 8BitDo styles draw an outline SVG in currentColor: just ink, no filter */
+svg.controllerconfiguratorsummary_OptedOutControllerImg:not(.controllerconfiguratorsummary_BackgroundController) {
+  filter: none !important;
+  color: var(--nier-ink) !important;
+}
+/* Configuración > Control > Calibración (Deck / Steam Controller half pictures, fading out),
+   and the Steam Input interstitials' controller pictures (white line art; the :is() outranks
+   the interstitial's image filter in dialogs.css) */
+:is(.controllersettings_devicecalibration_DeckDeviceLeftImage,
+    .controllersettings_devicecalibration_DeckDeviceRightImage,
+    .controllersettings_devicecalibration_DeckDeviceFullImage),
+:is(body, .controllerconfigurator_interstitial_DialogStyle) img:is([src$="/images/controller_generic.png"],
+  [src$="/images/steam_controller_still.png"]) {
+  filter: var(--nier-ctl-thin) !important;
 }
 
 /* "No hay controles conectados" (the controller drawing crossed out: controller settings of a

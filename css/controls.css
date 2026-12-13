@@ -337,11 +337,26 @@ body:has(:is(.RadioButton, [role="radiogroup"] > [role="radio"],
   box-shadow: none !important;
   background: transparent !important;
 }
-.controllerconfiguratorsummary_BackgroundController,
-.controllerconfiguratorsummary_OptedOutControllerImg {
-  filter: grayscale(1) invert(1) contrast(2.2) brightness(0.72) sepia(0.35)
-    drop-shadow(1.5px 0 0 var(--nier-ink)) drop-shadow(-1.5px 0 0 var(--nier-ink))
-    drop-shadow(0 1.5px 0 var(--nier-ink)) drop-shadow(0 -1.5px 0 var(--nier-ink)) !important;
+div.controllerconfiguratorsummary_BackgroundController {
+  filter: var(--nier-ctl-line) !important;
+}
+:is(.controller_steamcontroller_triton, .controller_steamframe_pair) div.controllerconfiguratorsummary_BackgroundController,
+svg.controllerconfiguratorsummary_BackgroundController {
+  filter: var(--nier-ctl-thin) !important;
+}
+.controller_mobile_touch div.controllerconfiguratorsummary_BackgroundController {
+  filter: var(--nier-ctl-touch) !important;
+}
+svg.controllerconfiguratorsummary_OptedOutControllerImg:not(.controllerconfiguratorsummary_BackgroundController) {
+  filter: none !important;
+  color: var(--nier-ink) !important;
+}
+:is(.controllersettings_devicecalibration_DeckDeviceLeftImage,
+    .controllersettings_devicecalibration_DeckDeviceRightImage,
+    .controllersettings_devicecalibration_DeckDeviceFullImage),
+:is(body, .controllerconfigurator_interstitial_DialogStyle) img:is([src$="/images/controller_generic.png"],
+  [src$="/images/steam_controller_still.png"]) {
+  filter: var(--nier-ctl-thin) !important;
 }
 .controllerconfigurator_NoControllerLabel {
   color: var(--nier-ink) !important;
