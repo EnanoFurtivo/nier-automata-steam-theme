@@ -154,3 +154,12 @@
   background: var(--nier-salmon) !important;
   border-radius: 0 !important;
 }
+.gamepadtoasts_GamepadToastPlaceholder:not(.gamepadtoasts_PositionTop) {
+  bottom: 76px !important;
+  height: 60px !important;
+  padding-top: 20px !important;
+  padding-bottom: 0 !important;
+}
+.gamepadtoasts_GamepadToastPlaceholder.gamepadtoasts_Warning:not(.gamepadtoasts_PositionTop) { height: 32px !important; }
+.gamepadtoasts_GamepadToastPlaceholder.gamepadtoasts_Warning { width: 184px !important; }
+.gamepadtoasts_GamepadToastPlaceholder.gamepadtoasts_InGame:not(.gamepadtoasts_PositionTop) { bottom: 6px !important; }

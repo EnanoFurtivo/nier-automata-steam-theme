@@ -203,3 +203,22 @@
   background: var(--nier-salmon) !important;
   border-radius: 0 !important;
 }
+
+/* --------------------------------------------------------------------------
+   Toast window placement. The notification window (notificationtoasts_uid2) takes
+   the size and place of this placeholder. In the menus Steam leaves it 30px above
+   the screen bottom, so its lower half lay over the bottom guard and the help strip:
+   lift it to end just above the guard's dots (76px) and give it 80px of height for
+   a three-line plate (toasts.css pins the plate to the window's bottom). In game
+   (InGame) it goes down to the very corner.
+   -------------------------------------------------------------------------- */
+.gamepadtoasts_GamepadToastPlaceholder:not(.gamepadtoasts_PositionTop) {
+  bottom: 76px !important;
+  height: 60px !important;
+  padding-top: 20px !important;
+  padding-bottom: 0 !important;
+}
+.gamepadtoasts_GamepadToastPlaceholder.gamepadtoasts_Warning:not(.gamepadtoasts_PositionTop) { height: 32px !important; }
+/* low battery: Steam's 150px badge window is too narrow for "BATERÍA BAJA 10%" in the theme font */
+.gamepadtoasts_GamepadToastPlaceholder.gamepadtoasts_Warning { width: 184px !important; }
+.gamepadtoasts_GamepadToastPlaceholder.gamepadtoasts_InGame:not(.gamepadtoasts_PositionTop) { bottom: 6px !important; }
