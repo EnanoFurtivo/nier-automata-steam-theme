@@ -30,9 +30,10 @@
   display: flex !important;
   align-items: center !important;
   overflow: hidden;
-  background-color: var(--nier-paper-lt) !important;
-  background-image: var(--nier-pattern) !important;
-  background-size: var(--nier-pattern-size) !important;
+  /* the menus' paper with the Cuadrícula grid (the light strip paper read too pastel) */
+  background-color: var(--nier-paper) !important;
+  background-image: var(--nier-grid), var(--nier-pattern) !important;
+  background-size: auto, auto, var(--nier-pattern-size) !important;
   border: 1px solid var(--nier-ink) !important;
   border-radius: 0 !important;
   box-shadow: var(--nier-shadow) !important;
@@ -220,3 +221,10 @@
 .gamepadtoasts_GamepadToastPopup .notificationcontent_LowBattery * { color: var(--nier-ink) !important; }
 .gamepadtoasts_GamepadToastPopup .notificationcontent_LowBattery svg { margin-right: 0 !important; }
 .gamepadtoasts_GamepadToastPopup .notificationcontent_LowBattery svg * { fill: var(--nier-ink) !important; }
+
+/* the Cuadrícula grid (opt/scanlines-menus.css, also loaded here) takes its period from the
+   window height: this window is a toast tall, so the period is the screen's, fixed */
+html:root:root {
+  --nier-scan-period: round(calc(844px / 170), var(--nier-dpx));
+  --nier-scan-line: round(calc(var(--nier-scan-period) * 0.22), var(--nier-dpx));
+}

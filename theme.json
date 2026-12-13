@@ -95,7 +95,8 @@
             "bigpicture"
           ],
           "css/opt/scanlines-menus.css": [
-            "menus"
+            "menus",
+            "toasts"
           ]
         },
         "Marcadas": {
@@ -103,11 +104,13 @@
             "bigpicture"
           ],
           "css/opt/scanlines-menus.css": [
-            "menus"
+            "menus",
+            "toasts"
           ],
           "css/opt/scanlines-strong.css": [
             "bigpicture",
-            "menus"
+            "menus",
+            "toasts"
           ]
         }
       }
