@@ -59,9 +59,7 @@
 }
 .virtualkeyboard_KeyboardKey svg,
 .virtualkeyboard_KeyboardKey svg * { fill: currentColor !important; }
-.virtualkeyboard_KeyboardKey img,
-.virtualkeyboard_ActionButtonGlyph,
-.virtualkeyboard_KeyboardKey [class*="Glyph"] img {
+.virtualkeyboard_KeyboardKey img {
   filter: grayscale(1) brightness(0.42) contrast(1.6) sepia(0.35);
 }
 

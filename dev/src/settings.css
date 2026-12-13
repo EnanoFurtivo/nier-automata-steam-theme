@@ -169,6 +169,3 @@
 }
 .DialogBody a { color: var(--nier-ink) !important; text-decoration: underline 1px; }
 
-/* keyboard / controller glyph chips inside descriptions */
-.DialogBody img[src*="glyph"],
-.gamepaddialog_FieldDescription img { filter: grayscale(1) brightness(0.45) contrast(1.5) sepia(0.3); }

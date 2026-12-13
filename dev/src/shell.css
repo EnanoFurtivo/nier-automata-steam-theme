@@ -131,10 +131,6 @@
   text-transform: uppercase;
 }
 .actionbuttonlegenditem_ActionButtonLabel * { color: inherit !important; }
-/* controller glyphs in ink instead of green/red */
-.actionbuttonlegenditem_ActionButtonGlyph {
-  filter: grayscale(1) brightness(0.42) contrast(1.6) sepia(0.35);
-}
 .actionbuttonlegenditem_ActionButtonLegend.gpfocus,
 .actionbuttonlegenditem_ActionButtonLegend:hover {
   background: var(--nier-strip-hi) !important;

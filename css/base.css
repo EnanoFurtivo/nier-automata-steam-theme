@@ -74,6 +74,21 @@ html body *:not(svg):not(path) {
   100%    { text-shadow: none; }
 }
 @keyframes nier-blink { 50% { opacity: 0.25; } }
+img[src*="steaminputglyphs"] { filter: brightness(0) invert(0.26) sepia(0.35) !important; }
+.gpfocus img[src*="steaminputglyphs"] { filter: brightness(0) invert(0.83) sepia(0.29) !important; }
+[role="img"] {
+  --keycap-fg: var(--nier-ink) !important;
+  --keycap-bg: var(--nier-paper-hi) !important;
+}
+.gpfocus [role="img"],
+[role="img"].gpfocus {
+  --keycap-fg: var(--nier-paper-hi) !important;
+  --keycap-bg: var(--nier-ink) !important;
+}
+[role="img"] > [aria-hidden="true"]:has(> div) {
+  border-radius: 0 !important;
+  border-bottom-color: transparent !important;
+}
 ::-webkit-scrollbar { width: 4px; height: 4px; }
 ::-webkit-scrollbar-thumb { background: var(--nier-ink) !important; border-radius: 0 !important; }
 ::-webkit-scrollbar-track { background: transparent !important; }

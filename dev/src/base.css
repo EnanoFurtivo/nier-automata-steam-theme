@@ -106,6 +106,29 @@ html body *:not(svg):not(path) {
 /* tiny blink for status squares */
 @keyframes nier-blink { 50% { opacity: 0.25; } }
 
+/* --- Key and button glyphs: one chip everywhere, ink with a cream letter --- */
+/* Controller glyphs are Steam SVGs in one flat colour (white, or green/red for
+   A/B) with the letter cut out: flatten to ink and the paper shows through. */
+img[src*="steaminputglyphs"] { filter: brightness(0) invert(0.26) sepia(0.35) !important; }
+/* on an ink bar (focused row or key) the chip turns cream instead */
+.gpfocus img[src*="steaminputglyphs"] { filter: brightness(0) invert(0.83) sepia(0.29) !important; }
+/* Keyboard keycaps are DOM; Steam colours them through two variables on the
+   keycap box (role=img): --keycap-fg is the chip, --keycap-bg the letter. */
+[role="img"] {
+  --keycap-fg: var(--nier-ink) !important;
+  --keycap-bg: var(--nier-paper-hi) !important;
+}
+.gpfocus [role="img"],
+[role="img"].gpfocus {
+  --keycap-fg: var(--nier-paper-hi) !important;
+  --keycap-bg: var(--nier-ink) !important;
+}
+/* flat and square: no rounded corners, no darker 3D bottom edge */
+[role="img"] > [aria-hidden="true"]:has(> div) {
+  border-radius: 0 !important;
+  border-bottom-color: transparent !important;
+}
+
 ::-webkit-scrollbar { width: 4px; height: 4px; }
 ::-webkit-scrollbar-thumb { background: var(--nier-ink) !important; border-radius: 0 !important; }
 ::-webkit-scrollbar-track { background: transparent !important; }

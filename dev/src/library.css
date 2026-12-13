@@ -160,6 +160,13 @@ body,
 .gamepadtabbedpage_TabRow {
   border-bottom: 1px solid var(--nier-ink);
 }
+/* when the strip overflows, a tab cut by the F6/F7 chips fades out a little
+   away from them instead of running into the chip */
+.gamepadtabbedpage_TabsRowScroll {
+  margin-inline: 10px !important;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 18px, #000 calc(100% - 18px), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 18px, #000 calc(100% - 18px), transparent);
+}
 .gamepadtabbedpage_Tab {
   background: transparent !important;
   color: var(--nier-ink) !important;
@@ -190,7 +197,6 @@ body,
   outline-offset: 3px;
   animation: var(--nier-glitch) 240ms steps(1, end) 1 !important;
 }
-.gamepadtabbedpage_Glyphs img { filter: grayscale(1) brightness(0.42) contrast(1.6) sepia(0.35); }
 .appdetailsfriendssection_FriendsPlayingNowBadge {
   background: transparent !important;
   color: inherit !important;
