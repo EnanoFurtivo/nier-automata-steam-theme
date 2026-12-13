@@ -2,7 +2,12 @@
 a 4K screenshot (plus a 1600 px JPG) of each, with a coverage report of what was visited and
 what was deliberately left alone.
 
-    python3 -m dev.tools.crawl --out .shots/<fecha> [--privacy] [--only area1,area2]
+    python3 -m dev.tools.crawl --out .shots/<fecha> [--privacy] [--only area1,area2] [--game APPID]
+
+The in-game area (`juego-en-curso`) launches a game and closes it at the end, so it is opt-in:
+it runs only with `--game APPID` (or NIER_CRAWL_GAME=APPID) and only if no game is already
+running; otherwise it is logged as skipped with the reason. TerminateApp does not save, so
+pick a game with nothing unsaved.
 
 Safety (it is the user's real Steam): the crawler only moves focus with up/down, opens
 dropdowns with Enter and closes them with Esc (checking that the shown value did not change),
@@ -14,6 +19,7 @@ logged as "ALERTA valor cambiado". Left/Right are never pressed inside settings 
 import argparse
 import datetime
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -153,9 +159,10 @@ STATE_JS = """(() => {
 class Crawler:
     SETTLE = 0.5
 
-    def __init__(self, out, privacy=False):
+    def __init__(self, out, privacy=False, game=None):
         self.out = Path(out)
         self.privacy = privacy
+        self.game = int(game) if game else None  # opt-in appid for the in-game area
         self.visited, self.skipped, self.alerts = [], [], []
         self.counters = {}
         self.jobs = []
@@ -602,9 +609,14 @@ class Crawler:
                 if self.focus(self.bp):
                     self._walk_menu(self.bp, a, "menú contextual", reopen)
 
+    def _installed(self):
+        return self.js(self.sh, "collectionStore.localGamesCollection.allApps.map(a => a.appid)") or []
+
     def _appid(self):
-        ids = self.js(self.sh, "collectionStore.localGamesCollection.allApps.map(a => a.appid)")
-        return 3489700 if 3489700 in ids else ids[0]
+        """The game whose page is browsed (never launched here): the --game one if installed,
+        otherwise the first installed game."""
+        ids = self._installed()
+        return self.game if self.game in ids else ids[0]
 
     def area_juego(self):
         a = "juego"
@@ -759,7 +771,14 @@ class Crawler:
 
     def area_juego_en_curso(self):
         a = "juego-en-curso"
-        appid = self._appid()
+        if self.game is None:
+            self.skip(a, "superposición", "no se lanza ningún juego sin pedirlo: "
+                      "usar --game APPID o NIER_CRAWL_GAME=APPID")
+            return
+        appid = self.game
+        if appid not in self._installed():
+            self.skip(a, "superposición", f"el juego {appid} (--game) no está instalado")
+            return
         if self._running():
             self.skip(a, "superposición", "ya había un juego en curso: no se toca")
             return
@@ -915,18 +934,29 @@ class PageAlert(Exception):
     """A control changed value: stop crawling that page."""
 
 
-def main(argv=None):
+def parse_args(argv=None, env=None):
+    env = os.environ if env is None else env
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--out", default=f".shots/{datetime.date.today().isoformat()}")
     ap.add_argument("--privacy", action="store_true", help="tapa los avatares con un cuadrado de tinta")
     ap.add_argument("--only", help="áreas separadas por coma: " + ", ".join(Crawler.AREAS))
+    ap.add_argument("--game", type=int, metavar="APPID",
+                    default=int(env["NIER_CRAWL_GAME"]) if env.get("NIER_CRAWL_GAME") else None,
+                    help="habilita el área juego-en-curso: lanza ese juego y al final lo cierra "
+                         "sin guardar (también NIER_CRAWL_GAME=APPID). Sin esto el área se salta")
     args = ap.parse_args(argv)
-    only = [x.strip() for x in args.only.split(",")] if args.only else None
-    if only:
-        bad = [x for x in only if x not in Crawler.AREAS]
+    args.only = [x.strip() for x in args.only.split(",")] if args.only else None
+    if args.only:
+        bad = [x for x in args.only if x not in Crawler.AREAS]
         if bad:
             ap.error(f"áreas desconocidas: {bad}")
-    c = Crawler(args.out, privacy=args.privacy)
+    return args
+
+
+def main(argv=None):
+    args = parse_args(argv)
+    only = args.only
+    c = Crawler(args.out, privacy=args.privacy, game=args.game)
     c.run(only)
     print(f"visitados {len(c.visited)}, saltados {len(c.skipped)}, alertas {len(c.alerts)}")
     return 1 if c.alerts else 0

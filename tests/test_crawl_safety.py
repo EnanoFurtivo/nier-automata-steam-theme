@@ -1,6 +1,8 @@
 """The crawler's activation rules (no Steam needed): it never presses a blocklisted control,
 a toggle, a slider or a list row, and only presses buttons that open something."""
+import tempfile
 import unittest
+from unittest import mock
 
 import tests.helpers  # noqa: F401
 from dev.tools import crawl
@@ -38,6 +40,45 @@ class BlocklistTest(unittest.TestCase):
 
     def test_slug(self):
         self.assertEqual(crawl.slug("Pantalla › Resolución máxima"), "pantalla-resolucion-maxima")
+
+
+class GameOptInTest(unittest.TestCase):
+    """Launching a game is opt-in: without --game / NIER_CRAWL_GAME nothing is run or closed."""
+
+    def crawler(self, game=None):
+        c = crawl.Crawler(tempfile.mkdtemp(), game=game)
+        c.js = mock.Mock(side_effect=AssertionError("no debe tocar Steam"))
+        return c
+
+    def test_in_game_area_skipped_without_opt_in(self):
+        c = self.crawler()
+        c.area_juego_en_curso()
+        c.stop_game()
+        c.js.assert_not_called()
+        self.assertEqual(len(c.skipped), 1)
+        self.assertEqual(c.skipped[0]["area"], "juego-en-curso")
+        self.assertIn("--game", c.skipped[0]["reason"])
+        self.assertIsNone(c.game_started)
+
+    def test_not_installed_game_is_not_launched(self):
+        c = self.crawler(game=42)
+        c.js = mock.Mock(return_value=[7, 8])
+        c.area_juego_en_curso()
+        self.assertFalse(any("RunGame" in str(call) for call in c.js.call_args_list))
+        self.assertIn("no está instalado", c.skipped[0]["reason"])
+
+    def test_page_game_is_first_installed_unless_chosen(self):
+        c = self.crawler()
+        c.js = mock.Mock(return_value=[7, 8])
+        self.assertEqual(c._appid(), 7)
+        c.game = 8
+        self.assertEqual(c._appid(), 8)
+
+    def test_flag_and_env(self):
+        self.assertIsNone(crawl.parse_args([], env={}).game)
+        self.assertEqual(crawl.parse_args(["--game", "123"], env={}).game, 123)
+        self.assertEqual(crawl.parse_args([], env={"NIER_CRAWL_GAME": "55"}).game, 55)
+        self.assertEqual(crawl.parse_args(["--game", "1"], env={"NIER_CRAWL_GAME": "55"}).game, 1)
 
 
 if __name__ == "__main__":
