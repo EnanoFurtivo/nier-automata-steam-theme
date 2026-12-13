@@ -1,9 +1,43 @@
 /* NieR-Automata theme for CSS Loader. Generated from dev/src/shell.css by dev/build.py: edit the source, not this file. */
 .header_Header {
   background: var(--nier-paper) !important;
-  border-bottom: 1px solid var(--nier-ink);
+  border-bottom: none !important;
   box-shadow: none !important;
   color: var(--nier-ink) !important;
+  overflow: visible !important;
+}
+.header_Header::after,
+.footer_BasicFooter::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 24px;
+  pointer-events: none;
+  z-index: 1;
+  background:
+    linear-gradient(var(--nier-ink), var(--nier-ink)) 0 0 / 100% 2px no-repeat,
+    repeating-linear-gradient(90deg, transparent 0 30px, var(--nier-ink) 30px 46px, transparent 46px 78px) 0 2px / 100% 5px no-repeat,
+    radial-gradient(circle at 64px 11px, var(--nier-ink) 2.3px, transparent 2.9px) 0 0 / 78px 24px repeat-x,
+    radial-gradient(circle at 74px 11px, var(--nier-ink) 2.3px, transparent 2.9px) 0 0 / 78px 24px repeat-x,
+    radial-gradient(circle at 69px 19px, var(--nier-ink) 2.3px, transparent 2.9px) 0 0 / 78px 24px repeat-x;
+}
+.header_Header::after { top: 100%; }
+.BasicUI:not([style*="--basicui-header-height: 0px"]) {
+  --basicui-header-height: 68px !important;
+}
+.BasicUI:not([style*="--gamepadui-current-footer-height: 0px"]) {
+  --gamepadui-current-footer-height: 80px !important;
+}
+.gamepadui_Content {
+  clip-path: inset(var(--basicui-header-height, 40px) 0 var(--gamepadui-current-footer-height, 40px) 0);
+}
+._TabContentsScroll {
+  padding-bottom: calc(var(--gamepadui-current-footer-height, 40px) + 16px) !important;
+}
+.DialogContent,
+._TabContentsScroll {
+  scroll-padding-bottom: calc(var(--gamepadui-current-footer-height, 40px) + 16px) !important;
 }
 .header_Header.header_OverrideHeaderBackground,
 .header_Header.header_SuppressInteraction { background: var(--nier-paper) !important; }
@@ -25,8 +59,18 @@
 }
 .header_HeaderItem.gpfocus svg,
 .header_HeaderItem.gpfocus svg path { fill: var(--nier-paper-hi) !important; }
+.header_WirelessIcon > svg:has(> :last-child:nth-child(1)) {
+  -webkit-mask: url("/themes_custom/NieR-Automata/icons/network-wired.svg") center / contain no-repeat;
+  mask: url("/themes_custom/NieR-Automata/icons/network-wired.svg") center / contain no-repeat;
+  background-color: var(--nier-ink) !important;
+}
+.header_WirelessIcon > svg:has(> :last-child:nth-child(1)) > path { display: none !important; }
+.header_WirelessIcon.gpfocus > svg:has(> :last-child:nth-child(1)),
+.header_WirelessIcon.gpfocuswithin > svg:has(> :last-child:nth-child(1)) {
+  background-color: var(--nier-paper-hi) !important;
+}
 .header_CurrentUserAvatar img,
-.header_Avatar img { border-radius: 0 !important; filter: sepia(0.25); }
+.header_Avatar img { border-radius: 0 !important; }
 :is(.steamavatar_avatarFrame,[class~='_3atbNcPD1_nRVTjOvryjWe']) { display: none !important; }
 .searchbar_SearchFieldBackground {
   background: transparent !important;
@@ -35,8 +79,12 @@
 }
 .searchbar_ShowingSearch .searchbar_SearchFieldBackground,
 .searchbar_SearchAndTitleContainer.gpfocuswithin .searchbar_SearchFieldBackground {
-  background: var(--nier-paper-hi) !important;
+  background: var(--nier-paper-lt) !important;
   box-shadow: inset 0 -2px 0 var(--nier-ink) !important;
+}
+.searchbar_SearchAndTitleContainer:has(.searchbar_SearchBox.gpfocus) .searchbar_SearchFieldBackground {
+  background: var(--nier-paper-lt) !important;
+  box-shadow: inset 0 -3px 0 var(--nier-ink), inset 6px 0 0 var(--nier-ink) !important;
 }
 .searchbar_SearchBox,
 .searchbar_SearchBox.gpfocus {
@@ -47,20 +95,37 @@
 }
 .searchbar_SearchBox::placeholder { color: var(--nier-ink-soft) !important; font-style: normal !important; }
 .footer_BasicFooter {
-  background: var(--nier-paper) !important;
-  border-top: 1px solid var(--nier-ink);
-  box-shadow: none !important;
+  left: 22px !important;
+  right: 22px !important;
+  width: auto !important;
+  bottom: 6px !important;
+  overflow: visible !important;
+  border-top: none !important;
+  background:
+    linear-gradient(var(--nier-ink), var(--nier-ink)) right 6px bottom 5px / 9px 9px no-repeat,
+    linear-gradient(var(--nier-ink), var(--nier-ink)) 0 0 / 3px 100% no-repeat,
+    linear-gradient(var(--nier-ink), var(--nier-ink)) 6px 0 / 3px 100% no-repeat,
+    var(--nier-paper-lt) !important;
+  box-shadow: 2px 3px 0 rgba(74, 71, 64, 0.25) !important;
 }
+.footer_BasicFooter.footer_Relative {
+  left: 0 !important;
+  right: 0 !important;
+  margin: 0 22px !important;
+}
+.mainbrowser_MainBrowserContainer { bottom: 39px !important; }
+.mainbrowser_MainBrowserContainer,
+.mainbrowser_Browser { background: var(--nier-paper) !important; }
+.mainbrowser_URL,
+.mainbrowser_StatusIcon { color: var(--nier-ink-soft) !important; }
+.mainbrowser_StatusIcon.mainbrowser_Disabled { color: var(--nier-ink-mute) !important; }
+.mainbrowser_StatusIcon svg,
+.mainbrowser_StatusIcon svg * { fill: currentColor !important; }
 .footer_BasicFooter::before {
-  content: "";
-  position: absolute;
-  left: 10px;
-  top: 50%;
-  width: 7px;
-  height: 7px;
-  margin-top: -3.5px;
-  background: var(--nier-ink);
-  animation: nier-blink 1.6s steps(1, end) infinite;
+  bottom: calc(100% + 4px);
+  left: -22px;
+  right: -22px;
+  transform: scaleY(-1);
 }
 .actionbuttonlegenditem_ActionButtonLabel {
   color: var(--nier-ink) !important;
@@ -70,17 +135,22 @@
   text-transform: uppercase;
 }
 .actionbuttonlegenditem_ActionButtonLabel * { color: inherit !important; }
-.actionbuttonlegenditem_ActionButtonGlyph {
-  filter: grayscale(1) brightness(0.42) contrast(1.6) sepia(0.35);
-}
 .actionbuttonlegenditem_ActionButtonLegend.gpfocus,
 .actionbuttonlegenditem_ActionButtonLegend:hover {
   background: var(--nier-strip-hi) !important;
 }
 .backgroundglass_BackgroundGlass.backgroundglass_DrawBackground {
-  background-color: rgba(211, 207, 185, 0.5) !important;
+  background-color: rgba(201, 197, 172, 0.5) !important;
   backdrop-filter: blur(8px) grayscale(0.75) sepia(0.2) !important;
 }
 .header_Header::before {
-  background: rgba(211, 207, 185, 0.45) !important;
+  background: rgba(201, 197, 172, 0.45) !important;
+}
+.header_HeaderDownloadProgressBarBackground {
+  background: rgba(74, 71, 64, 0.2) !important;
+  border-radius: 0 !important;
+}
+.header_HeaderDownloadProgressBar {
+  background: var(--nier-salmon) !important;
+  border-radius: 0 !important;
 }

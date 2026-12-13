@@ -1,5 +1,18 @@
 /* Option "Íconos del menú" = "Íconos de Steam": keep Steam's icons, drop the squares. */
-.mainmenu_Item .mainmenu_ItemIcon { display: flex !important; margin-right: 14px; }
+/* the icon takes the bar's colour (ink, cream when focused), not Steam's blue-grey,
+   and about the square's footprint so long labels keep their margin to the bar's end */
+.mainmenu_Item .mainmenu_ItemIcon {
+  display: flex !important;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 16px !important;
+  height: 16px !important;
+  margin: 0 7px 0 0 !important;
+  color: inherit !important;
+}
+.mainmenu_Item .mainmenu_ItemIcon svg { width: 16px !important; height: 16px !important; }
+.mainmenu_Item .mainmenu_ItemLabel { letter-spacing: 0.02em; }
 .mainmenu_Item .mainmenu_ItemIcon svg,
 .mainmenu_Item .mainmenu_ItemIcon svg path { fill: currentColor !important; }
 .mainmenu_Menu .mainmenu_Item::before { display: none !important; }

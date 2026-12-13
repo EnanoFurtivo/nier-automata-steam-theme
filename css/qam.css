@@ -32,7 +32,7 @@
 .quickaccessmenu_Tab.gpfocus {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
-  animation: var(--nier-glitch) 240ms steps(1, end) 1 !important;
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1 !important;
 }
 .quickaccessmenu_Tab.quickaccessmenu_Selected::after {
   content: "";
@@ -47,33 +47,94 @@
   z-index: 3;
 }
 .quickaccessmenu_Tab { position: relative; overflow: visible !important; }
+.quickaccessmenu_KeyboardButton {
+  border: 0 !important;
+  border-radius: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  color: var(--nier-ink) !important;
+}
+.quickaccessmenu_KeyboardButton svg,
+.quickaccessmenu_KeyboardButton svg * { fill: currentColor !important; color: inherit !important; }
+.quickaccessmenu_KeyboardButton.gpfocus {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  box-shadow: var(--nier-shadow) !important;
+}
+.quickaccessmenu_HeaderContainer .header_Header {
+  background: var(--nier-paper) !important;
+  background-image: var(--nier-pattern) !important;
+  background-size: var(--nier-pattern-size) !important;
+  border-bottom: 2px solid var(--nier-ink) !important;
+  box-shadow: none !important;
+  color: var(--nier-ink) !important;
+}
+.quickaccessmenu_Menu::before,
+.quickaccessmenu_Menu::after { display: none !important; }
+.quickaccessmenu_HeaderContainer :is(.header_HeaderItem, .header_Clock) { color: var(--nier-ink) !important; }
+.quickaccessmenu_HeaderContainer .header_Clock {
+  font-weight: 300 !important;
+  letter-spacing: 0.12em !important;
+}
+.quickaccessmenu_HeaderContainer .header_Header svg,
+.quickaccessmenu_HeaderContainer .header_Header svg path { fill: var(--nier-ink) !important; color: var(--nier-ink) !important; }
+.quickaccessmenu_HeaderContainer .header_HeaderItem.gpfocus {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+}
+.quickaccessmenu_HeaderContainer .header_HeaderItem.gpfocus svg,
+.quickaccessmenu_HeaderContainer .header_HeaderItem.gpfocus svg path { fill: var(--nier-paper-hi) !important; }
+.quickaccessmenu_HeaderContainer .header_CurrentUserAvatar img { border-radius: 0 !important; }
+.footer_QuickAccessFooter.footer_BasicFooter {
+  border-top: 1px solid var(--nier-ink) !important;
+  background:
+    linear-gradient(var(--nier-ink), var(--nier-ink)) right 6px bottom 5px / 9px 9px no-repeat,
+    linear-gradient(var(--nier-ink), var(--nier-ink)) 0 0 / 3px 100% no-repeat,
+    linear-gradient(var(--nier-ink), var(--nier-ink)) 6px 0 / 3px 100% no-repeat,
+    var(--nier-paper-lt) !important;
+  box-shadow: none !important;
+}
+.footer_QuickAccessFooter .actionbuttonlegenditem_ActionButtonLabel {
+  color: var(--nier-ink) !important;
+  font-size: 15px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase;
+}
+.footer_QuickAccessFooter .actionbuttonlegenditem_ActionButtonLabel * { color: inherit !important; }
 .quickaccessmenu_Tabs,
 .quickaccessmenu_Tabs > * { overflow: visible !important; }
 .quickaccessmenu_Title {
   background: transparent !important;
   box-shadow: none !important;
   color: var(--nier-ink) !important;
-  font-size: 16px !important;
+  font-size: 17px !important;
   font-weight: 300 !important;
-  letter-spacing: 0.1em !important;
+  letter-spacing: 0.05em !important;
   line-height: 1.3 !important;
+  text-shadow: -6px 4px 0 rgba(74, 71, 64, 0.16) !important;
   text-transform: uppercase;
   white-space: normal !important;
   overflow: visible !important;
   position: relative;
-  padding-left: 40px !important;
+  padding-left: 16px !important;
+  padding-right: 20px !important;
   padding-bottom: 14px !important;
   margin-right: 0 !important;
   width: 300px !important;
   max-width: 300px !important;
   box-sizing: border-box !important;
   border-bottom: 1px solid var(--nier-ink);
+  background-color: var(--nier-paper) !important;
   background-image:
-    linear-gradient(var(--nier-ink), var(--nier-ink)),
-    repeating-linear-gradient(90deg, rgba(78, 75, 66, 0.55) 0 1px, transparent 1px 18px) !important;
-  background-repeat: no-repeat !important;
-  background-size: 11px 11px, 100% 5px !important;
-  background-position: 18px 11px, 0 100% !important;
+    repeating-linear-gradient(90deg, rgba(74, 71, 64, 0.55) 0 1px, transparent 1px 18px),
+    var(--nier-pattern) !important;
+  background-repeat: no-repeat, repeat !important;
+  background-size: 100% 5px, var(--nier-pattern-size) !important;
+  background-position: 0 100%, 0 0 !important;
+  background-attachment: scroll, fixed !important;
+  z-index: 5;
 }
 .quickaccessmenu_Title * { color: inherit !important; }
 :is(.quickaccesscontrols_PanelSectionTitle,[class~='_2iFf9Ep0S0da4zR3A2sn5k']) {
@@ -109,6 +170,53 @@
 :is(.quickaccesscontrols_PanelSection,[class~='_2C0g0iG5dUfQ1LijT3sbjn']) { color: var(--nier-ink) !important; }
 :is(.quickaccesscontrols_EmptyNotifications,[class~='_1g1_nHy971OKj5lU_kDAq2']),
 :is(.quickaccesscontrols_QuickAccessNotifications,[class~='_2HCcxNFk58WVRCaX-uG_2a']) { color: var(--nier-ink-soft) !important; }
+:is(.quickaccesscontrols_QuickAccessNotifications,[class~='_2HCcxNFk58WVRCaX-uG_2a']) :is(:is(.standardtemplates_Title,[class~='_1WlRE1q-W8WeQXa6LQ0Fw2']), .notificationcontent_Name) {
+  color: var(--nier-ink) !important;
+}
+:is(.quickaccesscontrols_QuickAccessNotifications,[class~='_2HCcxNFk58WVRCaX-uG_2a']) :is(:is(.standardtemplates_StandardNotificationDescription,[class~='_1Ldq1r-UGZ0EzO6Ygynz0j']),
+  :is(.standardtemplates_StandardNotificationSubText,[class~='_2XcN2JborbQvIZhYakQnO6']), :is(.standardtemplates_Timestamp,[class~='_2vSvCQ4iDKoGIZIIv7oOUZ']), .notificationcontent_Desc),
+:is(.quickaccesscontrols_QuickAccessNotifications,[class~='_2HCcxNFk58WVRCaX-uG_2a']) :is(:is(.standardtemplates_StandardNotificationDescription,[class~='_1Ldq1r-UGZ0EzO6Ygynz0j']),
+  :is(.standardtemplates_StandardNotificationSubText,[class~='_2XcN2JborbQvIZhYakQnO6']), .notificationcontent_Desc) * {
+  color: var(--nier-ink-soft) !important;
+}
+:is(.quickaccesscontrols_QuickAccessNotifications,[class~='_2HCcxNFk58WVRCaX-uG_2a']) :is(.standardtemplates_Timestamp,[class~='_2vSvCQ4iDKoGIZIIv7oOUZ']) { font-weight: 400 !important; }
+:is(.quickaccesscontrols_QuickAccessNotifications,[class~='_2HCcxNFk58WVRCaX-uG_2a']) :is(.standardtemplates_Icon,[class~='_19g_L-qkP3q7SDkgXAgoli']) svg,
+:is(.quickaccesscontrols_QuickAccessNotifications,[class~='_2HCcxNFk58WVRCaX-uG_2a']) :is(.standardtemplates_Icon,[class~='_19g_L-qkP3q7SDkgXAgoli']) svg * { fill: var(--nier-ink) !important; }
+:is(.quickaccesscontrols_QuickAccessNotifications,[class~='_2HCcxNFk58WVRCaX-uG_2a']) :is(.standardtemplates_NewIndicator,[class~='_3aotNrQoZdk4q9Ixum2uxs']) {
+  margin-right: 12px !important;
+  filter: none !important;
+  display: flex !important;
+  align-items: center;
+}
+:is(.quickaccesscontrols_QuickAccessNotifications,[class~='_2HCcxNFk58WVRCaX-uG_2a']) :is(.standardtemplates_NewIndicator,[class~='_3aotNrQoZdk4q9Ixum2uxs']) svg { display: none !important; }
+:is(.quickaccesscontrols_QuickAccessNotifications,[class~='_2HCcxNFk58WVRCaX-uG_2a']) :is(.standardtemplates_NewIndicator,[class~='_3aotNrQoZdk4q9Ixum2uxs'])::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: var(--nier-yellow);
+  outline: 1px solid var(--nier-ink);
+  box-shadow: none;
+}
+:is(.quickaccesscontrols_QuickAccessNotifications,[class~='_2HCcxNFk58WVRCaX-uG_2a']) :is(.standardtemplates_StandardTemplateContainer,[class~='_1adpxcygOBVfskfCQESLZg']).gpfocus {
+  background: var(--nier-ink) !important;
+  box-shadow: var(--nier-shadow) !important;
+}
+:is(.quickaccesscontrols_QuickAccessNotifications,[class~='_2HCcxNFk58WVRCaX-uG_2a']) :is(.standardtemplates_StandardTemplateContainer,[class~='_1adpxcygOBVfskfCQESLZg']).gpfocus *:not(svg, svg *) {
+  color: var(--nier-paper-hi) !important;
+}
+:is(.quickaccesscontrols_QuickAccessNotifications,[class~='_2HCcxNFk58WVRCaX-uG_2a']) :is(.standardtemplates_StandardTemplateContainer,[class~='_1adpxcygOBVfskfCQESLZg']).gpfocus :is(.standardtemplates_Icon,[class~='_19g_L-qkP3q7SDkgXAgoli']) svg,
+:is(.quickaccesscontrols_QuickAccessNotifications,[class~='_2HCcxNFk58WVRCaX-uG_2a']) :is(.standardtemplates_StandardTemplateContainer,[class~='_1adpxcygOBVfskfCQESLZg']).gpfocus :is(.standardtemplates_Icon,[class~='_19g_L-qkP3q7SDkgXAgoli']) svg * { fill: var(--nier-paper-hi) !important; }
+:is(.quickaccesscontrols_QuickAccessNotifications,[class~='_2HCcxNFk58WVRCaX-uG_2a']) .notificationcontent_AppLogoBackgroundImage { display: none !important; }
+:is(.quickaccesscontrols_QuickAccessNotifications,[class~='_2HCcxNFk58WVRCaX-uG_2a']) .notificationcontent_AppLogo {
+  background: var(--nier-panel-deep) !important;
+  outline: 1px solid var(--nier-ink);
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+}
+:is(.quickaccesscontrols_QuickAccessNotifications,[class~='_2HCcxNFk58WVRCaX-uG_2a']) .notificationcontent_AppLogo .libraryassetimage_Container {
+  background: transparent !important;
+}
 .quickaccessmenu_TabGroupPanel :is(.quickaccesscontrols_PanelSectionRow,[class~='_2VQ88_HJ8jqJWMhO_qwGwj']) .DialogButton {
   min-height: 40px;
   text-align: left !important;
@@ -123,3 +231,353 @@
   margin-left: 0 !important;
 }
 .quickaccessmenu_ViewPlaceholder { background: transparent !important; }
+.FriendsListAndChatsSteamDeck .friendlist.GamepadMode {
+  background: var(--nier-panel) !important;
+  border-right: 1px solid var(--nier-ink);
+  box-shadow: none !important;
+}
+.friendlist.GamepadMode > *,
+.friendListHeaderContainer { background-image: none !important; }
+:is(.insetshadow_FriendListInsetShadowTop,[class~='_2-sgwZvgc-3h4gcUWbTNTh']),
+:is(.insetshadow_FriendListInsetShadowBottom,[class~='_2hL6ssOeMwczcGsrkJWupl']) { display: none !important; }
+.FriendsListSteamDeckTopSection {
+  box-shadow: none !important;
+  border-bottom: 1px solid var(--nier-line);
+}
+.FriendsListAndChatsSteamDeck .friendGroup { border-top-color: var(--nier-line) !important; }
+.FriendsListAndChatsSteamDeck .TabPanelHeader {
+  color: var(--nier-title) !important;
+  font-weight: 300 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.14em !important;
+  text-shadow: -5px 3px 0 rgba(74, 71, 64, 0.16) !important;
+}
+.FriendsListAndChatsSteamDeck :is(.AddFriendButton, .NewChatGroupButton) {
+  background: transparent !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+.FriendsListAndChatsSteamDeck :is(.AddFriendButton, .NewChatGroupButton).gpfocus {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+}
+.FriendsListTab { color: var(--nier-ink-mute) !important; }
+.FriendsListTab.Active,
+.FriendsListTab.gpfocus { color: var(--nier-ink) !important; }
+.FriendsListAndChatsSteamDeck :is(.AddFriendButton, .NewChatGroupButton, .FriendsListTab, .ExpandPlusMinus) svg :is(path, circle, rect) {
+  fill: currentColor !important;
+}
+.FriendsListAndChatsSteamDeck [class~="SVGIcon_PlusCircle"] { color: var(--nier-ink-soft) !important; }
+.FriendsListAndChatsSteamDeck [class~="SVGIcon_PlusCircle"] line { stroke: currentColor !important; }
+.FriendsListAndChatsSteamDeck .groupName {
+  color: var(--nier-ink-soft) !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.14em !important;
+  font-size: 13px !important;
+  align-items: center;
+}
+.FriendsListAndChatsSteamDeck .groupName::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin-right: 9px;
+  background: var(--nier-ink-soft);
+}
+.FriendsListAndChatsSteamDeck .groupName * { color: inherit !important; }
+.FriendsListAndChatsSteamDeck .groupName .groupCount {
+  color: var(--nier-ink-mute) !important;
+  font-size: 13px !important;
+  letter-spacing: 0.04em;
+}
+.FriendsListAndChatsSteamDeck .gameGroup .groupName .groupCount { color: var(--nier-mint) !important; }
+.FriendsListAndChatsSteamDeck .groupName hr {
+  border: 0 !important;
+  height: 1px;
+  background: var(--nier-line) !important;
+}
+.ChatRoomGroupAvatar {
+  background: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+.ChatRoomGroupAvatar_initials {
+  background: none !important;
+  color: var(--nier-paper-hi) !important;
+  -webkit-text-fill-color: var(--nier-paper-hi) !important;
+}
+.FriendsListAndChatsSteamDeck .chatRoomName { color: var(--nier-ink) !important; }
+.FriendsListAndChatsSteamDeck :is(.FavoritesTabList, .GroupsTabList, .RecentMessagesTabList) > *,
+.FriendsListAndChatsSteamDeck .FriendsTabList :is(.friendsContainer, .groupList) {
+  padding-left: 30px !important;
+  box-sizing: border-box !important;
+}
+.FriendsListAndChatsSteamDeck .friendlist :is(.friend, .favoriteElement, .ChatRoomListGroupItem) {
+  position: relative;
+  overflow: visible !important;
+}
+.FriendsListAndChatsSteamDeck .friendlist :is(.friend, .favoriteElement, .ChatRoomListGroupItem).gpfocus {
+  background: var(--nier-ink) !important;
+  box-shadow: var(--nier-shadow) !important;
+  text-shadow: none !important;
+}
+.FriendsListAndChatsSteamDeck .friendlist .gpfocus .friend { background: transparent !important; }
+.FriendsListAndChatsSteamDeck .friendlist :is(.friend, .favoriteElement, .ChatRoomListGroupItem).gpfocus,
+.FriendsListAndChatsSteamDeck .friendlist :is(.friend, .favoriteElement, .ChatRoomListGroupItem).gpfocus * {
+  color: var(--nier-paper-hi) !important;
+  text-shadow: none !important;
+}
+.FriendsListAndChatsSteamDeck .friendlist .gpfocus [class~="SVGIcon_MobilePhone"],
+.FriendsListAndChatsSteamDeck .friendlist .gpfocus [class~="SVGIcon_MobilePhone"] path { fill: var(--nier-paper-hi) !important; }
+.FriendsListAndChatsSteamDeck .friendlist :is(.friend, .favoriteElement, .ChatRoomListGroupItem).gpfocus::before {
+  content: "" !important;
+  position: absolute;
+  left: -29px;
+  top: 50%;
+  width: 26px;
+  height: 14px;
+  margin-top: -7px;
+  background: var(--nier-cursor) center / 26px 14px no-repeat;
+  z-index: 2;
+}
+.FriendsListAndChatsSteamDeck :is(.personanameandstatus_richPresenceContainer,[class~='_2nrSdZqzl3e01VZleoVaWp']),
+.FriendsListAndChatsSteamDeck :is(.personanameandstatus_richPresenceContainer,[class~='_2nrSdZqzl3e01VZleoVaWp']) * { font-size: 14px !important; }
+.FriendsListAndChatsSteamDeck :is(.recentchatssteamdeck_Time,[class~='_2rH8qDCt6W1wxtpHH1o6mH']) {
+  color: var(--nier-ink-soft) !important;
+  font-size: 13px !important;
+}
+.chatHeader.FriendChatHeaderSteamDeck { background: var(--nier-strip) !important; }
+.chatHeader.FriendChatHeaderSteamDeck :is(.chattabs_ChatTab,[class~='X2iywwN7fcdh9zXpXVsrk']) { background: transparent !important; }
+.chatHeader.FriendChatHeaderSteamDeck,
+.chatHeader.FriendChatHeaderSteamDeck :is(.chattabs_ChatTab,[class~='X2iywwN7fcdh9zXpXVsrk']) {
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.chatHeader.FriendChatHeaderSteamDeck { border-bottom: 1px solid var(--nier-ink) !important; }
+.chatHeader.FriendChatHeaderSteamDeck :is(.chattabs_ChatTab,[class~='X2iywwN7fcdh9zXpXVsrk'])::before { display: none !important; }
+.chatHeader :is(.FriendActionsButton, .oneOnOneVoiceChatButton, .inviteAnotherFriendButton) {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.chatHeader :is(.FriendActionsButton, .oneOnOneVoiceChatButton, .inviteAnotherFriendButton).gpfocus { box-shadow: var(--nier-shadow) !important; }
+.chatHeader :is(.FriendActionsButton, .oneOnOneVoiceChatButton, .inviteAnotherFriendButton) svg :is(path, circle, rect) { fill: currentColor !important; }
+.chatHeader :is(.chattabs_CloseButton,[class~='_18EIcuUAoTtqjzcDzsTcdy']) { color: var(--nier-ink) !important; }
+.chatHeader :is(.chattabs_CloseButton,[class~='_18EIcuUAoTtqjzcDzsTcdy']) svg line { stroke: currentColor !important; }
+.chatHeader .FriendChatHeaderVoiceStatus { color: var(--nier-ink-soft) !important; }
+.FriendsListAndChatsSteamDeck .GroupChat .chatHeader {
+  background: var(--nier-strip) !important;
+  border-left: 0 !important;
+  border-bottom: 1px solid var(--nier-ink) !important;
+  box-shadow: none !important;
+}
+.chatRoomGroupHeaderName { color: var(--nier-ink) !important; }
+.chatRoomGroupHeaderTagline,
+.chatRoomGroupActiveChatName { color: var(--nier-ink-soft) !important; }
+.chatRoomGroupActiveChat svg :is(path, circle, rect) { fill: currentColor !important; }
+.chatRoomGroupHeaderBottomRow > .Panel > .Panel {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.chatRoomGroupHeaderBottomRow > .Panel > .Panel * { color: var(--nier-paper-hi) !important; }
+.chatRoomGroupHeaderBottomRow > .Panel > .Panel svg :is(path, circle, rect) { fill: currentColor !important; }
+.chatRoomGroupHeaderBottomRow > .Panel > .Panel.gpfocus { box-shadow: var(--nier-shadow) !important; }
+.FriendsListAndChatsSteamDeck .chatUnreadCircle { background: var(--nier-yellow) !important; color: var(--nier-ink) !important; border-radius: 0 !important; }
+.chatRoomGroupStats .statCircle {
+  background: var(--nier-ink-mute) !important;
+  border-radius: 0 !important;
+}
+.chatRoomGroupStats .statMembersOnline .statCircle { background: var(--nier-mint) !important; }
+.FriendsListAndChatsSteamDeck .msg.timeDivision {
+  color: var(--nier-ink-soft) !important;
+  font-size: 13px !important;
+  letter-spacing: 0.1em;
+}
+.FriendsListAndChatsSteamDeck .msg.timeDivision :is(.preHorizDivider, .horizDivider) {
+  background: var(--nier-line) !important;
+}
+.FriendsListAndChatsSteamDeck .RadialMenuExplainerText { color: var(--nier-ink-soft) !important; }
+.FriendChatTypingNotification {
+  background: none !important;
+  color: var(--nier-ink-soft) !important;
+}
+.chatEntry :is(.chatentry_chatEntryControls,[class~='_2gP0DqVyb1aEACymAe6if3']),
+.chatEntry .compactableHeight {
+  background: var(--nier-paper-lt) !important;
+  border: 2px solid var(--nier-line) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.chatEntry :is(.chatentry_chatEntryControls,[class~='_2gP0DqVyb1aEACymAe6if3']):focus-within,
+.chatEntry :is(.chatentry_chatEntryControls,[class~='_2gP0DqVyb1aEACymAe6if3']):has(.gpfocus) { border-color: var(--nier-ink) !important; }
+.chatEntry :is(.chatentry_chatTextarea,[class~='pewyBQoFSgFWo_Ms99aRm']) {
+  color: var(--nier-ink) !important;
+  caret-color: var(--nier-ink);
+}
+.chatEntry :is(.chatentry_chatTextarea,[class~='pewyBQoFSgFWo_Ms99aRm'])::placeholder { color: var(--nier-ink-soft) !important; }
+.chatEntry :is(.chatentry_chatSubmitButton,[class~='_1IEiKQnjHpIv-m601y6hvP']) { color: var(--nier-ink) !important; background: transparent !important; }
+.chatEntry :is(.chatentry_chatSubmitButton,[class~='_1IEiKQnjHpIv-m601y6hvP']) svg :is(path, polygon) { fill: currentColor !important; }
+.quickaccessmenu_TabGroupPanel :is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']) {
+  margin-left: 24px !important;
+}
+.quickaccessmenu_TabGroupPanel :is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']).gpfocuswithin::before {
+  left: -39px;
+  width: 30px;
+  height: 16px;
+  margin-top: -8px;
+  background-size: 30px 16px;
+}
+.quickaccessmenu_TabGroupPanel :is(.gamepaddialog_FieldChildrenWithIcon,[class~='_2ZQ9wHACVFqZcufK_WRGPM']) { min-width: 0 !important; }
+.quickaccessmenu_TabGroupPanel :is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']) {
+  margin-right: 0 !important;
+  padding-left: 12px !important;
+  padding-right: 8px !important;
+}
+.quickaccessmenu_TabGroupPanel :is(.gamepaddialog_FieldLabel,[class~='_3b0U-QDD-uhFpw6xM716fw']) { word-break: normal !important; }
+.quickaccessmenu_TabGroupPanel :is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI'])::after { left: 12px !important; right: 8px !important; width: auto !important; }
+.quickaccessmenu_TabGroupPanel :is(.gamepaddialog_StandaloneFieldSeparator,[class~='_23kNbTg9_TY8TV_uLN8MJy']) { margin-left: 36px !important; }
+.quickaccessmenu_TabGroupPanel :is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']):not(:is(.gamepaddialog_WithChildrenBelow,[class~='_1u5FTYl4sD9y1KMWvCggAO'])):has(> ._EifR99lo_FieldLeftColumn > :is(.gamepaddialog_FieldDescription,[class~='_2OJfkxlD3X9p8Ygu1vR7Lr'])) {
+  flex-wrap: wrap !important;
+  align-items: flex-start !important;
+}
+.quickaccessmenu_TabGroupPanel :is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']):not(:is(.gamepaddialog_WithChildrenBelow,[class~='_1u5FTYl4sD9y1KMWvCggAO'])) > ._EifR99lo_FieldLeftColumn:has(> :is(.gamepaddialog_FieldDescription,[class~='_2OJfkxlD3X9p8Ygu1vR7Lr'])) {
+  display: contents !important;
+}
+.quickaccessmenu_TabGroupPanel :is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']):not(:is(.gamepaddialog_WithChildrenBelow,[class~='_1u5FTYl4sD9y1KMWvCggAO'])) > ._EifR99lo_FieldLeftColumn > :is(.gamepaddialog_FieldLabelRow,[class~='H9WOq6bV_VhQ4QjJS_Bxg']) {
+  flex: 1 1 0;
+  min-width: 0;
+  align-self: center;
+}
+.quickaccessmenu_TabGroupPanel :is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']):not(:is(.gamepaddialog_WithChildrenBelow,[class~='_1u5FTYl4sD9y1KMWvCggAO'])) > ._EifR99lo_FieldLeftColumn > :is(.gamepaddialog_FieldDescription,[class~='_2OJfkxlD3X9p8Ygu1vR7Lr']) {
+  order: 2;
+  flex: 0 0 100%;
+  width: 100% !important;
+  max-width: none !important;
+  margin-top: 6px !important;
+}
+.quickaccessmenu_TabGroupPanel :is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']):not(:is(.gamepaddialog_WithChildrenBelow,[class~='_1u5FTYl4sD9y1KMWvCggAO'])) > ._EifR99lo_FieldRightColumn { order: 1; }
+.quickaccessmenu_TabGroupPanel :is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']):has(:is(.gamepaddropdown_DropDownControlButton,[class~='_28bny-9cz71SOMbuLQQkQA'])) { flex-wrap: wrap !important; }
+.quickaccessmenu_TabGroupPanel :is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']):has(:is(.gamepaddropdown_DropDownControlButton,[class~='_28bny-9cz71SOMbuLQQkQA'])) > ._EifR99lo_FieldLeftColumn:empty { display: none !important; }
+.quickaccessmenu_TabGroupPanel :is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']):has(:is(.gamepaddropdown_DropDownControlButton,[class~='_28bny-9cz71SOMbuLQQkQA'])) > ._EifR99lo_FieldLeftColumn > :is(.gamepaddialog_FieldLabelRow,[class~='H9WOq6bV_VhQ4QjJS_Bxg']) { flex-basis: 100%; }
+.quickaccessmenu_TabGroupPanel :is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']) > ._EifR99lo_FieldRightColumn:has(:is(.gamepaddropdown_DropDownControlButton,[class~='_28bny-9cz71SOMbuLQQkQA'])) {
+  flex: 0 0 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  margin: 6px 0 0 !important;
+}
+.quickaccessmenu_TabGroupPanel :is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']):has(> ._EifR99lo_FieldLeftColumn:empty) > ._EifR99lo_FieldRightColumn:has(:is(.gamepaddropdown_DropDownControlButton,[class~='_28bny-9cz71SOMbuLQQkQA'])) { margin-top: 0 !important; }
+.quickaccessmenu_TabGroupPanel ._EifR99lo_FieldRightColumn :is(.gamepaddropdown_DropDownControlButton,[class~='_28bny-9cz71SOMbuLQQkQA']) {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  letter-spacing: 0.02em !important;
+}
+.quickaccessmenu_TabGroupPanel :is(.gamepaddropdown_DropDownControlButton,[class~='_28bny-9cz71SOMbuLQQkQA']) :is(.gamepaddialog_DropDownControlButtonContents,[class~='LzvediNQdGegZQ8wjCDIZ']) { min-width: 0 !important; }
+.quickaccessmenu_TabGroupPanel :is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']).gpfocuswithin:has(:is(.gamepaddialog_FieldChildrenWithIcon,[class~='_2ZQ9wHACVFqZcufK_WRGPM']) > :is(.gamepaddialog_FieldChildrenInner,[class~='_3N47t_-VlHS8JAEptE5rlR']):first-child > .DialogButton.gpfocus)::before {
+  content: none !important;
+}
+.quickaccessmenu_TabGroupPanel :is(.gamepaddialog_FieldChildrenWithIcon,[class~='_2ZQ9wHACVFqZcufK_WRGPM']) > :is(.gamepaddialog_FieldChildrenInner,[class~='_3N47t_-VlHS8JAEptE5rlR']):first-child > .DialogButton.gpfocus::before,
+.quickaccessmenu_TabGroupPanel .DialogButton.gpfocus:not(:is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']) .DialogButton, .quickaccessmenu_Title .DialogButton)::before {
+  content: "";
+  position: absolute;
+  left: -39px;
+  top: 50%;
+  width: 30px;
+  height: 16px;
+  margin-top: -8px;
+  right: auto !important;
+  bottom: auto !important;
+  background: var(--nier-cursor) center / 30px 16px no-repeat !important;
+  opacity: 1 !important;
+  box-shadow: none !important;
+  transition: none !important;
+  z-index: 2;
+}
+.quickaccessmenu_TabGroupPanel :is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']):not(:is(.gamepaddialog_WithChildrenBelow,[class~='_1u5FTYl4sD9y1KMWvCggAO'])):has(> ._EifR99lo_FieldLeftColumn > :is(.gamepaddialog_FieldDescription,[class~='_2OJfkxlD3X9p8Ygu1vR7Lr'])).gpfocuswithin::before {
+  top: 25px;
+}
+.quickaccessmenu_TabGroupPanel .DialogButton:not(:is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']) .DialogButton, .quickaccessmenu_Title .DialogButton) {
+  margin-left: 36px !important;
+  width: calc(100% - 44px) !important;
+  text-align: left !important;
+  justify-content: flex-start !important;
+}
+.quickaccessmenu_TabGroupPanel :is(.quickaccesscontrols_PanelSectionRow,[class~='_2VQ88_HJ8jqJWMhO_qwGwj']) .DialogButton * { text-align: left !important; }
+.quickaccessmenu_TabGroupPanel :is(.quickaccesscontrols_PanelSection,[class~='_2C0g0iG5dUfQ1LijT3sbjn']) > div:not([class]) { padding-left: 36px !important; }
+.quickaccessmenu_TabGroupPanel :is(.quickaccesscontrols_PanelSectionTitle,[class~='_2iFf9Ep0S0da4zR3A2sn5k']) {
+  align-items: flex-start !important;
+  letter-spacing: 0.14em !important;
+}
+.quickaccessmenu_TabGroupPanel :is(.quickaccesscontrols_PanelSectionTitle,[class~='_2iFf9Ep0S0da4zR3A2sn5k'])::before { margin-top: 0.45em; }
+.quickaccessmenu_TabGroupPanel :is(.quickaccesscontrols_PanelSectionTitle,[class~='_2iFf9Ep0S0da4zR3A2sn5k'])::after { align-self: center; }
+.quickaccessmenu_TabGroupPanel :is(.gamepaddialog_FieldChildrenInner,[class~='_3N47t_-VlHS8JAEptE5rlR']) > .DialogButton:has(> svg:only-child) {
+  width: 64px !important;
+  min-width: 0 !important;
+  margin-left: auto !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center !important;
+}
+.quickaccessmenu_TabGroupPanel :is(.gamepaddialog_FieldChildrenInner,[class~='_3N47t_-VlHS8JAEptE5rlR']) > .DialogButton:has(> svg:only-child) > svg { transform: none !important; }
+.quickaccessmenu_TabGroupPanel :is(.gamepaddialog_FieldChildrenInner,[class~='_3N47t_-VlHS8JAEptE5rlR']):has(> .DialogButton > svg:only-child) { display: flex !important; }
+.quickaccessmenu_Title .quickaccessmenu_Title {
+  flex: 1 1 auto !important;
+  width: auto !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  background: none !important;
+  white-space: nowrap !important;
+  font-size: 15px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px;
+}
+.quickaccessmenu_Title .quickaccessmenu_Title > div {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-left: 6px; 
+}
+.quickaccessmenu_TabGroupPanel :is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']):has(:is(.gamepaddialog_FieldChildrenInner,[class~='_3N47t_-VlHS8JAEptE5rlR']) > .Panel > .DialogButton + .DialogButton) {
+  padding-top: 3px !important;
+  padding-bottom: 3px !important;
+}
+.quickaccessmenu_TabGroupPanel :is(.gamepaddialog_FieldChildrenInner,[class~='_3N47t_-VlHS8JAEptE5rlR']) > .Panel:has(> .DialogButton + .DialogButton) > .DialogButton:not(:last-child) {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+.quickaccessmenu_TabGroupPanel :is(.gamepaddialog_FieldChildrenInner,[class~='_3N47t_-VlHS8JAEptE5rlR']) > .Panel:has(> .DialogButton + .DialogButton) > .DialogButton:last-child {
+  flex: 0 0 40px !important;
+  width: 40px !important;
+  min-width: 0 !important;
+  margin-left: 6px !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center !important;
+}
+.quickaccessmenu_TabGroupPanel :is(.gamepaddialog_FieldChildrenInner,[class~='_3N47t_-VlHS8JAEptE5rlR']) > .Panel:has(> .DialogButton + .DialogButton) > div:first-child svg {
+  filter: grayscale(1) brightness(0.45) sepia(0.3);
+}
+.quickaccessmenu_TabGroupPanel :is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']):has(> ._EifR99lo_FieldLeftColumn:empty) > ._EifR99lo_FieldRightColumn {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+.quickaccessmenu_TabGroupPanel :is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']):has(> ._EifR99lo_FieldLeftColumn:empty) > ._EifR99lo_FieldRightColumn :is(:is(.gamepaddialog_FieldChildrenWithIcon,[class~='_2ZQ9wHACVFqZcufK_WRGPM']), :is(.gamepaddialog_FieldChildrenInner,[class~='_3N47t_-VlHS8JAEptE5rlR'])) {
+  min-width: 0 !important;
+  width: 100% !important;
+}
+.quickaccessmenu_TabGroupPanel :has(> .progressbar_Percent) {
+  background: var(--nier-panel-deep) !important;
+  border-radius: 0 !important;
+}
+.quickaccessmenu_TabGroupPanel .progressbar_Percent {
+  background: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}

@@ -6,9 +6,57 @@
 /* --- top bar -------------------------------------------------------------- */
 .header_Header {
   background: var(--nier-paper) !important;
-  border-bottom: 1px solid var(--nier-ink);
+  border-bottom: none !important;
   box-shadow: none !important;
   color: var(--nier-ink) !important;
+  overflow: visible !important;
+}
+/* NieR guard under the top bar: a 2px rule, small blocks hanging at regular intervals and a
+   three-dot triangle (two up, one down) between them, drawn below the bar (clicks pass
+   through). Steam lays every page out from two variables it writes inline on .BasicUI;
+   raising them (below) reserves room for the guards, so pages start under the top guard
+   and end above the bottom one instead of scrolling beneath them. The footer draws the same guard, flipped. */
+.header_Header::after,
+.footer_BasicFooter::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 24px;
+  pointer-events: none;
+  z-index: 1;
+  background:
+    linear-gradient(var(--nier-ink), var(--nier-ink)) 0 0 / 100% 2px no-repeat,
+    repeating-linear-gradient(90deg, transparent 0 30px, var(--nier-ink) 30px 46px, transparent 46px 78px) 0 2px / 100% 5px no-repeat,
+    radial-gradient(circle at 64px 11px, var(--nier-ink) 2.3px, transparent 2.9px) 0 0 / 78px 24px repeat-x,
+    radial-gradient(circle at 74px 11px, var(--nier-ink) 2.3px, transparent 2.9px) 0 0 / 78px 24px repeat-x,
+    radial-gradient(circle at 69px 19px, var(--nier-ink) 2.3px, transparent 2.9px) 0 0 / 78px 24px repeat-x;
+}
+.header_Header::after { top: 100%; }
+/* 40px bar + 24px guard + 4px gap; 6px offset + 42px strip + 4px gap + 24px guard + 4px gap.
+   Only while Steam shows the bar: on full-screen surfaces (startup video preview, suspend and
+   resume, update screens, the virtual keyboard for the footer) Steam writes 0px, hides the
+   bar and its guard is gone too, so the page keeps the whole screen instead of paper bands. */
+.BasicUI:not([style*="--basicui-header-height: 0px"]) {
+  --basicui-header-height: 68px !important;
+}
+.BasicUI:not([style*="--gamepadui-current-footer-height: 0px"]) {
+  --gamepadui-current-footer-height: 80px !important;
+}
+/* pages scroll over the whole screen (Steam's bars are overlays), so the page layer is also
+   clipped to the band between the guards: nothing slides under the dots. Modals, menus and
+   the keyboard live outside this layer. */
+.gamepadui_Content {
+  clip-path: inset(var(--basicui-header-height, 40px) 0 var(--gamepadui-current-footer-height, 40px) 0);
+}
+/* lists whose bottom padding Steam does not take from the footer height */
+._TabContentsScroll {
+  padding-bottom: calc(var(--gamepadui-current-footer-height, 40px) + 16px) !important;
+}
+/* scrolling a focused row into view stops above the bottom guard, not under it */
+.DialogContent,
+._TabContentsScroll {
+  scroll-padding-bottom: calc(var(--gamepadui-current-footer-height, 40px) + 16px) !important;
 }
 .header_Header.header_OverrideHeaderBackground,
 .header_Header.header_SuppressInteraction { background: var(--nier-paper) !important; }
@@ -31,8 +79,21 @@
 }
 .header_HeaderItem.gpfocus svg,
 .header_HeaderItem.gpfocus svg path { fill: var(--nier-paper-hi) !important; }
+/* wired connection: Steam draws a globe there (an svg with a single path; Wi-Fi has four
+   bars). Paint the KDE Breeze wired-network icon instead, as an ink mask, same trick as the
+   "Ethernet Icon" theme. */
+.header_WirelessIcon > svg:has(> :last-child:nth-child(1)) {
+  -webkit-mask: url("/themes_custom/NieR-Automata/icons/network-wired.svg") center / contain no-repeat;
+  mask: url("/themes_custom/NieR-Automata/icons/network-wired.svg") center / contain no-repeat;
+  background-color: var(--nier-ink) !important;
+}
+.header_WirelessIcon > svg:has(> :last-child:nth-child(1)) > path { display: none !important; }
+.header_WirelessIcon.gpfocus > svg:has(> :last-child:nth-child(1)),
+.header_WirelessIcon.gpfocuswithin > svg:has(> :last-child:nth-child(1)) {
+  background-color: var(--nier-paper-hi) !important;
+}
 .header_CurrentUserAvatar img,
-.header_Avatar img { border-radius: 0 !important; filter: sepia(0.25); }
+.header_Avatar img { border-radius: 0 !important; }
 .steamavatar_avatarFrame { display: none !important; }
 
 /* search field: a ruled line, not a white box */
@@ -43,8 +104,13 @@
 }
 .searchbar_ShowingSearch .searchbar_SearchFieldBackground,
 .searchbar_SearchAndTitleContainer.gpfocuswithin .searchbar_SearchFieldBackground {
-  background: var(--nier-paper-hi) !important;
+  background: var(--nier-paper-lt) !important;
   box-shadow: inset 0 -2px 0 var(--nier-ink) !important;
+}
+/* the field holding the focus: a 3px ink rule underneath and an ink bar at its left end */
+.searchbar_SearchAndTitleContainer:has(.searchbar_SearchBox.gpfocus) .searchbar_SearchFieldBackground {
+  background: var(--nier-paper-lt) !important;
+  box-shadow: inset 0 -3px 0 var(--nier-ink), inset 6px 0 0 var(--nier-ink) !important;
 }
 .searchbar_SearchBox,
 .searchbar_SearchBox.gpfocus {
@@ -55,23 +121,47 @@
 }
 .searchbar_SearchBox::placeholder { color: var(--nier-ink-soft) !important; font-style: normal !important; }
 
-/* --- bottom legend -------------------------------------------------------- */
+/* --- bottom legend: the help strip ------------------------------------------ */
+/* the one surface lighter than the paper: inset strip with a double ink bar on the left,
+   a small ink square in the bottom right corner and a soft shadow */
 .footer_BasicFooter {
-  background: var(--nier-paper) !important;
-  border-top: 1px solid var(--nier-ink);
-  box-shadow: none !important;
+  left: 22px !important;
+  right: 22px !important;
+  width: auto !important;
+  bottom: 6px !important;
+  overflow: visible !important;
+  border-top: none !important;
+  background:
+    linear-gradient(var(--nier-ink), var(--nier-ink)) right 6px bottom 5px / 9px 9px no-repeat,
+    linear-gradient(var(--nier-ink), var(--nier-ink)) 0 0 / 3px 100% no-repeat,
+    linear-gradient(var(--nier-ink), var(--nier-ink)) 6px 0 / 3px 100% no-repeat,
+    var(--nier-paper-lt) !important;
+  box-shadow: 2px 3px 0 rgba(74, 71, 64, 0.25) !important;
 }
+/* web pages opened from Settings (FAQ, account, family): Steam lays the strip out in the flow
+   (footer_Relative), where left/right only shift it; inset it with margins instead */
+.footer_BasicFooter.footer_Relative {
+  left: 0 !important;
+  right: 0 !important;
+  margin: 0 22px !important;
+}
+/* and the web view stops above the bottom guard (80px reserved, 41px are the strip's own) */
+.mainbrowser_MainBrowserContainer { bottom: 39px !important; }
+.mainbrowser_MainBrowserContainer,
+.mainbrowser_Browser { background: var(--nier-paper) !important; }
+/* the address bar: ink, never Steam's grey-blue */
+.mainbrowser_URL,
+.mainbrowser_StatusIcon { color: var(--nier-ink-soft) !important; }
+.mainbrowser_StatusIcon.mainbrowser_Disabled { color: var(--nier-ink-mute) !important; }
+.mainbrowser_StatusIcon svg,
+.mainbrowser_StatusIcon svg * { fill: currentColor !important; }
+/* the guard sits on top of the strip, flipped (rule at the bottom, dots hanging up),
+   spanning the whole screen width */
 .footer_BasicFooter::before {
-  /* status square, blinking slowly, like a terminal that is alive */
-  content: "";
-  position: absolute;
-  left: 10px;
-  top: 50%;
-  width: 7px;
-  height: 7px;
-  margin-top: -3.5px;
-  background: var(--nier-ink);
-  animation: nier-blink 1.6s steps(1, end) infinite;
+  bottom: calc(100% + 4px);
+  left: -22px;
+  right: -22px;
+  transform: scaleY(-1);
 }
 .actionbuttonlegenditem_ActionButtonLabel {
   color: var(--nier-ink) !important;
@@ -81,10 +171,6 @@
   text-transform: uppercase;
 }
 .actionbuttonlegenditem_ActionButtonLabel * { color: inherit !important; }
-/* controller glyphs in ink instead of green/red */
-.actionbuttonlegenditem_ActionButtonGlyph {
-  filter: grayscale(1) brightness(0.42) contrast(1.6) sepia(0.35);
-}
 .actionbuttonlegenditem_ActionButtonLegend.gpfocus,
 .actionbuttonlegenditem_ActionButtonLegend:hover {
   background: var(--nier-strip-hi) !important;
@@ -92,11 +178,21 @@
 
 /* --- veil behind the side menus ------------------------------------------- */
 .backgroundglass_BackgroundGlass.backgroundglass_DrawBackground {
-  background-color: rgba(211, 207, 185, 0.5) !important;
+  background-color: rgba(201, 197, 172, 0.5) !important;
   backdrop-filter: blur(8px) grayscale(0.75) sepia(0.2) !important;
 }
 
 /* Steam dims the rest of the header with a black ::before while search is open */
 .header_Header::before {
-  background: rgba(211, 207, 185, 0.45) !important;
+  background: rgba(201, 197, 172, 0.45) !important;
+}
+
+/* download in progress in the top bar: the salmon accent */
+.header_HeaderDownloadProgressBarBackground {
+  background: rgba(74, 71, 64, 0.2) !important;
+  border-radius: 0 !important;
+}
+.header_HeaderDownloadProgressBar {
+  background: var(--nier-salmon) !important;
+  border-radius: 0 !important;
 }

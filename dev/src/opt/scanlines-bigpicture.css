@@ -1,9 +1,19 @@
-/* Option "Scanlines" (main window): very soft horizontal lines over the UI. */
+/* Option "Scanlines" (main window): a fine grid (horizontal and vertical lines) over
+   the UI, like the screen of NieR's menus. 170 cells per screen height, so it keeps
+   the same look at 800p and on a 4K TV. "Suaves" uses the base alpha; "Marcadas"
+   also loads scanlines-strong.css, which raises it. */
 body::after {
   content: "";
   position: fixed;
   inset: 0;
   z-index: 2147483000;
   pointer-events: none;
-  background: repeating-linear-gradient(180deg, rgba(40, 38, 32, 0.055) 0 1px, transparent 1px 3px);
+  /* whole device pixels: a fractional period drew lines 2 and 3px wide, and the menu window
+     (845px tall) drifted against Big Picture (844px), leaving a seam at the panel edge */
+  --nier-scan-period: round(calc(100vh / 170), var(--nier-dpx));
+  --nier-scan-line: round(calc(var(--nier-scan-period) * 0.22), var(--nier-dpx));
+  --nier-scan-ink: rgba(40, 38, 32, var(--nier-scan-alpha, 0.05));
+  background:
+    repeating-linear-gradient(180deg, var(--nier-scan-ink) 0 var(--nier-scan-line), transparent var(--nier-scan-line) var(--nier-scan-period)),
+    repeating-linear-gradient(90deg, var(--nier-scan-ink) 0 var(--nier-scan-line), transparent var(--nier-scan-line) var(--nier-scan-period));
 }

@@ -10,11 +10,15 @@
     "everywhere": [
       "bigpicture",
       "QuickAccess",
-      "MainMenu"
+      "MainMenu",
+      "toasts"
     ],
     "menus": [
       "QuickAccess",
       "MainMenu"
+    ],
+    "toasts": [
+      "notificationtoasts_.*"
     ]
   },
   "inject": {
@@ -50,6 +54,9 @@
       "bigpicture",
       "QuickAccess",
       "MainMenu"
+    ],
+    "css/toasts.css": [
+      "toasts"
     ]
   },
   "patches": {
@@ -78,10 +85,11 @@
       }
     },
     "Scanlines": {
-      "default": "Yes",
-      "type": "checkbox",
+      "default": "Marcadas",
+      "type": "dropdown",
       "values": {
-        "Yes": {
+        "No": {},
+        "Suaves": {
           "css/opt/scanlines-bigpicture.css": [
             "bigpicture"
           ],
@@ -89,19 +97,41 @@
             "menus"
           ]
         },
-        "No": {}
+        "Marcadas": {
+          "css/opt/scanlines-bigpicture.css": [
+            "bigpicture"
+          ],
+          "css/opt/scanlines-menus.css": [
+            "menus"
+          ],
+          "css/opt/scanlines-strong.css": [
+            "bigpicture",
+            "menus"
+          ]
+        }
       }
     },
-    "Carátulas en sepia": {
-      "default": "Yes",
-      "type": "checkbox",
+    "Carátulas": {
+      "default": "Paleta NieR",
+      "type": "dropdown",
       "values": {
-        "Yes": {
-          "css/opt/sepia-art.css": [
-            "bigpicture"
+        "Color original": {},
+        "Sepia": {
+          "css/opt/art.css": [
+            "everywhere"
+          ],
+          "css/opt/art-sepia.css": [
+            "everywhere"
           ]
         },
-        "No": {}
+        "Paleta NieR": {
+          "css/opt/art.css": [
+            "everywhere"
+          ],
+          "css/opt/art-palette.css": [
+            "everywhere"
+          ]
+        }
       }
     },
     "Íconos del menú": {

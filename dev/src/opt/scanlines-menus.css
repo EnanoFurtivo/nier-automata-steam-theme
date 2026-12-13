@@ -1,5 +1,5 @@
-/* Option "Scanlines" (side menus): drawn on the panels only, so nothing is
-   painted where a closed menu's window would sit. */
+/* Option "Scanlines" (side menus): the same grid as the main window, drawn on the
+   panels only, so nothing is painted where a closed menu's window would sit. */
 .mainmenu_Menu::after,
 .quickaccessmenu_QuickAccessMenu::after {
   content: "";
@@ -7,5 +7,12 @@
   inset: 0;
   z-index: 50;
   pointer-events: none;
-  background: repeating-linear-gradient(180deg, rgba(40, 38, 32, 0.055) 0 1px, transparent 1px 3px);
+  /* whole device pixels: a fractional period drew lines 2 and 3px wide, and the menu window
+     (845px tall) drifted against Big Picture (844px), leaving a seam at the panel edge */
+  --nier-scan-period: round(calc(100vh / 170), var(--nier-dpx));
+  --nier-scan-line: round(calc(var(--nier-scan-period) * 0.22), var(--nier-dpx));
+  --nier-scan-ink: rgba(40, 38, 32, var(--nier-scan-alpha, 0.05));
+  background:
+    repeating-linear-gradient(180deg, var(--nier-scan-ink) 0 var(--nier-scan-line), transparent var(--nier-scan-line) var(--nier-scan-period)),
+    repeating-linear-gradient(90deg, var(--nier-scan-ink) 0 var(--nier-scan-line), transparent var(--nier-scan-line) var(--nier-scan-period));
 }

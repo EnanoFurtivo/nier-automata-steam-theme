@@ -40,7 +40,7 @@
 .quickaccessmenu_Tab.gpfocus {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
-  animation: var(--nier-glitch) 240ms steps(1, end) 1 !important;
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1 !important;
 }
 /* hollow cursor square on the rail edge, pointing at the open tab */
 .quickaccessmenu_Tab.quickaccessmenu_Selected::after {
@@ -56,6 +56,73 @@
   z-index: 3;
 }
 .quickaccessmenu_Tab { position: relative; overflow: visible !important; }
+
+/* keyboard button at the foot of the rail (over a game): no frame of its own (U16),
+   like the rail tabs: ink icon, ink bar when focused */
+.quickaccessmenu_KeyboardButton {
+  border: 0 !important;
+  border-radius: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  color: var(--nier-ink) !important;
+}
+.quickaccessmenu_KeyboardButton svg,
+.quickaccessmenu_KeyboardButton svg * { fill: currentColor !important; color: inherit !important; }
+.quickaccessmenu_KeyboardButton.gpfocus {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  box-shadow: var(--nier-shadow) !important;
+}
+
+/* --- top bar and help strip of the QAM (shown over a running game) ----------
+   Same treatment as the Big Picture shell (shell.css, not injected here): the bar
+   in paper with ink text over a 2px ink rule; the strip in the light paper with the
+   double ink bar on the left and the small ink square in the corner. */
+.quickaccessmenu_HeaderContainer .header_Header {
+  background: var(--nier-paper) !important;
+  background-image: var(--nier-pattern) !important;
+  background-size: var(--nier-pattern-size) !important;
+  border-bottom: 2px solid var(--nier-ink) !important;
+  box-shadow: none !important;
+  color: var(--nier-ink) !important;
+}
+/* Steam draws its own dark hairlines above and below the menu (between the bar and the
+   help strip) in the menu's ::before/::after: next to the ink rules they read as double */
+.quickaccessmenu_Menu::before,
+.quickaccessmenu_Menu::after { display: none !important; }
+.quickaccessmenu_HeaderContainer :is(.header_HeaderItem, .header_Clock) { color: var(--nier-ink) !important; }
+.quickaccessmenu_HeaderContainer .header_Clock {
+  font-weight: 300 !important;
+  letter-spacing: 0.12em !important;
+}
+.quickaccessmenu_HeaderContainer .header_Header svg,
+.quickaccessmenu_HeaderContainer .header_Header svg path { fill: var(--nier-ink) !important; color: var(--nier-ink) !important; }
+.quickaccessmenu_HeaderContainer .header_HeaderItem.gpfocus {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+}
+.quickaccessmenu_HeaderContainer .header_HeaderItem.gpfocus svg,
+.quickaccessmenu_HeaderContainer .header_HeaderItem.gpfocus svg path { fill: var(--nier-paper-hi) !important; }
+.quickaccessmenu_HeaderContainer .header_CurrentUserAvatar img { border-radius: 0 !important; }
+
+.footer_QuickAccessFooter.footer_BasicFooter {
+  border-top: 1px solid var(--nier-ink) !important;
+  background:
+    linear-gradient(var(--nier-ink), var(--nier-ink)) right 6px bottom 5px / 9px 9px no-repeat,
+    linear-gradient(var(--nier-ink), var(--nier-ink)) 0 0 / 3px 100% no-repeat,
+    linear-gradient(var(--nier-ink), var(--nier-ink)) 6px 0 / 3px 100% no-repeat,
+    var(--nier-paper-lt) !important;
+  box-shadow: none !important;
+}
+.footer_QuickAccessFooter .actionbuttonlegenditem_ActionButtonLabel {
+  color: var(--nier-ink) !important;
+  font-size: 15px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase;
+}
+.footer_QuickAccessFooter .actionbuttonlegenditem_ActionButtonLabel * { color: inherit !important; }
 .quickaccessmenu_Tabs,
 .quickaccessmenu_Tabs > * { overflow: visible !important; }
 
@@ -64,28 +131,36 @@
   background: transparent !important;
   box-shadow: none !important;
   color: var(--nier-ink) !important;
-  font-size: 16px !important;
+  font-size: 17px !important;
   font-weight: 300 !important;
-  letter-spacing: 0.1em !important;
+  letter-spacing: 0.05em !important;
   line-height: 1.3 !important;
+  text-shadow: -6px 4px 0 rgba(74, 71, 64, 0.16) !important;
   text-transform: uppercase;
   white-space: normal !important;
   overflow: visible !important;
   position: relative;
-  padding-left: 40px !important;
+  padding-left: 16px !important;
+  padding-right: 20px !important;
   padding-bottom: 14px !important;
   margin-right: 0 !important;
   width: 300px !important;
   max-width: 300px !important;
   box-sizing: border-box !important;
   border-bottom: 1px solid var(--nier-ink);
-  /* solid square + ruler ticks under the line */
+  /* ruler ticks under the line (no square: the section labels below keep theirs), over
+     the panel's own paper: Decky keeps plugin titles sticky, and a transparent title let
+     the rows scroll under the text. The dot grid is fixed to the window, like the panel's
+     (the panel starts at the window's corner), so the two line up while scrolling. */
+  background-color: var(--nier-paper) !important;
   background-image:
-    linear-gradient(var(--nier-ink), var(--nier-ink)),
-    repeating-linear-gradient(90deg, rgba(78, 75, 66, 0.55) 0 1px, transparent 1px 18px) !important;
-  background-repeat: no-repeat !important;
-  background-size: 11px 11px, 100% 5px !important;
-  background-position: 18px 11px, 0 100% !important;
+    repeating-linear-gradient(90deg, rgba(74, 71, 64, 0.55) 0 1px, transparent 1px 18px),
+    var(--nier-pattern) !important;
+  background-repeat: no-repeat, repeat !important;
+  background-size: 100% 5px, var(--nier-pattern-size) !important;
+  background-position: 0 100%, 0 0 !important;
+  background-attachment: scroll, fixed !important;
+  z-index: 5;
 }
 .quickaccessmenu_Title * { color: inherit !important; }
 
@@ -127,6 +202,61 @@
 .quickaccesscontrols_EmptyNotifications,
 .quickaccesscontrols_QuickAccessNotifications { color: var(--nier-ink-soft) !important; }
 
+/* notification tray: Steam colours every line itself (white title, grey lines), so
+   the children are set one by one: title in ink, the rest in the soft ink */
+.quickaccesscontrols_QuickAccessNotifications :is(.standardtemplates_Title, .notificationcontent_Name) {
+  color: var(--nier-ink) !important;
+}
+.quickaccesscontrols_QuickAccessNotifications :is(.standardtemplates_StandardNotificationDescription,
+  .standardtemplates_StandardNotificationSubText, .standardtemplates_Timestamp, .notificationcontent_Desc),
+.quickaccesscontrols_QuickAccessNotifications :is(.standardtemplates_StandardNotificationDescription,
+  .standardtemplates_StandardNotificationSubText, .notificationcontent_Desc) * {
+  color: var(--nier-ink-soft) !important;
+}
+.quickaccesscontrols_QuickAccessNotifications .standardtemplates_Timestamp { font-weight: 400 !important; }
+.quickaccesscontrols_QuickAccessNotifications .standardtemplates_Icon svg,
+.quickaccesscontrols_QuickAccessNotifications .standardtemplates_Icon svg * { fill: var(--nier-ink) !important; }
+/* unread: a small yellow square with an ink edge instead of Steam's green dot */
+.quickaccesscontrols_QuickAccessNotifications .standardtemplates_NewIndicator {
+  margin-right: 12px !important;
+  filter: none !important;
+  display: flex !important;
+  align-items: center;
+}
+.quickaccesscontrols_QuickAccessNotifications .standardtemplates_NewIndicator svg { display: none !important; }
+.quickaccesscontrols_QuickAccessNotifications .standardtemplates_NewIndicator::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: var(--nier-yellow);
+  outline: 1px solid var(--nier-ink);
+  box-shadow: none;
+}
+/* a focused notification: the ink bar with cream text (Steam left its slate grey, on
+   which the ink lines vanished) */
+.quickaccesscontrols_QuickAccessNotifications .standardtemplates_StandardTemplateContainer.gpfocus {
+  background: var(--nier-ink) !important;
+  box-shadow: var(--nier-shadow) !important;
+}
+.quickaccesscontrols_QuickAccessNotifications .standardtemplates_StandardTemplateContainer.gpfocus *:not(svg, svg *) {
+  color: var(--nier-paper-hi) !important;
+}
+.quickaccesscontrols_QuickAccessNotifications .standardtemplates_StandardTemplateContainer.gpfocus .standardtemplates_Icon svg,
+.quickaccesscontrols_QuickAccessNotifications .standardtemplates_StandardTemplateContainer.gpfocus .standardtemplates_Icon svg * { fill: var(--nier-paper-hi) !important; }
+/* the picture: Steam blows the art up behind the logo as a blurred frame (yellow under
+   the palette filter); drop it and frame the logo with a thin ink line */
+.quickaccesscontrols_QuickAccessNotifications .notificationcontent_AppLogoBackgroundImage { display: none !important; }
+.quickaccesscontrols_QuickAccessNotifications .notificationcontent_AppLogo {
+  background: var(--nier-panel-deep) !important;
+  outline: 1px solid var(--nier-ink);
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+}
+.quickaccesscontrols_QuickAccessNotifications .notificationcontent_AppLogo .libraryassetimage_Container {
+  background: transparent !important;
+}
+
 /* buttons in the Decky plugin list: band + square, like menu options */
 .quickaccessmenu_TabGroupPanel .quickaccesscontrols_PanelSectionRow .DialogButton {
   min-height: 40px;
@@ -144,3 +274,427 @@
 
 /* the volume pop-up and notifications inside the panel */
 .quickaccessmenu_ViewPlaceholder { background: transparent !important; }
+
+/* --- friends and chat ("Amigos y chat" tab) ----------------------------------
+   Name colours and status lines of every .friend row live in base.css (they also
+   show up in Big Picture); this is the panel itself: list column, filters, groups,
+   focus, chat header, history and the text box. */
+.FriendsListAndChatsSteamDeck .friendlist.GamepadMode {
+  background: var(--nier-panel) !important;
+  border-right: 1px solid var(--nier-ink);
+  box-shadow: none !important;
+}
+.friendlist.GamepadMode > *,
+.friendListHeaderContainer { background-image: none !important; }
+.insetshadow_FriendListInsetShadowTop,
+.insetshadow_FriendListInsetShadowBottom { display: none !important; }
+
+/* the header keeps a flat rule instead of Steam's dark glow; groups are split by a
+   hairline instead of a blue one */
+.FriendsListSteamDeckTopSection {
+  box-shadow: none !important;
+  border-bottom: 1px solid var(--nier-line);
+}
+.FriendsListAndChatsSteamDeck .friendGroup { border-top-color: var(--nier-line) !important; }
+
+/* title and filter icons */
+.FriendsListAndChatsSteamDeck .TabPanelHeader {
+  color: var(--nier-title) !important;
+  font-weight: 300 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.14em !important;
+  text-shadow: -5px 3px 0 rgba(74, 71, 64, 0.16) !important;
+}
+.FriendsListAndChatsSteamDeck :is(.AddFriendButton, .NewChatGroupButton) {
+  background: transparent !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+.FriendsListAndChatsSteamDeck :is(.AddFriendButton, .NewChatGroupButton).gpfocus {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+}
+.FriendsListTab { color: var(--nier-ink-mute) !important; }
+.FriendsListTab.Active,
+.FriendsListTab.gpfocus { color: var(--nier-ink) !important; }
+.FriendsListAndChatsSteamDeck :is(.AddFriendButton, .NewChatGroupButton, .FriendsListTab, .ExpandPlusMinus) svg :is(path, circle, rect) {
+  fill: currentColor !important;
+}
+.FriendsListAndChatsSteamDeck [class~="SVGIcon_PlusCircle"] { color: var(--nier-ink-soft) !important; }
+.FriendsListAndChatsSteamDeck [class~="SVGIcon_PlusCircle"] line { stroke: currentColor !important; }
+
+/* group headers: square · LABEL (count) · hairline, like the QAM section labels */
+.FriendsListAndChatsSteamDeck .groupName {
+  color: var(--nier-ink-soft) !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.14em !important;
+  font-size: 13px !important;
+  align-items: center;
+}
+.FriendsListAndChatsSteamDeck .groupName::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin-right: 9px;
+  background: var(--nier-ink-soft);
+}
+.FriendsListAndChatsSteamDeck .groupName * { color: inherit !important; }
+.FriendsListAndChatsSteamDeck .groupName .groupCount {
+  color: var(--nier-ink-mute) !important;
+  font-size: 13px !important;
+  letter-spacing: 0.04em;
+}
+.FriendsListAndChatsSteamDeck .gameGroup .groupName .groupCount { color: var(--nier-mint) !important; }
+.FriendsListAndChatsSteamDeck .groupName hr {
+  border: 0 !important;
+  height: 1px;
+  background: var(--nier-line) !important;
+}
+
+/* group chats */
+.ChatRoomGroupAvatar {
+  background: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+.ChatRoomGroupAvatar_initials {
+  background: none !important;
+  color: var(--nier-paper-hi) !important;
+  -webkit-text-fill-color: var(--nier-paper-hi) !important;
+}
+.FriendsListAndChatsSteamDeck .chatRoomName { color: var(--nier-ink) !important; }
+
+/* rows sit indented under their group label, leaving room for the NieR cursor inside
+   the panel (the panel clips anything outside it); the labels keep the full width.
+   (The four tab panels are named by their own classes: CSS Loader rewrites the shared
+   "FriendsListTabPanel" to another module's hash.) The padding goes on the scroller itself
+   (the panel's only child in Favorites, Groups and Recent): padding outside it would leave
+   the cursor in the scroller's clipped margin. */
+.FriendsListAndChatsSteamDeck :is(.FavoritesTabList, .GroupsTabList, .RecentMessagesTabList) > *,
+.FriendsListAndChatsSteamDeck .FriendsTabList :is(.friendsContainer, .groupList) {
+  padding-left: 30px !important;
+  box-sizing: border-box !important;
+}
+.FriendsListAndChatsSteamDeck .friendlist :is(.friend, .favoriteElement, .ChatRoomListGroupItem) {
+  position: relative;
+  overflow: visible !important;
+}
+.FriendsListAndChatsSteamDeck .friendlist :is(.friend, .favoriteElement, .ChatRoomListGroupItem).gpfocus {
+  background: var(--nier-ink) !important;
+  box-shadow: var(--nier-shadow) !important;
+  text-shadow: none !important;
+}
+.FriendsListAndChatsSteamDeck .friendlist .gpfocus .friend { background: transparent !important; }
+.FriendsListAndChatsSteamDeck .friendlist :is(.friend, .favoriteElement, .ChatRoomListGroupItem).gpfocus,
+.FriendsListAndChatsSteamDeck .friendlist :is(.friend, .favoriteElement, .ChatRoomListGroupItem).gpfocus * {
+  color: var(--nier-paper-hi) !important;
+  text-shadow: none !important;
+}
+.FriendsListAndChatsSteamDeck .friendlist .gpfocus [class~="SVGIcon_MobilePhone"],
+.FriendsListAndChatsSteamDeck .friendlist .gpfocus [class~="SVGIcon_MobilePhone"] path { fill: var(--nier-paper-hi) !important; }
+.FriendsListAndChatsSteamDeck .friendlist :is(.friend, .favoriteElement, .ChatRoomListGroupItem).gpfocus::before {
+  content: "" !important;
+  position: absolute;
+  left: -29px;
+  top: 50%;
+  width: 26px;
+  height: 14px;
+  margin-top: -7px;
+  background: var(--nier-cursor) center / 26px 14px no-repeat;
+  z-index: 2;
+}
+
+/* sizes for a 3 m couch: status line, counters, recent-chat time */
+.FriendsListAndChatsSteamDeck .personanameandstatus_richPresenceContainer,
+.FriendsListAndChatsSteamDeck .personanameandstatus_richPresenceContainer * { font-size: 14px !important; }
+.FriendsListAndChatsSteamDeck .recentchatssteamdeck_Time {
+  color: var(--nier-ink-soft) !important;
+  font-size: 13px !important;
+}
+
+/* chat header: an option strip with ink chips */
+.chatHeader.FriendChatHeaderSteamDeck { background: var(--nier-strip) !important; }
+.chatHeader.FriendChatHeaderSteamDeck .chattabs_ChatTab { background: transparent !important; }
+.chatHeader.FriendChatHeaderSteamDeck,
+.chatHeader.FriendChatHeaderSteamDeck .chattabs_ChatTab {
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.chatHeader.FriendChatHeaderSteamDeck { border-bottom: 1px solid var(--nier-ink) !important; }
+.chatHeader.FriendChatHeaderSteamDeck .chattabs_ChatTab::before { display: none !important; }
+.chatHeader :is(.FriendActionsButton, .oneOnOneVoiceChatButton, .inviteAnotherFriendButton) {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.chatHeader :is(.FriendActionsButton, .oneOnOneVoiceChatButton, .inviteAnotherFriendButton).gpfocus { box-shadow: var(--nier-shadow) !important; }
+.chatHeader :is(.FriendActionsButton, .oneOnOneVoiceChatButton, .inviteAnotherFriendButton) svg :is(path, circle, rect) { fill: currentColor !important; }
+.chatHeader .chattabs_CloseButton { color: var(--nier-ink) !important; }
+.chatHeader .chattabs_CloseButton svg line { stroke: currentColor !important; }
+.chatHeader .FriendChatHeaderVoiceStatus { color: var(--nier-ink-soft) !important; }
+
+/* group chat header: same strip, name in ink, its icon buttons as ink chips */
+.FriendsListAndChatsSteamDeck .GroupChat .chatHeader {
+  background: var(--nier-strip) !important;
+  border-left: 0 !important;
+  border-bottom: 1px solid var(--nier-ink) !important;
+  box-shadow: none !important;
+}
+.chatRoomGroupHeaderName { color: var(--nier-ink) !important; }
+.chatRoomGroupHeaderTagline,
+.chatRoomGroupActiveChatName { color: var(--nier-ink-soft) !important; }
+.chatRoomGroupActiveChat svg :is(path, circle, rect) { fill: currentColor !important; }
+.chatRoomGroupHeaderBottomRow > .Panel > .Panel {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.chatRoomGroupHeaderBottomRow > .Panel > .Panel * { color: var(--nier-paper-hi) !important; }
+.chatRoomGroupHeaderBottomRow > .Panel > .Panel svg :is(path, circle, rect) { fill: currentColor !important; }
+.chatRoomGroupHeaderBottomRow > .Panel > .Panel.gpfocus { box-shadow: var(--nier-shadow) !important; }
+.FriendsListAndChatsSteamDeck .chatUnreadCircle { background: var(--nier-yellow) !important; color: var(--nier-ink) !important; border-radius: 0 !important; }
+/* group member counts ("1 · 3 miembros"): Steam's tiny blue/grey dots become squares,
+   mint for members online, muted ink for the total */
+.chatRoomGroupStats .statCircle {
+  background: var(--nier-ink-mute) !important;
+  border-radius: 0 !important;
+}
+.chatRoomGroupStats .statMembersOnline .statCircle { background: var(--nier-mint) !important; }
+
+/* chat history */
+.FriendsListAndChatsSteamDeck .msg.timeDivision {
+  color: var(--nier-ink-soft) !important;
+  font-size: 13px !important;
+  letter-spacing: 0.1em;
+}
+.FriendsListAndChatsSteamDeck .msg.timeDivision :is(.preHorizDivider, .horizDivider) {
+  background: var(--nier-line) !important;
+}
+.FriendsListAndChatsSteamDeck .RadialMenuExplainerText { color: var(--nier-ink-soft) !important; }
+.FriendChatTypingNotification {
+  background: none !important;
+  color: var(--nier-ink-soft) !important;
+}
+
+/* text box: the theme's input */
+.chatEntry .chatentry_chatEntryControls,
+.chatEntry .compactableHeight {
+  background: var(--nier-paper-lt) !important;
+  border: 2px solid var(--nier-line) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.chatEntry .chatentry_chatEntryControls:focus-within,
+.chatEntry .chatentry_chatEntryControls:has(.gpfocus) { border-color: var(--nier-ink) !important; }
+.chatEntry .chatentry_chatTextarea {
+  color: var(--nier-ink) !important;
+  caret-color: var(--nier-ink);
+}
+.chatEntry .chatentry_chatTextarea::placeholder { color: var(--nier-ink-soft) !important; }
+.chatEntry .chatentry_chatSubmitButton { color: var(--nier-ink) !important; background: transparent !important; }
+.chatEntry .chatentry_chatSubmitButton svg :is(path, polygon) { fill: currentColor !important; }
+
+/* option rows sit indented under their section label, leaving room on the left for the
+   NieR cursor inside the panel (the panel clips anything outside it) */
+.quickaccessmenu_TabGroupPanel .gamepaddialog_Field {
+  margin-left: 24px !important;
+}
+.quickaccessmenu_TabGroupPanel .gamepaddialog_Field.gpfocuswithin::before {
+  left: -39px;
+  width: 30px;
+  height: 16px;
+  margin-top: -8px;
+  background-size: 30px 16px;
+}
+/* Steam gives slider rows a 270px minimum, which no longer fits the indented row */
+.quickaccessmenu_TabGroupPanel .gamepaddialog_FieldChildrenWithIcon { min-width: 0 !important; }
+
+/* --- tab and plugin panels: rows, columns, cursor ----------------------------
+   Every row ends 16px short of the panel edge, focused or not (Steam bleeds the rows
+   into the section padding, so the ink bar used to touch the screen edge). */
+.quickaccessmenu_TabGroupPanel .gamepaddialog_Field {
+  margin-right: 0 !important;
+  padding-left: 12px !important;
+  padding-right: 8px !important;
+}
+/* labels wrap between words only (Steam breaks inside them: "automáticamen/te") */
+.quickaccessmenu_TabGroupPanel .gamepaddialog_FieldLabel { word-break: normal !important; }
+/* separators: the standalone one and the rows' own start at the row text */
+.quickaccessmenu_TabGroupPanel .gamepaddialog_Field::after { left: 12px !important; right: 8px !important; width: auto !important; }
+.quickaccessmenu_TabGroupPanel .gamepaddialog_StandaloneFieldSeparator { margin-left: 36px !important; }
+
+/* rows with a description: label and control share the first line, the description
+   runs under both at the full width of the row (it used to be squeezed into a 150px
+   column beside the toggle). The left column dissolves so its two parts can wrap. */
+.quickaccessmenu_TabGroupPanel .gamepaddialog_Field:not(.gamepaddialog_WithChildrenBelow):has(> ._EifR99lo_FieldLeftColumn > .gamepaddialog_FieldDescription) {
+  flex-wrap: wrap !important;
+  align-items: flex-start !important;
+}
+.quickaccessmenu_TabGroupPanel .gamepaddialog_Field:not(.gamepaddialog_WithChildrenBelow) > ._EifR99lo_FieldLeftColumn:has(> .gamepaddialog_FieldDescription) {
+  display: contents !important;
+}
+.quickaccessmenu_TabGroupPanel .gamepaddialog_Field:not(.gamepaddialog_WithChildrenBelow) > ._EifR99lo_FieldLeftColumn > .gamepaddialog_FieldLabelRow {
+  flex: 1 1 0;
+  min-width: 0;
+  align-self: center;
+}
+.quickaccessmenu_TabGroupPanel .gamepaddialog_Field:not(.gamepaddialog_WithChildrenBelow) > ._EifR99lo_FieldLeftColumn > .gamepaddialog_FieldDescription {
+  order: 2;
+  flex: 0 0 100%;
+  width: 100% !important;
+  max-width: none !important;
+  margin-top: 6px !important;
+}
+.quickaccessmenu_TabGroupPanel .gamepaddialog_Field:not(.gamepaddialog_WithChildrenBelow) > ._EifR99lo_FieldRightColumn { order: 1; }
+
+/* dropdowns: a row with a label puts the dropdown on its own line under it; a row
+   without one gives the dropdown the whole width. Either way the value is read whole. */
+.quickaccessmenu_TabGroupPanel .gamepaddialog_Field:has(.gamepaddropdown_DropDownControlButton) { flex-wrap: wrap !important; }
+.quickaccessmenu_TabGroupPanel .gamepaddialog_Field:has(.gamepaddropdown_DropDownControlButton) > ._EifR99lo_FieldLeftColumn:empty { display: none !important; }
+.quickaccessmenu_TabGroupPanel .gamepaddialog_Field:has(.gamepaddropdown_DropDownControlButton) > ._EifR99lo_FieldLeftColumn > .gamepaddialog_FieldLabelRow { flex-basis: 100%; }
+.quickaccessmenu_TabGroupPanel .gamepaddialog_Field > ._EifR99lo_FieldRightColumn:has(.gamepaddropdown_DropDownControlButton) {
+  flex: 0 0 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  margin: 6px 0 0 !important;
+}
+.quickaccessmenu_TabGroupPanel .gamepaddialog_Field:has(> ._EifR99lo_FieldLeftColumn:empty) > ._EifR99lo_FieldRightColumn:has(.gamepaddropdown_DropDownControlButton) { margin-top: 0 !important; }
+.quickaccessmenu_TabGroupPanel ._EifR99lo_FieldRightColumn .gamepaddropdown_DropDownControlButton {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  letter-spacing: 0.02em !important;
+}
+.quickaccessmenu_TabGroupPanel .gamepaddropdown_DropDownControlButton .gamepaddialog_DropDownControlButtonContents { min-width: 0 !important; }
+
+/* cursor: always 9px left of the ink bar. On a full-width button or dropdown the
+   button is the bar, so the cursor moves from the row to the button. */
+.quickaccessmenu_TabGroupPanel .gamepaddialog_Field.gpfocuswithin:has(.gamepaddialog_FieldChildrenWithIcon > .gamepaddialog_FieldChildrenInner:first-child > .DialogButton.gpfocus)::before {
+  content: none !important;
+}
+.quickaccessmenu_TabGroupPanel .gamepaddialog_FieldChildrenWithIcon > .gamepaddialog_FieldChildrenInner:first-child > .DialogButton.gpfocus::before,
+.quickaccessmenu_TabGroupPanel .DialogButton.gpfocus:not(.gamepaddialog_Field .DialogButton, .quickaccessmenu_Title .DialogButton)::before {
+  content: "";
+  position: absolute;
+  left: -39px;
+  top: 50%;
+  width: 30px;
+  height: 16px;
+  margin-top: -8px;
+  right: auto !important;
+  bottom: auto !important;
+  background: var(--nier-cursor) center / 30px 16px no-repeat !important;
+  /* Steam keeps a button's ::before (its hover sheen) at 0 opacity, with a drop shadow */
+  opacity: 1 !important;
+  box-shadow: none !important;
+  transition: none !important;
+  z-index: 2;
+}
+/* a row with a description: the cursor points at the first line, not the middle */
+.quickaccessmenu_TabGroupPanel .gamepaddialog_Field:not(.gamepaddialog_WithChildrenBelow):has(> ._EifR99lo_FieldLeftColumn > .gamepaddialog_FieldDescription).gpfocuswithin::before {
+  top: 25px;
+}
+
+/* buttons outside a row (Soundtracks' search): indented and left-aligned like the rest */
+.quickaccessmenu_TabGroupPanel .DialogButton:not(.gamepaddialog_Field .DialogButton, .quickaccessmenu_Title .DialogButton) {
+  margin-left: 36px !important;
+  width: calc(100% - 44px) !important;
+  text-align: left !important;
+  justify-content: flex-start !important;
+}
+/* buttons whose label Steam centres in a child of their own */
+.quickaccessmenu_TabGroupPanel .quickaccesscontrols_PanelSectionRow .DialogButton * { text-align: left !important; }
+
+/* loose text in a section (translation credits) lines up with the row text */
+.quickaccessmenu_TabGroupPanel .quickaccesscontrols_PanelSection > div:not([class]) { padding-left: 36px !important; }
+
+/* section labels that wrap (screen scale: monitor name): the square stays on the first line */
+.quickaccessmenu_TabGroupPanel .quickaccesscontrols_PanelSectionTitle {
+  align-items: flex-start !important;
+  letter-spacing: 0.14em !important;
+}
+.quickaccessmenu_TabGroupPanel .quickaccesscontrols_PanelSectionTitle::before { margin-top: 0.45em; }
+.quickaccessmenu_TabGroupPanel .quickaccesscontrols_PanelSectionTitle::after { align-self: center; }
+
+/* a button with only an arrow (CSS Loader: a theme's options): a small chip at the right
+   of the row instead of an empty full-width bar */
+.quickaccessmenu_TabGroupPanel .gamepaddialog_FieldChildrenInner > .DialogButton:has(> svg:only-child) {
+  width: 64px !important;
+  min-width: 0 !important;
+  margin-left: auto !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center !important;
+}
+.quickaccessmenu_TabGroupPanel .gamepaddialog_FieldChildrenInner > .DialogButton:has(> svg:only-child) > svg { transform: none !important; }
+.quickaccessmenu_TabGroupPanel .gamepaddialog_FieldChildrenInner:has(> .DialogButton > svg:only-child) { display: flex !important; }
+
+/* a plugin that draws its own title inside Decky's (CSS Loader: name + two buttons):
+   one line, one rule (the outer one), no second ruler, no fixed width */
+.quickaccessmenu_Title .quickaccessmenu_Title {
+  flex: 1 1 auto !important;
+  width: auto !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  background: none !important;
+  white-space: nowrap !important;
+  font-size: 15px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px;
+}
+.quickaccessmenu_Title .quickaccessmenu_Title > div {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-left: 6px; /* room for the ghost copy, which sits 6px to the left */
+}
+
+/* link rows (SteamGridDB: brand icon · link · QR): the link gives way so the QR button
+   always fits, rows breathe apart, brand icons in ink like the rail's */
+.quickaccessmenu_TabGroupPanel .gamepaddialog_Field:has(.gamepaddialog_FieldChildrenInner > .Panel > .DialogButton + .DialogButton) {
+  padding-top: 3px !important;
+  padding-bottom: 3px !important;
+}
+.quickaccessmenu_TabGroupPanel .gamepaddialog_FieldChildrenInner > .Panel:has(> .DialogButton + .DialogButton) > .DialogButton:not(:last-child) {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+.quickaccessmenu_TabGroupPanel .gamepaddialog_FieldChildrenInner > .Panel:has(> .DialogButton + .DialogButton) > .DialogButton:last-child {
+  flex: 0 0 40px !important;
+  width: 40px !important;
+  min-width: 0 !important;
+  margin-left: 6px !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center !important;
+}
+.quickaccessmenu_TabGroupPanel .gamepaddialog_FieldChildrenInner > .Panel:has(> .DialogButton + .DialogButton) > div:first-child svg {
+  filter: grayscale(1) brightness(0.45) sepia(0.3);
+}
+/* rows without a label: the control column takes the whole row and no more */
+.quickaccessmenu_TabGroupPanel .gamepaddialog_Field:has(> ._EifR99lo_FieldLeftColumn:empty) > ._EifR99lo_FieldRightColumn {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+.quickaccessmenu_TabGroupPanel .gamepaddialog_Field:has(> ._EifR99lo_FieldLeftColumn:empty) > ._EifR99lo_FieldRightColumn :is(.gamepaddialog_FieldChildrenWithIcon, .gamepaddialog_FieldChildrenInner) {
+  min-width: 0 !important;
+  width: 100% !important;
+}
+
+/* video progress bars in plugin panels (SteamGridDB's tutorial): ink on the sunk track */
+.quickaccessmenu_TabGroupPanel :has(> .progressbar_Percent) {
+  background: var(--nier-panel-deep) !important;
+  border-radius: 0 !important;
+}
+.quickaccessmenu_TabGroupPanel .progressbar_Percent {
+  background: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}

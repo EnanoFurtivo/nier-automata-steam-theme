@@ -9,8 +9,9 @@ body,
 .gamepadui_BasicHome,
 .gamepadui_BasicHome.gamepadui_OpaqueBackground {
   background-color: var(--nier-paper) !important;
-  background-image: var(--nier-pattern) !important;
-  background-size: var(--nier-pattern-size) !important;
+  /* vignette, diagonals + arcs, optional dot pattern */
+  background-image: var(--nier-vignette), var(--nier-deco), var(--nier-pattern) !important;
+  background-size: auto, auto, auto, auto, var(--nier-pattern-size) !important;
   color: var(--nier-ink) !important;
 }
 .gamepadpage_GamepadPage,
@@ -24,6 +25,7 @@ body,
 /* --- section headings: ■ LABEL ───────── ------------------------------------- */
 .gamepadhomerecentgames_RecentGamesHeader,
 .homestorecarousel_Header,
+.gamepadhomerecommended_PlayNextCarouselTitle,
 .appgrid_AppGridSectionHeader {
   display: flex !important;
   align-items: center;
@@ -31,7 +33,8 @@ body,
   color: var(--nier-ink) !important;
 }
 .gamepadhomerecentgames_RecentGamesHeaderLabel,
-.homestorecarousel_Header {
+.homestorecarousel_Header,
+.gamepadhomerecommended_PlayNextCarouselTitle {
   color: var(--nier-ink) !important;
   font-size: 15px !important;
   font-weight: 400 !important;
@@ -44,7 +47,8 @@ body,
   gap: 12px;
 }
 .gamepadhomerecentgames_RecentGamesHeaderLabel::before,
-.homestorecarousel_Header::before {
+.homestorecarousel_Header::before,
+.gamepadhomerecommended_PlayNextCarouselTitle::before {
   content: "";
   flex: none;
   width: 9px;
@@ -56,12 +60,29 @@ body,
   align-self: center;
   background: var(--nier-line);
   margin: 0 0 0 4px;
+  transition: opacity 500ms ease-in-out;
+}
+/* Steam fades the label out (HeaderExit) when the row is scrolled away: the rule goes with it */
+.gamepadhomerecentgames_RecentGamesHeader:has(> .gamepadhomerecentgames_HeaderExit) .gamepadhomerecentgames_Spacer {
+  opacity: 0;
+}
+/* Recommended tab, "play a game from your library": its subtitle in the soft ink, not Steam's grey-blue */
+.gamepadhomerecommended_PlayNextCarouselSubHeading {
+  color: var(--nier-ink-soft) !important;
+  letter-spacing: 0.04em;
+  padding-left: 21px;
 }
 .homestorecarousel_Header::after {
   content: "";
   flex: 1;
   height: 1px;
   background: var(--nier-line);
+}
+
+/* the row's own top padding (54px) assumes Steam's 40px bar: below our taller bar + guard the
+   "recently played" heading was clipped by the page band, so it starts under the guard */
+.gamepadhomerecentgames_RecentGamesContainer {
+  padding-top: calc(var(--basicui-header-height, 40px) + 6px) !important;
 }
 
 /* --- recent games: blurred hero becomes a faded print -------------------------- */
@@ -98,29 +119,17 @@ body,
 }
 .appportrait_LibraryItemBox {
   overflow: visible !important;
-  box-shadow: 0 0 0 1px rgba(78, 75, 66, 0.45) !important;
+  box-shadow: 0 0 0 1px rgba(74, 71, 64, 0.45) !important;
 }
 .libraryassetimage_GreyBackground { background-color: var(--nier-panel) !important; }
 .libraryassetimage_Image { border-radius: 0 !important; }
 
-/* optional sepia art (option "Carátulas en sepia"): colour returns on focus */
-.appportrait_LibraryItemBox .libraryassetimage_Image,
-.gamepadhomewhatsnew_LibraryHomeWhatsNew img,
-.homestorecarousel_ItemsCarousel img {
-  filter: var(--nier-art-filter, none);
-  transition: filter 0.18s steps(3, end);
-}
-.appportrait_LibraryItemBox.gpfocus .libraryassetimage_Image,
-.gamepadhomewhatsnew_LibraryHomeWhatsNew .gpfocus img,
-.gamepadhomewhatsnew_LibraryHomeWhatsNew .gpfocuswithin img,
-.homestorecarousel_ItemsCarousel .gpfocus img {
-  filter: none;
-}
+/* the art itself follows the "Carátulas" option: see opt/art.css */
 
 /* focused capsule: paper gap + ink frame, target brackets, glitch */
 .appportrait_LibraryItemBox.gpfocus {
   box-shadow: 0 0 0 3px var(--nier-paper), 0 0 0 5px var(--nier-ink) !important;
-  animation: var(--nier-glitch) 240ms steps(1, end) 1 !important;
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1 !important;
 }
 /* Steam uses this ::after for its gloss sweep; it becomes the target brackets */
 .appportrait_LibraryItemBox.gpfocus::after {
@@ -171,6 +180,13 @@ body,
 .gamepadtabbedpage_TabRow {
   border-bottom: 1px solid var(--nier-ink);
 }
+/* when the strip overflows, a tab cut by the F6/F7 chips fades out a little
+   away from them instead of running into the chip */
+.gamepadtabbedpage_TabsRowScroll {
+  margin-inline: 10px !important;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 18px, #000 calc(100% - 18px), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 18px, #000 calc(100% - 18px), transparent);
+}
 .gamepadtabbedpage_Tab {
   background: transparent !important;
   color: var(--nier-ink) !important;
@@ -186,10 +202,15 @@ body,
   text-transform: uppercase;
 }
 .gamepadtabbedpage_TabCount {
-  color: inherit !important;
-  opacity: 0.7;
+  /* the count has to read from the couch: near the label size, secondary ink */
+  color: var(--nier-ink-soft) !important;
+  font-size: 13px !important;
   font-weight: 400 !important;
+  letter-spacing: 0.06em !important;
+  margin-left: 2px !important;
 }
+.gamepadtabbedpage_Tab.gamepadtabbedpage_Selected .gamepadtabbedpage_TabCount,
+.gamepadtabbedpage_Tab.gpfocus .gamepadtabbedpage_TabCount { color: var(--nier-paper-hi) !important; opacity: 0.8; }
 .gamepadtabbedpage_Tab.gamepadtabbedpage_Selected {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
@@ -197,11 +218,11 @@ body,
 .gamepadtabbedpage_Tab.gpfocus {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
-  outline: 1px solid var(--nier-ink);
-  outline-offset: 3px;
-  animation: var(--nier-glitch) 240ms steps(1, end) 1 !important;
+  /* the ink bar and a soft shadow, no extra frame around it */
+  outline: none !important;
+  box-shadow: var(--nier-shadow) !important;
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1 !important;
 }
-.gamepadtabbedpage_Glyphs img { filter: grayscale(1) brightness(0.42) contrast(1.6) sepia(0.35); }
 .appdetailsfriendssection_FriendsPlayingNowBadge {
   background: transparent !important;
   color: inherit !important;
@@ -222,7 +243,7 @@ body,
 .gamepadhomewhatsnew_LibraryHomeWhatsNew .ReactVirtualized__Grid__innerScrollContainer > .Panel > div > .Panel.Focusable {
   background: var(--nier-panel) !important;
   border-radius: 0 !important;
-  box-shadow: 0 0 0 1px rgba(78, 75, 66, 0.35) !important;
+  box-shadow: 0 0 0 1px rgba(74, 71, 64, 0.35) !important;
   overflow: visible !important;
 }
 .gamepadhomewhatsnew_LibraryHomeWhatsNew .ReactVirtualized__Grid__innerScrollContainer > .Panel > div > .Panel.Focusable * {
@@ -248,7 +269,7 @@ body,
 .gamepadhomewhatsnew_LibraryHomeWhatsNew .ReactVirtualized__Grid__innerScrollContainer > .Panel > div > .Panel.Focusable.gpfocus {
   box-shadow: 0 0 0 3px var(--nier-paper), 0 0 0 5px var(--nier-ink) !important;
   transform: none !important;
-  animation: var(--nier-glitch) 240ms steps(1, end) 1 !important;
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1 !important;
 }
 .gamepadhomewhatsnew_Empty { color: var(--nier-ink-soft) !important; }
 
@@ -270,3 +291,336 @@ body,
 }
 .appgrid_CompatFooterDescription { color: inherit !important; }
 .fastscrolloverlay_FastScrollOverlay * { color: var(--nier-ink) !important; }
+
+/* --- ProtonDB dot and controller / Steam Deck icons on library cards ---------------- */
+.protondb-grid-dot {
+  background: var(--nier-paper-lt) !important;
+  border: 1px solid var(--nier-ink) !important;
+  border-radius: 0 !important;
+  box-sizing: border-box !important;
+  width: 22px !important;
+  height: 22px !important;
+}
+.protondb-grid-dot circle { fill: var(--nier-ink) !important; }
+.protondb-grid-dot ellipse { fill: none !important; stroke: var(--nier-ink) !important; }
+.protondb-grid-dot[data-status="not_working"] circle { fill: var(--nier-red) !important; }
+.protondb-grid-dot[data-status="not_working"] ellipse { stroke: var(--nier-red) !important; }
+.protondb-grid-dot[data-status="unknown"] circle { fill: var(--nier-ink-mute) !important; }
+.protondb-grid-dot[data-status="unknown"] ellipse { stroke: var(--nier-ink-mute) !important; }
+
+.appportrait_SteamDeckCompatIcon {
+  background: var(--nier-paper-lt) !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 0 0 1px var(--nier-ink) !important;
+  color: var(--nier-ink) !important;
+}
+.appportrait_ControllerSupportIcon svg,
+.appportrait_ControllerSupportIcon svg *,
+._LnXLZIZz_SteamDeckCompatIcon,
+._LnXLZIZz_SteamDeckCompatIcon * { fill: var(--nier-ink) !important; color: var(--nier-ink) !important; }
+
+/* "N copias" chip shares the bottom-left corner with the ProtonDB chip: same paper chip,
+   same 22px square, pushed right of it (4px inset + 22px chip + 4px gap) */
+._E9TkPRCA_NumberOfCopies {
+  background: var(--nier-paper-lt) !important;
+  border: 1px solid var(--nier-ink) !important;
+  border-radius: 0 !important;
+  box-sizing: border-box !important;
+  color: var(--nier-ink) !important;
+  width: 22px !important;
+  height: 22px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  margin-left: 30px !important;
+}
+
+/* --- store capsules on Home (friends' picks, recommended): no Steam blue/green --- */
+.gamecapsule_BottomBar { background: var(--nier-panel-deep) !important; }
+.gamecapsule_InLibrary {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  border-radius: 0 !important;
+}
+.gamecapsule_InLibrary svg { fill: currentColor !important; }
+/* Steam's plain class names here (StoreSalePriceWidgetContainer, Discounted,
+   StoreSaleDiscountBox) are also keys of CSS Loader's translations, which would
+   swap them for another module's hash, so they are matched by a substring. */
+[class*="StoreSalePriceWidgetContain"],
+[class*="StoreSalePriceWidgetContain"] * { color: var(--nier-ink) !important; }
+/* the original price, struck through */
+[class*="StoreSalePriceWidgetContain"][class*="Discounte"] > div:last-child > div:first-child { color: var(--nier-ink-soft) !important; }
+/* "New": the yellow accent, small, on an ink chip */
+[class*="StoreSalePriceWidgetContain"] > div:first-child:not([class*="StoreSaleDiscountBo"]):not(:last-child) {
+  background: var(--nier-ink) !important;
+  color: var(--nier-yellow) !important;
+  border-radius: 0 !important;
+}
+/* discount: ink chip, cream figure */
+[class*="StoreSalePriceWidgetContain"] [class*="StoreSaleDiscountBo"] {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  border-radius: 0 !important;
+}
+
+/* news cards on Home: on hover/focus Steam multiplies the art with blue so the
+   summary shows on top; here a paper veil instead, so that summary reads in ink.
+   (The overlay has no named class: it is the empty div right after the event image.) */
+img[src*="steamstatic.com/"] + div:empty {
+  background-color: rgba(212, 206, 182, 0.88) !important;
+  mix-blend-mode: normal !important;
+}
+
+/* --- Downloads ------------------------------------------------------------------- */
+/* the page and the band at the top (current download, empty most of the time) are paper */
+.downloads_DownloadsPage {
+  background: transparent !important;
+  color: var(--nier-ink) !important;
+}
+._o3QomEE0_TopSection,
+.downloads_DownloadsPage .downloads_Section {
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--nier-ink) !important;
+}
+._o3QomEE0_TopSection { border-bottom: 1px solid var(--nier-line); }
+/* "Up next (0)" / "Completed (1)": ■ LABEL ───── like the game page sections */
+.downloads_SectionTitle {
+  display: flex !important;
+  align-items: center;
+  gap: 12px;
+}
+.downloads_SectionTitle::before {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  background: var(--nier-ink);
+}
+.downloads_Title {
+  color: var(--nier-ink) !important;
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.24em !important;
+  text-transform: uppercase;
+}
+.downloads_Count,
+.downloads_AutoUpdateHours,
+.downloads_Text,
+.downloads_ContentTypes,
+.downloads_Value.downloads_Denominator { color: var(--nier-ink-soft) !important; }
+.downloads_Rule { background: var(--nier-line) !important; }
+/* each download is an option bar; focused, the ink bar with cream text */
+.downloads_SectionItem {
+  background: var(--nier-strip) !important;
+  border-radius: 0 !important;
+  color: var(--nier-ink) !important;
+}
+.downloads_SectionItem *:not(.appportrait_LibraryItemBox, .appportrait_LibraryItemBox *),
+.downloads_SectionItem .downloads_SectionItemCenter :is(.downloads_Value.downloads_Denominator, .downloads_ContentTypes, .downloads_Text) {
+  color: inherit !important;
+}
+.downloads_SectionItem :is(.downloads_Value.downloads_Denominator, .downloads_ContentTypes, .downloads_Text) { opacity: 0.85; }
+.downloads_SectionList { padding-left: 44px !important; }
+.downloads_SectionItemWrapper { position: relative; }
+/* a vertical list: the cursor pod marks the focused download from outside, on the left */
+.downloads_SectionItemWrapper.gpfocus::before {
+  content: "";
+  position: absolute;
+  left: -44px;
+  top: 50%;
+  width: 34px;
+  height: 18px;
+  margin-top: -9px;
+  background: var(--nier-cursor) center / 34px 18px no-repeat;
+}
+.downloads_SectionItemWrapper.gpfocus .downloads_SectionItem {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  box-shadow: var(--nier-shadow) !important;
+}
+/* the finished tick: ink (cream on the focused bar), with a small salmon square before the text */
+.downloads_ContentType svg,
+.downloads_ContentType svg path {
+  color: currentColor !important;
+  fill: currentColor !important;
+}
+.downloads_SectionItem .downloads_ContentType.downloads_Highlight::after {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-left: 8px;
+  vertical-align: middle;
+  background: var(--nier-salmon);
+}
+
+/* --- Media (screenshots and recordings) ------------------------------------------ */
+._mP9RJOCZ_ExplainerBox {
+  background: transparent !important;
+  color: var(--nier-ink) !important;
+}
+._mP9RJOCZ_ExplainerBox * { color: var(--nier-ink-soft) !important; }
+._mP9RJOCZ_Header,
+._mP9RJOCZ_HeaderSmall,
+._mP9RJOCZ_HeaderSmall * { color: var(--nier-ink) !important; }
+._mP9RJOCZ_Header { letter-spacing: var(--nier-track) !important; }
+._mP9RJOCZ_Divider { background: var(--nier-line) !important; }
+/* "NEW!": ink, led by the yellow square of novelties */
+._mP9RJOCZ_NewCallout {
+  color: var(--nier-ink) !important;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+._mP9RJOCZ_NewCallout::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 8px;
+  vertical-align: middle;
+  background: var(--nier-yellow);
+  box-shadow: 0 0 0 1px var(--nier-ink);
+}
+/* "Get started…": the theme's button, the ink bar when focused, no white frame */
+._mP9RJOCZ_ButtonBox {
+  background: var(--nier-panel) !important;
+  color: var(--nier-ink) !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 0 0 1px var(--nier-ink) !important;
+  letter-spacing: 0.06em;
+}
+._mP9RJOCZ_ButtonBox.gpfocus {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  box-shadow: var(--nier-shadow) !important;
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1 !important;
+}
+._mP9RJOCZ_ButtonBox * { color: inherit !important; }
+
+/* --- collection tiles (library › Collections, game page) ----------------------------- */
+/* no Steam blue, no white focus frame: the art keeps the "Carátulas" print, focused or not */
+.allcollections_Collection,
+.allcollections_Collection.gpfocus {
+  background: var(--nier-panel-deep) !important;
+  border-radius: 0 !important;
+  box-shadow: 0 0 0 1px rgba(74, 71, 64, 0.45) !important;
+  animation: none !important;
+}
+.allcollections_CapsuleImage {
+  border-color: var(--nier-line) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+/* focused: the capsules' paper gap and ink frame outside, ink corner brackets inside */
+.allcollections_Collection.gpfocus {
+  box-shadow: 0 0 0 3px var(--nier-paper), 0 0 0 5px var(--nier-ink) !important;
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1 !important;
+}
+.allcollections_Collection::after {
+  opacity: 0 !important;
+  animation: none !important;
+}
+.allcollections_Collection.gpfocus::after {
+  content: "" !important;
+  inset: 6px !important;
+  width: auto !important;
+  height: auto !important;
+  opacity: 1 !important;
+  transform: none !important;
+  background-color: transparent !important;
+  background-image:
+    linear-gradient(var(--nier-paper-hi), var(--nier-paper-hi)), linear-gradient(var(--nier-paper-hi), var(--nier-paper-hi)),
+    linear-gradient(var(--nier-paper-hi), var(--nier-paper-hi)), linear-gradient(var(--nier-paper-hi), var(--nier-paper-hi)),
+    linear-gradient(var(--nier-paper-hi), var(--nier-paper-hi)), linear-gradient(var(--nier-paper-hi), var(--nier-paper-hi)),
+    linear-gradient(var(--nier-paper-hi), var(--nier-paper-hi)), linear-gradient(var(--nier-paper-hi), var(--nier-paper-hi)) !important;
+  background-position:
+    left top, left top, right top, right top,
+    left bottom, left bottom, right bottom, right bottom !important;
+  background-size:
+    14px 2px, 2px 14px, 14px 2px, 2px 14px,
+    14px 2px, 2px 14px, 14px 2px, 2px 14px !important;
+  background-repeat: no-repeat !important;
+}
+/* the name: cream on a translucent ink strip */
+.allcollections_CollectionLabel {
+  background: rgba(74, 71, 64, 0.82) !important;
+  color: var(--nier-paper-hi) !important;
+  text-shadow: none !important;
+  padding: 4px 6px !important;
+}
+.allcollections_CollectionLabel * { color: inherit !important; text-shadow: none !important; }
+.allcollections_CollectionLabelCount { color: var(--nier-paper-hi) !important; opacity: 0.8; }
+
+/* a collection's own page ("HIDDEN", "Emulation"...): ■ NAME ───── in ink */
+.gamepadlibrary_CollectionHeader {
+  display: flex !important;
+  align-items: center;
+  gap: 12px;
+  color: var(--nier-ink) !important;
+  font-size: 18px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.24em !important;
+  text-transform: uppercase;
+  text-shadow: none !important;
+}
+.gamepadlibrary_CollectionHeader::before {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  background: var(--nier-ink);
+}
+.gamepadlibrary_CollectionHeader::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--nier-line);
+}
+
+/* Steam's floating focus ring (a white outline drawn over the focused item) on the surfaces
+   of these pages that already mark the focus themselves (ink frame and brackets, ink bar):
+   one frame only, never a second white one */
+body:has(:is(.gamepadhomewhatsnew_LibraryHomeWhatsNew, .homestorecarousel_ItemsCarousel) .gpfocus,
+  .appportrait_LibraryItemBox.gpfocus, .allcollections_Collection.gpfocus, .gamepadtabbedpage_Tab.gpfocus,
+  ._mP9RJOCZ_ButtonBox.gpfocus, .downloads_SectionItemWrapper.gpfocus,
+  .appdetailssection_AppDetailsSection .gpfocus, .appdetailssection_AppDetailsSection.gpfocus) .focusring_FocusRing {
+  outline: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+/* --- search › friends: profiles without a background get the recess, not Steam's grey -- */
+.gamepadsearch_ProfileBackground .miniprofile_miniProfileBackground {
+  background: var(--nier-panel-deep) !important;
+}
+
+/* --- search: results without art (most tools and servers) --------------------------- */
+/* Steam paints a navy gradient (an inline SVG image) with the name in grey-blue; here an
+   archive card: the recess, the name in ink with tracking and a small square at top left */
+.gamepadsearch_LibraryImageWithName { position: relative; }
+.gamepadsearch_LibraryImageWithName img[src^="data:image/svg+xml"] { opacity: 0 !important; }
+.gamepadsearch_LibraryImageWithName:has(img[src^="data:image/svg+xml"]) .libraryassetimage_Container {
+  background: var(--nier-panel-deep) !important;
+}
+.gamepadsearch_LibraryImageWithName:has(img[src^="data:image/svg+xml"])::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  width: 7px;
+  height: 7px;
+  background: var(--nier-ink);
+  z-index: 1;
+}
+.gamepadsearch_Title {
+  color: var(--nier-ink) !important;
+  opacity: 1 !important;
+  mix-blend-mode: normal !important;
+  text-shadow: none !important;
+  letter-spacing: 0.08em !important;
+}
+.gamepadsearch_Title * { color: inherit !important; }

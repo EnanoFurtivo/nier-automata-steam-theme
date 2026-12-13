@@ -31,79 +31,116 @@
   height: 1px !important;
 }
 :is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']):is(.gamepaddialog_HighlightOnFocus,[class~='wE4V6Ei2Sy2qWDo_XNcwn']).gpfocus,
-:is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']):is(.gamepaddialog_HighlightOnFocus,[class~='wE4V6Ei2Sy2qWDo_XNcwn']).gpfocuswithin:not(:has(.DialogButton.gpfocus, .DialogDropDown.gpfocus)) {
+:is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']).gpfocuswithin:not(:has(.DialogButton.gpfocus, .DialogDropDown.gpfocus)) {
   --nier-row-bg: var(--nier-ink);
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
   outline: none !important;
-  box-shadow: none !important;
-  animation: var(--nier-glitch) 240ms steps(1, end) 1 !important;
+  box-shadow: var(--nier-shadow) !important;
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1 !important;
 }
 :is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']):is(.gamepaddialog_HighlightOnFocus,[class~='wE4V6Ei2Sy2qWDo_XNcwn']).gpfocus :is(.gamepaddialog_FieldLabel,[class~='_3b0U-QDD-uhFpw6xM716fw']),
-:is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']):is(.gamepaddialog_HighlightOnFocus,[class~='wE4V6Ei2Sy2qWDo_XNcwn']).gpfocuswithin :is(.gamepaddialog_FieldLabel,[class~='_3b0U-QDD-uhFpw6xM716fw']),
+:is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']).gpfocuswithin :is(.gamepaddialog_FieldLabel,[class~='_3b0U-QDD-uhFpw6xM716fw']),
 :is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']):is(.gamepaddialog_HighlightOnFocus,[class~='wE4V6Ei2Sy2qWDo_XNcwn']).gpfocus :is(.gamepaddialog_FieldDescription,[class~='_2OJfkxlD3X9p8Ygu1vR7Lr']),
-:is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']):is(.gamepaddialog_HighlightOnFocus,[class~='wE4V6Ei2Sy2qWDo_XNcwn']).gpfocuswithin :is(.gamepaddialog_FieldDescription,[class~='_2OJfkxlD3X9p8Ygu1vR7Lr']) {
+:is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']).gpfocuswithin :is(.gamepaddialog_FieldDescription,[class~='_2OJfkxlD3X9p8Ygu1vR7Lr']) {
   color: inherit !important;
 }
 :is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']):is(.gamepaddialog_HighlightOnFocus,[class~='wE4V6Ei2Sy2qWDo_XNcwn']).gpfocus :is(.gamepaddialog_FieldLabel,[class~='_3b0U-QDD-uhFpw6xM716fw']),
-:is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']):is(.gamepaddialog_HighlightOnFocus,[class~='wE4V6Ei2Sy2qWDo_XNcwn']).gpfocuswithin :is(.gamepaddialog_FieldLabel,[class~='_3b0U-QDD-uhFpw6xM716fw']) {
-  animation: var(--nier-glitch-text) 240ms steps(1, end) 1 !important;
+:is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']).gpfocuswithin :is(.gamepaddialog_FieldLabel,[class~='_3b0U-QDD-uhFpw6xM716fw']) {
+  animation: var(--nier-glitch-text) var(--nier-glitch-time) steps(1, end) 1 !important;
 }
 :is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']):is(.gamepaddialog_HighlightOnFocus,[class~='wE4V6Ei2Sy2qWDo_XNcwn']).gpfocus::before,
-:is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']):is(.gamepaddialog_HighlightOnFocus,[class~='wE4V6Ei2Sy2qWDo_XNcwn']).gpfocuswithin:not(:has(.DialogButton.gpfocus, .DialogDropDown.gpfocus))::before {
-  content: "";
+:is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']).gpfocuswithin::before {
+  content: "" !important;
   position: absolute;
-  left: 3px;
+  left: -44px;
   top: 50%;
-  width: 6px;
-  height: 6px;
-  margin-top: -4px;
-  border: 1px solid var(--nier-paper-hi);
-  background: transparent;
+  width: 34px;
+  height: 18px;
+  margin-top: -9px;
+  border: none;
+  background: var(--nier-cursor) center / 34px 18px no-repeat;
   z-index: 2;
 }
 :is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']):is(.gamepaddialog_HighlightOnFocus,[class~='wE4V6Ei2Sy2qWDo_XNcwn']).gpfocus::after,
-:is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']):is(.gamepaddialog_HighlightOnFocus,[class~='wE4V6Ei2Sy2qWDo_XNcwn']).gpfocuswithin::after {
+:is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']).gpfocuswithin::after {
   background: transparent !important;
   box-shadow: none !important;
 }
 :is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']):is(.gamepaddialog_Disabled,[class~='_1pmyxI3wxLrWwGnc52yVns']) { opacity: 0.55; }
+:is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']):is(.gamepaddialog_Disabled,[class~='_1pmyxI3wxLrWwGnc52yVns']):not(:has(.DialogButton, .DialogDropDown, :is(.gamepaddialog_Toggle,[class~='_24G4gV0rYtRbebXM44GkKk']), :is(.gamepadslider_SliderControl,[class~='_3o137DBNF03ytbLBl2jPri']), input)) {
+  opacity: 1;
+  color: var(--nier-ink-soft) !important;
+}
+:is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']):is(.gamepaddialog_Disabled,[class~='_1pmyxI3wxLrWwGnc52yVns']):not(:has(.DialogButton, .DialogDropDown, :is(.gamepaddialog_Toggle,[class~='_24G4gV0rYtRbebXM44GkKk']), :is(.gamepadslider_SliderControl,[class~='_3o137DBNF03ytbLBl2jPri']), input)) :is(.gamepaddialog_FieldLabel,[class~='_3b0U-QDD-uhFpw6xM716fw']) { color: inherit !important; }
+:is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']):is(.gamepaddialog_Disabled,[class~='_1pmyxI3wxLrWwGnc52yVns']):not(:has(.DialogButton, .DialogDropDown, :is(.gamepaddialog_Toggle,[class~='_24G4gV0rYtRbebXM44GkKk']), :is(.gamepadslider_SliderControl,[class~='_3o137DBNF03ytbLBl2jPri']), input)) :is(.gamepaddialog_FieldLabelRow,[class~='H9WOq6bV_VhQ4QjJS_Bxg']) > :is(.gamepaddialog_FieldLabel,[class~='_3b0U-QDD-uhFpw6xM716fw'])::before {
+  background: transparent !important;
+  box-shadow: inset 0 0 0 2px currentColor;
+}
 :is(.gamepaddialog_Toggle,[class~='_24G4gV0rYtRbebXM44GkKk']) { color: inherit !important; border-radius: 0 !important; }
 :is(.gamepaddialog_Toggle,[class~='_24G4gV0rYtRbebXM44GkKk'])::after {
   background: transparent !important;
-  border-radius: 0 !important;
-  box-shadow: 0 0 0 1px currentColor !important;
-  inset: -4px !important;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
 }
-:is(.gamepaddialog_Toggle,[class~='_24G4gV0rYtRbebXM44GkKk']):not(.gpfocus)::after { box-shadow: none !important; }
+:is(.gamepaddialog_Toggle,[class~='_24G4gV0rYtRbebXM44GkKk']) {
+  --nier-tg-c: currentColor;
+  --nier-tg-b: var(--nier-row-bg);
+  width: 68px !important;
+  height: 30px !important;
+  flex: none;
+}
 :is(.gamepaddialog_ToggleRail,[class~='_2JtC3JSLKaOtdpAVEACsG1']) {
-  background: transparent !important;
-  border: 1.5px solid currentColor !important;
+  box-sizing: border-box;
+  width: 68px !important;
+  height: 30px !important;
+  border: 2px solid var(--nier-tg-c) !important;
   border-radius: 0 !important;
   box-shadow: none !important;
-  box-sizing: border-box;
+  background: var(--nier-tg-b) !important;
 }
-:is(.gamepaddialog_ToggleRail,[class~='_2JtC3JSLKaOtdpAVEACsG1'])::before {
-  background: currentColor !important;
-  border-radius: 0 !important;
-}
+:is(.gamepaddialog_Toggle,[class~='_24G4gV0rYtRbebXM44GkKk']):is(.gamepaddialog_On,[class~='_3ld7THBuSMiFtcB_Wo165i']) :is(.gamepaddialog_ToggleRail,[class~='_2JtC3JSLKaOtdpAVEACsG1']) { background: var(--nier-tg-c) !important; }
+:is(.gamepaddialog_ToggleRail,[class~='_2JtC3JSLKaOtdpAVEACsG1'])::before { content: none !important; display: none !important; }
 :is(.gamepaddialog_ToggleSwitch,[class~='_3__ODLQXuoDAX41pQbgHf9']) {
-  background: currentColor !important;
-  border: 3px solid var(--nier-row-bg) !important;
+  box-sizing: border-box;
+  position: absolute !important;
+  top: 6px !important;
+  bottom: auto !important;
+  left: 6px !important;
+  right: auto !important;
+  width: 18px !important;
+  height: 18px !important;
+  margin: 0 !important;
+  transform: none !important;
+  transition: none !important;
+  border: none !important;
   border-radius: 0 !important;
   box-shadow: none !important;
-  box-sizing: border-box;
+  background: var(--nier-tg-c) !important;
+}
+:is(.gamepaddialog_FieldChildrenInner,[class~='_3N47t_-VlHS8JAEptE5rlR']) :is(.gamepaddialog_Toggle,[class~='_24G4gV0rYtRbebXM44GkKk']).gpfocus:not(:only-child)::after,
+.notificationssettings_Toggles :is(.gamepaddialog_Toggle,[class~='_24G4gV0rYtRbebXM44GkKk']).gpfocus::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  inset: auto 0 -6px 0 !important;
+  width: auto !important;
+  height: 2px !important;
+  background: var(--nier-paper-hi) !important;
 }
 :is(.gamepaddialog_Toggle,[class~='_24G4gV0rYtRbebXM44GkKk']):is(.gamepaddialog_On,[class~='_3ld7THBuSMiFtcB_Wo165i']) :is(.gamepaddialog_ToggleSwitch,[class~='_3__ODLQXuoDAX41pQbgHf9']) {
-  background: var(--nier-row-bg) !important;
-  border-color: currentColor !important;
+  left: auto !important;
+  right: 6px !important;
+  background: var(--nier-tg-b) !important;
 }
 :is(.gamepadslider_SliderControl,[class~='_3o137DBNF03ytbLBl2jPri']) { color: inherit !important; }
 :is(.gamepadslider_SliderTrack,[class~='Mq25Nap224hVdTdtXSsnq']) {
   height: 12px !important;
   border-radius: 0 !important;
   box-shadow: none !important;
-  background: color-mix(in srgb, currentColor 24%, transparent) !important;
+  background: var(--nier-panel-deep) !important;
+  transition: none !important;
   -webkit-mask-image: repeating-linear-gradient(90deg, #000 0 calc(10% - 3px), transparent calc(10% - 3px) 10%);
   mask-image: repeating-linear-gradient(90deg, #000 0 calc(10% - 3px), transparent calc(10% - 3px) 10%);
 }
@@ -116,11 +153,12 @@
 }
 :is(.gamepadslider_SliderHandle,[class~='_2yVKjlAVW3txkGmVpX9G8i']) {
   width: 6px !important;
-  height: 22px !important;
-  margin: -1px 0 0 7px;
+  height: 12px !important;
+  margin: 6px 0 0 3px !important;
   border-radius: 0 !important;
   background: currentColor !important;
-  border: 2px solid var(--nier-row-bg) !important;
+  border: solid var(--nier-row-bg) !important;
+  border-width: 0 2px !important;
   box-shadow: none !important;
   box-sizing: content-box;
 }
@@ -130,12 +168,17 @@
   border-radius: 0 !important;
   width: 2px !important;
 }
+:is(.gamepadslider_SliderNotch,[class~='_3x6veTpXM67YGCg0y5gfOl']):first-child { align-items: flex-start !important; }
+:is(.gamepadslider_SliderNotch,[class~='_3x6veTpXM67YGCg0y5gfOl']):first-child .gamepadslider_SliderNotchLabel { transform: translateX(max(-12px, calc(12px - 50%))); }
+:is(.gamepadslider_SliderNotch,[class~='_3x6veTpXM67YGCg0y5gfOl']):last-child { align-items: flex-end !important; }
+:is(.gamepadslider_SliderNotch,[class~='_3x6veTpXM67YGCg0y5gfOl']):last-child .gamepadslider_SliderNotchLabel { transform: translateX(min(8px, calc(50% - 12px))); }
 .gamepadslider_SliderNotchLabel {
   color: inherit !important;
-  opacity: 0.85;
-  font-size: 12px !important;
-  letter-spacing: 0 !important;
+  font-size: 14px !important;
+  letter-spacing: 0.04em !important;
 }
+.quickaccessmenu_TabGroupPanel .gamepadslider_SliderNotchLabel { font-size: 13px !important; letter-spacing: 0.02em !important; }
+.quickaccessmenu_TabGroupPanel :is(.gamepadslider_SliderNotch,[class~='_3x6veTpXM67YGCg0y5gfOl']):first-child .gamepadslider_SliderNotchLabel { transform: translateX(max(-22px, calc(12px - 50%))); }
 .DialogButton,
 button.DialogButton {
   background: var(--nier-strip) !important;
@@ -163,12 +206,12 @@ button.DialogButton.gpfocus,
 :is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']) button.DialogButton:enabled.gpfocus {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
-  box-shadow: none !important;
+  box-shadow: var(--nier-shadow) !important;
   outline: none !important;
   transform: none !important;
-  animation: var(--nier-glitch) 240ms steps(1, end) 1 !important;
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1 !important;
 }
-:is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']):is(.gamepaddialog_HighlightOnFocus,[class~='wE4V6Ei2Sy2qWDo_XNcwn']).gpfocuswithin:has(.DialogButton.gpfocus, .DialogDropDown.gpfocus) {
+:is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']).gpfocuswithin:has(.DialogButton.gpfocus, .DialogDropDown.gpfocus) {
   background: transparent !important;
   color: var(--nier-ink) !important;
   animation: none !important;
@@ -178,17 +221,6 @@ button.DialogButton.gpfocus,
   color: var(--nier-ink) !important;
 }
 .DialogButton.gpfocus { position: relative; overflow: visible !important; }
-:is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']) .DialogButton.gpfocus::before {
-  content: "";
-  position: absolute;
-  left: -13px;
-  top: 50%;
-  width: 6px;
-  height: 6px;
-  margin-top: -4px;
-  border: 1px solid var(--nier-ink);
-  background: var(--nier-paper);
-}
 .DialogDropDown,
 :is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']) .DialogDropDown {
   background: transparent !important;
@@ -204,10 +236,22 @@ button.DialogButton.gpfocus,
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
 }
+:is(.dropdownlabel_DropDownLabelTitle,[class~='uDBZWGBy_BP0IFXToHYjk']) { color: inherit !important; }
+:is(.dropdownlabel_DropDownLabelUpperDescription,[class~='_2_JN3g32-zWsCBoU8R8yzG']),
+:is(.dropdownlabel_DropDownLabelDescription,[class~='_1JPcbbojrgNM_FTODskCRa']) {
+  color: inherit !important;
+  opacity: 0.78;
+}
+.DialogButton.Disabled.gpfocus,
+:is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']) .DialogButton.Disabled.gpfocus {
+  opacity: 1 !important;
+  background: var(--nier-ink) !important;
+  color: color-mix(in srgb, var(--nier-paper-hi) 60%, transparent) !important;
+}
 .DialogInput,
 .DialogTextInputBase,
 input.DialogInput {
-  background: var(--nier-paper-hi) !important;
+  background: var(--nier-paper-lt) !important;
   color: var(--nier-ink) !important;
   border: none !important;
   border-bottom: 2px solid var(--nier-ink) !important;
@@ -223,3 +267,67 @@ input.DialogInput {
 :is(.gamepadslider_DefaultValueTick,[class~='_1WFYbdGNkz-psgihc4g_M1']) { color: var(--nier-ink-soft) !important; }
 :is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']).gpfocus :is(.gamepadslider_DefaultValueTick,[class~='_1WFYbdGNkz-psgihc4g_M1']),
 :is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']).gpfocuswithin :is(.gamepadslider_DefaultValueTick,[class~='_1WFYbdGNkz-psgihc4g_M1']) { color: var(--nier-paper-hi) !important; }
+[class~="Shared_Radio_Group"] {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+[class~="Shared_Radio_Group"] .RadioButton {
+  position: relative;
+  background: transparent !important;
+  color: var(--nier-ink) !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  letter-spacing: 0.06em;
+  text-shadow: none !important;
+  transition: none !important;
+}
+[class~="Shared_Radio_Group"] .RadioButton[aria-checked="true"] {
+  background: var(--nier-active) !important;
+  color: var(--nier-paper-hi) !important;
+}
+[class~="Shared_Radio_Group"] .RadioButton.gpfocus {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  box-shadow: var(--nier-shadow) !important;
+  outline: none !important;
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1 !important;
+}
+[class~="Shared_Radio_Group"] .RadioButton::before,
+[class~="Shared_Radio_Group"] .RadioButton::after {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+[class~="Shared_Radio_Group"] .RadioButton[aria-checked="true"]::before {
+  content: "" !important;
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  background: currentColor !important;
+}
+[class~="Shared_Radio_Group"] { position: relative; }
+[class~="Shared_Radio_Group"]:has(.RadioButton.gpfocus)::after {
+  content: "";
+  position: absolute;
+  left: -44px;
+  top: 50%;
+  width: 34px;
+  height: 18px;
+  margin-top: -9px;
+  background: var(--nier-cursor) center / 34px 18px no-repeat;
+}
+body:has(:is([class~="Shared_Radio_Group"] .RadioButton, [role="radiogroup"] > [role="radio"],
+  :is(.familysharedcomponents_FamilyMemberRow,[class~='_3QkkYqYUNkuL-1EOrIbEhB']), .contentmanagement_AppBody, .contentmanagement_InstallFolder).gpfocus) :is(.focusring_FocusRing,[class~='_1sTuvqUAeproqHEae5sn9z']) {
+  outline: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}

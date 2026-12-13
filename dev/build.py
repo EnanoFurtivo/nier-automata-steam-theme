@@ -20,20 +20,24 @@ import json
 import os
 import re
 import sys
+from collections import namedtuple
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 THEME = os.path.dirname(HERE)
 SRC = os.path.join(HERE, "src")
 OUT = os.path.join(THEME, "css")
-TRANSLATIONS = os.path.join(os.path.dirname(THEME), "css_translations.json")
+DEFAULT_TRANSLATIONS = os.path.join(os.path.dirname(THEME), "css_translations.json")
+
+BuildResult = namedtuple("BuildResult", "files used unknown")
 
 FRIENDLY_RX = re.compile(r"^[a-z][a-z0-9]*_[A-Za-z][A-Za-z0-9-]*$")
 CLASS_TOKEN = re.compile(r"\.(-?[_a-zA-Z][_a-zA-Z0-9-]*)")
 HASH_RX = re.compile(r"^-?[_a-zA-Z][_a-zA-Z0-9-]{12,}$")
 
 
-def load_lists():
-    data = json.load(open(TRANSLATIONS, encoding="utf-8"))
+def load_lists(path):
+    with open(path, encoding="utf-8") as fh:
+        data = json.load(fh)
     by_name = {}
     for uid, vals in data.items():
         for v in vals:
@@ -107,26 +111,33 @@ def transform(css, by_name, used, unknown):
     return re.sub(r"\n\s*\n+", "\n", text).strip() + "\n"
 
 
-def main():
-    by_name = load_lists()
+def build(src, out, translations):
+    by_name = load_lists(translations)
     used, unknown = set(), set()
     n = 0
-    for root, _, files in os.walk(SRC):
+    for root, _, files in os.walk(src):
         for f in sorted(files):
             if not f.endswith(".css"):
                 continue
-            src = os.path.join(root, f)
-            rel = os.path.relpath(src, SRC)
-            dst = os.path.join(OUT, rel)
+            path = os.path.join(root, f)
+            rel = os.path.relpath(path, src)
+            dst = os.path.join(out, rel)
             os.makedirs(os.path.dirname(dst), exist_ok=True)
-            css = open(src, encoding="utf-8").read()
+            with open(path, encoding="utf-8") as fh:
+                css = fh.read()
             header = f"/* NieR-Automata theme for CSS Loader. Generated from dev/src/{rel} by dev/build.py: edit the source, not this file. */\n"
-            open(dst, "w", encoding="utf-8").write(header + transform(css, by_name, used, unknown))
+            with open(dst, "w", encoding="utf-8") as fh:
+                fh.write(header + transform(css, by_name, used, unknown))
             n += 1
-    print(f"built {n} files, {len(used)} mapped class names")
-    if unknown:
+    return BuildResult(n, used, unknown)
+
+
+def main():
+    result = build(SRC, OUT, DEFAULT_TRANSLATIONS)
+    print(f"built {result.files} files, {len(result.used)} mapped class names")
+    if result.unknown:
         print("WARNING: names that look like Steam classes but are not in css_translations.json:")
-        for u in sorted(unknown):
+        for u in sorted(result.unknown):
             print("  ", u)
 
 
