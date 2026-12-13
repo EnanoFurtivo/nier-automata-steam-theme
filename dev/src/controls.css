@@ -327,6 +327,18 @@ input.DialogInput {
   outline: none !important; /* the browser's own ring on a focused textarea */
 }
 
+/* a field inside a focused option bar (Settings › Controller › name) sits on the ink: cream text
+   and rule over a faint cream wash; the field holding the focus (Steam gives it DOM focus as
+   soon as the pad reaches it) is framed in cream instead of ink */
+.gamepaddialog_Field:is(.gpfocus, .gpfocuswithin) :is(.DialogInput, .DialogTextInputBase) {
+  background: rgba(236, 230, 210, 0.12) !important;
+  color: var(--nier-paper-hi) !important;
+  border-bottom-color: var(--nier-paper-hi) !important;
+}
+.gamepaddialog_Field:is(.gpfocus, .gpfocuswithin) :is(.DialogInput, .DialogTextInputBase):is(.gpfocus, :focus) {
+  box-shadow: inset 0 0 0 2px var(--nier-paper-hi) !important;
+}
+
 /* default-value marker above sliders: a small ink notch instead of the blue triangle */
 .gamepadslider_DefaultValueTick svg,
 .gamepadslider_DefaultValueTick svg * {
