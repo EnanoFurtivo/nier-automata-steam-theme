@@ -4,60 +4,79 @@
    item inverts to an ink bar with the NieR cursor outside it.
    ========================================================================== */
 
+/* The menu column is a NieR screen like Properties › Workshop: paper with the page's own
+   layers (Cuadrícula grid, backdrop art and vignette, laid out as on the whole screen so they
+   line up with Big Picture's), the double rail at x 16 and the content rail at x 354, a ruled
+   title at 68 + 24px and the option bars of the Properties page list (36px + 4px from x 52).
+   Big Picture paints the same layers behind it (shell.css), so the column has no edge of its
+   own (a soft alpha fade composited darker on the TV, so the column simply ends at the
+   content rail); in game the game stays visible right of it. The window follows
+   mainmenu_ViewPlaceholder, widened in shell.css to 372px for both rails. */
 .mainmenu_Container { background: transparent !important; }
 
 .mainmenu_Menu {
+  --nier-mm-top: 40px;   /* where Steam places the column: under its 40px top bar */
+  --nier-rail: linear-gradient(90deg, rgba(74, 71, 64, 0.24) 0 10px, transparent 10px 13px, rgba(74, 71, 64, 0.32) 13px 15px);
+  --nier-screen: calc(100vh * 16 / 9) 100vh;
   position: relative;
   justify-content: flex-start !important;
-  padding: 96px 0 24px !important;
   box-sizing: border-box;
-  background-color: var(--nier-paper) !important;
-  /* layer 1: ruler ticks under the title, layer 2: optional dot pattern, layer 3: the
-     screen's vignette (the window is only the panel wide: sized to a 16:9 screen) */
-  background-image:
-    repeating-linear-gradient(90deg, rgba(74, 71, 64, 0.55) 0 1px, transparent 1px 22px),
-    var(--nier-pattern),
-    var(--nier-vignette) !important;
-  background-position: 22px 71px, 0 0, 0 0 !important;
-  background-size: calc(100% - 40px) 6px, var(--nier-pattern-size), calc(100vh * 16 / 9) 100vh !important;
-  background-repeat: no-repeat, repeat, no-repeat !important;
-  border-right: 1px solid var(--nier-ink);
+  /* the list starts under the title block (screen y 176) */
+  padding: calc(176px - var(--nier-mm-top)) 0 24px !important;
+  /* rails in the band between the guards (screen 68 + 22 to 844 - 80 - 22), then the page's
+     layers placed against the screen's corner, not the column's */
+  background:
+    var(--nier-rail) 16px calc(90px - var(--nier-mm-top)) / 15px calc(100vh - 90px - 102px) no-repeat,
+    var(--nier-rail) 354px calc(90px - var(--nier-mm-top)) / 15px calc(100vh - 90px - 102px) no-repeat,
+    var(--nier-grid-h) 0 calc(0px - var(--nier-mm-top)),
+    var(--nier-grid-v) 0 calc(0px - var(--nier-mm-top)),
+    var(--nier-vignette) 0 calc(0px - var(--nier-mm-top)) / var(--nier-screen) no-repeat,
+    var(--nier-deco) 0 calc(0px - var(--nier-mm-top)) / var(--nier-screen) no-repeat,
+    var(--nier-pattern) 0 calc(0px - var(--nier-mm-top)) / var(--nier-pattern-size),
+    var(--nier-paper) !important;
+  /* only the band between the guards: Big Picture's top bar, guards and help strip show
+     above and below (the window is screen-tall) */
+  clip-path: inset(calc(68px - var(--nier-mm-top)) 0 80px 0);
+  border: none !important;
   box-shadow: none !important;
   overflow: visible !important;
-  /* starts under the 40px top bar and ends just above the help strip of the page behind
-     (6px offset + 41px strip + 4px gap) instead of running over it */
-  height: calc(100% - 40px - 51px) !important;
-  max-height: calc(100% - 40px - 51px) !important;
+  height: calc(100% - var(--nier-mm-top)) !important;
+  max-height: calc(100% - var(--nier-mm-top)) !important;
 }
+.mainmenu_Menu:not(.mainmenu_Collapsed) { width: 372px !important; min-width: 372px !important; }
+/* closed, Steam slides the column 240px out (its own width): slide the wider column fully out */
+.mainmenu_Menu:not(.mainmenu_Open) { transform: translateX(-100%) !important; }
+/* the grid is a background layer here (above): no overlay on top of the bars */
+.mainmenu_Container .mainmenu_Menu::after { display: none !important; }
 
-/* title + ruler */
+/* title: a ruled page title like WORKSHOP (square, ghost copy, tick ruler) where Properties
+   puts the game name */
 .mainmenu_Menu::before {
   content: "MENÚ";
   position: absolute;
-  top: 30px;
-  left: 22px;
-  right: 18px;
-  padding: 0 0 8px 24px;
+  top: calc(92px - var(--nier-mm-top));
+  left: 52px;
+  width: 272px;
+  box-sizing: border-box;
+  padding: 0 0 12px 30px;
   border-bottom: 1px solid var(--nier-ink);
-  color: var(--nier-ink);
   color: var(--nier-title);
-  font-size: 26px;
+  font-size: 30px;
   font-weight: 300;
-  letter-spacing: 0.32em;
-  line-height: 1;
-  text-shadow: -9px 6px 0 rgba(74, 71, 64, 0.18);
+  letter-spacing: 0.3em;
+  line-height: 1.3;
+  text-shadow: -10px 7px 0 rgba(74, 71, 64, 0.18);
   background:
-    /* square centred on the capitals, like PANTALLA / SISTEMA in Settings */
-    linear-gradient(var(--nier-ink), var(--nier-ink)) left 8px / 13px 13px no-repeat;
+    linear-gradient(var(--nier-ink), var(--nier-ink)) left 13px / 13px 13px no-repeat,
+    repeating-linear-gradient(90deg, rgba(74, 71, 64, 0.55) 0 1px, transparent 1px 22px) left bottom / 100% 6px no-repeat;
 }
 
-/* rows: the column is only 240px wide (it is its own window), so the room the pod
-   needs to stay clear of the TV's overscan (>= 32px at 4K) comes from tighter bars */
+/* rows: the Properties page list (bars 36px tall, 4px apart, from x 52 to 324) */
 .mainmenu_ItemOuter {
   box-sizing: border-box !important;
-  width: 100% !important;
-  padding: 0 5px 0 54px !important;
-  margin: 0 0 6px !important;
+  width: 340px !important;
+  padding: 0 16px 0 52px !important;
+  margin: 0 0 4px !important;
   height: auto !important;
 }
 
@@ -65,8 +84,9 @@
   position: relative;
   box-sizing: border-box !important;
   width: 100% !important;
-  height: 42px !important;
-  padding: 0 8px 0 10px !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  padding: 0 12px !important;
   margin: 0 !important;
   transform: none !important;
   transition: none !important;
@@ -81,9 +101,9 @@
 .mainmenu_Item::before {
   content: "";
   flex: none;
-  width: 11px;
-  height: 11px;
-  margin-right: 10px;
+  width: 10px;
+  height: 10px;
+  margin-right: 12px;
   background: currentColor;
 }
 
@@ -94,9 +114,9 @@
   margin: 0 !important;
   transform: none !important;
   color: inherit !important;
-  font-size: 16px !important;
+  font-size: 15px !important;
   font-weight: 400 !important;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.04em;
   /* longer labels in other languages end in an ellipsis instead of overflowing the bar */
   min-width: 0;
   overflow: hidden;
@@ -127,7 +147,7 @@
 .mainmenu_Item.gpfocus::after {
   content: "" !important;
   position: absolute;
-  left: -41px;
+  left: -44px;
   top: 50%;
   width: 34px;
   height: 18px;
@@ -142,9 +162,8 @@
 /* --- running game -------------------------------------------------------------
    With a game running, the STEAM menu gets a second column (Resume, Controller
    settings, Achievements… "NavigationColumn") and a wide panel to its right
-   ("AppColumn": controller summary, or "No controllers connected"). Both become
-   paper like the first column; the first column collapses to a strip while the
-   focus is in the second one. */
+   ("AppColumn": controller summary, or "No controllers connected"). The first column
+   collapses to a strip while the focus is in the second one. */
 
 /* the blue gradient line Steam draws under the running game: off (U16); "running"
    is told by a small mint square at the right end of the game's bar */
@@ -170,16 +189,26 @@
 
 /* collapsed first column: no title or ruler spilling into the second column */
 .mainmenu_Menu.mainmenu_Collapsed::before { display: none !important; }
-.mainmenu_Menu.mainmenu_Collapsed { background-image: var(--nier-pattern) !important; background-size: var(--nier-pattern-size) !important; background-position: 0 0 !important; }
+/* With a game running the window is the whole screen and the three columns share one
+   background: the page's layers fixed to the screen's corner (the window does not scroll), so
+   the column edges never show. The first column reaches down to the second's bottom. */
+.mainmenu_Menu.mainmenu_Collapsed,
+._xfZ18oWU_NavigationColumn,
+._xfZ18oWU_AppColumn {
+  background:
+    var(--nier-grid-h) fixed, var(--nier-grid-v) fixed,
+    var(--nier-vignette) 0 0 / calc(100vh * 16 / 9) 100vh no-repeat fixed,
+    var(--nier-deco) 0 0 / calc(100vh * 16 / 9) 100vh no-repeat fixed,
+    var(--nier-pattern) 0 0 / var(--nier-pattern-size) fixed,
+    var(--nier-paper) !important;
+}
+.mainmenu_Container:has(._xfZ18oWU_AppRunningControls) .mainmenu_Menu { clip-path: inset(0 0 40px 0); }
 
 ._xfZ18oWU_ScrollMask { background: transparent !important; }
 
-/* second column: a panel with the game logo and option bars */
+/* second column: the game logo and option bars, on the shared background */
 ._xfZ18oWU_NavigationColumn {
-  background-color: var(--nier-panel) !important;
-  background-image: var(--nier-pattern) !important;
-  background-size: var(--nier-pattern-size) !important;
-  border-right: 1px solid var(--nier-ink);
+  border-right: none !important;
   box-shadow: none !important;
 }
 ._xfZ18oWU_NavigationBox { padding: 0 14px 0 46px !important; box-sizing: border-box; }
@@ -233,12 +262,7 @@ html body img._xfZ18oWU_CurrentGameLogo {
   opacity: 1 !important;
 }
 
-/* right panel: paper, the controller drawing and its label in ink */
-._xfZ18oWU_AppColumn {
-  background-color: var(--nier-paper) !important;
-  background-image: var(--nier-pattern), var(--nier-vignette) !important;
-  background-size: var(--nier-pattern-size), 100% 100% !important;
-}
+/* right panel: the controller drawing and its label in ink */
 ._xfZ18oWU_AppColumn,
 ._xfZ18oWU_AppColumn .controllerconfigurator_NoControllerLabel { color: var(--nier-ink) !important; }
 ._xfZ18oWU_AppColumn .controllerconfigurator_NoControllerSVG,
@@ -247,3 +271,21 @@ html body img._xfZ18oWU_CurrentGameLogo {
   stroke: var(--nier-ink) !important;
 }
 ._xfZ18oWU_AppColumn .controllerconfigurator_NoControllerLabel { letter-spacing: var(--nier-track); font-weight: 400 !important; }
+
+/* controller summary (a controller connected): labels and section titles in ink, the
+   "Configuración del control" button as an option bar (ink bar with cream text focused) */
+._xfZ18oWU_AppColumn :is(.marquee_Content, .controllerconfiguratorsummary_Title, .controllerconfiguratorsummary_TitleLabel) {
+  color: var(--nier-ink) !important;
+}
+._xfZ18oWU_AppColumn .controllerconfiguratorsummary_Title { letter-spacing: 0.18em; }
+._xfZ18oWU_AppColumn .controllerconfiguratorsummary_ConfigButton {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+._xfZ18oWU_AppColumn .controllerconfiguratorsummary_ConfigButton.gpfocus {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  box-shadow: var(--nier-shadow) !important;
+}

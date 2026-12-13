@@ -3,8 +3,8 @@
 .quickaccessmenu_QuickAccessMenu {
   position: relative;
   background-color: var(--nier-paper) !important;
-  background-image: var(--nier-pattern) !important;
-  background-size: var(--nier-pattern-size) !important;
+  background-image: var(--nier-grid), var(--nier-pattern) !important;
+  background-size: auto, auto, var(--nier-pattern-size) !important;
   border-left: 1px solid var(--nier-ink);
   box-shadow: none !important;
   color: var(--nier-ink) !important;
@@ -64,8 +64,8 @@
 }
 .quickaccessmenu_HeaderContainer .header_Header {
   background: var(--nier-paper) !important;
-  background-image: var(--nier-pattern) !important;
-  background-size: var(--nier-pattern-size) !important;
+  background-image: var(--nier-grid), var(--nier-pattern) !important;
+  background-size: auto, auto, var(--nier-pattern-size) !important;
   border-bottom: 2px solid var(--nier-ink) !important;
   box-shadow: none !important;
   color: var(--nier-ink) !important;
@@ -129,11 +129,12 @@
   background-color: var(--nier-paper) !important;
   background-image:
     repeating-linear-gradient(90deg, rgba(74, 71, 64, 0.55) 0 1px, transparent 1px 18px),
+    var(--nier-grid),
     var(--nier-pattern) !important;
-  background-repeat: no-repeat, repeat !important;
-  background-size: 100% 5px, var(--nier-pattern-size) !important;
-  background-position: 0 100%, 0 0 !important;
-  background-attachment: scroll, fixed !important;
+  background-repeat: no-repeat, repeat, repeat, repeat !important;
+  background-size: 100% 5px, auto, auto, var(--nier-pattern-size) !important;
+  background-position: 0 100%, 0 0, 0 0, 0 0 !important;
+  background-attachment: scroll, fixed, fixed, fixed !important;
   z-index: 5;
 }
 .quickaccessmenu_Title * { color: inherit !important; }

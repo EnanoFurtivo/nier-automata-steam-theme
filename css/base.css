@@ -38,6 +38,9 @@
   --nier-ticks: repeating-linear-gradient(90deg, var(--nier-ink) 0 1px, transparent 1px 22px);
   --nier-dpx: 0.01px;
   --nier-pattern: none;
+  --nier-grid-h: none;
+  --nier-grid-v: none;
+  --nier-grid: none, none;
   --nier-pattern-size: auto;
   --nier-glitch: none;
   --nier-glitch-text: none;

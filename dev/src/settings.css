@@ -689,8 +689,8 @@ div:has(> [role="radiogroup"]) > .settings_SettingsDialogBodyText::after {
    guard, so "Controla la gama…" is no longer cut by it */
 .colorsettings_FloatingControls {
   background: var(--nier-paper) !important;
-  background-image: var(--nier-pattern) !important;
-  background-size: var(--nier-pattern-size) !important;
+  background-image: var(--nier-grid), var(--nier-pattern) !important;
+  background-size: auto, auto, var(--nier-pattern-size) !important;
   color: var(--nier-ink) !important;
   border-top: 1px solid var(--nier-ink);
   padding-bottom: calc(var(--gamepadui-current-footer-height, 40px) + 8px) !important;

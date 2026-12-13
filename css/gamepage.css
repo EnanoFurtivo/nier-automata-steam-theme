@@ -12,8 +12,8 @@
 .appdetailsoverview_Backdrop,
 .appdetailsoverview_BackdropGlass {
   background: var(--nier-paper) !important;
-  background-image: var(--nier-vignette), var(--nier-deco), var(--nier-pattern) !important;
-  background-size: 100% 100%, 100% 100%, var(--nier-pattern-size) !important;
+  background-image: var(--nier-grid), var(--nier-vignette), var(--nier-deco), var(--nier-pattern) !important;
+  background-size: auto, auto, 100% 100%, 100% 100%, var(--nier-pattern-size) !important;
   backdrop-filter: none !important;
 }
 .sharedappdetailsheader_ImgBlurBackdrop,
@@ -25,10 +25,11 @@
 .basicappdetailssectionstyler_PlaySection {
   background: var(--nier-paper) !important;
   background-image:
-    repeating-linear-gradient(90deg, rgba(74, 71, 64, 0.5) 0 1px, transparent 1px 22px) !important;
-  background-size: 100% 5px !important;
-  background-position: 0 100% !important;
-  background-repeat: no-repeat !important;
+    repeating-linear-gradient(90deg, rgba(74, 71, 64, 0.5) 0 1px, transparent 1px 22px),
+    var(--nier-grid) !important;
+  background-size: 100% 5px, auto, auto !important;
+  background-position: 0 100%, 0 0, 0 0 !important;
+  background-repeat: no-repeat, repeat, repeat !important;
   border-bottom: 1px solid var(--nier-ink);
   box-shadow: none !important;
 }

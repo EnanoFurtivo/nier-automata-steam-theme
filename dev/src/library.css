@@ -10,8 +10,8 @@ body,
 .gamepadui_BasicHome.gamepadui_OpaqueBackground {
   background-color: var(--nier-paper) !important;
   /* vignette, diagonals + arcs, optional dot pattern */
-  background-image: var(--nier-vignette), var(--nier-deco), var(--nier-pattern) !important;
-  background-size: 100% 100%, 100% 100%, var(--nier-pattern-size) !important;
+  background-image: var(--nier-grid), var(--nier-vignette), var(--nier-deco), var(--nier-pattern) !important;
+  background-size: auto, auto, 100% 100%, 100% 100%, var(--nier-pattern-size) !important;
   color: var(--nier-ink) !important;
 }
 .gamepadpage_GamepadPage,
@@ -168,10 +168,10 @@ body,
 /* --- tabs: Novedades / Amigos / ..., library collections ---------------------------- */
 .gamepadtabbedpage_TabHeaderRowWrapper {
   /* the screen's vignette continues under the strip (it sits right under the 68px header) */
-  background: var(--nier-vignette) 0 -68px / 100vw 100vh no-repeat, var(--nier-paper) !important;
+  background: var(--nier-grid-h) 0 -68px, var(--nier-grid-v) 0 -68px, var(--nier-vignette) 0 -68px / 100vw 100vh no-repeat, var(--nier-paper) !important;
   box-shadow: none !important;
 }
-.gamepadtabbedpage_GamepadTabbedPage.gamepadtabbedpage_IsUnderHeader .gamepadtabbedpage_TabHeaderRowWrapper { background: var(--nier-vignette) 0 -68px / 100vw 100vh no-repeat, var(--nier-paper) !important; box-shadow: none !important; }
+.gamepadtabbedpage_GamepadTabbedPage.gamepadtabbedpage_IsUnderHeader .gamepadtabbedpage_TabHeaderRowWrapper { background: var(--nier-grid-h) 0 -68px, var(--nier-grid-v) 0 -68px, var(--nier-vignette) 0 -68px / 100vw 100vh no-repeat, var(--nier-paper) !important; box-shadow: none !important; }
 .gamepadtabbedpage_TabHeaderRowWrapper::before,
 .gamepadtabbedpage_TabHeaderRowWrapper::after { background: var(--nier-paper) !important; box-shadow: none !important; }
 /* on Inicio the strip lies on the page itself (backdrop, grid and dots show through); only

@@ -1,14 +1,9 @@
 /* NieR-Automata theme for CSS Loader. Generated from dev/src/opt/scanlines-bigpicture.css by dev/build.py: edit the source, not this file. */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 2147483000;
-  pointer-events: none;
+html:root {
   --nier-scan-period: round(calc(100vh / 170), var(--nier-dpx));
   --nier-scan-line: round(calc(var(--nier-scan-period) * 0.22), var(--nier-dpx));
   --nier-scan-ink: rgba(40, 38, 32, calc(var(--nier-scan-alpha, 0.05) * var(--nier-scan-k, 1)));
-  background:
-    repeating-linear-gradient(180deg, var(--nier-scan-ink) 0 var(--nier-scan-line), transparent var(--nier-scan-line) var(--nier-scan-period)),
-    repeating-linear-gradient(90deg, var(--nier-scan-ink) 0 var(--nier-scan-line), transparent var(--nier-scan-line) var(--nier-scan-period));
+  --nier-grid-h: repeating-linear-gradient(180deg, var(--nier-scan-ink) 0 var(--nier-scan-line), transparent var(--nier-scan-line) var(--nier-scan-period));
+  --nier-grid-v: repeating-linear-gradient(90deg, var(--nier-scan-ink) 0 var(--nier-scan-line), transparent var(--nier-scan-line) var(--nier-scan-period));
+  --nier-grid: var(--nier-grid-h), var(--nier-grid-v);
 }

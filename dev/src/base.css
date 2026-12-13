@@ -69,6 +69,10 @@
 
   /* switched on by options (opt/*.css redefine them with higher specificity) */
   --nier-pattern: none;
+  /* Cuadrícula grid: two background layers (rows, columns), see opt/scanlines-*.css */
+  --nier-grid-h: none;
+  --nier-grid-v: none;
+  --nier-grid: none, none;
   --nier-pattern-size: auto;
   --nier-glitch: none;
   --nier-glitch-text: none;

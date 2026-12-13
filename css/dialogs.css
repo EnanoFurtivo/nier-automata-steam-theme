@@ -24,8 +24,8 @@
 .gamepadcontextmenu_contextMenu {
   position: relative;
   background: var(--nier-paper) !important;
-  background-image: var(--nier-pattern) !important;
-  background-size: var(--nier-pattern-size) !important;
+  background-image: var(--nier-grid), var(--nier-pattern) !important;
+  background-size: auto, auto, var(--nier-pattern-size) !important;
   border-radius: 0 !important;
   border: 1px solid var(--nier-ink) !important;
   box-shadow: 0 0 0 4px var(--nier-paper), 0 0 0 5px rgba(74, 71, 64, 0.7) !important;
@@ -133,8 +133,8 @@
 .ModalOverlayContent .gamepaddialog_ModalPosition .GenericConfirmDialog,
 .ModalOverlayContent .GenericConfirmDialog {
   background: var(--nier-paper) !important;
-  background-image: var(--nier-pattern) !important;
-  background-size: var(--nier-pattern-size) !important;
+  background-image: var(--nier-grid), var(--nier-pattern) !important;
+  background-size: auto, auto, var(--nier-pattern-size) !important;
   color: var(--nier-ink) !important;
   border-radius: 0 !important;
   border: 1px solid var(--nier-ink) !important;
@@ -179,3 +179,86 @@
   -webkit-mask-image: linear-gradient(#000 calc(100% - 20px), transparent);
   mask-image: linear-gradient(#000 calc(100% - 20px), transparent);
 }
+.FullModalOverlay:has(.gamepadcontextmenu_contextMenuContents > [tone="destructive"] + [tone="destructive"] + [role="separator"] + [tone="destructive"] + [tone="destructive"]) > .ModalOverlayBackground {
+  background: var(--nier-grid), var(--nier-vignette) 0 0 / 100% 100% no-repeat,
+    var(--nier-deco) 0 0 / 100% 100% no-repeat, var(--nier-pattern) 0 0 / var(--nier-pattern-size),
+    var(--nier-paper) !important;
+  backdrop-filter: none !important;
+}
+.gamepadcontextmenu_BasicContextMenuModal:has(> .gamepadcontextmenu_BasicContextMenuContainer > .gamepadcontextmenu_contextMenuContents > [tone="destructive"] + [tone="destructive"] + [role="separator"] + [tone="destructive"] + [tone="destructive"]) {
+  --nier-pm-top: 68px; 
+  --nier-rail: linear-gradient(90deg, rgba(74, 71, 64, 0.24) 0 10px, transparent 10px 13px, rgba(74, 71, 64, 0.32) 13px 15px);
+  display: block !important;
+  position: relative;
+  width: 100% !important;
+  height: 100% !important;
+  background:
+    var(--nier-rail) 16px calc(90px - var(--nier-pm-top)) / 15px calc(100vh - 90px - 102px) no-repeat,
+    var(--nier-rail) 354px calc(90px - var(--nier-pm-top)) / 15px calc(100vh - 90px - 102px) no-repeat !important;
+}
+.gamepadcontextmenu_BasicContextMenuModal:has(> .gamepadcontextmenu_BasicContextMenuContainer > .gamepadcontextmenu_contextMenuContents > [tone="destructive"] + [tone="destructive"] + [role="separator"] + [tone="destructive"] + [tone="destructive"])::before {
+  content: "MENÚ";
+  position: absolute;
+  top: calc(92px - var(--nier-pm-top));
+  left: 52px;
+  width: 272px;
+  box-sizing: border-box;
+  padding: 0 0 12px 30px;
+  border-bottom: 1px solid var(--nier-ink);
+  color: var(--nier-title);
+  font-size: 30px;
+  font-weight: 300;
+  letter-spacing: 0.3em;
+  line-height: 1.3;
+  text-shadow: -10px 7px 0 rgba(74, 71, 64, 0.18);
+  background:
+    linear-gradient(var(--nier-ink), var(--nier-ink)) left 13px / 13px 13px no-repeat,
+    repeating-linear-gradient(90deg, rgba(74, 71, 64, 0.55) 0 1px, transparent 1px 22px) left bottom / 100% 6px no-repeat;
+}
+.gamepadcontextmenu_BasicContextMenuModal:has(> .gamepadcontextmenu_BasicContextMenuContainer > .gamepadcontextmenu_contextMenuContents > [tone="destructive"] + [tone="destructive"] + [role="separator"] + [tone="destructive"] + [tone="destructive"]) > .gamepadcontextmenu_BasicContextMenuHeader {
+  position: absolute !important;
+  top: calc(92px - var(--nier-pm-top));
+  left: 400px;
+  width: max-content !important;
+  min-width: 360px;
+  max-width: none;
+  margin: 0 !important;
+  padding: 0 0 12px 30px !important;
+  text-align: left;
+  overflow-wrap: normal;
+  border-bottom: 1px solid var(--nier-ink);
+  color: var(--nier-title) !important;
+  font-size: 30px !important;
+  font-weight: 300 !important;
+  letter-spacing: 0.3em !important;
+  line-height: 1.3 !important;
+  white-space: nowrap;
+  text-shadow: -10px 7px 0 rgba(74, 71, 64, 0.18) !important;
+  box-shadow: none !important;
+  background:
+    linear-gradient(var(--nier-ink), var(--nier-ink)) left 13px / 13px 13px no-repeat,
+    repeating-linear-gradient(90deg, rgba(74, 71, 64, 0.55) 0 1px, transparent 1px 22px) left bottom / 100% 6px no-repeat !important;
+}
+.gamepadcontextmenu_BasicContextMenuModal:has(> .gamepadcontextmenu_BasicContextMenuContainer > .gamepadcontextmenu_contextMenuContents > [tone="destructive"] + [tone="destructive"] + [role="separator"] + [tone="destructive"] + [tone="destructive"]) > .gamepadcontextmenu_BasicContextMenuContainer {
+  position: absolute !important;
+  top: calc(176px - var(--nier-pm-top));
+  left: 0;
+  width: 760px !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+.gamepadcontextmenu_BasicContextMenuModal:has(> .gamepadcontextmenu_BasicContextMenuContainer > .gamepadcontextmenu_contextMenuContents > [tone="destructive"] + [tone="destructive"] + [role="separator"] + [tone="destructive"] + [tone="destructive"]) .gamepadcontextmenu_contextMenuContents {
+  width: 760px !important;
+  box-sizing: border-box;
+  padding: 0 0 0 444px !important;
+}
+.gamepadcontextmenu_BasicContextMenuModal:has(> .gamepadcontextmenu_BasicContextMenuContainer > .gamepadcontextmenu_contextMenuContents > [tone="destructive"] + [tone="destructive"] + [role="separator"] + [tone="destructive"] + [tone="destructive"]) .gamepadcontextmenu_contextMenuItem {
+  box-sizing: border-box;
+  width: 316px !important;
+  min-height: 36px !important;
+  height: 36px;
+  font-size: 15px !important;
+}
+.gamepadcontextmenu_BasicContextMenuModal:has(> .gamepadcontextmenu_BasicContextMenuContainer > .gamepadcontextmenu_contextMenuContents > [tone="destructive"] + [tone="destructive"] + [role="separator"] + [tone="destructive"] + [tone="destructive"]) .gamepadcontextmenu_contextMenuItem::before { width: 10px; height: 10px; }
