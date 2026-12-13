@@ -1,115 +1,157 @@
-# NieR:Automata para el modo juego de Steam
+# NieR:Automata for Steam's game mode
 
-Tema para [CSS Loader](https://docs.deckthemes.com/) (Decky) que viste el modo juego de Steam
-(Big Picture / SteamOS) como los menús de NieR:Automata: papel beige con trama de puntos,
-diagonales tenues y viñeta, tinta gris oscura, barras de opción con un cuadrado sólido
-delante, la opción enfocada invertida con el cursor de NieR a la izquierda, la guarda de
-puntos arriba y abajo, títulos con su copia "fantasma", un glitch corto al moverse y una
-cuadrícula fina que escala con la resolución.
+A [CSS Loader](https://docs.deckthemes.com/) (Decky) theme that dresses Steam's game mode
+(Big Picture / SteamOS) as the NieR:Automata menus: beige paper with a dot pattern, faint
+diagonals and a vignette, dark grey ink, option bars with a solid square in front, the focused
+option inverted with NieR's cursor on its left, the dotted guard at the top and bottom, titles
+with their "ghost" copy, a short glitch when moving, and a fine grid that scales with the
+resolution.
 
-Es un tema de fan, sin assets del juego: la tipografía es M PLUS 1p (o Zen Kaku Gothic New),
-las dos libres bajo SIL Open Font License e incluidas en `fonts/`.
+It is a fan theme with no assets from the game: the typeface is M PLUS 1p (or Zen Kaku Gothic
+New), both free under the SIL Open Font License and bundled in `fonts/`.
 
-Hecho y probado en CachyOS Handheld Edition, con un televisor 4K por HDMI.
+Made and tested on CachyOS Handheld Edition, with a 4K TV over HDMI.
 
-## Qué cubre
+## What it covers
 
-Menú principal, acceso rápido (incluido Decky), inicio, biblioteca, página de juego, configuración, teclado en pantalla, búsqueda, menús contextuales y diálogos.
+Main menu, quick access (Decky included), home, library, game page, settings, on-screen
+keyboard, search, context menus and dialogs.
 
-## Capturas
+## Screenshots
 
-Tomadas en un televisor 4K con el modo privacidad (los avatares son cuadrados de tinta y el
-modelo de la pantalla está tapado).
+Taken on a 4K TV in privacy mode (avatars are ink squares and the display model is hidden).
 
 | | |
 |---|---|
-| ![Inicio](screenshots/01-inicio.jpg) Inicio | ![Biblioteca](screenshots/02-biblioteca.jpg) Biblioteca |
-| ![Página de juego](screenshots/03-juego.jpg) Página de juego | ![Menú principal](screenshots/04-menu.jpg) Menú principal |
-| ![Configuración › Pantalla](screenshots/05-configuracion.jpg) Configuración › Pantalla | ![Acceso rápido](screenshots/06-acceso-rapido.jpg) Acceso rápido |
-| ![Menú contextual](screenshots/07-menu-contextual.jpg) Menú contextual | ![Propiedades del juego](screenshots/08-propiedades.jpg) Propiedades del juego |
-| ![Teclado en pantalla](screenshots/09-teclado.jpg) Teclado en pantalla | ![Notificación](screenshots/10-toast.jpg) Notificación (detalle) |
+| ![Home](screenshots/01-inicio.jpg) Home | ![Library](screenshots/02-biblioteca.jpg) Library |
+| ![Game page](screenshots/03-juego.jpg) Game page | ![Main menu](screenshots/04-menu.jpg) Main menu |
+| ![Settings › Display](screenshots/05-configuracion.jpg) Settings › Display | ![Quick access](screenshots/06-acceso-rapido.jpg) Quick access |
+| ![Context menu](screenshots/07-menu-contextual.jpg) Context menu | ![Game properties](screenshots/08-propiedades.jpg) Game properties |
+| ![On-screen keyboard](screenshots/09-teclado.jpg) On-screen keyboard | ![Notification](screenshots/10-toast.jpg) Notification (detail) |
 
-![Carátulas: Color original, Sepia y Paleta NieR](screenshots/11-caratulas.jpg)
-Opción Carátulas: Color original, Sepia y Paleta NieR.
+![Covers: Original colour, Sepia and NieR palette](screenshots/11-caratulas.jpg)
+The Carátulas (covers) option: Original colour, Sepia and NieR palette.
 
-## Opciones
+## Options
 
-Todas se cambian desde CSS Loader (menú de acceso rápido → CSS Loader → NieR:Automata):
+All of them are changed from CSS Loader (quick access menu → CSS Loader → NieR:Automata). The
+option names are in Spanish, as in the theme's manifest:
 
-| Opción | Valores | Por defecto |
+| Option | Values | Default |
 |---|---|---|
-| Trama de fondo | Sí / No | No |
-| Glitch al enfocar | Sí / No | Sí |
-| Cuadrícula | No / Suaves / Marcadas: una cuadrícula fina (líneas horizontales y verticales) sobre la pantalla; el grosor y la separación escalan con la altura de la pantalla | Marcadas |
-| Carátulas | Color original / Sepia / Paleta NieR (un mapa de gradiente lleva cada imagen a la paleta del menú: tinta en las sombras, papel en las luces). Vale para todas las imágenes de juegos y los avatares, en todas las pantallas, el menú de acceso rápido y el overlay dentro del juego, también lo enfocado | Sepia |
-| Íconos del menú | Cuadrados / Íconos de Steam | Cuadrados |
-| Tipografía | M PLUS 1p / Zen Kaku Gothic / Steam (Motiva Sans) | M PLUS 1p |
-| Ajuste para HDR | No / Suave / Medio / Fuerte: para usar Steam con HDR activado, donde la conversión SDR→HDR de gamescope deja el papel lavado y más blanco. Oscurece y desatura la familia del papel (≈ −6 %, −12 % y −18 % de luminosidad; Medio y Fuerte también −15 % y −25 % de saturación) manteniendo el tono y el contraste con la tinta. Solo cambia colores del tema: las carátulas no se tocan | No |
+| Trama de fondo (background pattern) | Yes / No | No |
+| Glitch al enfocar (glitch on focus) | Yes / No | Yes |
+| Cuadrícula (grid) | No / Suaves (soft) / Marcadas (strong): a fine grid (horizontal and vertical lines) over the screen; line width and spacing scale with the screen height | Marcadas |
+| Carátulas (covers) | Color original / Sepia / Paleta NieR (a gradient map brings every image into the menu palette: ink in the shadows, paper in the highlights). Applies to every game image and avatar, on every screen, the quick access menu and the in-game overlay, focused ones too | Sepia |
+| Íconos del menú (menu icons) | Cuadrados (squares) / Íconos de Steam (Steam's icons) | Cuadrados |
+| Tipografía (typeface) | M PLUS 1p / Zen Kaku Gothic / Steam (Motiva Sans) | M PLUS 1p |
+| Ajuste para HDR (HDR adjustment) | No / Suave / Medio / Fuerte (soft / medium / strong): for Steam with HDR on, where gamescope's SDR→HDR conversion leaves the paper washed out and whiter. Darkens and desaturates the paper family (≈ −6 %, −12 % and −18 % lightness; Medio and Fuerte also −15 % and −25 % saturation) keeping the hue and the contrast with the ink. Only the theme's colours change: covers are left alone | No |
 
-## Instalar
+## Install
 
-1. Instalá Decky Loader y, desde su tienda, CSS Loader.
-2. Copiá esta carpeta a `~/homebrew/themes/NieR-Automata`.
-3. Menú de acceso rápido (botón `…`) → ícono del enchufe → CSS Loader → activá **NieR:Automata**.
+1. Install Decky Loader and, from its store, CSS Loader.
+2. Copy this folder to `~/homebrew/themes/NieR-Automata`.
+3. Quick access menu (`…` button) → plug icon → CSS Loader → turn on **NieR:Automata**.
 
-## Desactivar (o si algo se rompe)
+## Turning it off (or if something breaks)
 
-El tema solo inyecta CSS: no toca archivos de Steam ni de otros plugins.
+The theme only injects CSS: it does not touch Steam's files or any other plugin's.
 
-- **Normal:** CSS Loader → apagá **NieR:Automata**. Steam vuelve a verse como siempre al instante.
-- **Si no podés llegar al menú:** cambiá a escritorio, abrí
-  `~/homebrew/themes/NieR-Automata/config_USER.json` y poné `"active": false`,
-  o mové la carpeta `NieR-Automata` fuera de `~/homebrew/themes/`. Volvé al modo juego.
-- **Último recurso:** desactivá CSS Loader en Decky (Ajustes de Decky → Plugins).
+- **Normally:** CSS Loader → turn **NieR:Automata** off. Steam looks as always, instantly.
+- **If you cannot reach the menu:** switch to desktop mode, open
+  `~/homebrew/themes/NieR-Automata/config_USER.json` and set `"active": false`,
+  or move the `NieR-Automata` folder out of `~/homebrew/themes/`. Go back to game mode.
+- **Last resort:** disable CSS Loader in Decky (Decky settings → Plugins).
 
-## Cómo está hecho
+## How it is made
 
-- `theme.json`: manifiesto de CSS Loader (versión 9), qué CSS va a qué ventana y las opciones.
-- `css/`: lo que inyecta CSS Loader. **Se genera**, no se edita a mano.
-- `dev/src/`: las fuentes CSS, una por zona (`base`, `shell`, `mainmenu`, `qam`, `controls`,
-  `library`, `gamepage`, `settings`, `keyboard`, `dialogs`, y `opt/` para las opciones).
-- `dev/build.py`: genera `css/` desde `dev/src/`. Usa los nombres de clase estables de CSS Loader
-  (`mainmenu_Item`, `gamepaddialog_Field`, …), así el tema sobrevive a las actualizaciones de
-  Steam. Si la versión instalada de Steam todavía usa el hash anterior de una clase, agrega ese
-  hash como respaldo (`:is(.nombre, [class~='hashAnterior'])`) solo para las clases listadas en `dev/prev_hash_needed.txt` (el respaldo en todas hacía el
-  recálculo de estilos 4-7 veces más lento); tras una actualización de Steam: `python3 dev/build.py --detect-prev-hash`.
+- `theme.json`: CSS Loader manifest (version 9): which CSS goes to which window, and the options.
+- `css/`: what CSS Loader injects. **Generated**, never edited by hand.
+- `dev/src/`: the CSS sources, one per area (`base`, `shell`, `mainmenu`, `qam`, `controls`,
+  `library`, `gamepage`, `settings`, `keyboard`, `dialogs`, `toasts`, and `opt/` for the options).
+- `dev/build.py`: generates `css/` from `dev/src/`. It uses CSS Loader's stable class names
+  (`mainmenu_Item`, `gamepaddialog_Field`, …), so the theme survives Steam updates. If the
+  installed Steam still uses a class's previous hash, it adds that hash as a fallback
+  (`:is(.name, [class~='previousHash'])`) only for the classes listed in
+  `dev/prev_hash_needed.txt` (the fallback on every class made style recalculation 4-7 times
+  slower); after a Steam update: `python3 dev/build.py --detect-prev-hash`.
 
-Después de editar algo en `dev/src/`:
+After editing anything in `dev/src/`:
 
 ```sh
 python3 dev/build.py
 ```
 
-y recargá los temas desde CSS Loader.
+and reload the themes from CSS Loader.
 
-## Privacidad
+## Tests
 
-El repositorio es público. Antes de cada `git push`, desde la raíz del repo:
+Standard library `unittest` (the live tests also use Pillow, and the virtual pad
+python-evdev). From the theme's root:
+
+```sh
+# offline: build, generated CSS, manifest, tools (a second or two, no Steam needed)
+python3 -m unittest discover -s tests -t .
+
+# live: against the real Steam (game mode running, CEF debugger on localhost:8080)
+NIER_LIVE=1 python3 -m unittest discover -s tests/live -t .
+
+# only the whole-theme surface suite, or one part of it
+NIER_LIVE=1 python3 -m unittest tests.live.test_theme_bigpicture tests.live.test_theme_menus
+NIER_LIVE=1 python3 -m unittest tests.live.test_theme_ingame
+```
+
+Without `NIER_LIVE=1`, or with Steam's debugger unreachable, the live tests are skipped. They
+need the theme active in CSS Loader and take the screen while they run; every test leaves
+Steam as it found it: menus closed, back on Home, keyboard hidden, no game running, virtual
+pad removed, theme options restored. They work with Steam in Spanish or in English.
+
+`tests/live/test_theme_*.py` walk every surface the theme dresses: home and its tabs, every
+library tab, the game page (top, tabs, scrolled, play strip, ProtonDB / compatibility /
+family badges, Manage menu), every Settings and game Properties page, controller
+configuration and "no controllers connected", search and its tabs, the on-screen keyboard,
+Downloads, Media, context menus, modals, the power menu, the main menu, every quick access
+tab (with a friend chat open), notification toasts, the game launch splash and, with The
+Binding of Isaac: Rebirth (appid 250900) running, the in-game menus (main menu, quick access,
+Achievements, Guides, Notes, Game recording, controller configuration) at native and at low
+resolution. On each one they check the theme's contract (`tests/live/contract.py`): no element
+painted Steam blue or navy and no blue pixels outside images, enough paper on screen, the
+theme's typeface on every text, no text without contrast against its background, no label cut
+vertically, the Cuadrícula grid present and the focus drawn as the ink bar with cream text.
+Each surface leaves a scale-1 screenshot (privacy mode: avatars as ink squares) in
+`.shots/live/<date>/`, which git ignores; `NIER_LIVE_OUT=<dir>` changes the folder.
+
+The in-game tests launch Isaac and quit it through Steam's "Exit game"; they are skipped if
+the game is not installed or another game is already running. While the game runs, input goes
+only through Steam's APIs or the virtual pad (`dev/tools/gamepad.py`), never the keyboard.
+
+## Privacy
+
+The repository is public. Before every `git push`, from the repo root:
 
 ```sh
 python3 -m dev.tools.privacy_check
 ```
 
-Tiene que terminar con `limpio` (código 0); si no, no publiques. Revisa los archivos que se
-commitearían, todo el historial (`git log -p --all`, mensajes incluidos) y las firmas de autor y
-committer. Busca `config_USER.json`, audio, rutas reales de la máquina (`/home/<usuario>/…`,
-`/tmp/claude-<uid>/…`), correos que no sean noreply y capturas JPEG sin el marcador de modo
-privacidad (`Comment=nier-privacy`).
+It must end with `limpio` (clean, exit code 0); otherwise do not publish. It checks the files
+that would be committed, the whole history (`git log -p --all`, messages included) and the
+author and committer signatures. It looks for `config_USER.json`, audio, real machine paths
+(`/home/<user>/…`, `/tmp/claude-<uid>/…`), e-mails that are not noreply, and JPEG screenshots
+without the privacy-mode marker (`Comment=nier-privacy`).
 
-Tus datos personales (correo, nombre, rutas propias) van en `dev/tools/privacy_denylist.local`,
-uno por línea (`#` para comentarios). Ese archivo lo ignora git y el control nunca muestra su
-contenido: solo dice dónde apareció cada dato y una pista enmascarada. Sin ese archivo solo
-revisa los patrones genéricos y avisa.
+Your personal data (e-mail, name, your own paths) goes in `dev/tools/privacy_denylist.local`,
+one per line (`#` for comments). Git ignores that file and the check never prints its
+contents: it only says where each item appeared and a masked hint. Without that file it only
+checks the generic patterns and warns.
 
-## Licencia
+## License
 
-MIT (ver `LICENSE`). Las tipografías conservan su licencia SIL OFL 1.1 y el ícono de red su licencia LGPL (KDE Breeze Icons).
+MIT (see `LICENSE`). The typefaces keep their SIL OFL 1.1 license.
 
-## Créditos
+## Credits
 
-- Tipografías: [M PLUS 1p](https://fonts.google.com/specimen/M+PLUS+1p) y
+- Typefaces: [M PLUS 1p](https://fonts.google.com/specimen/M+PLUS+1p) and
   [Zen Kaku Gothic New](https://fonts.google.com/specimen/Zen+Kaku+Gothic+New), SIL OFL 1.1
-  (licencias en `fonts/`).
-- Ícono de red por cable: [KDE Breeze Icons](https://invent.kde.org/frameworks/breeze-icons),
-  LGPL-3.0-or-later (`icons/LICENSE-breeze.txt`).
-- NieR:Automata es de Square Enix / PlatinumGames. Este tema no está afiliado ni usa assets del juego.
+  (licenses in `fonts/`).
+- NieR:Automata belongs to Square Enix / PlatinumGames. This theme is not affiliated with them
+  and uses no assets from the game.
