@@ -74,22 +74,8 @@
   transform: none !important;
   animation: var(--nier-glitch) 240ms steps(1, end) 1 !important;
 }
-.appactionbutton_PlayButton.gpfocus::after {
-  content: "" !important;
-  position: absolute !important;
-  inset: auto !important;
-  left: -22px !important;
-  top: 50% !important;
-  width: 9px !important;
-  height: 9px !important;
-  margin-top: -6.5px !important;
-  border: 2px solid var(--nier-ink) !important;
-  border-radius: 0 !important;
-  background: var(--nier-paper) !important;
-  opacity: 1 !important;
-  animation: none !important;
-  transform: none !important;
-}
+.appactionbutton_PlayButton::after,
+.appactionbutton_PlayButton.gpfocus::after { content: none !important; display: none !important; }
 .appdetailsplaysection_PlayBarLabel {
   color: var(--nier-ink-soft) !important;
   font-size: 12px !important;
@@ -256,3 +242,138 @@
 }
 .appdetailsplaysection_DownloadProgressBar > *,
 .downloads_ProgressBar > * { background: var(--nier-salmon) !important; border-radius: 0 !important; }
+:where(.basicappdetailssectionstyler_AppDetailsContent) :where(div, span, a, p, li, h1, h2, h3, h4, b, strong, em, i, u, label) {
+  color: inherit !important;
+}
+.appdetailsachievementssection_Description,
+.appdetailsachievementssection_Desc,
+div.appdetailsachievementssection_Achieved:not(.Panel),
+.appdetailsachievementssection_UnlockedLabelPercent,
+.appdetailstradingcardssection_BadgeLevel,
+.appdetailscommunityfeed_DescriptionRow,
+.appactivityday_SpanEvent,
+.appdetailsactivitysection_ViewLastNews,
+.appdetailsgameinfopanel_FeaturesList,
+.appdetailsgameinfopanel_CompatToolContainer { color: var(--nier-ink-soft) !important; }
+.appactivityday_AppActivityDate {
+  color: var(--nier-ink-soft) !important;
+  letter-spacing: 0.18em !important;
+  text-transform: uppercase;
+}
+.appdetailssection_Highlight,
+.appdetailsachievementssection_AchievementCarouselItem.appdetailsachievementssection_Detailed,
+.appactivityday_PartnerEvent,
+._b5AGtz9j_PartnerEventMediumImage_Container,
+.appdetailsgameinfopanel_DeckVerifiedInfo {
+  background: var(--nier-strip) !important;
+  background-image: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.appdetailsgameinfocontainer_GameInfoShadow,
+._7fWhymK6_BackgroundEffects,
+.appdetailsdlcsection_Gloss { display: none !important; }
+.appdetailsachievementssection_AchievementCarouselItem > div > div:has(+ img) { display: none !important; }
+.appdetailsachievementssection_AchievementCarouselItem { overflow: hidden !important; }
+.appdetailsachievementssection_AchievementCarouselItem img,
+:is(.achievementiconbase_Icon,[class~='_2bzHb-caO-Nm9nCFXRj7zq']) { box-shadow: 0 0 0 1px var(--nier-ink) !important; border-radius: 0 !important; }
+.appdetailsachievementssection_HighlightDiv > div:last-child > div:last-child > div {
+  background: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 0 0 1px var(--nier-ink) !important;
+}
+.appdetailsachievementssection_HighlightDiv > div:last-child > div:last-child > div > div:first-child {
+  background: var(--nier-yellow) !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 0 0 1px var(--nier-ink) !important;
+}
+.appdetailsachievementssection_HighlightDiv svg stop { stop-color: var(--nier-ink) !important; }
+.appdetailsachievementssection_HighlightDiv svg path:not([fill^="url"]) { fill: var(--nier-ink) !important; }
+.appdetailstradingcardssection_Badge {
+  width: 60px !important;
+  height: 60px !important;
+  margin: 0 12px 0 6px !important;
+}
+.appdetailstradingcardssection_CardContainer {
+  background: var(--nier-panel-deep) !important;
+  border: 1px solid var(--nier-line) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.appdetailstradingcardssection_BadgeMaxed {
+  color: var(--nier-ink) !important;
+  letter-spacing: 0.14em !important;
+}
+.posttextentry_PostButton {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+.posttextentry_PostButton.gpfocus { background: var(--nier-ink) !important; color: var(--nier-paper-hi) !important; }
+.appactivityday_PartnerEvent svg,
+.appactivityday_PartnerEvent svg path { fill: var(--nier-ink) !important; }
+.appdetailscommunityfeed_CommunityItem {
+  background: var(--nier-panel) !important;
+  box-shadow: inset 0 0 0 1px var(--nier-line) !important;
+  border-radius: 0 !important;
+}
+.appdetailscommunityfeed_BottomSection {
+  background: rgba(212, 206, 182, 0.88) !important;
+}
+.appdetailscommunityfeed_MenuButton {
+  background: var(--nier-paper-lt) !important;
+  border-radius: 0 !important;
+}
+.appdetailscommunityfeed_MenuButton svg,
+.appdetailscommunityfeed_MenuButton svg path { fill: var(--nier-ink) !important; }
+.appdetailscommunityfeed_GuideTitle {
+  display: inline-block !important;
+  padding: 1px 6px !important;
+  font-size: 12px !important;
+  text-transform: uppercase;
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  letter-spacing: 0.14em !important;
+  border-radius: 0 !important;
+}
+.appdetailsgameinfopanel_FeaturesList img { filter: brightness(0) opacity(0.62) !important; }
+.appdetailsgameinfopanel_FeaturesList svg { color: var(--nier-ink-soft) !important; }
+.appdetailsgameinfopanel_FeaturesList svg *:not([fill="none"]) { fill: currentColor !important; }
+.appdetailsgameinfopanel_DeckVerifiedInfo svg path:not([fill="none"]) { fill: currentColor !important; }
+.appdetailsgameinfopanel_Details,
+.appdetailsprimarylinkssection_Anchor {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.appdetailsgameinfopanel_Details.gpfocus,
+.appdetailsprimarylinkssection_Anchor.gpfocus {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  box-shadow: var(--nier-shadow) !important;
+  animation: var(--nier-glitch) 240ms steps(1, end) 1 !important;
+}
+.basicappdetailssectionstyler_CollectionsHeader {
+  display: flex !important;
+  align-items: center;
+  gap: 12px;
+  color: var(--nier-ink) !important;
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.24em !important;
+  text-transform: uppercase;
+}
+.basicappdetailssectionstyler_CollectionsHeader::before {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  background: var(--nier-ink);
+}
+.basicappdetailssectionstyler_CollectionsHeader::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--nier-line);
+}
