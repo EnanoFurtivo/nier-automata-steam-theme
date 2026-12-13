@@ -125,3 +125,112 @@
 
 /* footer gradient Steam paints under the list */
 .mainmenu_FooterBoxShadow { display: none !important; }
+
+/* --- running game -------------------------------------------------------------
+   With a game running, the STEAM menu gets a second column (Resume, Controller
+   settings, Achievements… "NavigationColumn") and a wide panel to its right
+   ("AppColumn": controller summary, or "No controllers connected"). Both become
+   paper like the first column; the first column collapses to a strip while the
+   focus is in the second one. */
+
+/* the blue gradient line Steam draws under the running game: off (U16); "running"
+   is told by a small mint square at the right end of the game's bar */
+.mainmenu_RunnningAppSeparator,
+._xfZ18oWU_RunnningAppSeparator { display: none !important; }
+.mainmenu_ItemOuter:has(+ .mainmenu_RunnningAppSeparator) .mainmenu_Item:not(.gpfocus)::after {
+  content: "";
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin-top: -3.5px;
+  background: var(--nier-mint);
+}
+/* focused, ::after is the cursor pod: the mint square is painted as a background */
+.mainmenu_ItemOuter:has(+ .mainmenu_RunnningAppSeparator) .mainmenu_Item.gpfocus {
+  background-image: linear-gradient(var(--nier-mint), var(--nier-mint)) !important;
+  background-size: 7px 7px !important;
+  background-position: right 10px center !important;
+  background-repeat: no-repeat !important;
+}
+
+/* collapsed first column: no title or ruler spilling into the second column */
+.mainmenu_Menu.mainmenu_Collapsed::before { display: none !important; }
+.mainmenu_Menu.mainmenu_Collapsed { background-image: var(--nier-pattern) !important; background-size: var(--nier-pattern-size) !important; background-position: 0 0 !important; }
+
+._xfZ18oWU_ScrollMask { background: transparent !important; }
+
+/* second column: a panel with the game logo and option bars */
+._xfZ18oWU_NavigationColumn {
+  background-color: var(--nier-panel) !important;
+  background-image: var(--nier-pattern) !important;
+  background-size: var(--nier-pattern-size) !important;
+  border-right: 1px solid var(--nier-ink);
+  box-shadow: none !important;
+}
+._xfZ18oWU_NavigationBox { padding: 0 14px 0 46px !important; box-sizing: border-box; }
+._xfZ18oWU_NavigationMenuItem {
+  position: relative;
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center;
+  width: 100% !important;
+  min-height: 40px;
+  margin: 0 0 6px !important;
+  padding: 0 10px !important;
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  font-size: 16px !important;
+  letter-spacing: 0.04em;
+  border-radius: 0 !important;
+  transform: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+  mix-blend-mode: normal !important; /* Steam screens the focused item over the column */
+}
+._xfZ18oWU_NavigationMenuItem::before {
+  content: "";
+  flex: none;
+  width: 11px;
+  height: 11px;
+  margin-right: 10px;
+  background: currentColor;
+}
+._xfZ18oWU_NavigationMenuItem.gpfocus {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  box-shadow: var(--nier-shadow) !important;
+  animation: var(--nier-glitch) 240ms steps(1, end) 1 !important;
+}
+._xfZ18oWU_NavigationMenuItem.gpfocus::after {
+  content: "";
+  position: absolute;
+  left: -42px;
+  top: 50%;
+  width: 34px;
+  height: 18px;
+  margin-top: -9px;
+  background: var(--nier-cursor) center / 34px 18px no-repeat;
+}
+/* the game logo (white, made for dark panels) sits on paper: flatten it to ink, over the art filters */
+html body img._xfZ18oWU_CurrentGameLogo {
+  filter: brightness(0) invert(0.27) sepia(0.3) !important;
+  mix-blend-mode: normal !important;
+  opacity: 1 !important;
+}
+
+/* right panel: paper, the controller drawing and its label in ink */
+._xfZ18oWU_AppColumn {
+  background-color: var(--nier-paper) !important;
+  background-image: var(--nier-pattern), var(--nier-vignette) !important;
+  background-size: var(--nier-pattern-size), 100% 100% !important;
+}
+._xfZ18oWU_AppColumn,
+._xfZ18oWU_AppColumn .controllerconfigurator_NoControllerLabel { color: var(--nier-ink) !important; }
+._xfZ18oWU_AppColumn .controllerconfigurator_NoControllerSVG,
+._xfZ18oWU_AppColumn .controllerconfigurator_NoControllerSVG * {
+  color: var(--nier-ink) !important;
+  stroke: var(--nier-ink) !important;
+}
+._xfZ18oWU_AppColumn .controllerconfigurator_NoControllerLabel { letter-spacing: var(--nier-track); font-weight: 400 !important; }
