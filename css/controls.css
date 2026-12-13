@@ -84,19 +84,26 @@
   box-sizing: border-box;
 }
 :is(.gamepaddialog_ToggleRail,[class~='_2JtC3JSLKaOtdpAVEACsG1'])::before {
+  inset: 0 !important;
+  width: 0 !important;
+  transform: none !important;
   background: currentColor !important;
   border-radius: 0 !important;
 }
+:is(.gamepaddialog_Toggle,[class~='_24G4gV0rYtRbebXM44GkKk']):is(.gamepaddialog_On,[class~='_3ld7THBuSMiFtcB_Wo165i']) :is(.gamepaddialog_ToggleRail,[class~='_2JtC3JSLKaOtdpAVEACsG1'])::before { width: auto !important; }
+:is(.gamepaddialog_ToggleRail,[class~='_2JtC3JSLKaOtdpAVEACsG1'])::before,
+:is(.gamepaddialog_ToggleSwitch,[class~='_3__ODLQXuoDAX41pQbgHf9']) { transition: none !important; }
+:is(.gamepaddialog_ToggleSwitch,[class~='_3__ODLQXuoDAX41pQbgHf9']) { left: 0 !important; right: auto !important; transform: none !important; margin: 0 !important; }
+:is(.gamepaddialog_Toggle,[class~='_24G4gV0rYtRbebXM44GkKk']):is(.gamepaddialog_On,[class~='_3ld7THBuSMiFtcB_Wo165i']) :is(.gamepaddialog_ToggleSwitch,[class~='_3__ODLQXuoDAX41pQbgHf9']) { left: auto !important; right: 0 !important; }
 :is(.gamepaddialog_ToggleSwitch,[class~='_3__ODLQXuoDAX41pQbgHf9']) {
   background: currentColor !important;
-  border: 3px solid var(--nier-row-bg) !important;
+  border: 3px solid currentColor !important;
   border-radius: 0 !important;
   box-shadow: none !important;
   box-sizing: border-box;
 }
 :is(.gamepaddialog_Toggle,[class~='_24G4gV0rYtRbebXM44GkKk']):is(.gamepaddialog_On,[class~='_3ld7THBuSMiFtcB_Wo165i']) :is(.gamepaddialog_ToggleSwitch,[class~='_3__ODLQXuoDAX41pQbgHf9']) {
   background: var(--nier-row-bg) !important;
-  border-color: currentColor !important;
 }
 :is(.gamepadslider_SliderControl,[class~='_3o137DBNF03ytbLBl2jPri']) { color: inherit !important; }
 :is(.gamepadslider_SliderTrack,[class~='Mq25Nap224hVdTdtXSsnq']) {

@@ -92,6 +92,9 @@
   inset: -4px !important;
 }
 .gamepaddialog_Toggle:not(.gpfocus)::after { box-shadow: none !important; }
+/* Same rail frame and same block size in both states; the colours invert between them:
+   off = empty rail + solid block on the left, on = filled rail + hollow block on the right.
+   Everything is currentColor / --nier-row-bg, so the focused (inverted) row stays legible. */
 .gamepaddialog_ToggleRail {
   background: transparent !important;
   border: 1.5px solid currentColor !important;
@@ -99,20 +102,33 @@
   box-shadow: none !important;
   box-sizing: border-box;
 }
+/* Steam slides a full-width fill by a transform (and leaves a sliver when off): the fill
+   is simply there when on and gone when off */
 .gamepaddialog_ToggleRail::before {
+  inset: 0 !important;
+  width: 0 !important;
+  transform: none !important;
   background: currentColor !important;
   border-radius: 0 !important;
 }
+.gamepaddialog_Toggle.gamepaddialog_On .gamepaddialog_ToggleRail::before { width: auto !important; }
+/* no sliding: Steam animates the block with an overshooting transform, which would also leave the
+   two states a fraction of a pixel apart. The block is placed by its edge instead. */
+.gamepaddialog_ToggleRail::before,
+.gamepaddialog_ToggleSwitch { transition: none !important; }
+/* (Steam also grows the focused block with a -2px margin) */
+.gamepaddialog_ToggleSwitch { left: 0 !important; right: auto !important; transform: none !important; margin: 0 !important; }
+.gamepaddialog_Toggle.gamepaddialog_On .gamepaddialog_ToggleSwitch { left: auto !important; right: 0 !important; }
+/* the block is as tall as the rail; its border matches the rail colour so the frame never breaks */
 .gamepaddialog_ToggleSwitch {
   background: currentColor !important;
-  border: 3px solid var(--nier-row-bg) !important;
+  border: 3px solid currentColor !important;
   border-radius: 0 !important;
   box-shadow: none !important;
   box-sizing: border-box;
 }
 .gamepaddialog_Toggle.gamepaddialog_On .gamepaddialog_ToggleSwitch {
   background: var(--nier-row-bg) !important;
-  border-color: currentColor !important;
 }
 
 /* --- slider: ten blocks, filled ones solid -------------------------------- */
