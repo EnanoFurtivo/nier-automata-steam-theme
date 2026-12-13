@@ -23,8 +23,10 @@
     radial-gradient(circle at 69px 19px, var(--nier-ink) 2.3px, transparent 2.9px) 0 0 / 78px 24px repeat-x;
 }
 .header_Header::after { top: 100%; }
-.BasicUI {
+.BasicUI:not([style*="--basicui-header-height: 0px"]) {
   --basicui-header-height: 68px !important;
+}
+.BasicUI:not([style*="--gamepadui-current-footer-height: 0px"]) {
   --gamepadui-current-footer-height: 80px !important;
 }
 .gamepadui_Content {

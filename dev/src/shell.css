@@ -33,9 +33,14 @@
     radial-gradient(circle at 69px 19px, var(--nier-ink) 2.3px, transparent 2.9px) 0 0 / 78px 24px repeat-x;
 }
 .header_Header::after { top: 100%; }
-/* 40px bar + 24px guard + 4px gap; 6px offset + 42px strip + 4px gap + 24px guard + 4px gap */
-.BasicUI {
+/* 40px bar + 24px guard + 4px gap; 6px offset + 42px strip + 4px gap + 24px guard + 4px gap.
+   Only while Steam shows the bar: on full-screen surfaces (startup video preview, suspend and
+   resume, update screens, the virtual keyboard for the footer) Steam writes 0px, hides the
+   bar and its guard is gone too, so the page keeps the whole screen instead of paper bands. */
+.BasicUI:not([style*="--basicui-header-height: 0px"]) {
   --basicui-header-height: 68px !important;
+}
+.BasicUI:not([style*="--gamepadui-current-footer-height: 0px"]) {
   --gamepadui-current-footer-height: 80px !important;
 }
 /* pages scroll over the whole screen (Steam's bars are overlays), so the page layer is also
