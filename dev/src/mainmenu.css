@@ -433,5 +433,70 @@ html body img._xfZ18oWU_CurrentGameLogo {
 /* Guías: the "No se han encontrado guías" box */
 ._xfZ18oWU_AppColumnContent [class~="_1vQ-fSp5czxt2XsVy2T0JO"] { border-color: var(--nier-line) !important; border-radius: 0 !important; }
 ._xfZ18oWU_AppColumnContent [class~="_1vQ-fSp5czxt2XsVy2T0JO"].gpfocus { background: var(--nier-ink) !important; border-color: var(--nier-ink) !important; box-shadow: var(--nier-shadow) !important; }
+/* Guías › an open guide (overlayguides_GuideDetails…): the header is a ruled page title
+   (square, ghost copy, tick ruler under an ink rule instead of Steam's dotted grey line), the
+   section titles are group headings (■ + rule, not Steam's blue), the table of contents is a
+   column of option bars behind a hairline. The header and the section titles take the focus
+   only as scroll anchors (no ring, no bar): they stay ink when focused. */
+._xfZ18oWU_AppColumnContent [class~="_2_Ivx0UgoA78OytC0Peabq"] {
+  border-bottom: 1px solid var(--nier-ink) !important;
+  padding-bottom: 14px !important;
+  background: repeating-linear-gradient(90deg, var(--nier-line) 0 1px, transparent 1px 22px) left bottom / 100% 6px no-repeat !important;
+}
+._xfZ18oWU_AppColumnContent :is([class~="_2_Ivx0UgoA78OytC0Peabq"], [class~="vJoi89k1UUR_Bs4fH6ZHG"]).gpfocus,
+._xfZ18oWU_AppColumnContent :is([class~="_2_Ivx0UgoA78OytC0Peabq"], [class~="vJoi89k1UUR_Bs4fH6ZHG"]).gpfocus * {
+  color: var(--nier-ink) !important;
+}
+._xfZ18oWU_AppColumnContent [class~="d2OwZdxOYnO6HRf7bNqwZ"] {
+  position: relative;
+  padding-left: 26px !important;
+  color: var(--nier-title) !important;
+  font-weight: 300 !important;
+  letter-spacing: 0.12em !important;
+  background: linear-gradient(var(--nier-ink), var(--nier-ink)) left calc(0.5lh - 6px) / 12px 12px no-repeat !important;
+  text-shadow: -8px 6px 0 rgba(74, 71, 64, 0.18) !important;
+}
+._xfZ18oWU_AppColumnContent [class~="_1wBkhCdENmqPO3srTfk8wb"] { color: var(--nier-ink-soft) !important; }
+._xfZ18oWU_AppColumnContent [class~="vJoi89k1UUR_Bs4fH6ZHG"] {
+  display: flex !important;
+  align-items: center;
+  gap: 12px;
+  color: var(--nier-ink) !important;
+  font-size: 16px !important;
+  letter-spacing: 0.18em !important;
+  text-transform: uppercase;
+}
+._xfZ18oWU_AppColumnContent [class~="vJoi89k1UUR_Bs4fH6ZHG"]::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  background: var(--nier-ink);
+}
+._xfZ18oWU_AppColumnContent [class~="vJoi89k1UUR_Bs4fH6ZHG"]::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--nier-line);
+}
+._xfZ18oWU_AppColumnContent [class~="CwN4ge_GiZJPJmXuIn2SJ"] { border-left: 1px solid var(--nier-line) !important; }
+._xfZ18oWU_AppColumnContent [class~="_2bjWQipeqFQcjno8WMEXDb"] {
+  background: var(--nier-strip) !important;
+  border-radius: 0 !important;
+  margin-bottom: 4px !important;
+  padding: 6px 8px !important;
+  letter-spacing: var(--nier-track) !important;
+}
+._xfZ18oWU_AppColumnContent [class~="_2bjWQipeqFQcjno8WMEXDb"].gpfocus {
+  background: var(--nier-ink) !important;
+  box-shadow: var(--nier-shadow) !important;
+}
+/* pictures inside the guide: printed tiles with an ink hairline (the Carátulas filter reaches
+   them through their /ugc/ source, opt/art.css) */
+._xfZ18oWU_AppColumnContent :is([class~="_24wYqHNJCvtlypXhoI4lnp"], [class~="_2_Ivx0UgoA78OytC0Peabq"] img) {
+  box-shadow: 0 0 0 1px var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+._xfZ18oWU_AppColumnContent [class~="_1AjMEPh2D2uh0WtSWZSAmm"] a { text-decoration: underline !important; text-underline-offset: 3px; }
 /* the ink bars mark the focus: Steam's floating white ring off here too */
 ._xfZ18oWU_AppColumnContent ._0Zy52zRT_FocusRing { display: none !important; }
