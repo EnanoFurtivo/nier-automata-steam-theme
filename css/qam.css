@@ -30,6 +30,7 @@
 .quickaccessmenu_TabGroupPanel,
 .RemotePlayTogetherControls,
 #QuickAccess-Menu .GamepadMode.friendlist.FriendsListAnchored { max-width: 352px !important; }
+.QAMFriendExpanded .quickaccessmenu_TabGroupPanel { max-width: none !important; }
 .quickaccessmenu_HeaderContainer { max-width: 400px !important; }
 .quickaccessmenu_Tabs { scroll-margin-right: 400px !important; }
 .quickaccessmenu_Menu {
@@ -430,6 +431,14 @@
   border-radius: 0 !important;
 }
 .chatRoomGroupStats .statMembersOnline .statCircle { background: var(--nier-mint) !important; }
+.QAMFriendExpanded .FriendsListAndChatsSteamDeck .SteamDeckChats {
+  background: var(--nier-rail) 0 22px / 15px calc(100% - 44px) no-repeat !important;
+  padding-left: 22px !important;
+  box-sizing: border-box !important;
+}
+.FriendsListAndChatsSteamDeck .chatHistory .msg,
+.FriendsListAndChatsSteamDeck :is(.msgText, .speakerName) { color: var(--nier-ink) !important; }
+.FriendsListAndChatsSteamDeck .speakerTimeStamp { color: var(--nier-ink-soft) !important; }
 .FriendsListAndChatsSteamDeck .msg.timeDivision {
   color: var(--nier-ink-soft) !important;
   font-size: 13px !important;
