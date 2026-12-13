@@ -16,6 +16,7 @@ body,
 }
 .gamepadhomerecentgames_RecentGamesHeader,
 .homestorecarousel_Header,
+.gamepadhomerecommended_PlayNextCarouselTitle,
 .appgrid_AppGridSectionHeader {
   display: flex !important;
   align-items: center;
@@ -23,7 +24,8 @@ body,
   color: var(--nier-ink) !important;
 }
 .gamepadhomerecentgames_RecentGamesHeaderLabel,
-.homestorecarousel_Header {
+.homestorecarousel_Header,
+.gamepadhomerecommended_PlayNextCarouselTitle {
   color: var(--nier-ink) !important;
   font-size: 15px !important;
   font-weight: 400 !important;
@@ -36,7 +38,8 @@ body,
   gap: 12px;
 }
 .gamepadhomerecentgames_RecentGamesHeaderLabel::before,
-.homestorecarousel_Header::before {
+.homestorecarousel_Header::before,
+.gamepadhomerecommended_PlayNextCarouselTitle::before {
   content: "";
   flex: none;
   width: 9px;
@@ -52,6 +55,11 @@ body,
 }
 .gamepadhomerecentgames_RecentGamesHeader:has(> .gamepadhomerecentgames_HeaderExit) .gamepadhomerecentgames_Spacer {
   opacity: 0;
+}
+.gamepadhomerecommended_PlayNextCarouselSubHeading {
+  color: var(--nier-ink-soft) !important;
+  letter-spacing: 0.04em;
+  padding-left: 21px;
 }
 .homestorecarousel_Header::after {
   content: "";
