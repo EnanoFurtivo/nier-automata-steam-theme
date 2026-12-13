@@ -432,7 +432,7 @@ body,
    summary shows on top; here a paper veil instead, so that summary reads in ink.
    (The overlay has no named class: it is the empty div right after the event image.) */
 img[src*="steamstatic.com/"] + div:empty {
-  background-color: rgba(206, 200, 176, 0.9) !important;
+  background-color: color-mix(in srgb, var(--nier-panel) 90%, transparent) !important;
   mix-blend-mode: normal !important;
 }
 

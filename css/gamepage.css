@@ -318,7 +318,7 @@ div.appdetailsachievementssection_Achieved:not(.Panel),
   border-radius: 0 !important;
 }
 .appdetailscommunityfeed_BottomSection {
-  background: rgba(206, 200, 176, 0.9) !important;
+  background: color-mix(in srgb, var(--nier-panel) 90%, transparent) !important;
 }
 .appdetailscommunityfeed_MenuButton {
   background: var(--nier-panel) !important;

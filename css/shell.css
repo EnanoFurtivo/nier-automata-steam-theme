@@ -140,11 +140,11 @@
   background: var(--nier-strip-hi) !important;
 }
 .backgroundglass_BackgroundGlass.backgroundglass_DrawBackground {
-  background-color: rgba(210, 204, 181, 0.5) !important;
+  background-color: color-mix(in srgb, var(--nier-paper) 50%, transparent) !important;
   backdrop-filter: blur(8px) grayscale(0.75) sepia(0.2) !important;
 }
 .header_Header::before {
-  background: rgba(210, 204, 181, 0.45) !important;
+  background: color-mix(in srgb, var(--nier-paper) 45%, transparent) !important;
 }
 .header_HeaderDownloadProgressBarBackground {
   background: rgba(74, 71, 64, 0.2) !important;

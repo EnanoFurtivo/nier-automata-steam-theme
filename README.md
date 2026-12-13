@@ -44,6 +44,7 @@ Todas se cambian desde CSS Loader (menú de acceso rápido → CSS Loader → Ni
 | Carátulas | Color original / Sepia / Paleta NieR (un mapa de gradiente lleva cada imagen a la paleta del menú: tinta en las sombras, papel en las luces). Vale para todas las imágenes de juegos y los avatares, en todas las pantallas, el menú de acceso rápido y el overlay dentro del juego, también lo enfocado | Sepia |
 | Íconos del menú | Cuadrados / Íconos de Steam | Cuadrados |
 | Tipografía | M PLUS 1p / Zen Kaku Gothic / Steam (Motiva Sans) | M PLUS 1p |
+| Ajuste para HDR | No / Suave / Medio / Fuerte: para usar Steam con HDR activado, donde la conversión SDR→HDR de gamescope deja el papel lavado y más blanco. Oscurece y desatura la familia del papel (≈ −6 %, −12 % y −18 % de luminosidad; Medio y Fuerte también −15 % y −25 % de saturación) manteniendo el tono y el contraste con la tinta. Solo cambia colores del tema: las carátulas no se tocan | No |
 
 ## Instalar
 

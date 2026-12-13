@@ -1,0 +1,20 @@
+/* NieR-Automata theme for CSS Loader. Generated from dev/src/opt/hdr-fuerte.css by dev/build.py: edit the source, not this file. */
+html:root {
+  --nier-paper: #a9a182;
+  --nier-paper-hi: #d9d1b7;
+  --nier-paper-lt: #bab18c;
+  --nier-panel: #a49d7e;
+  --nier-panel-deep: #91886e;
+  --nier-ink: #34322d;
+  --nier-ink-soft: #3f3d37;
+  --nier-ink-mute: #6f6c5d;
+  --nier-title: #47453b;
+  --nier-active: #585549;
+  --nier-strip: rgba(97, 93, 81, 0.4);
+  --nier-strip-hi: rgba(77, 75, 66, 0.55);
+  --nier-line: rgba(52, 50, 45, 0.62);
+  --nier-shadow: 3px 4px 0 rgba(52, 50, 45, 0.25);
+  --nier-vignette: radial-gradient(50% 75% at 50% 50%, transparent 50%, rgba(52, 50, 45, 0.12) 80%, rgba(52, 50, 45, 0.3) 100%, rgba(52, 50, 45, 0.48) 125%);
+  --nier-scan-k: 1.45;          
+  --nier-cursor: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='18' viewBox='0 0 34 18'%3E%3Cpath fill='%2334322d' fill-rule='evenodd' d='M1 9L8 3L24 9L8 15Z M6.2 9a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0Z'/%3E%3Crect x='28' y='2' width='3.5' height='3.5' fill='%2334322d'/%3E%3Crect x='28' y='12.5' width='3.5' height='3.5' fill='%2334322d'/%3E%3C/svg%3E");
+}
