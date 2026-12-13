@@ -55,24 +55,53 @@ capturas numeradas en el orden de subida. `dist/` lo ignora git. `python3 dev/pa
 
 Antes de mandar: `python3 -m dev.tools.privacy_check` tiene que decir `limpio`.
 
-## Pasos para enviarlo
+## Pasos para enviarlo (método Git, con la rama `store`)
 
-1. Entrá a [deckthemes.com](https://deckthemes.com) e iniciá sesión (la cuenta se crea con
-   Discord). Si querés, agregá un correo de contacto cuando lo pida.
-2. Abrí [deckthemes.com/submit](https://deckthemes.com/submit) y elegí **CSS Loader** como tipo.
-3. Método: **Zip**. Subí `dist/NieR-Automata-v1.0.zip`.
-   (Git no sirve con este repo tal cual: el backend copia la subcarpeta entera y la raíz
-   del repo pesa más de 10 MiB por las capturas y `dev/`.)
+La tienda clona el repo cuando apretás enviar y toma una carpeta; no vuelve a mirar el repo
+sola. La raíz de `main` no sirve (pesa más de 10 MiB por las capturas y `dev/`), así que hay
+una rama aparte, `store`, cuya raíz es exactamente el tema empaquetado (lo mismo que el zip).
+La arma `dev/store_branch.py` con comandos internos de git: no toca tu carpeta de trabajo ni
+la rama en la que estás, y cada commit de `store` solo tiene de padre al anterior de `store`.
+
+### Cada versión
+
+1. Con todo commiteado (si no, el script se niega), desde la raíz del repo:
+
+   ```sh
+   python3 -m unittest discover -s tests -t .   # tests offline
+   python3 dev/store_branch.py --version v1.1   # la primera vez, sin --version (queda v1.0)
+   ```
+
+   `--version` escribe la versión en `theme.json` y la commitea sola ("Versión v1.1"); tiene
+   que ser mayor que la anterior, porque la tienda rechaza una actualización con la misma
+   versión. Después corre las revisiones de `dev/package.py`, regenera `store` ("Tienda:
+   v1.1") e imprime los tres valores para pegar. `--dry-run` muestra qué entraría sin cambiar
+   nada.
+2. `python3 -m dev.tools.privacy_check` tiene que decir `limpio`. Después subí la rama (y la
+   tuya, si querés): `git push origin store`. La tienda solo ve lo que está en GitHub.
+3. Entrá a [deckthemes.com](https://deckthemes.com) (la cuenta se crea con Discord), abrí
+   [deckthemes.com/submit](https://deckthemes.com/submit), elegí **CSS Loader** y el método
+   **Git**, y pegá:
+   - **Repo URL:** `https://github.com/EnanoFurtivo/nier-automata-steam-theme`
+   - **Commit ID:** el SHA que imprimió el script (sin él, la tienda usaría la rama
+     principal, que es demasiado grande)
+   - **Subfolder:** vacío
 4. Metadatos:
    - **Theme Target:** `Use JSON Value` (usa `System-Wide` del `theme.json`).
-   - **Images:** subí las 5 de `dist/imagenes/` en orden (la primera es la portada).
-   - **Description:** pegá la descripción de abajo (si lo dejás vacío usa la del `theme.json`).
-5. Leé los términos, esperá los 10 segundos y marcá la casilla. Enviá.
-6. La tienda valida el zip (manifiesto, tamaño y un validador de CSS cuyos avisos ve el
-   revisor) y lo deja **pendiente de revisión** manual. Podés tener hasta 2 envíos activos;
-   si reenviás el mismo nombre, el pendiente anterior se rechaza solo.
-7. Para actualizarlo después: subí `version` en `theme.json` (no puede repetir la publicada),
-   `python3 dev/package.py` y mandá el zip nuevo con el mismo `name`.
+   - **Images:** el formulario pide al menos una en cada envío. Subí las 5 de
+     `dist/imagenes/` en orden (`python3 dev/package.py` las deja ahí; la primera es la
+     portada).
+   - **Description:** pegá siempre la de abajo. Si queda vacía, la tienda usa la corta del
+     `theme.json` y reemplaza la larga.
+5. Leé los términos, esperá los 10 segundos, marcá la casilla y enviá.
+6. La tienda clona ese commit, valida (manifiesto, tamaño y un validador de CSS cuyos avisos
+   ve el revisor) y deja el envío **pendiente de revisión** manual, también en las
+   actualizaciones. Podés tener hasta 2 envíos pendientes; si reenviás el mismo nombre, el
+   pendiente anterior se rechaza solo. El estado se ve en tu perfil de deckthemes.com.
+
+El método **Zip** sigue sirviendo como alternativa: mismos pasos, pero subiendo
+`dist/NieR-Automata-<versión>.zip` (de `python3 dev/package.py`) en vez de pegar los tres
+valores.
 
 Ayuda de la tienda: su [Discord](https://discord.gg/HsU72Kfnpf).
 
