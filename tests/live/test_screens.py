@@ -6,7 +6,7 @@ import unittest
 
 from dev.tools import names, steam
 from tests.live.base import LiveTestCase
-from tests.live.test_classes import PENDING_DOM, present_in_dom
+from tests.live.test_classes import PENDING_DOM, PENDING_SCANNED, present_in_dom
 
 SURFACES = ("#c9c5ac", "#d4ceb6", "#ccc8af", "#b9b49d")  # paper, paper-lt, panel, panel-deep
 INK = "#4a4740"
@@ -32,13 +32,21 @@ OFFENDERS_JS = """(() => {
   return bad;
 })()"""
 
+# visible keyboard chips (aria-hidden, short text) outside a CSS filter: text, background, colour
 CHIPS_JS = """(() => [...document.body.querySelectorAll('[aria-hidden="true"]')]
   .filter(e => (e.innerText || '').trim() && e.innerText.length <= 8)
   .filter(e => e.checkVisibility({opacityProperty: true, visibilityProperty: true}))
   .filter(e => { for (let x = e; x; x = x.parentElement)
     if (getComputedStyle(x).filter !== 'none') return false; return true; })
-  .filter(e => getComputedStyle(e).backgroundColor === 'rgb(255, 255, 255)')
-  .map(e => e.innerText.trim()))()"""
+  .map(e => ({text: e.innerText.trim(), bg: getComputedStyle(e).backgroundColor,
+              color: getComputedStyle(e).color})))()"""
+
+# Classes the theme styles that only render with certain account data; absent from both
+# Steam's stylesheets and every screen here, they are reported (not failed) with the reason.
+DATA_DEPENDENT = {
+    "appdetailsachievementssection_AchievementProgressContainer":
+        "barra de progreso de logros: solo con un juego que tenga logros desbloqueados",
+}
 
 FOCUS_JS = """(() => {
   const e = document.querySelector('.gpfocus');
@@ -49,8 +57,30 @@ FOCUS_JS = """(() => {
 
 
 def first_installed_appid():
-    return steam.page(steam.SHARED).eval(
-        "collectionStore.localGamesCollection.allApps[0].appid")
+    appid = steam.page(steam.SHARED).eval(
+        "collectionStore.localGamesCollection.allApps[0]?.appid ?? null")
+    if appid is None:
+        raise unittest.SkipTest("no hay juegos instalados")
+    return appid
+
+
+# installed games with Steam achievements (store category 22): their page shows the
+# achievements section, the only screen where some classes the theme styles appear
+ACHIEVEMENT_APPS_JS = ("collectionStore.localGamesCollection.allApps"
+                       ".filter(a => a.store_category && a.store_category.includes(22)).map(a => a.appid)")
+
+
+def open_game_page(want_js=None, wait=3):
+    """Page of an installed game; with `want_js`, the first one where it is truthy (games
+    with achievements first). Returns the appid shown."""
+    candidates = steam.page(steam.SHARED).eval(ACHIEVEMENT_APPS_JS) or []
+    candidates = candidates + [first_installed_appid()]
+    for appid in candidates:
+        steam.navigate(f"/library/app/{appid}")
+        time.sleep(wait)
+        if not want_js or steam.page(steam.BP).eval(want_js):
+            return appid
+    return appid
 
 
 class ScreenCase(LiveTestCase):
@@ -131,8 +161,8 @@ class ScreensTest(ScreenCase):
         self.check_screen(self.bp, ".gamepadui_BasicHome")
 
     def test_game_page(self):
-        steam.navigate(f"/library/app/{first_installed_appid()}")
-        time.sleep(2.5)
+        sel = json.dumps(names.selector(".appdetailsachievementssection_AchievementHoverContainer"))
+        open_game_page(f"!!document.querySelector({sel})")
         self.check_screen(self.bp, ".appdetailsoverview_Backdrop")
 
     def test_settings_display(self):
@@ -174,23 +204,34 @@ class ScreensTest(ScreenCase):
     def test_zz_deferred_classes(self):
         """Classes absent from Steam's stylesheets must at least appear in some screen's DOM
         (runs last in this class, after the other screens recorded what they showed)."""
-        self.assertEqual(sorted(PENDING_DOM), [],
+        if not PENDING_SCANNED:
+            self.skipTest("test_classes no corrió en esta tanda: no hay lista de clases pendientes")
+        absent = sorted(PENDING_DOM - set(DATA_DEPENDENT))
+        for name in sorted(PENDING_DOM & set(DATA_DEPENDENT)):
+            print(f"\n  aviso: {name} no apareció ({DATA_DEPENDENT[name]})")
+        self.assertEqual(absent, [],
                          "clases sin hash en el CSS de Steam ni en el DOM de ninguna pantalla")
 
 
 class KeyHintChipsTest(ScreenCase):
-    """Keyboard hint chips (F6/F7 on tab bars, F4 inside descriptions) must not be pure white."""
+    """Keyboard hint chips (F6/F7 on tab bars, F4 inside descriptions, the help strip) are ink
+    chips with a cream letter, never Steam's white (defect D-keychips-white, fixed in batch C)."""
 
-    # defect: D-keychips-white
-    @unittest.expectedFailure
+    def check_chips(self, wanted):
+        chips = {c["text"]: c for c in self.bp.eval(CHIPS_JS)}
+        for key in wanted:
+            self.assertIn(key, chips, f"no se ve el chip {key}")
+            self.assertColorClose(chips[key]["bg"], INK)
+            self.assertColorClose(chips[key]["color"], PAPER_HI)
+        white = [t for t, c in chips.items() if c["bg"] == "rgb(255, 255, 255)"]
+        self.assertEqual(white, [], "chips blancos")
+
     def test_tab_bumper_chips(self):
         steam.navigate("/library")
         time.sleep(2)
-        self.assertEqual(self.bp.eval(CHIPS_JS), [])
+        self.check_chips(("F6", "F7", "Entrar", "Esc"))
 
-    # defect: D-keychips-white
-    @unittest.expectedFailure
     def test_description_chip_in_settings(self):
         steam.navigate("/settings/display")
         time.sleep(2)
-        self.assertEqual(self.bp.eval(CHIPS_JS), [])
+        self.check_chips(("F4",))

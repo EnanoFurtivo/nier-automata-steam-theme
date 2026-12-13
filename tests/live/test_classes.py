@@ -27,7 +27,10 @@ SELECTORS_JS = """(() => {
 
 # Names whose hash is in no Steam stylesheet yet (deferred CSS). test_screens re-checks
 # them against the DOM after its walk (test_zz_deferred_classes) and fails if still absent.
+# PENDING_SCANNED says the scan really ran: test_screens run alone skips that check instead
+# of passing on an empty set.
 PENDING_DOM = set()
+PENDING_SCANNED = []
 
 
 def used_names():
@@ -68,6 +71,7 @@ class ClassesTest(LiveTestCase):
             missing = [n for n in missing if n not in found]
         PENDING_DOM.clear()
         PENDING_DOM.update(missing)
+        PENDING_SCANNED.append(True)
 
     def test_scan_ignores_injected_style_sheets_and_flags_bogus_names(self):
         bp = steam.page(steam.BP)
