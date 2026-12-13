@@ -124,8 +124,189 @@
   margin-left: 0 !important;
 }
 .quickaccessmenu_ViewPlaceholder { background: transparent !important; }
-.friend .labelHolder:is(.online, .ingame),
-.friend .labelHolder:is(.online, .ingame) * { color: var(--nier-ink) !important; }
+.FriendsListAndChatsSteamDeck .friendlist.GamepadMode {
+  background: var(--nier-panel) !important;
+  border-right: 1px solid var(--nier-ink);
+  box-shadow: none !important;
+}
+.friendlist.GamepadMode > *,
+.friendListHeaderContainer { background-image: none !important; }
+:is(.insetshadow_FriendListInsetShadowTop,[class~='_2-sgwZvgc-3h4gcUWbTNTh']),
+:is(.insetshadow_FriendListInsetShadowBottom,[class~='_2hL6ssOeMwczcGsrkJWupl']) { display: none !important; }
+.FriendsListSteamDeckTopSection {
+  box-shadow: none !important;
+  border-bottom: 1px solid var(--nier-line);
+}
+.FriendsListAndChatsSteamDeck .friendGroup { border-top-color: var(--nier-line) !important; }
+.FriendsListAndChatsSteamDeck .TabPanelHeader {
+  color: var(--nier-title) !important;
+  font-weight: 300 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.14em !important;
+  text-shadow: -5px 3px 0 rgba(74, 71, 64, 0.16) !important;
+}
+.FriendsListAndChatsSteamDeck :is(.AddFriendButton, .NewChatGroupButton) {
+  background: transparent !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+.FriendsListAndChatsSteamDeck :is(.AddFriendButton, .NewChatGroupButton).gpfocus {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+}
+.FriendsListTab { color: var(--nier-ink-mute) !important; }
+.FriendsListTab.Active,
+.FriendsListTab.gpfocus { color: var(--nier-ink) !important; }
+.FriendsListAndChatsSteamDeck :is(.AddFriendButton, .NewChatGroupButton, .FriendsListTab, .ExpandPlusMinus) svg :is(path, circle, rect) {
+  fill: currentColor !important;
+}
+.FriendsListAndChatsSteamDeck [class~="SVGIcon_PlusCircle"] { color: var(--nier-ink-soft) !important; }
+.FriendsListAndChatsSteamDeck [class~="SVGIcon_PlusCircle"] line { stroke: currentColor !important; }
+.FriendsListAndChatsSteamDeck .groupName {
+  color: var(--nier-ink-soft) !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.14em !important;
+  font-size: 13px !important;
+  align-items: center;
+}
+.FriendsListAndChatsSteamDeck .groupName::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin-right: 9px;
+  background: var(--nier-ink-soft);
+}
+.FriendsListAndChatsSteamDeck .groupName * { color: inherit !important; }
+.FriendsListAndChatsSteamDeck .groupName .groupCount {
+  color: var(--nier-ink-mute) !important;
+  font-size: 13px !important;
+  letter-spacing: 0.04em;
+}
+.FriendsListAndChatsSteamDeck .gameGroup .groupName .groupCount { color: var(--nier-mint) !important; }
+.FriendsListAndChatsSteamDeck .groupName hr {
+  border: 0 !important;
+  height: 1px;
+  background: var(--nier-line) !important;
+}
+.ChatRoomGroupAvatar {
+  background: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+.ChatRoomGroupAvatar_initials {
+  background: none !important;
+  color: var(--nier-paper-hi) !important;
+  -webkit-text-fill-color: var(--nier-paper-hi) !important;
+}
+.FriendsListAndChatsSteamDeck .chatRoomName { color: var(--nier-ink) !important; }
+.FriendsListAndChatsSteamDeck :is(.FavoritesTabList, .GroupsTabList, .RecentMessagesTabList),
+.FriendsListAndChatsSteamDeck .FriendsTabList :is(.friendsContainer, .groupList) {
+  padding-left: 30px !important;
+  box-sizing: border-box !important;
+}
+.FriendsListAndChatsSteamDeck .friendlist :is(.friend, .favoriteElement, .ChatRoomListGroupItem) {
+  position: relative;
+  overflow: visible !important;
+}
+.FriendsListAndChatsSteamDeck .friendlist :is(.friend, .favoriteElement, .ChatRoomListGroupItem).gpfocus {
+  background: var(--nier-ink) !important;
+  box-shadow: var(--nier-shadow) !important;
+  text-shadow: none !important;
+}
+.FriendsListAndChatsSteamDeck .friendlist .gpfocus .friend { background: transparent !important; }
+.FriendsListAndChatsSteamDeck .friendlist :is(.friend, .favoriteElement, .ChatRoomListGroupItem).gpfocus,
+.FriendsListAndChatsSteamDeck .friendlist :is(.friend, .favoriteElement, .ChatRoomListGroupItem).gpfocus * {
+  color: var(--nier-paper-hi) !important;
+  text-shadow: none !important;
+}
+.FriendsListAndChatsSteamDeck .friendlist .gpfocus [class~="SVGIcon_MobilePhone"],
+.FriendsListAndChatsSteamDeck .friendlist .gpfocus [class~="SVGIcon_MobilePhone"] path { fill: var(--nier-paper-hi) !important; }
+.FriendsListAndChatsSteamDeck .friendlist :is(.friend, .favoriteElement, .ChatRoomListGroupItem).gpfocus::before {
+  content: "" !important;
+  position: absolute;
+  left: -29px;
+  top: 50%;
+  width: 26px;
+  height: 14px;
+  margin-top: -7px;
+  background: var(--nier-cursor) center / 26px 14px no-repeat;
+  z-index: 2;
+}
+.FriendsListAndChatsSteamDeck :is(.personanameandstatus_richPresenceContainer,[class~='_2nrSdZqzl3e01VZleoVaWp']),
+.FriendsListAndChatsSteamDeck :is(.personanameandstatus_richPresenceContainer,[class~='_2nrSdZqzl3e01VZleoVaWp']) * { font-size: 14px !important; }
+.FriendsListAndChatsSteamDeck :is(.recentchatssteamdeck_Time,[class~='_2rH8qDCt6W1wxtpHH1o6mH']) {
+  color: var(--nier-ink-soft) !important;
+  font-size: 13px !important;
+}
+.chatHeader.FriendChatHeaderSteamDeck { background: var(--nier-strip) !important; }
+.chatHeader.FriendChatHeaderSteamDeck :is(.chattabs_ChatTab,[class~='X2iywwN7fcdh9zXpXVsrk']) { background: transparent !important; }
+.chatHeader.FriendChatHeaderSteamDeck,
+.chatHeader.FriendChatHeaderSteamDeck :is(.chattabs_ChatTab,[class~='X2iywwN7fcdh9zXpXVsrk']) {
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.chatHeader.FriendChatHeaderSteamDeck { border-bottom: 1px solid var(--nier-ink) !important; }
+.chatHeader.FriendChatHeaderSteamDeck :is(.chattabs_ChatTab,[class~='X2iywwN7fcdh9zXpXVsrk'])::before { display: none !important; }
+.chatHeader :is(.FriendActionsButton, .oneOnOneVoiceChatButton, .inviteAnotherFriendButton) {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.chatHeader :is(.FriendActionsButton, .oneOnOneVoiceChatButton, .inviteAnotherFriendButton).gpfocus { box-shadow: var(--nier-shadow) !important; }
+.chatHeader :is(.FriendActionsButton, .oneOnOneVoiceChatButton, .inviteAnotherFriendButton) svg :is(path, circle, rect) { fill: currentColor !important; }
+.chatHeader :is(.chattabs_CloseButton,[class~='_18EIcuUAoTtqjzcDzsTcdy']) { color: var(--nier-ink) !important; }
+.chatHeader :is(.chattabs_CloseButton,[class~='_18EIcuUAoTtqjzcDzsTcdy']) svg line { stroke: currentColor !important; }
+.chatHeader .FriendChatHeaderVoiceStatus { color: var(--nier-ink-soft) !important; }
+.FriendsListAndChatsSteamDeck .GroupChat .chatHeader {
+  background: var(--nier-strip) !important;
+  border-left: 0 !important;
+  border-bottom: 1px solid var(--nier-ink) !important;
+  box-shadow: none !important;
+}
+.chatRoomGroupHeaderName { color: var(--nier-ink) !important; }
+.chatRoomGroupHeaderTagline,
+.chatRoomGroupActiveChatName { color: var(--nier-ink-soft) !important; }
+.chatRoomGroupActiveChat svg :is(path, circle, rect) { fill: currentColor !important; }
+.chatRoomGroupHeaderBottomRow > .Panel > .Panel {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.chatRoomGroupHeaderBottomRow > .Panel > .Panel * { color: var(--nier-paper-hi) !important; }
+.chatRoomGroupHeaderBottomRow > .Panel > .Panel svg :is(path, circle, rect) { fill: currentColor !important; }
+.chatRoomGroupHeaderBottomRow > .Panel > .Panel.gpfocus { box-shadow: var(--nier-shadow) !important; }
+.FriendsListAndChatsSteamDeck .chatUnreadCircle { background: var(--nier-yellow) !important; color: var(--nier-ink) !important; border-radius: 0 !important; }
+.FriendsListAndChatsSteamDeck .msg.timeDivision {
+  color: var(--nier-ink-soft) !important;
+  font-size: 13px !important;
+  letter-spacing: 0.1em;
+}
+.FriendsListAndChatsSteamDeck .msg.timeDivision :is(.preHorizDivider, .horizDivider) {
+  background: var(--nier-line) !important;
+}
+.FriendsListAndChatsSteamDeck .RadialMenuExplainerText { color: var(--nier-ink-soft) !important; }
+.FriendChatTypingNotification {
+  background: none !important;
+  color: var(--nier-ink-soft) !important;
+}
+.chatEntry :is(.chatentry_chatEntryControls,[class~='_2gP0DqVyb1aEACymAe6if3']),
+.chatEntry .compactableHeight {
+  background: var(--nier-paper-lt) !important;
+  border: 2px solid var(--nier-line) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.chatEntry :is(.chatentry_chatEntryControls,[class~='_2gP0DqVyb1aEACymAe6if3']):focus-within,
+.chatEntry :is(.chatentry_chatEntryControls,[class~='_2gP0DqVyb1aEACymAe6if3']):has(.gpfocus) { border-color: var(--nier-ink) !important; }
+.chatEntry :is(.chatentry_chatTextarea,[class~='pewyBQoFSgFWo_Ms99aRm']) {
+  color: var(--nier-ink) !important;
+  caret-color: var(--nier-ink);
+}
+.chatEntry :is(.chatentry_chatTextarea,[class~='pewyBQoFSgFWo_Ms99aRm'])::placeholder { color: var(--nier-ink-soft) !important; }
+.chatEntry :is(.chatentry_chatSubmitButton,[class~='_1IEiKQnjHpIv-m601y6hvP']) { color: var(--nier-ink) !important; background: transparent !important; }
+.chatEntry :is(.chatentry_chatSubmitButton,[class~='_1IEiKQnjHpIv-m601y6hvP']) svg :is(path, polygon) { fill: currentColor !important; }
 .quickaccessmenu_TabGroupPanel :is(.gamepaddialog_Field,[class~='S-_LaQG5eEOM2HWZ-geJI']) {
   margin-left: 22px !important;
 }

@@ -146,10 +146,217 @@
 /* the volume pop-up and notifications inside the panel */
 .quickaccessmenu_ViewPlaceholder { background: transparent !important; }
 
-/* friends list: Steam's blue (online) and green (in game) names in ink; the status bar beside
-   the avatar carries the mint accent (base.css) */
-.friend .labelHolder:is(.online, .ingame),
-.friend .labelHolder:is(.online, .ingame) * { color: var(--nier-ink) !important; }
+/* --- friends and chat ("Amigos y chat" tab) ----------------------------------
+   Name colours and status lines of every .friend row live in base.css (they also
+   show up in Big Picture); this is the panel itself: list column, filters, groups,
+   focus, chat header, history and the text box. */
+.FriendsListAndChatsSteamDeck .friendlist.GamepadMode {
+  background: var(--nier-panel) !important;
+  border-right: 1px solid var(--nier-ink);
+  box-shadow: none !important;
+}
+.friendlist.GamepadMode > *,
+.friendListHeaderContainer { background-image: none !important; }
+.insetshadow_FriendListInsetShadowTop,
+.insetshadow_FriendListInsetShadowBottom { display: none !important; }
+
+/* the header keeps a flat rule instead of Steam's dark glow; groups are split by a
+   hairline instead of a blue one */
+.FriendsListSteamDeckTopSection {
+  box-shadow: none !important;
+  border-bottom: 1px solid var(--nier-line);
+}
+.FriendsListAndChatsSteamDeck .friendGroup { border-top-color: var(--nier-line) !important; }
+
+/* title and filter icons */
+.FriendsListAndChatsSteamDeck .TabPanelHeader {
+  color: var(--nier-title) !important;
+  font-weight: 300 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.14em !important;
+  text-shadow: -5px 3px 0 rgba(74, 71, 64, 0.16) !important;
+}
+.FriendsListAndChatsSteamDeck :is(.AddFriendButton, .NewChatGroupButton) {
+  background: transparent !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+.FriendsListAndChatsSteamDeck :is(.AddFriendButton, .NewChatGroupButton).gpfocus {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+}
+.FriendsListTab { color: var(--nier-ink-mute) !important; }
+.FriendsListTab.Active,
+.FriendsListTab.gpfocus { color: var(--nier-ink) !important; }
+.FriendsListAndChatsSteamDeck :is(.AddFriendButton, .NewChatGroupButton, .FriendsListTab, .ExpandPlusMinus) svg :is(path, circle, rect) {
+  fill: currentColor !important;
+}
+.FriendsListAndChatsSteamDeck [class~="SVGIcon_PlusCircle"] { color: var(--nier-ink-soft) !important; }
+.FriendsListAndChatsSteamDeck [class~="SVGIcon_PlusCircle"] line { stroke: currentColor !important; }
+
+/* group headers: square · LABEL (count) · hairline, like the QAM section labels */
+.FriendsListAndChatsSteamDeck .groupName {
+  color: var(--nier-ink-soft) !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.14em !important;
+  font-size: 13px !important;
+  align-items: center;
+}
+.FriendsListAndChatsSteamDeck .groupName::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin-right: 9px;
+  background: var(--nier-ink-soft);
+}
+.FriendsListAndChatsSteamDeck .groupName * { color: inherit !important; }
+.FriendsListAndChatsSteamDeck .groupName .groupCount {
+  color: var(--nier-ink-mute) !important;
+  font-size: 13px !important;
+  letter-spacing: 0.04em;
+}
+.FriendsListAndChatsSteamDeck .gameGroup .groupName .groupCount { color: var(--nier-mint) !important; }
+.FriendsListAndChatsSteamDeck .groupName hr {
+  border: 0 !important;
+  height: 1px;
+  background: var(--nier-line) !important;
+}
+
+/* group chats */
+.ChatRoomGroupAvatar {
+  background: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+.ChatRoomGroupAvatar_initials {
+  background: none !important;
+  color: var(--nier-paper-hi) !important;
+  -webkit-text-fill-color: var(--nier-paper-hi) !important;
+}
+.FriendsListAndChatsSteamDeck .chatRoomName { color: var(--nier-ink) !important; }
+
+/* rows sit indented under their group label, leaving room for the NieR cursor inside
+   the panel (the panel clips anything outside it); the labels keep the full width.
+   (The four tab panels are named by their own classes: CSS Loader rewrites the shared
+   "FriendsListTabPanel" to another module's hash.) */
+.FriendsListAndChatsSteamDeck :is(.FavoritesTabList, .GroupsTabList, .RecentMessagesTabList),
+.FriendsListAndChatsSteamDeck .FriendsTabList :is(.friendsContainer, .groupList) {
+  padding-left: 30px !important;
+  box-sizing: border-box !important;
+}
+.FriendsListAndChatsSteamDeck .friendlist :is(.friend, .favoriteElement, .ChatRoomListGroupItem) {
+  position: relative;
+  overflow: visible !important;
+}
+.FriendsListAndChatsSteamDeck .friendlist :is(.friend, .favoriteElement, .ChatRoomListGroupItem).gpfocus {
+  background: var(--nier-ink) !important;
+  box-shadow: var(--nier-shadow) !important;
+  text-shadow: none !important;
+}
+.FriendsListAndChatsSteamDeck .friendlist .gpfocus .friend { background: transparent !important; }
+.FriendsListAndChatsSteamDeck .friendlist :is(.friend, .favoriteElement, .ChatRoomListGroupItem).gpfocus,
+.FriendsListAndChatsSteamDeck .friendlist :is(.friend, .favoriteElement, .ChatRoomListGroupItem).gpfocus * {
+  color: var(--nier-paper-hi) !important;
+  text-shadow: none !important;
+}
+.FriendsListAndChatsSteamDeck .friendlist .gpfocus [class~="SVGIcon_MobilePhone"],
+.FriendsListAndChatsSteamDeck .friendlist .gpfocus [class~="SVGIcon_MobilePhone"] path { fill: var(--nier-paper-hi) !important; }
+.FriendsListAndChatsSteamDeck .friendlist :is(.friend, .favoriteElement, .ChatRoomListGroupItem).gpfocus::before {
+  content: "" !important;
+  position: absolute;
+  left: -29px;
+  top: 50%;
+  width: 26px;
+  height: 14px;
+  margin-top: -7px;
+  background: var(--nier-cursor) center / 26px 14px no-repeat;
+  z-index: 2;
+}
+
+/* sizes for a 3 m couch: status line, counters, recent-chat time */
+.FriendsListAndChatsSteamDeck .personanameandstatus_richPresenceContainer,
+.FriendsListAndChatsSteamDeck .personanameandstatus_richPresenceContainer * { font-size: 14px !important; }
+.FriendsListAndChatsSteamDeck .recentchatssteamdeck_Time {
+  color: var(--nier-ink-soft) !important;
+  font-size: 13px !important;
+}
+
+/* chat header: an option strip with ink chips */
+.chatHeader.FriendChatHeaderSteamDeck { background: var(--nier-strip) !important; }
+.chatHeader.FriendChatHeaderSteamDeck .chattabs_ChatTab { background: transparent !important; }
+.chatHeader.FriendChatHeaderSteamDeck,
+.chatHeader.FriendChatHeaderSteamDeck .chattabs_ChatTab {
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.chatHeader.FriendChatHeaderSteamDeck { border-bottom: 1px solid var(--nier-ink) !important; }
+.chatHeader.FriendChatHeaderSteamDeck .chattabs_ChatTab::before { display: none !important; }
+.chatHeader :is(.FriendActionsButton, .oneOnOneVoiceChatButton, .inviteAnotherFriendButton) {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.chatHeader :is(.FriendActionsButton, .oneOnOneVoiceChatButton, .inviteAnotherFriendButton).gpfocus { box-shadow: var(--nier-shadow) !important; }
+.chatHeader :is(.FriendActionsButton, .oneOnOneVoiceChatButton, .inviteAnotherFriendButton) svg :is(path, circle, rect) { fill: currentColor !important; }
+.chatHeader .chattabs_CloseButton { color: var(--nier-ink) !important; }
+.chatHeader .chattabs_CloseButton svg line { stroke: currentColor !important; }
+.chatHeader .FriendChatHeaderVoiceStatus { color: var(--nier-ink-soft) !important; }
+
+/* group chat header: same strip, name in ink, its icon buttons as ink chips */
+.FriendsListAndChatsSteamDeck .GroupChat .chatHeader {
+  background: var(--nier-strip) !important;
+  border-left: 0 !important;
+  border-bottom: 1px solid var(--nier-ink) !important;
+  box-shadow: none !important;
+}
+.chatRoomGroupHeaderName { color: var(--nier-ink) !important; }
+.chatRoomGroupHeaderTagline,
+.chatRoomGroupActiveChatName { color: var(--nier-ink-soft) !important; }
+.chatRoomGroupActiveChat svg :is(path, circle, rect) { fill: currentColor !important; }
+.chatRoomGroupHeaderBottomRow > .Panel > .Panel {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.chatRoomGroupHeaderBottomRow > .Panel > .Panel * { color: var(--nier-paper-hi) !important; }
+.chatRoomGroupHeaderBottomRow > .Panel > .Panel svg :is(path, circle, rect) { fill: currentColor !important; }
+.chatRoomGroupHeaderBottomRow > .Panel > .Panel.gpfocus { box-shadow: var(--nier-shadow) !important; }
+.FriendsListAndChatsSteamDeck .chatUnreadCircle { background: var(--nier-yellow) !important; color: var(--nier-ink) !important; border-radius: 0 !important; }
+
+/* chat history */
+.FriendsListAndChatsSteamDeck .msg.timeDivision {
+  color: var(--nier-ink-soft) !important;
+  font-size: 13px !important;
+  letter-spacing: 0.1em;
+}
+.FriendsListAndChatsSteamDeck .msg.timeDivision :is(.preHorizDivider, .horizDivider) {
+  background: var(--nier-line) !important;
+}
+.FriendsListAndChatsSteamDeck .RadialMenuExplainerText { color: var(--nier-ink-soft) !important; }
+.FriendChatTypingNotification {
+  background: none !important;
+  color: var(--nier-ink-soft) !important;
+}
+
+/* text box: the theme's input */
+.chatEntry .chatentry_chatEntryControls,
+.chatEntry .compactableHeight {
+  background: var(--nier-paper-lt) !important;
+  border: 2px solid var(--nier-line) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.chatEntry .chatentry_chatEntryControls:focus-within,
+.chatEntry .chatentry_chatEntryControls:has(.gpfocus) { border-color: var(--nier-ink) !important; }
+.chatEntry .chatentry_chatTextarea {
+  color: var(--nier-ink) !important;
+  caret-color: var(--nier-ink);
+}
+.chatEntry .chatentry_chatTextarea::placeholder { color: var(--nier-ink-soft) !important; }
+.chatEntry .chatentry_chatSubmitButton { color: var(--nier-ink) !important; background: transparent !important; }
+.chatEntry .chatentry_chatSubmitButton svg :is(path, polygon) { fill: currentColor !important; }
 
 /* option rows sit indented under their section label, leaving room on the left for the
    NieR cursor inside the panel (the panel clips anything outside it) */
