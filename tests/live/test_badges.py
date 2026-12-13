@@ -2,7 +2,6 @@
 Steam Deck icons: square paper chips with ink glyphs, not Steam's blue or the plugin's
 rounded black dots. Synthetic elements copy the structure the ProtonDB plugin really draws."""
 import json
-import re
 import time
 
 from dev.tools import names, steam
@@ -90,17 +89,16 @@ class CardIconsTest(BadgeCase):
         self.assertColorClose(ctrl["fill"], INK)
         paths = self.computed(self.bp, ".appportrait_ControllerSupportIcon path", ["fill"])
         self.assertColorClose(paths[0]["fill"], INK)
-        for row in self.computed(self.bp, "._LnXLZIZz_SteamDeckCompatIcon", ["fill", "color"]):
-            for value in row.values():
-                self.assertNotEqual(self._tuple(value), (26, 159, 255), "azul de Steam en el ícono")
+        # computed() maps the friendly name through names.selector and fails on an empty match
+        deck = self.computed(self.bp, "._LnXLZIZz_SteamDeckCompatIcon, ._LnXLZIZz_SteamDeckCompatIcon *",
+                             ["fill", "color"])
+        for row in deck:
+            self.assertColorClose(row["fill"], INK)
+            self.assertColorClose(row["color"], INK)
         chip = self.computed(self.bp, ".appportrait_SteamDeckCompatIcon",
                              ["background-color", "border-radius"])[0]
         self.assertColorClose(chip["background-color"], PAPER_HI)
         self.assertEqual(chip["border-radius"], "0px")
-
-    @staticmethod
-    def _tuple(rgb):
-        return tuple(int(x) for x in re.match(r"rgba?\((\d+)[, ]+(\d+)[, ]+(\d+)", rgb).groups())
 
 
 class GamePageBadgeTest(BadgeCase):
