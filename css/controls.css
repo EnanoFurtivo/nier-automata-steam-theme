@@ -324,7 +324,7 @@ input.DialogInput {
   margin-top: -9px;
   background: var(--nier-cursor) center / 34px 18px no-repeat;
 }
-body:has(:is([class~="Shared_Radio_Group"] .RadioButton, [role="radiogroup"] > [role="radio"],
+body:has(:is(.RadioButton, [role="radiogroup"] > [role="radio"],
   :is(.familysharedcomponents_FamilyMemberRow,[class~='_3QkkYqYUNkuL-1EOrIbEhB']), .contentmanagement_AppBody, .contentmanagement_InstallFolder).gpfocus) :is(.focusring_FocusRing,[class~='_1sTuvqUAeproqHEae5sn9z']) {
   outline: none !important;
   border: none !important;

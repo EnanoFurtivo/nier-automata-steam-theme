@@ -308,7 +308,10 @@ body,
 .protondb-grid-dot[data-status="unknown"] circle { fill: var(--nier-ink-mute) !important; }
 .protondb-grid-dot[data-status="unknown"] ellipse { stroke: var(--nier-ink-mute) !important; }
 
+/* opaque paper chip: Steam's 100px backdrop blur behind it shows nothing and costs a blur
+   pass per capsule */
 .appportrait_SteamDeckCompatIcon {
+  backdrop-filter: none !important;
   background: var(--nier-paper-lt) !important;
   border-radius: 0 !important;
   box-shadow: inset 0 0 0 1px var(--nier-ink) !important;
@@ -346,9 +349,12 @@ body,
 .gamecapsule_InLibrary svg { fill: currentColor !important; }
 /* Steam's plain class names here (StoreSalePriceWidgetContainer, Discounted,
    StoreSaleDiscountBox) are also keys of CSS Loader's translations, which would
-   swap them for another module's hash, so they are matched by a substring. */
+   swap them for another module's hash, so they are matched by a substring. Children with
+   `>` (the widget is two levels deep), never a bare descendant `*`: that made every element
+   of the window walk all its ancestors testing the substring on each style recalc. */
 [class*="StoreSalePriceWidgetContain"],
-[class*="StoreSalePriceWidgetContain"] * { color: var(--nier-ink) !important; }
+[class*="StoreSalePriceWidgetContain"] > *,
+[class*="StoreSalePriceWidgetContain"] > * > * { color: var(--nier-ink) !important; }
 /* the original price, struck through */
 [class*="StoreSalePriceWidgetContain"][class*="Discounte"] > div:last-child > div:first-child { color: var(--nier-ink-soft) !important; }
 /* "New": the yellow accent, small, on an ink chip */

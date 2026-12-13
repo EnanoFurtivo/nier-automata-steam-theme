@@ -107,6 +107,7 @@
     linear-gradient(var(--nier-ink), var(--nier-ink)) 6px 0 / 3px 100% no-repeat,
     var(--nier-paper-lt) !important;
   box-shadow: 2px 3px 0 rgba(74, 71, 64, 0.25) !important;
+  backdrop-filter: none !important;
 }
 .footer_BasicFooter.footer_Relative {
   left: 0 !important;

@@ -137,6 +137,9 @@
     linear-gradient(var(--nier-ink), var(--nier-ink)) 6px 0 / 3px 100% no-repeat,
     var(--nier-paper-lt) !important;
   box-shadow: 2px 3px 0 rgba(74, 71, 64, 0.25) !important;
+  /* Steam frosts the strip with a 100px backdrop blur; on this opaque paper it is invisible
+     but still costs a full-width blur on every repaint */
+  backdrop-filter: none !important;
 }
 /* web pages opened from Settings (FAQ, account, family): Steam lays the strip out in the flow
    (footer_Relative), where left/right only shift it; inset it with margins instead */
