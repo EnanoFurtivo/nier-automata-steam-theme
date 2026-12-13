@@ -64,6 +64,25 @@ python3 dev/build.py
 
 y recargá los temas desde CSS Loader.
 
+## Privacidad
+
+El repositorio es público. Antes de cada `git push`, desde la raíz del repo:
+
+```sh
+python3 -m dev.tools.privacy_check
+```
+
+Tiene que terminar con `limpio` (código 0); si no, no publiques. Revisa los archivos que se
+commitearían, todo el historial (`git log -p --all`, mensajes incluidos) y las firmas de autor y
+committer. Busca `config_USER.json`, audio, rutas reales de la máquina (`/home/<usuario>/…`,
+`/tmp/claude-<uid>/…`), correos que no sean noreply y capturas JPEG sin el marcador de modo
+privacidad (`Comment=nier-privacy`).
+
+Tus datos personales (correo, nombre, rutas propias) van en `dev/tools/privacy_denylist.local`,
+uno por línea (`#` para comentarios). Ese archivo lo ignora git y el control nunca muestra su
+contenido: solo dice dónde apareció cada dato y una pista enmascarada. Sin ese archivo solo
+revisa los patrones genéricos y avisa.
+
 ## Licencia
 
 MIT (ver `LICENSE`). Las tipografías conservan su licencia SIL OFL 1.1 y el ícono de red su licencia LGPL (KDE Breeze Icons).

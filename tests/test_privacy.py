@@ -1,0 +1,162 @@
+"""The privacy gate (no Steam needed), on throwaway git repos: each rule catches its case in the
+tree or in history, descriptions of the patterns pass, and denylist entries are never printed.
+
+Path-like strings are assembled at run time so this file itself stays clean for the gate."""
+import contextlib
+import io
+import os
+import shutil
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+
+import tests.helpers  # noqa: F401
+from dev.tools import privacy_check as pc
+
+NOREPLY = "Tester <123+tester@users.noreply.github.com>"
+FAKE_EMAIL = "fulano.ficticio@ejemplo.invalid"  # fictitious denylist entry
+HOME = "/ho" + "me/"
+TMP = "/tmp/cla" + "ude-"
+
+
+def jpeg(comment=None):
+    """A tiny JPEG-shaped blob: SOI, optional COM segment, then SOS/EOI."""
+    data = b"\xff\xd8\xff\xe0\x00\x04\x00\x00"
+    if comment is not None:
+        data += b"\xff\xfe" + (len(comment) + 2).to_bytes(2, "big") + comment
+    return data + b"\xff\xda\x00\x02\xff\xd9"
+
+
+class Repo:
+    def __init__(self):
+        self.path = Path(tempfile.mkdtemp(prefix="nier-privacy-"))
+        self.env = dict(os.environ, GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1")
+        self.git("init", "-q")
+        self.commit({"README.md": "hola\n"}, "inicio")
+
+    def git(self, *args, author=NOREPLY):
+        name, email = author.rstrip(">").split(" <")
+        env = dict(self.env, GIT_AUTHOR_NAME=name, GIT_AUTHOR_EMAIL=email,
+                   GIT_COMMITTER_NAME=name, GIT_COMMITTER_EMAIL=email)
+        subprocess.run(["git", "-C", str(self.path), "-c", "commit.gpgsign=false", *args],
+                       env=env, check=True, capture_output=True)
+
+    def write(self, files):
+        for rel, content in files.items():
+            f = self.path / rel
+            f.parent.mkdir(parents=True, exist_ok=True)
+            if isinstance(content, bytes):
+                f.write_bytes(content)
+            else:
+                f.write_text(content, encoding="utf-8")
+
+    def commit(self, files, msg="cambio", author=NOREPLY):
+        self.write(files)
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", msg, author=author)
+
+    def check(self, deny=()):
+        return pc.Checker(self.path, list(deny)).run()
+
+    def rules(self, deny=()):
+        return {rule for _, rule, _ in self.check(deny)}
+
+    def cleanup(self):
+        shutil.rmtree(self.path, ignore_errors=True)
+
+
+class PrivacyTest(unittest.TestCase):
+    def setUp(self):
+        self.repo = Repo()
+        self.addCleanup(self.repo.cleanup)
+
+    def test_clean_repo_passes(self):
+        self.assertEqual(self.repo.check([FAKE_EMAIL]), [])
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
+            code = pc.main(["--repo", str(self.repo.path), "--denylist", os.devnull])
+        self.assertEqual(code, 0, out.getvalue())
+
+    def test_config_user_json(self):
+        self.repo.commit({"config_USER.json": "{}"})
+        self.assertIn("config_USER.json versionado", self.repo.rules())
+
+    def test_audio(self):
+        self.repo.commit({"sonidos/clic.mp3": b"ID3"})
+        self.assertIn("archivo de audio", self.repo.rules())
+
+    def test_denylist_string_in_tree(self):
+        self.repo.commit({"notas.txt": f"escribime a {FAKE_EMAIL.upper()}\n"})
+        self.assertIn("dato personal de la denylist", self.repo.rules([FAKE_EMAIL]))
+
+    def test_denylist_string_only_in_history(self):
+        self.repo.commit({"notas.txt": f"{FAKE_EMAIL}\n"})
+        (self.repo.path / "notas.txt").unlink()
+        self.repo.commit({}, "borrado")
+        found = self.repo.check([FAKE_EMAIL])
+        self.assertTrue(any(w.startswith("historial") for w, r, _ in found
+                            if r == "dato personal de la denylist"), found)
+        self.assertFalse(any(w.startswith("árbol") for w, _, _ in found), found)
+
+    def test_denylist_in_commit_message(self):
+        self.repo.commit({"a.txt": "a"}, f"gracias {FAKE_EMAIL}")
+        self.assertIn("dato personal de la denylist", self.repo.rules([FAKE_EMAIL]))
+
+    def test_home_path(self):
+        self.repo.commit({"dev/x.py": f"ROOT = '{HOME}alguien/proyecto'\n"})
+        self.assertIn("ruta /home/<usuario>", self.repo.rules())
+
+    def test_claude_tmp_path(self):
+        self.repo.commit({"log.txt": f"ver {TMP}1000/s/abc\n"})
+        self.assertIn("ruta /tmp/claude-<uid>", self.repo.rules())
+
+    def test_pattern_descriptions_pass(self):
+        self.repo.commit({"docs/plan.md": (
+            f"nunca rutas absolutas (`{HOME}…`, `{TMP}…`), ni `{HOME}<usuario>`;\n"
+            f"patrones genéricos (`{HOME}`, `{TMP}`) en el código\n")})
+        self.assertEqual(self.repo.check(), [])
+
+    def test_untracked_not_ignored_is_scanned(self):
+        self.repo.write({"nuevo.txt": f"{HOME}alguien\n"})
+        self.assertIn("ruta /home/<usuario>", self.repo.rules())
+
+    def test_non_noreply_author(self):
+        self.repo.commit({"a.txt": "a"}, author=f"Fulano <{FAKE_EMAIL}>")
+        found = self.repo.check()
+        self.assertIn("correo que no es noreply", {r for _, r, _ in found})
+
+    def test_screenshot_without_marker(self):
+        self.repo.commit({"screenshots/inicio.jpg": jpeg(b"otra cosa")})
+        self.assertIn("JPEG sin el marcador Comment=nier-privacy", self.repo.rules())
+
+    def test_screenshot_without_comment(self):
+        self.repo.commit({"screenshots/inicio.jpg": jpeg()})
+        self.assertIn("JPEG sin el marcador Comment=nier-privacy", self.repo.rules())
+
+    def test_screenshot_with_marker_passes(self):
+        self.repo.commit({"screenshots/inicio.jpg": jpeg(b"nier-privacy")})
+        self.assertEqual(self.repo.check(), [])
+
+    def test_png_screenshot(self):
+        self.repo.commit({"screenshots/inicio.png": b"\x89PNG"})
+        self.assertIn("captura que no es JPEG (no lleva el marcador de privacidad)",
+                      self.repo.rules())
+
+    def test_denylist_never_printed(self):
+        self.repo.commit({"notas.txt": f"{FAKE_EMAIL}\n"}, author=f"Fulano <{FAKE_EMAIL}>")
+        deny = self.repo.path.parent / (self.repo.path.name + ".deny")
+        deny.write_text(f"# comentario\n\n{FAKE_EMAIL}\n", encoding="utf-8")
+        self.addCleanup(deny.unlink)
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            code = pc.main(["--repo", str(self.repo.path), "--denylist", str(deny)])
+        text = out.getvalue() + err.getvalue()
+        self.assertEqual(code, 1)
+        self.assertIn("notas.txt", text)
+        self.assertNotIn(FAKE_EMAIL, text.lower())
+        self.assertNotIn("ficticio", text.lower())
+
+
+if __name__ == "__main__":
+    unittest.main()
