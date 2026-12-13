@@ -56,6 +56,69 @@
   z-index: 3;
 }
 .quickaccessmenu_Tab { position: relative; overflow: visible !important; }
+
+/* keyboard button at the foot of the rail (over a game): no frame of its own (U16),
+   like the rail tabs: ink icon, ink bar when focused */
+.quickaccessmenu_KeyboardButton {
+  border: 0 !important;
+  border-radius: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  color: var(--nier-ink) !important;
+}
+.quickaccessmenu_KeyboardButton svg,
+.quickaccessmenu_KeyboardButton svg * { fill: currentColor !important; color: inherit !important; }
+.quickaccessmenu_KeyboardButton.gpfocus {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  box-shadow: var(--nier-shadow) !important;
+}
+
+/* --- top bar and help strip of the QAM (shown over a running game) ----------
+   Same treatment as the Big Picture shell (shell.css, not injected here): the bar
+   in paper with ink text over a 2px ink rule; the strip in the light paper with the
+   double ink bar on the left and the small ink square in the corner. */
+.quickaccessmenu_HeaderContainer .header_Header {
+  background: var(--nier-paper) !important;
+  background-image: var(--nier-pattern) !important;
+  background-size: var(--nier-pattern-size) !important;
+  border-bottom: 2px solid var(--nier-ink) !important;
+  box-shadow: none !important;
+  color: var(--nier-ink) !important;
+}
+.quickaccessmenu_HeaderContainer :is(.header_HeaderItem, .header_Clock) { color: var(--nier-ink) !important; }
+.quickaccessmenu_HeaderContainer .header_Clock {
+  font-weight: 300 !important;
+  letter-spacing: 0.12em !important;
+}
+.quickaccessmenu_HeaderContainer .header_Header svg,
+.quickaccessmenu_HeaderContainer .header_Header svg path { fill: var(--nier-ink) !important; color: var(--nier-ink) !important; }
+.quickaccessmenu_HeaderContainer .header_HeaderItem.gpfocus {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+}
+.quickaccessmenu_HeaderContainer .header_HeaderItem.gpfocus svg,
+.quickaccessmenu_HeaderContainer .header_HeaderItem.gpfocus svg path { fill: var(--nier-paper-hi) !important; }
+.quickaccessmenu_HeaderContainer .header_CurrentUserAvatar img { border-radius: 0 !important; }
+
+.footer_QuickAccessFooter.footer_BasicFooter {
+  border-top: 1px solid var(--nier-ink) !important;
+  background:
+    linear-gradient(var(--nier-ink), var(--nier-ink)) right 6px bottom 5px / 9px 9px no-repeat,
+    linear-gradient(var(--nier-ink), var(--nier-ink)) 0 0 / 3px 100% no-repeat,
+    linear-gradient(var(--nier-ink), var(--nier-ink)) 6px 0 / 3px 100% no-repeat,
+    var(--nier-paper-lt) !important;
+  box-shadow: none !important;
+}
+.footer_QuickAccessFooter .actionbuttonlegenditem_ActionButtonLabel {
+  color: var(--nier-ink) !important;
+  font-size: 15px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase;
+}
+.footer_QuickAccessFooter .actionbuttonlegenditem_ActionButtonLabel * { color: inherit !important; }
 .quickaccessmenu_Tabs,
 .quickaccessmenu_Tabs > * { overflow: visible !important; }
 
@@ -127,6 +190,50 @@
 /* empty states ("Sin notificaciones nuevas") */
 .quickaccesscontrols_EmptyNotifications,
 .quickaccesscontrols_QuickAccessNotifications { color: var(--nier-ink-soft) !important; }
+
+/* notification tray: Steam colours every line itself (white title, grey lines), so
+   the children are set one by one: title in ink, the rest in the soft ink */
+.quickaccesscontrols_QuickAccessNotifications :is(.standardtemplates_Title, .notificationcontent_Name) {
+  color: var(--nier-ink) !important;
+}
+.quickaccesscontrols_QuickAccessNotifications :is(.standardtemplates_StandardNotificationDescription,
+  .standardtemplates_StandardNotificationSubText, .standardtemplates_Timestamp, .notificationcontent_Desc),
+.quickaccesscontrols_QuickAccessNotifications :is(.standardtemplates_StandardNotificationDescription,
+  .standardtemplates_StandardNotificationSubText, .notificationcontent_Desc) * {
+  color: var(--nier-ink-soft) !important;
+}
+.quickaccesscontrols_QuickAccessNotifications .standardtemplates_Timestamp { font-weight: 400 !important; }
+.quickaccesscontrols_QuickAccessNotifications .standardtemplates_Icon svg,
+.quickaccesscontrols_QuickAccessNotifications .standardtemplates_Icon svg * { fill: var(--nier-ink) !important; }
+/* unread: a small yellow square with an ink edge instead of Steam's green dot */
+.quickaccesscontrols_QuickAccessNotifications .standardtemplates_NewIndicator {
+  margin-right: 12px !important;
+  filter: none !important;
+  display: flex !important;
+  align-items: center;
+}
+.quickaccesscontrols_QuickAccessNotifications .standardtemplates_NewIndicator svg { display: none !important; }
+.quickaccesscontrols_QuickAccessNotifications .standardtemplates_NewIndicator::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: var(--nier-yellow);
+  outline: 1px solid var(--nier-ink);
+  box-shadow: none;
+}
+/* the picture: Steam blows the art up behind the logo as a blurred frame (yellow under
+   the palette filter); drop it and frame the logo with a thin ink line */
+.quickaccesscontrols_QuickAccessNotifications .notificationcontent_AppLogoBackgroundImage { display: none !important; }
+.quickaccesscontrols_QuickAccessNotifications .notificationcontent_AppLogo {
+  background: var(--nier-panel-deep) !important;
+  outline: 1px solid var(--nier-ink);
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+}
+.quickaccesscontrols_QuickAccessNotifications .notificationcontent_AppLogo .libraryassetimage_Container {
+  background: transparent !important;
+}
 
 /* buttons in the Decky plugin list: band + square, like menu options */
 .quickaccessmenu_TabGroupPanel .quickaccesscontrols_PanelSectionRow .DialogButton {
