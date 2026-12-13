@@ -444,6 +444,7 @@
   padding-left: 22px !important;
   box-sizing: border-box !important;
 }
+.FriendsListAndChatsSteamDeck .SteamDeckChats.SteamDeckChatsHidden { display: none !important; }
 .FriendsListAndChatsSteamDeck .chatHistory .msg,
 .FriendsListAndChatsSteamDeck :is(.msgText, .speakerName) { color: var(--nier-ink) !important; }
 .FriendsListAndChatsSteamDeck .speakerTimeStamp { color: var(--nier-ink-soft) !important; }

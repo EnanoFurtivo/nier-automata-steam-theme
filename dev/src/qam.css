@@ -546,6 +546,11 @@
   box-sizing: border-box !important;
 }
 
+/* with the panel not expanded Steam only marks the chat column hidden (SteamDeckChatsHidden)
+   and leaves it the room the list does not take: a 50px sliver at the edge with the open chat's
+   avatar, send button and its hint text wrapped a word a line. Hidden means hidden */
+.FriendsListAndChatsSteamDeck .SteamDeckChats.SteamDeckChatsHidden { display: none !important; }
+
 /* chat history */
 .FriendsListAndChatsSteamDeck .chatHistory .msg,
 .FriendsListAndChatsSteamDeck :is(.msgText, .speakerName) { color: var(--nier-ink) !important; }

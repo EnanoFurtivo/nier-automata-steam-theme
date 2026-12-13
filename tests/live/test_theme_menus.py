@@ -44,6 +44,11 @@ class QuickAccessTest(ThemeCase):
         pane; nothing is typed). The chat opened here is closed again."""
         qam = self.open_qam_tab(3)
         self.check_surface(qam, "acceso rápido amigos", paper=0, grid=False)
+        # the chat column Steam marks hidden takes no room (it used to stay a 50px sliver with
+        # the last chat's avatar, send button and hint wrapped a word a line)
+        sliver = qam.eval("[...document.querySelectorAll('.SteamDeckChatsHidden')]"
+                          ".map(e => e.getBoundingClientRect().width).filter(w => w > 1)")
+        self.assertEqual(sliver, [], "la columna de chat oculta asoma al costado de la lista")
         chat_js = "!!document.querySelector('.chatWindow')"
         had_chat = qam.eval(chat_js)
         if not had_chat:
