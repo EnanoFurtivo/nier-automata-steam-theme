@@ -11,14 +11,21 @@
 }
 
 /* --- context menus (game options, power menu, sub menus) ---------------------------- */
+/* the floating title becomes an ink plate sitting on the menu's outer frame */
 .gamepadcontextmenu_BasicContextMenuHeader {
+  width: fit-content;
+  box-sizing: border-box;
+  margin: 0 auto 4px !important;
+  padding: 0.35em 0.75em 0.35em 1.03em !important; /* + the trailing tracking on the left */
+  background: var(--nier-ink) !important;
+  /* the same paper ring and outer line as the menu frame, so the plate reads as its tab */
+  box-shadow: 0 0 0 4px var(--nier-paper), 0 0 0 5px rgba(74, 71, 64, 0.7) !important;
   color: var(--nier-paper-hi) !important;
-  font-size: 16px !important;
+  font-size: 17px !important;
   font-weight: 400 !important;
   letter-spacing: 0.28em !important;
   text-transform: uppercase;
   text-shadow: none !important;
-  margin-bottom: 10px !important;
 }
 .gamepadcontextmenu_BasicContextMenuContainer,
 .gamepadcontextmenu_contextMenu {
@@ -32,6 +39,8 @@
   overflow: visible !important;
 }
 .gamepadcontextmenu_contextMenuContents {
+  /* Steam's 8px black drop-shadow on the list haloes every row and letter: off */
+  filter: none !important;
   padding: 10px 14px 10px 50px !important;
   background: transparent !important;
   border-radius: 0 !important;
@@ -90,8 +99,17 @@
   opacity: 1 !important;
   animation: none !important;
 }
-.gamepadcontextmenu_contextMenuItem.gamepadcontextmenu_Destructive:not(.gpfocus) { color: var(--nier-red) !important; }
-.gamepadcontextmenu_contextMenuItem.gamepadcontextmenu_Destructive.gpfocus { background: var(--nier-red) !important; }
+/* destructive options: ink text like the rest (red text on a strip is unreadable); the red
+   stays in the small square, and the focused bar is the usual ink one */
+.gamepadcontextmenu_contextMenuItem.gamepadcontextmenu_Destructive::before,
+.gamepadcontextmenu_contextMenuItem[tone="destructive"]::before { background: var(--nier-red); }
+/* power menu (Apagar, Reiniciar | Cambiar de cuenta, Cerrar sesión | Cambiar a Escritorio):
+   Steam tags all five as destructive; switching account or going to the desktop loses
+   nothing, so those two keep the ink square */
+.gamepadcontextmenu_contextMenuContents:has(> [tone="destructive"] + [tone="destructive"] + [role="separator"] + [tone="destructive"] + [tone="destructive"] + [role="separator"] + [tone="destructive"])
+  > [role="separator"] + [tone="destructive"]:not(.gpfocus)::before { background: currentColor; }
+.gamepadcontextmenu_contextMenuContents:has(> [tone="destructive"] + [tone="destructive"] + [role="separator"] + [tone="destructive"] + [tone="destructive"] + [role="separator"] + [tone="destructive"])
+  > [role="separator"] + [tone="destructive"].gpfocus::before { background: var(--nier-paper-hi); }
 .gamepadcontextmenu_contextMenuItem.gamepadcontextmenu_Selected:not(.gpfocus) .gamepadcontextmenu_Label,
 .gamepadcontextmenu_contextMenuItem.gamepadcontextmenu_Selected:not(.gpfocus) {
   text-decoration: underline 1px;

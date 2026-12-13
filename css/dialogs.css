@@ -4,13 +4,18 @@
   backdrop-filter: blur(4px) grayscale(0.8) sepia(0.25) !important;
 }
 :is(.gamepadcontextmenu_BasicContextMenuHeader,[class~='_2Jp8BDwgO-UBblFHIRJJCJ']) {
+  width: fit-content;
+  box-sizing: border-box;
+  margin: 0 auto 4px !important;
+  padding: 0.35em 0.75em 0.35em 1.03em !important; 
+  background: var(--nier-ink) !important;
+  box-shadow: 0 0 0 4px var(--nier-paper), 0 0 0 5px rgba(74, 71, 64, 0.7) !important;
   color: var(--nier-paper-hi) !important;
-  font-size: 16px !important;
+  font-size: 17px !important;
   font-weight: 400 !important;
   letter-spacing: 0.28em !important;
   text-transform: uppercase;
   text-shadow: none !important;
-  margin-bottom: 10px !important;
 }
 :is(.gamepadcontextmenu_BasicContextMenuContainer,[class~='_2ZDB68s0nwpd-ww-M4WXfa']),
 :is(.gamepadcontextmenu_contextMenu,[class~='x13bNBuBUPKDebZAIInQb']) {
@@ -24,6 +29,7 @@
   overflow: visible !important;
 }
 :is(.gamepadcontextmenu_contextMenuContents,[class~='sIgB-Ym9BCGONmDUz_XUW']) {
+  filter: none !important;
   padding: 10px 14px 10px 50px !important;
   background: transparent !important;
   border-radius: 0 !important;
@@ -82,8 +88,12 @@
   opacity: 1 !important;
   animation: none !important;
 }
-:is(.gamepadcontextmenu_contextMenuItem,[class~='_1sdvoquNUMKb-NNY0a_gjX']):is(.gamepadcontextmenu_Destructive,[class~='_3aIFvGweOy28vYEoJ9r9DK']):not(.gpfocus) { color: var(--nier-red) !important; }
-:is(.gamepadcontextmenu_contextMenuItem,[class~='_1sdvoquNUMKb-NNY0a_gjX']):is(.gamepadcontextmenu_Destructive,[class~='_3aIFvGweOy28vYEoJ9r9DK']).gpfocus { background: var(--nier-red) !important; }
+:is(.gamepadcontextmenu_contextMenuItem,[class~='_1sdvoquNUMKb-NNY0a_gjX']):is(.gamepadcontextmenu_Destructive,[class~='_3aIFvGweOy28vYEoJ9r9DK'])::before,
+:is(.gamepadcontextmenu_contextMenuItem,[class~='_1sdvoquNUMKb-NNY0a_gjX'])[tone="destructive"]::before { background: var(--nier-red); }
+:is(.gamepadcontextmenu_contextMenuContents,[class~='sIgB-Ym9BCGONmDUz_XUW']):has(> [tone="destructive"] + [tone="destructive"] + [role="separator"] + [tone="destructive"] + [tone="destructive"] + [role="separator"] + [tone="destructive"])
+  > [role="separator"] + [tone="destructive"]:not(.gpfocus)::before { background: currentColor; }
+:is(.gamepadcontextmenu_contextMenuContents,[class~='sIgB-Ym9BCGONmDUz_XUW']):has(> [tone="destructive"] + [tone="destructive"] + [role="separator"] + [tone="destructive"] + [tone="destructive"] + [role="separator"] + [tone="destructive"])
+  > [role="separator"] + [tone="destructive"].gpfocus::before { background: var(--nier-paper-hi); }
 :is(.gamepadcontextmenu_contextMenuItem,[class~='_1sdvoquNUMKb-NNY0a_gjX']):is(.gamepadcontextmenu_Selected,[class~='_1PnETr0dHMlZfYZFdQDIRr']):not(.gpfocus) :is(.gamepadcontextmenu_Label,[class~='_1WqSgURiPIav8273oCt-ms']),
 :is(.gamepadcontextmenu_contextMenuItem,[class~='_1sdvoquNUMKb-NNY0a_gjX']):is(.gamepadcontextmenu_Selected,[class~='_1PnETr0dHMlZfYZFdQDIRr']):not(.gpfocus) {
   text-decoration: underline 1px;
