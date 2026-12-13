@@ -573,3 +573,35 @@ body:has(:is(.gamepadhomewhatsnew_LibraryHomeWhatsNew, .homestorecarousel_ItemsC
   box-shadow: none !important;
   background: transparent !important;
 }
+
+/* --- search › friends: profiles without a background get the recess, not Steam's grey -- */
+.gamepadsearch_ProfileBackground .miniprofile_miniProfileBackground {
+  background: var(--nier-panel-deep) !important;
+}
+
+/* --- search: results without art (most tools and servers) --------------------------- */
+/* Steam paints a navy gradient (an inline SVG image) with the name in grey-blue; here an
+   archive card: the recess, the name in ink with tracking and a small square at top left */
+.gamepadsearch_LibraryImageWithName { position: relative; }
+.gamepadsearch_LibraryImageWithName img[src^="data:image/svg+xml"] { opacity: 0 !important; }
+.gamepadsearch_LibraryImageWithName:has(img[src^="data:image/svg+xml"]) .libraryassetimage_Container {
+  background: var(--nier-panel-deep) !important;
+}
+.gamepadsearch_LibraryImageWithName:has(img[src^="data:image/svg+xml"])::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  width: 7px;
+  height: 7px;
+  background: var(--nier-ink);
+  z-index: 1;
+}
+.gamepadsearch_Title {
+  color: var(--nier-ink) !important;
+  opacity: 1 !important;
+  mix-blend-mode: normal !important;
+  text-shadow: none !important;
+  letter-spacing: 0.08em !important;
+}
+.gamepadsearch_Title * { color: inherit !important; }

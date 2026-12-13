@@ -70,6 +70,10 @@
   background: var(--nier-paper-lt) !important;
   box-shadow: inset 0 -2px 0 var(--nier-ink) !important;
 }
+.searchbar_SearchAndTitleContainer:has(.searchbar_SearchBox.gpfocus) .searchbar_SearchFieldBackground {
+  background: var(--nier-paper-lt) !important;
+  box-shadow: inset 0 -3px 0 var(--nier-ink), inset 6px 0 0 var(--nier-ink) !important;
+}
 .searchbar_SearchBox,
 .searchbar_SearchBox.gpfocus {
   background: transparent !important;
