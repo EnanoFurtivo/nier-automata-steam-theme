@@ -57,6 +57,11 @@ body,
   align-self: center;
   background: var(--nier-line);
   margin: 0 0 0 4px;
+  transition: opacity 500ms ease-in-out;
+}
+/* Steam fades the label out (HeaderExit) when the row is scrolled away: the rule goes with it */
+.gamepadhomerecentgames_RecentGamesHeader:has(> .gamepadhomerecentgames_HeaderExit) .gamepadhomerecentgames_Spacer {
+  opacity: 0;
 }
 .homestorecarousel_Header::after {
   content: "";
