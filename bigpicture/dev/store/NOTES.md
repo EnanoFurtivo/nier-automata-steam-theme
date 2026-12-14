@@ -134,6 +134,11 @@ the same way first does.
   cards the ink bar, every discount salmon, calendar media printed, 0 console errors. Fixed after
   it: a focused calendar day had no frame on screen (computed, but covered): Valve zooms its
   picture 5% on focus, past the day's edge; the zoom is now clipped to the day.
+- 2026-12-14, Steam Deck (stable), main e7cb739 (fa20006): the recommendations' pointer gone,
+  the friends' online and in-game frames mint, about's dots mint squares. Changed after it:
+  the signed-in title "Recommended for ..." (an h2.pageheader straight in the page_content,
+  no page header) takes the client's title; the offline frames (Steam's dark grey) are the
+  muted ink.
 - 2026-12-14, Steam Deck (stable), main 742cef2 (17071d9, the third coverage set), 0
   off-palette, one mark per step: the labs' logo, headings and buttons at rest; the gift
   cards' title and mark; the recommendations' section headings (18px, not the title); about's
@@ -141,8 +146,7 @@ the same way first does.
   smaller heading's letters: none; the friends' avatars kept Steam's blue and green status
   frames: mint, as the client's friends list; about's "Online" and "Playing now" dots had
   been cleared: mint squares. Not seen: a labs experiment button focused (the pad walks the
-  cards' column; offline it is the ink bar), the signed-in "Recommended for ..." title (its
-  style not captured).
+  cards' column; offline it is the ink bar).
 - 2026-12-14, TV (4K), main 8c25364 (9a7883c): the curators' heading reads "MENTORES
   RECOMENDADOS" (the bold word bold), hairline and More as before.
 - 2026-12-14, TV (4K), main a1ef9ce (01aa3fb): the category's DLC section at full ink (its

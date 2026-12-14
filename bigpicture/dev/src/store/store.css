@@ -1291,13 +1291,14 @@ html.GamepadMode body h2#steam_curators_home_suggested_curators > span.right {
 /* page titles (a tag's or category's hub, the specials hub's h1, a classic page's header as
    New Releases' or the curators', the gift cards', the app's name in its summary): the client's
    title, in its colour and weight, tracked, with the ghost copy right and down. The
-   recommendations page sets the same h2.pageheader on its sections: those are headings */
-html.GamepadMode body :is(.page_header_ctn h2.pageheader, .giftcard_content > .giftcard_title) {
+   recommendations page sets the same h2.pageheader on its sections, which are headings; its
+   title ("Recommended for ...", signed in) is the one straight in its page_content */
+html.GamepadMode body :is(.page_header_ctn h2.pageheader, .recommended_home .page_content > h2.pageheader, .giftcard_content > .giftcard_title) {
   font-size: 26px !important;
   text-transform: uppercase !important;
 }
 html.GamepadMode body .recommendation_mainsection > h2.pageheader { font-size: 18px !important; }
-html.GamepadMode body :is(.page_header_ctn h2.pageheader, .giftcard_content > .giftcard_title),
+html.GamepadMode body :is(.page_header_ctn h2.pageheader, .recommended_home .page_content > h2.pageheader, .giftcard_content > .giftcard_title),
 html.GamepadMode body [class~='ContentHubTitle'],
 html.GamepadMode body [class~='SaleBackground'] > div > h1,
 html.GamepadMode body [data-featuretarget="gamehighlight-gamepadcarousel"] [role="button"]:first-child > div:only-child > div:nth-child(2):last-child > div:first-child > span:only-child {
@@ -1411,11 +1412,15 @@ html.GamepadMode body img[src*="/labs/main/images/steam_labs_logo"] { filter: br
 html.GamepadMode body .recommendation_highlight::before,
 html.GamepadMode body .recommendation_highlight::after { border-color: transparent !important; }
 /* friends' avatars (the recommendations' "Friends' favorite games"): Steam frames them in its
-   status gradients, blue online and green in game: the client's mint, as its friends list
-   (playerAvatar and online are client names too: by attribute) */
+   status gradients, blue online and green in game: the client's mint, as its friends list,
+   and the offline grey its muted ink (playerAvatar, online and offline are client names too:
+   by attribute) */
 html body :is([class~='playerAvatar'], [class~='appHubIconHolder']):is([class~='online'], [class~='in-game']) img,
 html body :is(.friend_status_online, .friend_status_in-game) .friend_block_avatar img,
 html body :is(.avatar_block_status_online, .avatar_block_status_in-game) img { background: var(--nier-mint) !important; }
+html body :is([class~='playerAvatar'], [class~='appHubIconHolder'])[class~='offline'] img,
+html body .friend_status_offline .friend_block_avatar img,
+html body .avatar_block_status_offline img { background: var(--nier-ink-mute) !important; }
 /* about (and the gift cards' title): the white Steam and Steamworks marks and the platform
    icons are lost on paper: ink;
    the navy illustrations printed as the store's other art */
