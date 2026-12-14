@@ -221,6 +221,8 @@ img[src*="steaminputglyphs/ps_color_button_triangle"] { content: url("/steaminpu
 /* online status bar beside avatars: the one mint accent (friends online / in game) */
 .avatarHolder .avatarStatus { background: var(--nier-ink-mute) !important; }
 .avatarHolder:is(.online, .ingame) .avatarStatus { background: var(--nier-mint) !important; }
+/* every avatar flat, without Steam's soft black shadow (2px 2px 8px), as the rest of the UI */
+.steamavatar_avatar { box-shadow: none !important; }
 
 /* persona names (friends panel, chat header, game page "friends who play", persona name
    preview in Settings): names in ink, never Steam's blue (online) or green (in game);

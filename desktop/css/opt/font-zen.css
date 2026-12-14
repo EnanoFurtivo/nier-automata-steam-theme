@@ -1,2 +1,2 @@
 /* NieR-Automata Desktop theme for CSS Loader. Generated from desktop/dev/src/opt/font-zen.css by desktop/dev/build.py: edit the source, not this file. */
-html:root { --nier-font: "NieR Zen"; }
+html:root:where(:root:not(.GamepadMode), :root:not(.GamepadMode) *) { --nier-font: "NieR Zen"; }

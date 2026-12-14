@@ -195,8 +195,11 @@
     #000 calc(var(--basicui-header-height, 40px) + var(--nier-band-inset))) !important;
 }
 .gamepadui_Content .gamepadpagedsettings_PagedSettingsDialog_PageContent {
-  scroll-padding-bottom: calc(var(--gamepadui-current-footer-height, 40px) + 28px) !important;
   padding-bottom: calc(var(--gamepadui-current-footer-height, 40px) + 28px) !important;
+}
+.gamepadui_Content .gamepadpagedsettings_PagedSettingsDialog_PageContent,
+.gamepadpagedsettings_PagedSettingsDialog_PageList {
+  scroll-padding-bottom: calc(var(--gamepadui-current-footer-height, 40px) + var(--nier-band-inset) + 12px) !important;
 }
 .gamepaddialog_Field.gpfocuswithin:has(> ._EifR99lo_FieldLeftColumn:empty):has(.DialogButton.gpfocus)::before { content: none !important; }
 .gamepaddialog_Field:has(> ._EifR99lo_FieldLeftColumn:empty) .DialogButton.gpfocus::before {
@@ -361,6 +364,13 @@ div:has(> [role="radiogroup"]) > .settings_SettingsDialogBodyText::after {
 .DialogBody [role="radiogroup"]:not([class~="Shared_Radio_Group"]) > [role="radio"] > div:nth-child(2),
 .DialogBody [role="radiogroup"]:not([class~="Shared_Radio_Group"]) > [role="radio"] > div:nth-child(2) > div:first-child {
   color: inherit !important;
+}
+.DialogBody [role="radiogroup"]:not([class~="Shared_Radio_Group"]) > [role="radio"]:not(.gamepaddialog_Field) > div:nth-child(2) > div:first-child {
+  font-weight: 400 !important;
+  letter-spacing: 0.04em;
+}
+.DialogBody [role="radiogroup"]:not([class~="Shared_Radio_Group"]) > [role="radio"][aria-checked="true"]:not(.gpfocus) {
+  background: var(--nier-strip-hi) !important;
 }
 .DialogBody [role="radiogroup"]:not([class~="Shared_Radio_Group"]) > [role="radio"] > div:nth-child(2) > div:nth-child(2),
 .DialogBody [role="radiogroup"]:not([class~="Shared_Radio_Group"]) > [role="radio"] > div:nth-child(2) > div:nth-child(2) * {

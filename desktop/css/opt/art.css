@@ -4,14 +4,14 @@
     img[src*="//clan."], img[src*="//avatars."], img[src*="/community_assets/images/items/"],
     img[src*="/economy/image/"], img[src*="/ugc/"], img[src*="/clientassets/"],
     .appdetailscommunityfeed_VideoPreview,
-    video.miniprofile_miniProfileVideoBackground) {
+    video.miniprofile_miniProfileVideoBackground):where(:root:not(.GamepadMode), :root:not(.GamepadMode) *) {
   filter: var(--nier-art-filter) !important;
   transition: filter 0.18s steps(3, end);
 }
-.appportraithover_ScreenshotImg { filter: var(--nier-art-filter) !important; }
-.sharedappdetailsheader_ImgContainer img.sharedappdetailsheader_ImgSrc {
+.appportraithover_ScreenshotImg:where(:root:not(.GamepadMode), :root:not(.GamepadMode) *) { filter: var(--nier-art-filter) !important; }
+.sharedappdetailsheader_ImgContainer:where(:root:not(.GamepadMode), :root:not(.GamepadMode) *) img.sharedappdetailsheader_ImgSrc {
   filter: var(--nier-hero-filter) !important;
 }
-.friend.offline .avatarHolder img.avatar {
+.friend.offline:where(:root:not(.GamepadMode), :root:not(.GamepadMode) *) .avatarHolder img.avatar {
   filter: var(--nier-art-filter) opacity(0.55) !important;
 }
