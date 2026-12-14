@@ -851,6 +851,30 @@
 .quickaccessmenu_TabGroupPanel .gamepaddialog_FieldChildrenInner > .DialogButton:has(> svg:only-child) > svg { transform: none !important; }
 .quickaccessmenu_TabGroupPanel .gamepaddialog_FieldChildrenInner:has(> .DialogButton > svg:only-child) { display: flex !important; }
 
+/* CSS Loader: a theme's options chevron sat alone on a row of its own under the theme, a strip
+   box beside an empty row that read as an empty drop-down. It becomes a small handle tucked
+   under the theme's toggle, as wide as the toggle, level with the version line; the row is
+   lifted by the space it no longer needs (--nier-cl-lift: chip top 8px under the toggle). */
+.quickaccessmenu_TabGroupPanel div[class~="CSSLoader_QAM_CollapseButton_Container"] {
+  --nier-cl-lift: 34px;
+  position: relative;
+  z-index: 1;
+  margin-top: calc(-1 * var(--nier-cl-lift)) !important;
+  pointer-events: none;
+}
+.quickaccessmenu_TabGroupPanel div[class~="CSSLoader_QAM_CollapseButton_Container"] .gamepaddialog_FieldChildrenInner > .DialogButton:has(> svg:only-child) {
+  width: 68px !important;
+  height: 22px !important;
+  min-height: 0 !important;
+  pointer-events: auto;
+}
+/* while the theme's own row is focused (ink bar), the handle shows as a cream outline on it */
+.quickaccessmenu_TabGroupPanel .quickaccesscontrols_PanelSectionRow:has(.gpfocus, .gpfocuswithin) + div[class~="CSSLoader_QAM_CollapseButton_Container"] .DialogButton:not(.gpfocus) {
+  background: transparent !important;
+  color: var(--nier-paper-hi) !important;
+  box-shadow: inset 0 0 0 1px var(--nier-paper-hi) !important;
+}
+
 /* a plugin that draws its own title inside Decky's (CSS Loader: name + two buttons):
    one line, one rule (the outer one), no second ruler, no fixed width */
 .quickaccessmenu_Title .quickaccessmenu_Title {
