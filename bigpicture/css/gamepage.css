@@ -398,6 +398,8 @@ div.appdetailsachievementssection_Achieved:not(.Panel),
 }
 .appdetailsachievementssection_RemainderContainer .appdetailsachievementssection_TextSection { min-width: 0 !important; overflow: hidden; }
 .appdetailsachievementssection_RemainderContainer .appdetailsachievementssection_TextSection .appdetailsachievementssection_Desc {
+  display: block !important;
+  -webkit-line-clamp: unset !important;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
