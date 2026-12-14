@@ -162,8 +162,8 @@ a:not([class]),
   text-underline-offset: 0.18em;
 }
 ::selection { background: var(--nier-ink); color: var(--nier-paper-hi); }
-div:has(> div + img[src*="/images/apps/"]) > div:first-child { display: none !important; }
-div:has(> div + img[src*="/images/apps/"]) > img {
+div:has(> div + :is(img[src*="/images/apps/"], img[src*="/clientassets/achievements/"])) > div:first-child { display: none !important; }
+div:has(> div + :is(img[src*="/images/apps/"], img[src*="/clientassets/achievements/"])) > img {
   box-shadow: 0 0 0 1px var(--nier-ink) !important;
   border-radius: 0 !important;
 }
