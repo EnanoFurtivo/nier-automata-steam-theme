@@ -614,3 +614,95 @@
 .allcollections_Collection:is(:hover, .gpfocus, :focus-visible) .allcollections_CollectionLabel {
   animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1, var(--nier-glitch-text) var(--nier-glitch-time) steps(1, end) 1;
 }
+.downloads_DownloadsPage,
+._o3QomEE0_TopSection,
+.downloads_DownloadsPage .downloads_Section {
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--nier-ink) !important;
+}
+.downloadgraph_HeroAndLogo,
+.downloadgraph_HeroAndLogo.downloadgraph_Empty,
+.downloadgraph_HeroGradient,
+.downloadgraph_DownloadGraph .downloadgraph_Gradient {
+  background: none !important;
+}
+._o3QomEE0_TopSection {
+  border-bottom: none !important;
+  background: linear-gradient(var(--nier-line), var(--nier-line)) 12px 100% / calc(100% - 24px) 1px no-repeat !important;
+}
+:is(.downloadgraph_GraphBarWrapper, .downloadgraph_GraphBarDownload) { color: var(--nier-ink-soft) !important; }
+.downloadgraph_GraphBarUpload { color: var(--nier-ink-mute) !important; }
+.downloadgraph_Disk { background: var(--nier-salmon) !important; }
+.downloadgraph_Network svg { color: var(--nier-ink) !important; }
+:is(.downloadgraph_Figure, .downloadgraph_Status, .downloads_Name) { color: var(--nier-ink) !important; }
+:is(.downloadgraph_Stat, .downloadgraph_LegendText, .downloads_EmptyQueue, .downloads_SectionItemStatus,
+    .downloads_StartTime, .downloads_ContentType, .downloads_DragHandle,
+    .downloads_Count, .downloads_AutoUpdateHours, .downloads_Text, .downloads_ContentTypes,
+    .downloads_Value) { color: var(--nier-ink-soft) !important; }
+._o3QomEE0_RemoteClientManagementBackground {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+._o3QomEE0_RemoteClientManagementBackground * { color: var(--nier-paper-hi) !important; }
+._o3QomEE0_RemoteClientDropDownContainer { background: transparent !important; color: inherit !important; }
+.downloads_SectionTitle {
+  display: flex !important;
+  align-items: center;
+  gap: 12px;
+}
+.downloads_SectionTitle::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  background: currentColor;
+}
+.downloads_Title {
+  color: var(--nier-title) !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.16em !important;
+  text-transform: uppercase;
+}
+.downloads_Rule { background: var(--nier-line) !important; }
+.downloads_SectionItem {
+  background: var(--nier-strip) !important;
+  border-radius: 0 !important;
+  color: var(--nier-ink) !important;
+}
+.downloads_SectionItem:hover {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  box-shadow: var(--nier-shadow) !important;
+  border-style: solid !important;
+  border-width: 0 !important;
+  border-image: linear-gradient(var(--nier-ink), var(--nier-ink)) 1 0 / 1px 0 / 3px 0 !important;
+}
+.downloads_SectionItem:hover :is(.downloads_Name, .downloads_Value, .downloads_SectionItemStatus, .downloads_StartTime,
+    .downloads_ContentType, .downloads_DragHandle, .downloads_Text, .downloads_ContentTypes) { color: inherit !important; }
+.downloads_SectionItem:hover :is(.downloads_Value, .downloads_StartTime, .downloads_SectionItemStatus) { opacity: 0.85; }
+.downloads_SectionItem:hover .downloads_Button:not(:hover) { background: transparent !important; color: inherit !important; }
+:is(.downloads_SectionItem .downloads_Button, .downloadgraph_Button) {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+:is(.downloads_SectionItem .downloads_Button, .downloadgraph_Button):hover {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  box-shadow: var(--nier-shadow) !important;
+}
+.downloads_SectionItem:hover .downloads_Button:hover {
+  background: var(--nier-paper-hi) !important;
+  color: var(--nier-ink) !important;
+  box-shadow: none !important;
+}
+:is(.downloads_SectionItem .downloads_Button, .downloadgraph_Button) svg,
+:is(.downloads_SectionItem .downloads_Button, .downloadgraph_Button) svg * { fill: currentColor !important; }
+.downloads_ContentType svg,
+.downloads_ContentType svg path { color: currentColor !important; fill: currentColor !important; }
+.downloads_ProgressBar { background: var(--nier-panel-deep) !important; border-radius: 0 !important; }
+.downloads_ProgressBar div { background: var(--nier-salmon) !important; border-radius: 0 !important; }

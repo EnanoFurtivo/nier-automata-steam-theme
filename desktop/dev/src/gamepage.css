@@ -408,6 +408,16 @@ button.TextButton.appdetailsfriendssection_ShowMore:hover { color: var(--nier-in
 .appactivityday_ReviewIconThumbsUpColor,
 .appactivityday_ReviewIconThumbsDownColor { fill: var(--nier-paper-hi) !important; }
 .appactivityday_ReviewIconVoteColor { fill: var(--nier-ink-soft) !important; }
+/* Steam's newer components take their frames from --color-dull-9, a slate (the achievements'
+   "+22" / "+51" tiles): in the right column it is the ink hairline */
+.appdetailsoverview_RightColumn { --color-dull-9: var(--nier-line); }
+/* the same box in the game page's "My review" section */
+.appdetailsreviewsection_ReviewIcon { border-radius: 0 !important; }
+.appdetailsreviewsection_ReviewIconThumbsUp,
+.appdetailsreviewsection_ReviewIconThumbsDownBox { background: var(--nier-ink) !important; }
+.appdetailsreviewsection_ReviewIconThumbsUpColor,
+.appdetailsreviewsection_ReviewIconThumbsDownColor { fill: var(--nier-paper-hi) !important; }
+.appdetailsreviewsection_ReviewIconVoteColor { fill: var(--nier-ink-soft) !important; }
 /* a badge not earned yet: a square dashed hairline instead of a round 2px grey ring */
 .appactivityday_Badge.appactivityday_EmptyCircle,
 .appdetailstradingcardssection_Badge.appdetailstradingcardssection_EmptyCircle {

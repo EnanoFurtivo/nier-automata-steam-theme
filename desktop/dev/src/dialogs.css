@@ -20,11 +20,11 @@ html.ModalDialogPopup .PopupFullWindow {
     var(--nier-paper) !important;
   color: var(--nier-ink) !important;
 }
-/* modals opened inside the main window have no popup window to carry the paper */
+/* modals opened inside the main window have no popup window to carry the paper; no vignette:
+   on a box this small it reads as a dirty inner glow, not as light */
 html:not(.ModalDialogPopup) .ModalPosition_Content > .DialogContent {
   background:
     var(--nier-grid),
-    var(--nier-vignette) 0 0 / 100% 100% no-repeat,
     var(--nier-pattern) 0 0 / var(--nier-pattern-size),
     var(--nier-paper) !important;
   box-shadow: 0 0 0 1px var(--nier-ink), var(--nier-shadow) !important;
@@ -215,7 +215,11 @@ html:not(.ModalDialogPopup) .ModalPosition_Content > .DialogContent {
   padding-left: 14px !important;
   padding-right: 14px !important;
 }
-.pagedsettings_PagedSettingsDialog .DialogBody { padding-left: 28px !important; }
+.pagedsettings_PagedSettingsDialog .DialogBody {
+  padding-left: 28px !important;
+  /* the Notifications column labels hang 30px out (below): no sideways scrollbar for that */
+  overflow-x: hidden !important;
+}
 .pagedsettings_PagedSettingsDialog .DialogHeader { margin-left: 28px !important; margin-right: 12px !important; }
 /* a few pages (Controller) draw their title inside the body, which already has that gutter
    and a 12px top padding: without this it sat one gutter further right and 12px lower */
@@ -515,14 +519,36 @@ html:not(.ModalDialogPopup) .ModalPosition_Content > .DialogContent {
   box-shadow: none !important;
   /* Steam's blue glow around the unchecked labels read as blue text */
   text-shadow: none !important;
+  font-weight: 400 !important;
   letter-spacing: 0.06em;
 }
+/* the separators between the choices: an ink hairline instead of Steam's slate */
+:is(.PopupFullWindow, .ModalPosition) .Shared_Radio_Group .RadioButton::before { background: var(--nier-line) !important; }
 :is(.PopupFullWindow, .ModalPosition) .Shared_Radio_Group .RadioButton:hover {
   background: var(--nier-strip-hi) !important;
 }
 :is(.PopupFullWindow, .ModalPosition) .Shared_Radio_Group .RadioButton[aria-checked="true"] {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
+}
+
+/* --- Properties > Game Versions & Betas: the native round radios (white when off) become
+   NieR squares, an ink hairline, filled when chosen; cream on the ink bar of the chosen row */
+:is(.PopupFullWindow, .ModalPosition) ._zzZzSSlx_BetaRadioButton input[type="radio"] {
+  appearance: none !important;
+  width: 10px !important;
+  height: 10px !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: inset 0 0 0 1px var(--nier-ink) !important;
+}
+:is(.PopupFullWindow, .ModalPosition) ._zzZzSSlx_BetaRadioButton input[type="radio"]:checked { background: var(--nier-ink) !important; }
+:is(.PopupFullWindow, .ModalPosition) ._zzZzSSlx_BetaRow.appproperties_Selected ._zzZzSSlx_BetaRadioButton input[type="radio"] {
+  box-shadow: inset 0 0 0 1px var(--nier-paper-hi) !important;
+}
+:is(.PopupFullWindow, .ModalPosition) ._zzZzSSlx_BetaRow.appproperties_Selected ._zzZzSSlx_BetaRadioButton input[type="radio"]:checked {
+  background: var(--nier-paper-hi) !important;
 }
 
 /* --- checkboxes: an ink square, filled with a cream tick when on ---------------------- */
@@ -594,8 +620,19 @@ html:not(.ModalDialogPopup) .ModalPosition_Content > .DialogContent {
 }
 .contentmanagement_ContentManagement :is(.contentmanagement_AppInfoItem, ._tTQwnZZA_OtherInfo) :is(svg, svg *) { fill: var(--nier-ink-soft) !important; }
 .contentmanagement_ContentManagement .contentmanagement_AppHeader {
+  font-size: 13px !important;
   letter-spacing: 0.14em;
   text-transform: uppercase;
+}
+/* "■ ITEMS 13", like every other section heading */
+.contentmanagement_ContentManagement .contentmanagement_AppHeader::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin: 0 10px 0.12em 0;
+  vertical-align: middle;
+  background: currentColor;
 }
 .contentmanagement_ContentManagement .contentmanagement_Rule { background: var(--nier-line) !important; height: 1px !important; }
 .contentmanagement_ContentManagement .sortingdropdowncontrolbutton_SortingDropDownControlButton { color: var(--nier-ink) !important; }

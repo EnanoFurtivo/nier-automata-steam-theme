@@ -11,6 +11,8 @@
   border: 0 !important;
   border-radius: 0 !important;
   box-shadow: none !important;
+  /* the regular face, as Big Picture's buttons: the light one turned faint on the strips */
+  font-weight: 400 !important;
   letter-spacing: var(--nier-track);
   text-shadow: none !important;
 }
@@ -47,3 +49,11 @@
 .DialogTextInputBase:focus { box-shadow: inset 0 0 0 1px var(--nier-ink) !important; }
 /* the hint says what the field is for: secondary ink, not the disabled mute */
 :is(.DialogInput, .DialogTextInputBase)::placeholder { color: var(--nier-ink-soft) !important; }
+
+/* --- avatars outside the chat window (the game page's friends, Settings > Family, the account
+   button): as friends.css draws them, no slate frame or black blur, the status bar ink, mint
+   when online or in game, instead of Steam's blue and green gradients */
+.avatarHolder .avatar { border-color: var(--nier-line) !important; box-shadow: none !important; }
+.avatarHolder .avatarStatus { background: var(--nier-ink-mute) !important; }
+.avatarHolder:is(.online, .ingame) .avatarStatus { background: var(--nier-mint) !important; }
+.avatarHolder.awayOrSnooze .avatarStatus { opacity: 0.5; }
