@@ -749,6 +749,53 @@ def cmd_lint(args):
             json.dump(report, fh, indent=1)
 
 
+GUARDS = ("html:where(:not(.GamepadMode))", ":root:where(:not(.GamepadMode))",
+          ":where(html:not(.GamepadMode))")
+
+
+def unguarded_selectors(css):
+    """Selectors of css's style rules (inside @media / @supports too; comments already removed)
+    that do not start with one of GUARDS."""
+    out, i, n = [], 0, len(css)
+    while i < n:
+        j = i
+        while j < n and css[j] not in "{;":
+            j = css.index(css[j], j + 1) + 1 if css[j] in "\"'" else j + 1
+        if j >= n:
+            break
+        head = css[i:j].strip()
+        if css[j] == ";":
+            i = j + 1
+            continue
+        depth, k = 0, j
+        while True:
+            if css[k] in "\"'":
+                k = css.index(css[k], k + 1)
+            elif css[k] == "{":
+                depth += 1
+            elif css[k] == "}":
+                depth -= 1
+                if depth == 0:
+                    break
+            k += 1
+        if head.startswith("@"):
+            if head.split(None, 1)[0].lower() in ("@media", "@supports", "@layer", "@container"):
+                out += unguarded_selectors(css[j + 1:k])
+        else:
+            depth, cur, parts = 0, "", []
+            for c in head:
+                depth += (c in "([") - (c in ")]")
+                if c == "," and depth == 0:
+                    parts.append(cur)
+                    cur = ""
+                else:
+                    cur += c
+            parts.append(cur)
+            out += [" ".join(p.split()) for p in parts if not p.strip().startswith(GUARDS)]
+        i = k + 1
+    return out
+
+
 def cmd_classes(args):
     """What CSS Loader's injection (css_inject.py) would break in the store CSS:
     - `.Name` anywhere outside comments, Name a client class name: rewritten to a client hash
@@ -756,7 +803,9 @@ def cmd_classes(args):
     - `[class~="Name"]` (any of ~= *= ^= |=) in DOUBLE quotes: rewritten the same way when Name is a
       client name; single quotes are left alone, so every class attribute selector uses them;
     - any backslash: doubled on the way in, so CSS escapes (content: "\\25B8") break: write the
-      character itself."""
+      character itself.
+    And for the desktop theme, whose store tab is also Big Picture's store (<html class="GamepadMode">):
+    - a selector without the guard (store.css's header): it would theme Big Picture's store."""
     path = os.environ.get("NIER_TRANSLATIONS",
                           os.path.expanduser("~/homebrew/themes/css_translations.json"))
     with open(path, encoding="utf-8") as fh:
@@ -783,6 +832,9 @@ def cmd_classes(args):
         for n, line in enumerate(text.splitlines(), 1):
             if "\\" in line:
                 report(f"{name}: a backslash (CSS Loader doubles it): {line.strip()[:70]}")
+        if args.theme == "desktop":
+            for sel in unguarded_selectors(text):
+                report(f"{name}: no GamepadMode guard: {sel[:70]}")
     print("no clashes" if not bad else f"{bad} problems")
     return 1 if bad else 0
 
