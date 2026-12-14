@@ -47,6 +47,12 @@
   --nier-ink-soft: #55524a;     /* secondary text                           */
   --nier-ink-mute: #858170;     /* disabled, decoration only                */
   --nier-title: #5d5b4e;        /* big page titles (with their ghost copy)  */
+  /* the page titles' ghost copy: right and down as in the game, in em so it follows each
+     title's size (the TV's 30px MENÚ, the Deck's 24px, the Quick Access 21px); the desktop
+     theme's token, with its weight and tracking */
+  --nier-title-ghost: 0.14em 0.12em 0 rgba(74, 71, 64, 0.38);
+  --nier-title-weight: 400;
+  --nier-title-track: 0.16em;
   --nier-strip: rgba(128, 119, 106, 0.4);   /* resting option bar, darker and a touch redder than the paper (on screen ~#b1aa97, NieR's) */
   --nier-strip-hi: rgba(110, 105, 88, 0.55); /* hovered / current page                */
   --nier-active: #6e6a5c;       /* selected item of a column that lost focus */
