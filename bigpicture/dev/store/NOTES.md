@@ -12,6 +12,12 @@ client; the rest is read from code.
   hour) and the CSS is iterated offline on those snapshots, network off.
 - Big Picture snapshots must be captured **in Big Picture**: the server answers the gamepad
   user agent with other stylesheets (below), so desktop-UA snapshots do not show this site.
+- Pages no device has opened yet can be fetched with the Deck's user agent
+  (`store_shots.py fetch --ua "Mozilla/5.0 (X11; Linux x86_64; Valve Steam Gamepad [Steam Deck
+  Stable]/default/<build>) ..." --width 854 --height 410 --lang english --lane store-bigpicture`):
+  the server answers with the Big Picture site (`GamepadMode`, the gamepad sheets, the React
+  pages). They are renamed `bpfetch-<page>-...` in `snapshots/web/`, so the desktop lane never
+  takes them for its own.
 - Captures with an account (owned games, wishlist) show its name, avatar and friends: they stay
   in `~/.cache/nier-store-dev/snapshots/web/session/` and are never committed or shared
   unmasked.
@@ -223,10 +229,35 @@ Left: the gamepad app page's own section headings (REVIEWS, FEATURES ...) have n
 hook (hashed spans at varied depths); they are caps with a rule already. Capsule "LIVE"
 labels are faint on bright art. The recommendation carousels' tag lines are loose.
 
+## Coverage (2026-12-14)
+
+Pages first seen in Big Picture, fetched once each with the Deck's user agent (8 loads) and
+themed offline:
+
+- `/specials/` (a React content hub): its title (an h1 in the sale background) takes the
+  client's title; the event capsule sections' headings (links) the group heading; the section
+  subtitles are soft ink.
+- `sub/339705`, `bundle/87489` (classic pages): Add to Cart was the ink bar at rest, beside the
+  focused item row (two marks): a strip with the NieR rules at rest, the ink bar when focused.
+- `app/580600` (a DLC; the React app page): the "Downloadable Content" notice was purple
+  (`--color-purple-7`): purple is remapped as blue, and a notice filled with step 7 is a strip.
+  The features' icons (white PNGs) are printed in ink.
+- `developer/valve` (a creator hub): a black background group under a picture Steam never set
+  (`url("undefined")`) is the paper; the header art, black under the name and the follow
+  controls, has a paper fade under them; its social marks are ink; Follow is a strip.
+- `charts/topselling/global` (React): fine.
+- `points/shop`: fine (the nav tab inked in the snapshot is the focus at load).
+- `sale/thegameawards2026`: the hero, the tabs and the custom headings fine; the deferred
+  sections below did not load in the snapshot.
+
+Not seen in Big Picture yet: explore/new, a genre page, search with its filters, news,
+curators, the Steam Deck hub, recommended, the discovery queue page, labs, gift cards, vr,
+about, login.
+
 ## Open
 
 - The ProtonDB plugin's badge floats over the app page: another plugin's, left alone.
 - The d-pad traces on the TV moved only partly (the probe opened a new virtual pad for each
   press); a trace with one pad held open would confirm every focus state live.
-- Not seen live yet: the tag page's subtitle (the RPG category has none), Steam's 5% zoom on a focused
+- Not seen live yet: the coverage pages (above), the tag page's subtitle (the RPG category has none), Steam's 5% zoom on a focused
   day (not seen to fire), the app page's recommendation and creator links framed.
