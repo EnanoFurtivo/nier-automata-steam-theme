@@ -79,12 +79,13 @@ html:not(.ModalDialogPopup) .ModalPosition_Content > .DialogContent {
    ========================================================================== */
 
 /* --- page list column -------------------------------------------------------- */
-/* NieR's double rail between the columns (a hairline, a gap, a 2px ink rule), standing in a
-   band that stops short of the window's top and bottom edges like the game's */
+/* NieR's double rail between the columns (a wide faint bar, a gap, a hairline: the game's and
+   Big Picture's rail; a solid 2px ink rule read as a heavy line), standing in a band that stops
+   short of the window's top and bottom edges like the game's */
 .pagedsettings_PagedSettingsDialog_PageListColumn {
   background:
-    linear-gradient(90deg, var(--nier-line) 0 1px, transparent 1px 4px, var(--nier-ink) 4px 6px)
-      right 0 top 24px / 6px calc(100% - 48px) no-repeat !important;
+    linear-gradient(90deg, rgba(74, 71, 64, 0.24) 0 8px, transparent 8px 11px, var(--nier-line) 11px 12px)
+      right 0 top 24px / 12px calc(100% - 48px) no-repeat !important;
   border: none !important;
   box-shadow: none !important;
   /* as wide as its longest entry, so NieR's one-line bars never cut a page name: Steam's
@@ -110,9 +111,9 @@ html:not(.ModalDialogPopup) .ModalPosition_Content > .DialogContent {
   padding-left: 30px !important;
   padding-right: 18px !important;
 }
-/* room on the left for the cursor pod outside the bars */
+/* room on the left for the cursor pod outside the bars, and on the right for the rail */
 .pagedsettings_PagedSettingsDialog_PageList {
-  padding: 4px 18px 24px 30px !important;
+  padding: 4px 24px 24px 30px !important;
   box-sizing: border-box;
 }
 /* its scrollbar ran right beside the rail and read as a third line: the list scrolls with the
@@ -195,6 +196,15 @@ html:not(.ModalDialogPopup) .ModalPosition_Content > .DialogContent {
   height: 1px !important;
   margin: 2px 0 10px !important;
 }
+/* the button that folds the page list away (narrow windows): Steam's slate block, an option
+   strip here */
+.pagedsettings_HidePageListButton {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+.pagedsettings_HidePageListButton:hover { background: var(--nier-ink) !important; color: var(--nier-paper-hi) !important; }
+.pagedsettings_HidePageListButton :is(svg, svg *) { fill: currentColor !important; }
 
 /* --- content column ------------------------------------------------------------ */
 /* the body is the scroller and clips: the rows' cursor pod needs its gutter INSIDE it; the
@@ -270,7 +280,8 @@ html:not(.ModalDialogPopup) .ModalPosition_Content > .DialogContent {
   margin-right: 12px !important;
   justify-content: space-between !important;
   align-items: flex-end;
-  color: var(--nier-ink-mute) !important;
+  /* readable column labels: secondary ink, not the disabled grey */
+  color: var(--nier-ink-soft) !important;
   font-size: 10px !important;
   letter-spacing: 0.06em !important;
   line-height: 1.25;
@@ -373,12 +384,13 @@ html:not(.ModalDialogPopup) .ModalPosition_Content > .DialogContent {
 }
 :is(.PopupFullWindow, .ModalPosition) .gamepaddialog_Field.gamepaddialog_Disabled { opacity: 0.5; }
 
-/* buttons and dropdowns on the ink bar: a cream frame, and cream ink-on-paper when hovered
-   (the strip they rest on would vanish into the bar) */
+/* buttons and dropdowns on the ink bar: the strip they rest on would vanish into the bar, so
+   they keep a faint cream wash (no frame: NieR draws none, as Big Picture's fields on the bar),
+   and turn cream ink-on-paper when hovered */
 :is(.PopupFullWindow, .ModalPosition) .gamepaddialog_Field.gamepaddialog_HighlightOnFocus:is(:hover, .gpfocus, .gpfocuswithin, :has(:focus-visible)) :is(.DialogButton, .DialogDropDown) {
-  background: transparent !important;
+  background: color-mix(in srgb, var(--nier-paper-hi) 14%, transparent) !important;
   color: var(--nier-paper-hi) !important;
-  box-shadow: inset 0 0 0 1px var(--nier-paper-hi) !important;
+  box-shadow: none !important;
 }
 :is(.PopupFullWindow, .ModalPosition) .gamepaddialog_Field.gamepaddialog_HighlightOnFocus:is(:hover, .gpfocus, .gpfocuswithin, :has(:focus-visible)) :is(.DialogButton:not(:disabled):hover, .DialogButton.gpfocus, .DialogButton:focus-visible, .DialogDropDown:not(.Disabled):hover, .DialogDropDown.gpfocus, .DialogDropDown:focus-visible, .DialogDropDown.Active) {
   background: var(--nier-paper-hi) !important;
@@ -533,6 +545,7 @@ html:not(.ModalDialogPopup) .ModalPosition_Content > .DialogContent {
   opacity: 0.8;
 }
 :is(.PopupFullWindow, .ModalPosition) .settings_SettingsLink,
+:is(.PopupFullWindow, .ModalPosition) .settings_SettingsDialogLink,
 :is(.PopupFullWindow, .ModalPosition) .gamepaddialog_FieldDescription a {
   color: inherit !important;
   text-decoration: underline 1px !important;
@@ -540,18 +553,31 @@ html:not(.ModalDialogPopup) .ModalPosition_Content > .DialogContent {
 }
 /* the account row's persona name: ink, not Steam blue */
 :is(.PopupFullWindow, .ModalPosition) .gamepaddialog_FieldLabel :is(.personanameandstatus_playerName, .personanameandstatus_statusAndName) { color: inherit !important; }
-:is(.PopupFullWindow, .ModalPosition) .gamepaddialog_FieldLabel :is(.personanameandstatus_gameName, .personanameandstatus_richPresenceLabel) { color: inherit !important; opacity: 0.75; }
+:is(.PopupFullWindow, .ModalPosition) .gamepaddialog_FieldLabel :is(.personanameandstatus_gameName, .personanameandstatus_richPresenceLabel) { color: inherit !important; opacity: 0.85; }
+/* more texts Steam paints light grey or near white by hand (unreadable on the paper). They may
+   sit inside an option bar: they follow its colour (ink, cream on the focus bar) */
+:is(.PopupFullWindow, .ModalPosition) :is(.notificationssettings_NotificationDescription, .notificationssettings_FriendsDescription, .voicesettings_HotkeySettingDescription) {
+  color: inherit !important;
+}
+/* table headings (Family members, Remote Play devices): secondary ink */
+:is(.PopupFullWindow, .ModalPosition) :is(.familysettings_UserListHeader, .remoteplaysettings_TableHeader) { color: var(--nier-ink-soft) !important; }
 
 /* --- Account: the three big buttons ------------------------------------------------------- */
+/* Steam sets the icons' own colour to white: back to the button's (ink, cream on the bar) */
+.accountpanel_FatButton svg { color: inherit !important; }
 .accountpanel_FatButton svg,
 .accountpanel_FatButton svg * { fill: currentColor !important; }
 .accountpanel_FatButton :is(.accountpanel_Label, .accountpanel_Label_) { color: inherit !important; letter-spacing: 0.08em; }
-.accountpanel_FatButton .accountpanel_Details { color: inherit !important; opacity: 0.75; }
+.accountpanel_FatButton .accountpanel_Details { color: inherit !important; opacity: 0.85; }
 
 /* --- Storage: drive picker, usage bar, installed items ------------------------------------ */
 /* Steam paints this page white-on-dark by hand: every text back to ink */
 .contentmanagement_ContentManagement { color: var(--nier-ink) !important; }
 .contentmanagement_ContentManagement :is(.contentmanagement_DriveName, .contentmanagement_DriveSize, .contentmanagement_InstallDropdownOption) { color: inherit !important; }
+/* the drive picker's own icons: the drive (Steam sets it white) follows the text, the default
+   drive's star (Steam yellow, unreadable on the paper) is ink */
+.contentmanagement_InstallDropdownOption svg { color: inherit !important; }
+.contentmanagement_InstallDropdownOption .tool-tip-source svg { color: var(--nier-ink) !important; }
 .contentmanagement_LibraryHeader .contentmanagement_DriveName {
   color: var(--nier-ink-soft) !important;
   letter-spacing: 0.08em;
@@ -599,16 +625,24 @@ html:not(.ModalDialogPopup) .ModalPosition_Content > .DialogContent {
 .contentmanagement_AppBody:hover { background: var(--nier-strip) !important; }
 
 /* --- odd texts Steam colours by hand (white, grey-blue, link blue) -------------------------- */
-:is(.PopupFullWindow, .ModalPosition) :is(.appproperties_BlueHighlight, .broadcastsettings_ConfigureMic, ._cUqvpUrs_LearnMore) {
+:is(.PopupFullWindow, .ModalPosition) :is(.appproperties_BlueHighlight, .broadcastsettings_ConfigureMic, ._cUqvpUrs_LearnMore, .appproperties_LocalFilesLink a) {
   color: var(--nier-ink) !important;
   text-decoration: underline 1px var(--nier-line) !important;
   text-underline-offset: 0.18em;
 }
-:is(.PopupFullWindow, .ModalPosition) :is(.dropdownlabel_DropDownLabelTitle, .appproperties_NameText, .appproperties_BetaLabel,
+:is(.PopupFullWindow, .ModalPosition) :is(.appproperties_NameText, .appproperties_BetaLabel, .appproperties_Title,
   .appproperties_SteamInputStatus, ._zzZzSSlx_BetaName, ._zzZzSSlx_DescText, .familysettings_FamilyName,
   .familysharedcomponents_RoleName, .notificationssettings_Sound, ._L9JpLJcP_Header) {
   color: var(--nier-ink) !important;
 }
+/* a dropdown's value (Properties › Updates) follows the dropdown: ink at rest, cream on the
+   focus bar, ink again on the cream hovered dropdown (forced ink vanished on the bar) */
+:is(.PopupFullWindow, .ModalPosition) .dropdownlabel_DropDownLabelTitle { color: inherit !important; }
+/* Properties: errors in the theme's red, the offline warning (Steam yellow, unreadable on the
+   paper) in the warning accent's text shade */
+:is(.PopupFullWindow, .ModalPosition) .appproperties_Error { color: var(--nier-red) !important; }
+:is(.PopupFullWindow, .ModalPosition) ._zzZzSSlx_OfflineWarning { color: var(--nier-salmon-ink) !important; }
+:is(.PopupFullWindow, .ModalPosition) ._zzZzSSlx_OfflineWarning :is(svg, svg *) { fill: currentColor !important; }
 :is(.PopupFullWindow, .ModalPosition) :is(._zzZzSSlx_DefaultOptionText, .appproperties_PrivacyDLCDescription) { color: var(--nier-ink-soft) !important; }
 /* Steam's dark row slabs (betas, family members, DLC grid, the downloads "last played" box,
    recording modes) are option strips */
@@ -616,6 +650,13 @@ html:not(.ModalDialogPopup) .ModalPosition_Content > .DialogContent {
   background: var(--nier-strip) !important;
   border-radius: 0 !important;
 }
+/* Properties' checkbox rows (slate slab, near-white text) */
+:is(.PopupFullWindow, .ModalPosition) .appproperties_Checkbox {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+:is(.PopupFullWindow, .ModalPosition) .appproperties_Checkbox._zzZzSSlx_Disabled { color: var(--nier-ink-mute) !important; }
 :is(.PopupFullWindow, .ModalPosition) .appproperties_DlcGrid { background: transparent !important; }
 /* the chosen beta: the ink bar */
 :is(.PopupFullWindow, .ModalPosition) ._zzZzSSlx_BetaRow.appproperties_Selected { background: var(--nier-ink) !important; }
@@ -646,7 +687,7 @@ html:not(.ModalDialogPopup) .ModalPosition_Content > .DialogContent {
 :is(.PopupFullWindow, .ModalPosition) ._I9WnwGLI_SinglePageIntro ._I9WnwGLI_IconCircle :is(svg, svg *) { fill: var(--nier-paper-hi) !important; }
 
 /* Properties > Updates: the dropdowns' second line and the build info under them */
-:is(.PopupFullWindow, .ModalPosition) .dropdownlabel_DropDownLabelDescription { color: inherit !important; opacity: 0.75; }
+:is(.PopupFullWindow, .ModalPosition) .dropdownlabel_DropDownLabelDescription { color: inherit !important; opacity: 0.85; }
 :is(.PopupFullWindow, .ModalPosition) .appproperties_BuildInfo { color: var(--nier-ink-soft) !important; letter-spacing: 0.04em; }
 /* Properties > Betas: column headings over a hairline, Steam's blue edge and radio dot gone */
 :is(.PopupFullWindow, .ModalPosition) ._zzZzSSlx_BetaHeaderRow {
@@ -661,14 +702,14 @@ html:not(.ModalDialogPopup) .ModalPosition_Content > .DialogContent {
 :is(.PopupFullWindow, .ModalPosition) ._zzZzSSlx_BetaRow { border-color: transparent !important; accent-color: var(--nier-ink); }
 :is(.PopupFullWindow, .ModalPosition) ._zzZzSSlx_BetaRow.appproperties_Selected { accent-color: var(--nier-paper-hi); }
 :is(.PopupFullWindow, .ModalPosition) ._zzZzSSlx_BetaRow.appproperties_Selected ._zzZzSSlx_BetaLastUpdated { color: var(--nier-paper-hi) !important; }
-:is(.PopupFullWindow, .ModalPosition) ._zzZzSSlx_BetasTable { border-color: var(--nier-line) !important; box-shadow: none !important; }
+/* no frame or sunk shadow around the list: its rows are strips on the paper */
+:is(.PopupFullWindow, .ModalPosition) ._zzZzSSlx_BetasTable { border-color: transparent !important; box-shadow: none !important; }
 /* the chosen beta's blue left edge */
 :is(.PopupFullWindow, .ModalPosition) ._zzZzSSlx_BetaRow ._zzZzSSlx_BetaRadioButton { border-color: transparent !important; }
 /* the intro card's close X is a white stroked line */
 :is(.PopupFullWindow, .ModalPosition) ._I9WnwGLI_CloseContainer :is(svg, svg *) { stroke: var(--nier-ink) !important; }
-/* Steam keeps it at 20% (white on navy); ink on paper needs more to be found */
-:is(.PopupFullWindow, .ModalPosition) ._I9WnwGLI_CloseContainer svg { opacity: 0.65 !important; }
-:is(.PopupFullWindow, .ModalPosition) ._I9WnwGLI_CloseContainer:hover svg { opacity: 1 !important; }
+/* Steam keeps it at 20% (white on navy): full ink, a faded X read as a grey icon */
+:is(.PopupFullWindow, .ModalPosition) ._I9WnwGLI_CloseContainer svg { opacity: 1 !important; }
 
 /* --- Family: members in ink, the "Me" badge an ink tag (Steam: blue names, a green pill) --- */
 :is(.PopupFullWindow, .ModalPosition) ._kkA7z2zc_MeBadge {
@@ -678,8 +719,10 @@ html:not(.ModalDialogPopup) .ModalPosition_Content > .DialogContent {
   letter-spacing: 0.08em;
 }
 :is(.PopupFullWindow, .ModalPosition) .familysharedcomponents_FamilyMemberRow .personanameandstatus_playerName { color: var(--nier-ink) !important; font-weight: 400 !important; }
-/* the role's person icon is drawn in white paths */
+/* the role's person icon is drawn in white paths; the family icon beside the family's name is
+   Steam grey */
 :is(.PopupFullWindow, .ModalPosition) .familysharedcomponents_RoleIcon :is(path, circle) { fill: var(--nier-ink) !important; }
+:is(.PopupFullWindow, .ModalPosition) .familysettings_YourFamily > svg { color: var(--nier-ink) !important; }
 :is(.PopupFullWindow, .ModalPosition) .familysharedcomponents_RoleAndIcon { font-weight: 400 !important; letter-spacing: 0.08em; }
 :is(.PopupFullWindow, .ModalPosition) .familysharedcomponents_FamilyMemberRow :is(.personanameandstatus_gameName, .personanameandstatus_richPresenceLabel) { color: var(--nier-ink-soft) !important; }
 /* the avatar's presence edge (Account, Family): mint when online, as in the friends list */
@@ -715,7 +758,11 @@ html:not(.ModalDialogPopup) .ModalPosition_Content > .DialogContent {
 /* --- Properties: section rules, the Steam Input box, the DLC list's navy header ----------- */
 :is(.PopupFullWindow, .ModalPosition) ._zzZzSSlx_SectionTopLine { border-color: var(--nier-line) !important; }
 :is(.PopupFullWindow, .ModalPosition) ._zzZzSSlx_SteamInputStatusGrid { background: var(--nier-strip) !important; border-radius: 0 !important; }
-:is(.PopupFullWindow, .ModalPosition) ._zzZzSSlx_DlcGrid { border-color: var(--nier-line) !important; }
+/* a connected controller's pip: an ink square instead of a blue dot */
+:is(.PopupFullWindow, .ModalPosition) ._zzZzSSlx_ControllerPip { border-radius: 0 !important; }
+:is(.PopupFullWindow, .ModalPosition) ._zzZzSSlx_ControllerPip._zzZzSSlx_ControllerConnected { background: var(--nier-ink) !important; filter: none !important; }
+/* the DLC list: no frame and no sunk shadow (Steam's inset darkened its top), the paper shows */
+:is(.PopupFullWindow, .ModalPosition) ._zzZzSSlx_DlcGrid { border-color: transparent !important; box-shadow: none !important; }
 :is(.PopupFullWindow, .ModalPosition) ._zzZzSSlx_DlcHeader {
   background: transparent !important;
   box-shadow: inset 0 -1px 0 var(--nier-line) !important;
@@ -728,8 +775,38 @@ html:not(.ModalDialogPopup) .ModalPosition_Content > .DialogContent {
 :is(.PopupFullWindow, .ModalPosition) ._zzZzSSlx_DlcHeader :is(svg, svg *) { fill: currentColor !important; }
 :is(.PopupFullWindow, .ModalPosition) ._XZbDzoMh_Gloss { display: none !important; }
 
-/* --- New collection (main window modal): the type cards' copy is light grey-blue ---------- */
-:is(.PopupFullWindow, .ModalPosition) .savecollectiondialog_Description { color: var(--nier-ink-soft) !important; }
+/* --- Properties › Workshop: Steam's navy item rows, slate header and author chips ---------- */
+/* option strips on the paper, ink text, no frame around the list (as in Big Picture) */
+:is(.PopupFullWindow, .ModalPosition) .appproperties_WorkshopItemRowsScroll { border: 0 !important; box-shadow: none !important; background: transparent !important; }
+:is(.PopupFullWindow, .ModalPosition) .appproperties_WorkshopItemRow {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+:is(.PopupFullWindow, .ModalPosition) .appproperties_WorkshopItemRow :is(.appproperties_Details, .appproperties_NameText, a) { color: inherit !important; }
+/* column headings over a hairline, like the Betas and DLC lists */
+:is(.PopupFullWindow, .ModalPosition) .appproperties_WorkshopItemRow .appproperties_WorkshopHeader {
+  background: transparent !important;
+  box-shadow: inset 0 -1px 0 var(--nier-line) !important;
+  color: var(--nier-ink-soft) !important;
+  letter-spacing: 0.14em;
+}
+:is(.PopupFullWindow, .ModalPosition) ._zzZzSSlx_WorkshopItemAuthorSnapshot { background: var(--nier-strip) !important; border-radius: 0 !important; }
+:is(.PopupFullWindow, .ModalPosition) ._zzZzSSlx_WorkshopItemAuthorSnapshot._zzZzSSlx_UsedAuthorSnapshot { background: var(--nier-ink) !important; color: var(--nier-paper-hi) !important; }
+
+/* --- New collection (main window modal) ---------------------------------------------------- */
+/* the two type cards sat on a white-tinted box with grey gradient copy blocks: one sheet of
+   paper, the card's button is the option strip and its copy secondary ink under it */
+:is(.PopupFullWindow, .ModalPosition) :is(.savecollectiondialog_TwoOptionsContainer, .savecollectiondialog_DynamicDescContainer) {
+  background: transparent !important;
+  border-radius: 0 !important;
+}
+:is(.PopupFullWindow, .ModalPosition) .savecollectiondialog_Description {
+  background: transparent !important;
+  color: var(--nier-ink-soft) !important;
+}
+/* the summary of a dynamic collection's filters was Steam blue */
+:is(.PopupFullWindow, .ModalPosition) .savecollectiondialog_CollectionSummary { color: var(--nier-ink) !important; }
 /* the modal's close X: grey-blue strokes, almost lost on paper (ModalPosition_Dismiss is a
    plain class the build does not know, hence the attribute selector) */
 [class~="ModalPosition_Dismiss"] .closeButton svg line { stroke: var(--nier-ink) !important; }
