@@ -33,6 +33,8 @@ html.friendsui-container body {
 }
 /* Steam's navy inset frame around the header (avatar, name, status) */
 .friendListHeaderContainer { box-shadow: none !important; }
+/* and its slate hairline under the persona: the theme's ink line */
+.currentUserContainer { border-bottom-color: var(--nier-line) !important; }
 /* Steam's dark fades at the top/bottom of every scroller and the glow behind the persona */
 .insetshadow_FriendListInsetShadowTop,
 .insetshadow_FriendListInsetShadowBottom,
@@ -150,6 +152,8 @@ html.friendsui-container body {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
 }
+/* the magnifier's ring is a stroke in Steam's pale blue (#b7ccd5): it follows the text */
+.friendsTabButtonsContainer .searchIconButton svg path { stroke: currentColor !important; }
 /* the requests view is open: the button stays pressed, a quieter bar than hover */
 .friendsTabButtonsContainer .friendRequestButton.friendRequestViewActive:not(:hover) {
   background: var(--nier-active) !important;
@@ -502,10 +506,15 @@ svg[class~="SVGIcon_DoubleArrow"] :is(polyline, line, path) {
 .chattabs_ChatTab:is(:hover, .chattabs_Active) .chattabs_ChatTabRow {
   animation: var(--nier-glitch-text) var(--nier-glitch-time) steps(1, end) 1;
 }
+/* the close X: two lines Steam strokes slate (white on hover). It follows the tab: ink on a
+   resting or hovered tab (the strip), cream on the open one (the ink bar). Set on the lines
+   themselves, the colour of the svg can't leak through currentColor */
 .chattabs_CloseButton svg,
 .chattabs_CloseButton svg * { fill: currentColor !important; stroke: currentColor !important; }
 .chattabs_ChatTab .chattabs_CloseButton { color: var(--nier-ink) !important; }
 .chattabs_ChatTab.chattabs_Active .chattabs_CloseButton { color: var(--nier-paper-hi) !important; }
+.chattabs_ChatTab .chattabs_CloseButton svg :is(line, path) { stroke: var(--nier-ink) !important; }
+.chattabs_ChatTab.chattabs_Active .chattabs_CloseButton svg :is(line, path) { stroke: var(--nier-paper-hi) !important; }
 /* a tab with unread messages: a salmon square, Steam's glow off */
 .chattabs_UnreadGlow { background: none !important; box-shadow: none !important; }
 .chattabs_UnreadCircle {
@@ -764,6 +773,15 @@ svg[class~="SVGIcon_DoubleArrow"] :is(polyline, line, path) {
 .chatEntry svg:is([class~="SVGIcon_Emoticon"], [class~="SVGIcon_Paperclip"]) :is(circle, path, line) {
   fill: none !important;
   stroke: currentColor !important;
+}
+/* new emoticons not seen yet (on the emoticon button, and on new items in the picker): Steam's
+   orange glow round a yellow dot; a small salmon square, like the unread mark on the tabs */
+.emoticon_NewEmoticonIndicator { background: none !important; }
+.emoticon_NewEmoticonIndicator .emoticon_NewEmoticonCircle {
+  width: 6px !important;
+  height: 6px !important;
+  background: var(--nier-salmon) !important;
+  border-radius: 0 !important;
 }
 
 /* --- voice -----------------------------------------------------------------------------

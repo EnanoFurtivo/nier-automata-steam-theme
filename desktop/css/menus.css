@@ -78,6 +78,7 @@ html.contextmenu_ContextMenuPopup .contextmenu_contextMenu {
   background:
     linear-gradient(var(--nier-paper-hi), var(--nier-paper-hi)) 9px 50% / 5px 5px no-repeat,
     var(--nier-ink);
+  box-shadow: var(--nier-shadow);   
   pointer-events: none;
   animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1;
 }

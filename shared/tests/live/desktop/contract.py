@@ -61,8 +61,11 @@ CONTRACT_JS = r"""(() => {
                images: [], nierFont: '', texts: 0, icons: 0};
   const tok = n => root.getPropertyValue('--nier-' + n).trim();
   out.nierFont = tok('font').replace(/["']/g, '');
-  const rgba = s => { const m = (s || '').match(/rgba?\(([\d.]+),? ([\d.]+),? ([\d.]+)(?:,? \/?\s*([\d.]+))?\)/);
-    return m ? [+m[1], +m[2], +m[3], m[4] === undefined ? 1 : +m[4]] : null; };
+  // rgb()/rgba(), and color(srgb r g b / a), which colours made with color-mix() compute to
+  const rgba = s => { let m = (s || '').match(/rgba?\(([\d.]+),? ([\d.]+),? ([\d.]+)(?:,? \/?\s*([\d.]+))?\)/);
+    if (m) return [+m[1], +m[2], +m[3], m[4] === undefined ? 1 : +m[4]];
+    m = (s || '').match(/color\(srgb ([-\d.e]+) ([-\d.e]+) ([-\d.e]+)(?: \/ ([\d.]+))?\)/);
+    return m ? [m[1] * 255, m[2] * 255, m[3] * 255, m[4] === undefined ? 1 : +m[4]] : null; };
   const hex = h => /^#[0-9a-f]{6}$/i.test(h) ? [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)) : null;
   const hue = c => { const [r, g, b] = c, mx = Math.max(r, g, b), mn = Math.min(r, g, b);
     if (mx === mn) return 0; let h;
@@ -223,7 +226,12 @@ STATE_JS = r"""((sel, i) => {
                  .map(([k, g]) => `${label(k)}: ${g.join('+')}`);
   for (const p of ['::before', '::after']) { const g = glitch(e, p); if (g.length) kids.push(`${p}: ${g.join('+')}`); }
   const first = [e, ...e.querySelectorAll('*')].find(x => [...x.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()));
-  return {bg: cs.backgroundColor, color: cs.color, textColor: first ? getComputedStyle(first).color : cs.color,
+  // a focus bar painted by ::before/::after under the text (menus): its colour, when it covers the box
+  const under = ['::before', '::after'].map(p => { const s = getComputedStyle(e, p);
+    if (s.content === 'none' || s.content === 'normal' || s.display === 'none') return null;
+    return parseFloat(s.width) >= r.width * 0.8 && parseFloat(s.height) >= r.height * 0.6 ? s.backgroundColor : null;
+  }).filter(Boolean);
+  return {bg: cs.backgroundColor, under, color: cs.color, textColor: first ? getComputedStyle(first).color : cs.color,
           hover: e.matches(':hover'), focus: e.matches(':focus-visible, .gpfocus') || e.contains(document.activeElement),
           self: tear(e), kids: kids.slice(0, 8), outline: `${cs.outlineStyle} ${cs.outlineWidth} ${cs.outlineColor}`,
           rect: [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)]};
@@ -247,9 +255,25 @@ BLUE_ALLOW = ()     # (substring of the offender line, reason): none so far
 GREY_ALLOW = ()
 
 
+COLOR_RX = re.compile(r"rgba?\([^)]*\)|color\(srgb [^)]*\)")
+
+
 def _rgb(s):
+    """(r, g, b, a) of a computed colour: rgb()/rgba(), or color(srgb r g b / a), which
+    colours made with color-mix() compute to."""
     m = re.match(r"rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:[,\s/]+([\d.]+))?", s or "")
-    return tuple(float(g) for g in m.groups(default="1")) if m else None
+    if m:
+        return tuple(float(g) for g in m.groups(default="1"))
+    m = re.match(r"color\(srgb ([-\d.e]+) ([-\d.e]+) ([-\d.e]+)(?: / ([\d.]+))?\)", s or "")
+    if m:
+        r, g, b, a = m.groups(default="1")
+        return float(r) * 255, float(g) * 255, float(b) * 255, float(a)
+    return None
+
+
+def colors_in(css):
+    """Every colour in a computed value such as a box-shadow."""
+    return COLOR_RX.findall(css or "")
 
 
 def close_to(rgb_str, hex_color, tol=10):
@@ -476,11 +500,13 @@ class DesktopCase(unittest.TestCase):
         return st
 
     def assertBar(self, page, friendly, index=0, bg=INK, color=PAPER_HI, what=""):
-        """The `index`-th visible match is the focus bar: ink background, cream text (its own
-        colour or its first text's, for rows that keep the text in children)."""
+        """The `index`-th visible match is the focus bar: ink background (its own, or a ::before /
+        ::after covering it under the text), cream text (its own colour or its first text's, for
+        rows that keep the text in children)."""
         st = self.state(page, friendly, index)
         self.assertIsNotNone(st, f"{what or friendly}: no hay un elemento visible")
-        self.assertTrue(close_to(st["bg"], bg) and (close_to(st["color"], color) or close_to(st["textColor"], color)),
+        bar = close_to(st["bg"], bg) or any(close_to(u, bg) for u in st.get("under") or ())
+        self.assertTrue(bar and (close_to(st["color"], color) or close_to(st["textColor"], color)),
                         f"{what or friendly}: sin barra de tinta y texto crema: {st}")
         return st
 

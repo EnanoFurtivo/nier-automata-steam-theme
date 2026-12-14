@@ -134,13 +134,14 @@ html body *:not(svg):not(path) {
 /* desktop scrollbars: a thin ink rail, a little wider than Big Picture's for the mouse */
 ::-webkit-scrollbar { width: 8px !important; height: 8px !important; background: transparent !important; }
 ::-webkit-scrollbar-thumb {
-  background: var(--nier-ink-mute) !important;
+  background: var(--nier-ink-soft) !important;
   border: 2px solid transparent !important;
   background-clip: content-box !important;
   border-radius: 0 !important;
 }
 ::-webkit-scrollbar-thumb:hover { background: var(--nier-ink) !important; background-clip: content-box !important; }
-::-webkit-scrollbar-track,
+/* NieR's scroll rail (right edge of its menus): a faint band the thumb runs in */
+::-webkit-scrollbar-track { background: linear-gradient(90deg, transparent 2px, rgba(74, 71, 64, 0.14) 2px 6px, transparent 6px) !important; }
 ::-webkit-scrollbar-corner { background: transparent !important; }
 
 ::selection { background: var(--nier-ink); color: var(--nier-paper-hi); }

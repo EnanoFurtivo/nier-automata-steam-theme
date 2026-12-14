@@ -699,6 +699,24 @@ html.GamepadMode body .gpfocus :is(.steam_deck_compat, .ds_steam_deck_compat) {
 }
 html body svg:has(> path[d^="M10 19C14.9706 19 19 14.9706 19 10C19"]) { color: var(--nier-ink) !important; }
 html.GamepadMode body .gpfocus svg:has(> path[d^="M10 19C14.9706 19 19 14.9706 19 10C19"]) { color: var(--nier-paper-hi) !important; }
+html.GamepadMode body :is([class*="btn_"], [class*="btnv6_"], .recommendation_btn).gpfocus:not(#nier-none) {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+}
+html.GamepadMode body :is([class*="btn_"], [class*="btnv6_"], .recommendation_btn).gpfocus:not(#nier-none) * {
+  background: transparent !important;
+  color: var(--nier-paper-hi) !important;
+}
+html.GamepadMode body :is([class*="btn_"], [class*="btnv6_"], .recommendation_btn).gpfocus:not(#nier-none) img {
+  filter: brightness(0) invert(0.9) sepia(0.2) !important;
+}
+html.GamepadMode body :is(.responsive_block_header, .block_title.vrsupport, .details_block.vrsupport, #LanguagesHeader, .responsive_apppage_details_right.heading, .early_access_announcements h2, #franchise_block h2, #recommended_block h2, #app_reviews_hash h2, .package_group, #gameAreaDLCSection h2, .referring_curator_ctn h2, .game_area_purchase h2, .block_header h4, .game_area_description h2, #aboutThisGame h2, .game_area_purchase h1, .purchase_options_banners, .DRM_notice a):not(.gpfocus) {
+  color: var(--nier-ink) !important;
+}
+html body :is([style*="--background: var(--color-blue-8)"], [style*="--background: var(--color-blue-9)"], [style*="--background: var(--color-blue-10)"], [style*="--background: var(--color-storegreen-8)"], [style*="--background: var(--color-storegreen-9)"], [style*="--background: var(--color-storegreen-10)"], [style*="--background: var(--color-accent-8)"], [style*="--background: var(--color-accent-9)"], [style*="--background: var(--color-accent-10)"]),
+html body :is([style*="--background: var(--color-blue-8)"], [style*="--background: var(--color-blue-9)"], [style*="--background: var(--color-blue-10)"], [style*="--background: var(--color-storegreen-8)"], [style*="--background: var(--color-storegreen-9)"], [style*="--background: var(--color-storegreen-10)"], [style*="--background: var(--color-accent-8)"], [style*="--background: var(--color-accent-9)"], [style*="--background: var(--color-accent-10)"]) :is(*, svg) {
+  color: var(--nier-paper-hi) !important;
+}
 html body .tab_filter_control_label { filter: grayscale(1) brightness(0.6) sepia(0.3); }
 html.GamepadMode body :is(.gpfocus, .gpfocuswithin) .tab_filter_control_label,
 html.GamepadMode body .tab_filter_control_label.gpfocus { filter: grayscale(1) brightness(1.6) sepia(0.2); }

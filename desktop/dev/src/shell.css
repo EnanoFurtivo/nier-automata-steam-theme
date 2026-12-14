@@ -40,7 +40,10 @@
   letter-spacing: var(--nier-track);
   border-radius: 0 !important;
 }
-.rootmenu_RootMenuButton:hover,
+/* a menu Steam disables (it greys it to half): ink-mute, no bar on hover. Before the focus
+   rule, so keyboard focus still shows where it is */
+.rootmenu_RootMenuButton.rootmenu_Disabled { color: var(--nier-ink-mute) !important; }
+.rootmenu_RootMenuButton:not(.rootmenu_Disabled):hover,
 .rootmenu_RootMenuButton.gpfocus {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
@@ -118,19 +121,23 @@
   border-bottom: 0 !important;
   text-shadow: none !important;
 }
-/* the open page and the hovered item: the NieR focus bar with its two rules */
-.supernav_SuperNavMenu.supernav_Selected .supernav_MenuButton,
-.supernav_SuperNavMenu:hover .supernav_MenuButton {
+/* the open page and the hovered item: the NieR focus bar with its two rules. An entry Family
+   View blocks (.Disabled) takes neither, as in Steam */
+.supernav_SuperNavMenu.supernav_Selected:not(.supernav_Disabled) .supernav_MenuButton,
+.supernav_SuperNavMenu:not(.supernav_Disabled):hover .supernav_MenuButton {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
+  box-shadow: var(--nier-shadow) !important;   /* the bar casts NieR's offset shadow */
   border-style: solid !important;
   border-width: 0 !important;
   border-image: linear-gradient(var(--nier-ink), var(--nier-ink)) 1 0 / 1px 0 / 3px 0 !important;
 }
 /* the tear runs on the button inside, never on the menu that holds :hover (see library.css) */
-.supernav_SuperNavMenu:is(:hover, .supernav_Selected) .supernav_MenuButton {
+.supernav_SuperNavMenu:not(.supernav_Disabled):is(:hover, .supernav_Selected) .supernav_MenuButton {
   animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1, var(--nier-glitch-text) var(--nier-glitch-time) steps(1, end) 1;
 }
+/* blocked by Family View: Steam dims it to slate; ink-mute here, a dead option */
+.supernav_SuperNavMenu.supernav_Disabled .supernav_MenuButton { color: var(--nier-ink-mute) !important; }
 /* Steam's blue underline under the open page */
 .supernav_SuperNavMenu .supernav_MenuButton::after,
 .supernav_Selected::after { display: none !important; }
@@ -138,6 +145,20 @@
 .supernav_Arrow,
 .supernav_Arrow * { fill: var(--nier-ink) !important; }
 .supernav_Arrow.supernav_Disabled { opacity: 0.35 !important; }
+/* hover (Steam only lightens the slate): a small ink key with a cream arrow. Steam lifts the
+   glyph with a 6px bottom padding; split as 3px + 3px plus a 6px margin it sits where it did,
+   with even room for the key. The key is drawn from the right edge, so it skips the first
+   arrow's 12px left gutter (the back arrow is mirrored, which lands it on the glyph too). */
+.supernav_Arrow {
+  padding-top: 3px !important;
+  padding-bottom: 3px !important;
+  margin-bottom: 6px !important;
+}
+.supernav_Arrow.supernav_Enabled:hover {
+  background: linear-gradient(var(--nier-ink), var(--nier-ink)) right 0 top 0 / 24px 100% no-repeat !important;
+}
+.supernav_Arrow.supernav_Enabled:hover,
+.supernav_Arrow.supernav_Enabled:hover * { fill: var(--nier-paper-hi) !important; }
 
 /* --- URL bar (store and community pages) ------------------------------------ */
 /* with web address bars turned off, a 12px navy strip stands in for the bar under the tabs */
@@ -189,11 +210,16 @@
 /* the bar on what takes the click: for downloads that is the content box (the DownloadStatus
    around it is a drag area as wide as the whole middle of the bar) */
 .bottombar_AddGameButton:hover,
-.bottombar_FriendsButton:hover,
+.bottombar_FriendsButton:not(.bottombar_Disabled):hover,
 .bottombar_DownloadStatusContent:hover {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
 }
+/* Friends & Chat while Family View locks it (a click asks for the PIN): Steam halves it to
+   grey; ink-mute, no bar. Steam also hands the icon box a grey stroke, which would outline
+   any shape of the icon that sets none of its own */
+.bottombar_FriendsButton.bottombar_Disabled { color: var(--nier-ink-mute) !important; }
+.bottombar_FriendsButton.bottombar_Disabled .bottombar_Icon { stroke: none !important; }
 .bottombar_BottomBar svg,
 .bottombar_BottomBar svg * { fill: currentColor !important; }
 /* the game's icon while it downloads: no bevel highlights, no black drop shadow */
@@ -235,6 +261,12 @@
 .updatealert_Alert :is(.updatealert_PrimaryMessage, .updatealert_SecondaryMessage, .updatealert_DownloadingLabel,
   .updatealert_Percentage, .updatealert_ByteProgress, .updatealert_BytesDownloaded, .updatealert_TimeRemaining,
   .updatealert_PatchNotesLink, .updatealert_FeedbackLink) { color: var(--nier-paper-hi) !important; }
+/* an error (the update failed): Steam turns the whole banner red. It stays the ink bar (cream
+   type reads on it, red would not), marked by a red block down its left edge */
+.updatealert_Alert.updatealert_Error {
+  background: linear-gradient(var(--nier-red), var(--nier-red)) 0 0 / 8px 100% no-repeat, var(--nier-ink) !important;
+  padding-left: 20px !important;
+}
 .updatealert_PrimaryMessage { letter-spacing: 0.14em; text-transform: uppercase; }
 .updatealert_SecondaryMessage { opacity: 0.8; }
 /* its progress: a faint cream track, the salmon fill of downloads (Steam's slate fill vanished) */
