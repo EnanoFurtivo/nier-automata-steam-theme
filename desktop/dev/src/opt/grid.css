@@ -1,7 +1,7 @@
 /* Option "Cuadrícula" (desktop windows): a fine grid (horizontal and vertical lines) on the
    paper, like the screen of NieR's menus. 170 cells per screen height, so it keeps the same
    look at 800p and on a 4K TV. "Suaves" uses the base alpha; "Marcadas" also loads
-   scanlines-strong.css, which raises it. The grid is a background layer (--nier-grid, painted
+   grid-strong.css, which raises it. The grid is a background layer (--nier-grid, painted
    by every paper surface above the paper and below the content), so covers, avatars and
    screenshots are never ruled over; translucent bars let it show through. */
 html:root {
