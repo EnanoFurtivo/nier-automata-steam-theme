@@ -134,6 +134,14 @@ the same way first does.
   cards the ink bar, every discount salmon, calendar media printed, 0 console errors. Fixed after
   it: a focused calendar day had no frame on screen (computed, but covered): Valve zooms its
   picture 5% on focus, past the day's edge; the zoom is now clipped to the day.
+- 2026-12-14, TV (4K), main 5125cd9 (ae5cb01): the family page's open tab keeps its ink rule
+  and the others the faint one at rest and as focus walks down the page; the focused tab the ink
+  bar; one mark per step, 0 off-palette.
+- 2026-12-14, TV (4K), main 46914f2 (7456d8a), the family management page: the "Me" chip,
+  the role icons in ink (on focused tiles too), the avatars without shadow, the side menu's
+  active item (ink bar focused, a 2px ink rule at rest, no blue); one mark per step down the
+  tiles, 0 off-palette. Changed after it: the tabs all wore the same line, so the open one was
+  unmarked once focus left the strip: a faint rule under the others, ink under the open one.
 - 2026-12-14, Steam Deck (stable), main 9dd077c (5a39d5f): the signed-in recommendations'
   title is the client's title, the offline frames muted ink, the section headings unchanged;
   0 off-palette (the checks now count the mint and the salmon as the palette's).
@@ -353,6 +361,9 @@ the members' tiles go by place under `#FeatureTarget_family-management` (the row
 avatar). The "Me" badge (Steam green) is the client's paper-light chip, the role icon's white
 paths the row's ink, the avatars lose Steam's black shadow. The account pages' side menu
 marked the active item with a 2px Steam-blue bar (a pseudo-element, missed by the scan): ink.
+Its tabs mark the open one as the store's section tabs do (an ink rule; the others faint).
+Not seen: Steam's yellow-bordered tile badge (`.G57tn4BJPXw- .AlTotQVWTmI-` on 2026-12-14,
+likely a pending invite), absent from the capture.
 
 Not seen in Big Picture: the login page (it needs a signed-out session, and the session
 profile stays signed in), the discovery queue's landing (signed in only).
