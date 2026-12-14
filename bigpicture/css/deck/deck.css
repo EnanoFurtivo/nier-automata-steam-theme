@@ -46,6 +46,37 @@
   :root .mainmenu_Menu:has(.mainmenu_RunnningAppSeparator) > :is(.mainmenu_ItemOuter,[class~='_1BbM8Qq8OL5N8gL4PYH397']) { --nier-fh: 30px; }
   :root ._xfZ18oWU_NavigationMenuItem { --nier-fh: 30px; font-size: 15px !important; }
   :root img._xfZ18oWU_CurrentGameLogo { height: 56px !important; margin: 6px 20px !important; }
+  :root :is(.mainmenu_Item,[class~='_2w9TpQwxU7vcwaAbf3KGv_'])::before,
+  :root .gamepadpagedsettings_PagedSettingsDialog_PageListItem::before,
+  :root .gamepadcontextmenu_contextMenuItem::before {
+    --nier-tap: calc(var(--nier-fh) * 0.61 - 5px);
+    padding: var(--nier-tap) calc(100% - 40px) var(--nier-tap) 0;
+    margin-top: calc(0px - var(--nier-tap));
+    margin-bottom: calc(0px - var(--nier-tap));
+    margin-right: calc(52px - 100%);
+    background-clip: content-box !important;
+  }
+  :root [class~="DialogDropDown_CurrentDisplay"] {
+    font-size: 15px !important;
+    letter-spacing: 0.04em !important;
+  }
+  :root .appproperties_AppProperties .gamepadpagedsettings_PageListItem_Title {
+    white-space: normal;
+    overflow: visible;
+  }
+  :root .gamepadpagedsettings_PagedSettingsDialog_Title {
+    font-size: 16px !important;
+    letter-spacing: 0.1em !important;
+    height: auto !important;
+    flex: none !important;
+    display: -webkit-box !important;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow-wrap: normal;
+  }
+  :root .contentmanagement_DriveUsageText,
+  :root .contentmanagement_DriveUsageNumber { font-size: 12px !important; }
+  :root .quickaccesscontrols_QuickAccessNotifications .standardtemplates_Title { font-size: 12px !important; }
 }
 @media (min-height: 300px) and (min-device-height: 471px) and (max-device-height: 600px)
   and (min-device-aspect-ratio: 3/2) and (max-device-aspect-ratio: 17/10) {
