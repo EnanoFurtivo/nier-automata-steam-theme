@@ -234,6 +234,11 @@
   border-radius: 0 !important;
   padding: 12px 0 8px !important;
 }
+.appfilterpane_FilterBucket.gpfocus {
+  background: var(--nier-strip-hi) !important;
+  outline: 2px solid var(--nier-ink) !important;
+  outline-offset: 4px;
+}
 .appfilterpane_FilterBucket .appfilterpane_FilterBucketLabel,
 .appfilterpane_SearchBucketLabel {
   display: flex;
