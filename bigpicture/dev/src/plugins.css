@@ -124,6 +124,15 @@ div[style*="background: orange"][style*="border-radius: 50%"] {
   width: 8px !important;
   height: 8px !important;
 }
+/* Decky › Settings › Plugins: the "⊘ Plugin disabled" line under a plugin's name is Decky's
+   inline near-white (rgb 220 222 223), barely there on a row's strip: soft ink; on the focused
+   row's ink bar it takes the bar's cream */
+.gamepaddialog_FieldLabel [style*="color: rgb(220, 222, 223)"] { color: var(--nier-ink-soft) !important; }
+.gamepaddialog_Field.gamepaddialog_HighlightOnFocus.gpfocus .gamepaddialog_FieldLabel [style*="color: rgb(220, 222, 223)"],
+.gamepaddialog_Field.gpfocuswithin:not(:has(.DialogButton.gpfocus, .DialogDropDown.gpfocus)) .gamepaddialog_FieldLabel [style*="color: rgb(220, 222, 223)"] {
+  color: inherit !important;
+  opacity: 0.82;
+}
 /* the error page a crashing plugin falls back to (in the quick access panel or full
    screen): black sheet, grey-blue type, a blue headline and charcoal buttons. Here it is
    the page itself, ink type, its sections as strips; the action buttons wrap instead of
