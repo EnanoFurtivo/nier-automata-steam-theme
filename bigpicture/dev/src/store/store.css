@@ -959,7 +959,8 @@ html:root {
    older navigation marks it .gpfocus when the focus leaves that section for one of its own
    controls and never takes the class back, so it was a second frame beside the real focus
    (the app page's right column, the home calendar). The marked control inside a section
-   carries its own .gpfocus. */
+   carries its own .gpfocus. A classic button that holds its icon as a picture (the app page's
+   report flag) is a button: the ink bar (below), not the frame as well. */
 html.GamepadMode body .gpfocus:where(:not([data-react-nav-root])):not(:has(img, video, picture, [style*="background-image"])):not([style*="background-image"]):not(:is(.tab_item, .tab_row_item, .search_result_row, .wishlist_row, .home_page_takeunder, [data-featuretarget="gamehighlight-gamepadcarousel"] *, [data-featuretarget="about-this-game"] > div > *)) {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
@@ -976,12 +977,21 @@ html.GamepadMode body .gpfocus:where(:not([data-react-nav-root])):not(:has(img, 
 html.GamepadMode body .gpfocus:where(:not([data-react-nav-root])):not(:has(img, video, picture, [style*="background-image"])):not(:is(.home_page_takeunder, [data-featuretarget="gamehighlight-gamepadcarousel"] *, [data-featuretarget="about-this-game"] > div > *)) :is(svg, svg path) { fill: var(--nier-paper-hi) !important; }
 html.GamepadMode body .gpfocus::placeholder { color: var(--nier-paper-hi) !important; opacity: 0.7; }
 
-html.GamepadMode body .gpfocus:where(:not([data-react-nav-root])):is(:has(img, video, picture, [style*="background-image"]), [style*="background-image"], .home_page_takeunder, [data-featuretarget="gamehighlight-gamepadcarousel"] *, [data-featuretarget="about-this-game"] > div > *):not(:is(.tab_item, .tab_row_item, .search_result_row, .wishlist_row)) {
+html.GamepadMode body .gpfocus:where(:not([data-react-nav-root])):is(:has(img, video, picture, [style*="background-image"]), [style*="background-image"], .home_page_takeunder, [data-featuretarget="gamehighlight-gamepadcarousel"] *, [data-featuretarget="about-this-game"] > div > *):not(:is(.tab_item, .tab_row_item, .search_result_row, .wishlist_row, [class*='btn_'], [class*='btnv6_'], .recommendation_btn)) {
   outline: none !important;
   border-color: transparent !important;
   border-radius: 0 !important;
   box-shadow: 0 0 0 3px var(--nier-paper), 0 0 0 5px var(--nier-ink), var(--nier-shadow) !important;
   animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1 !important;
+}
+
+/* the app page's right column clips its overflow (Valve's game.css), and its panels are as wide
+   as it: a focused panel's frame (5px out, the shadow 3px more) lost both sides and read as two
+   rules. Clipped with a margin wide enough for the frame; flow-root keeps the block it made */
+html.GamepadMode body .rightcol.game_meta_data {
+  display: flow-root !important;
+  overflow: clip !important;
+  overflow-clip-margin: 10px;
 }
 
 /* list rows: the pod is narrower than on the desktop rows, to fit the 24px page gutter of the
@@ -1028,6 +1038,7 @@ html.GamepadMode body .gpfocus:where(:not([data-react-nav-root])) svg:has(> path
 html.GamepadMode body :is([class*='btn_'], [class*='btnv6_'], .recommendation_btn).gpfocus:not(#nier-none) {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
+  box-shadow: var(--nier-shadow) !important;
 }
 html.GamepadMode body :is([class*='btn_'], [class*='btnv6_'], .recommendation_btn).gpfocus:not(#nier-none) * {
   background: transparent !important;
@@ -1227,9 +1238,16 @@ html.GamepadMode body :is(.home_title, .home_section_title, [class~='SaleSection
 }
 html.GamepadMode body :is(.home_title, [data-featuretarget="discounts-and-events"] [role="heading"]),
 html.GamepadMode body [class~='SaleSectionLabelCtn'] > div:first-child:has(> [class~='SaleSectionHeader']) { flex: 1 1 auto !important; }
-/* a sale section's heading with its subtitle beside it: the hairline runs on after the
-   subtitle (the heading's own is then empty, its margin the gap between the two) */
-html.GamepadMode body [class~='SaleSectionLabelCtn'] > div:first-child:has(> [class~='SaleSectionHeader'] + [class~='SaleSectionSubtitle'])::after {
+/* a sale section's heading with its subtitle beside it, or one that is a link (a hub's "DLC for
+   your games", with "See all" beside it): the hairline runs on after the subtitle or the link
+   (the heading's own is then empty, its margin the gap), so the link's focus keeps its size */
+html.GamepadMode body [class~='SaleSectionLabelCtn'] > div:first-child:has(> a > [class~='SaleSectionHeader']) {
+  flex: 1 1 auto !important;
+  display: flex !important;
+  align-items: center !important;
+}
+html.GamepadMode body [class~='SaleSectionLabelCtn'] > div:first-child:has(> [class~='SaleSectionHeader'] + [class~='SaleSectionSubtitle'])::after,
+html.GamepadMode body [class~='SaleSectionLabelCtn'] > div:first-child:has(> a > [class~='SaleSectionHeader'])::after {
   content: "" !important;
   flex: 1;
   align-self: center;
