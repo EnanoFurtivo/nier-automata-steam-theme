@@ -682,6 +682,14 @@ div:has(> [role="radiogroup"]) > .settings_SettingsDialogBodyText::after {
 ._zzZzSSlx_BetaRow input[type="radio"]:checked { background: currentColor; }
 ._zzZzSSlx_SteamInputStatus,
 ._zzZzSSlx_DefaultOptionText { color: var(--nier-ink) !important; }
+._zzZzSSlx_ControllerPip._zzZzSSlx_ControllerConnected {
+  background-color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+  filter: none !important;
+}
+button._guvuNVRL_FatButton :is(._guvuNVRL_Label, ._guvuNVRL_Details, svg) { color: inherit !important; }
+button._guvuNVRL_FatButton ._guvuNVRL_Details { opacity: 0.75; }
+._guvuNVRL_Highlight { color: inherit !important; }
 ._zzZzSSlx_BuildInfo,
 ._zzZzSSlx_BuildInfo *,
 ._zzZzSSlx_PrivacyDLCDescription { color: var(--nier-ink-soft) !important; }
@@ -735,10 +743,12 @@ div:has(> [role="radiogroup"]) > .settings_SettingsDialogBodyText::after {
 ._tSXd7x61_ConfigurationButton {
   background: var(--nier-strip) !important;
   color: var(--nier-ink) !important;
+  border: 0 !important;
   border-radius: 0 !important;
   box-shadow: none !important;
   outline: none !important;
 }
+._tSXd7x61_ConfigurationButton._tSXd7x61_Selected:not(.gpfocus) { box-shadow: inset 4px 0 0 var(--nier-salmon) !important; }
 ._tSXd7x61_ConfigurationButton * { color: inherit !important; }
 ._tSXd7x61_ConfigurationButton svg,
 ._tSXd7x61_ConfigurationButton svg * { fill: currentColor !important; }
@@ -772,6 +782,15 @@ div:has(> [role="radiogroup"]) > .settings_SettingsDialogBodyText::after {
 ._C0tg64pn_ControllerActionKey._C0tg64pn_Disabled { opacity: 0.5; }
 ._C0tg64pn_KeyboardKeyLabel { color: inherit !important; }
 ._C0tg64pn_CardinalButtonGroup { color: var(--nier-ink) !important; }
+._C0tg64pn_CardinalButtonGroup::before { border-color: var(--nier-ink) !important; }
+._C0tg64pn_CardinalButtonGroup.gpfocus::before {
+  border-color: var(--nier-ink) !important;
+  background: var(--nier-strip-hi) !important;
+  filter: drop-shadow(3px 4px 0 rgba(74, 71, 64, 0.25)) !important;
+}
+._C0tg64pn_MouseCenterImage svg [stroke]:not([stroke="none"]) { stroke: var(--nier-ink) !important; }
+._C0tg64pn_MouseCenterImage svg path[fill]:not([fill="none"]) { fill: var(--nier-ink) !important; }
+._C0tg64pn_MouseCenterImage svg rect { fill: var(--nier-ink-soft) !important; stroke: var(--nier-ink-soft) !important; }
 ._C0tg64pn_CardinalButtonGroupButton > div { color: var(--nier-ink-mute) !important; }
 ._C0tg64pn_CardinalButtonGroupButton._C0tg64pn_SelectedBinding > div { color: var(--nier-salmon) !important; }
 ._C0tg64pn_CardinalButtonGroupButton.gpfocus { filter: none !important; }
