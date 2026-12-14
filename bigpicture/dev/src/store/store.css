@@ -84,16 +84,17 @@ body :is(div, section, a, span):is([style*="background-color"], [style*="backgro
 /* text painted with its background (background-clip: text) would be empty once the background
    goes: it is painted with its colour */
 body :is(div, span, a, p, h1, h2, h3, h4) { -webkit-text-fill-color: currentColor !important; }
-/* decorative shapes drawn in pseudo-elements (the dark band behind the specials carousel) */
+/* decorative shapes drawn in pseudo-elements (the dark band behind the specials carousel); not a
+   section tab's underline, which marks the open tab (layer 3) */
 body div:not([style*="background"])::before,
-body div:not([style*="background"])::after {
+body div:not([style*="background"]):where(:not([id^="Tab_"][role="button"]))::after {
   background-color: transparent !important;
   background-image: none !important;
 }
 .responsive_page_content_overlay { display: none !important; }
 
 /* text: ink, secondary text soft (a section tab keeps Steam's colour on itself, not on its
-   label: layer 3 draws the open tab's mark with it) */
+   label) */
 body :is(div, span, a, p, h1, h2, h3, h4, h5, li, td, th, label, b, strong):where(:not([id^="Tab_"][role="button"])) {
   color: var(--nier-ink) !important;
   text-shadow: none !important;
@@ -938,8 +939,10 @@ html:root {
    the ink bar with cream text, and anything that holds a picture (capsules, banners, screenshots)
    keeps it whole inside a paper gap and an ink frame, as the library's covers. So does what
    shows a picture without holding one: the wide banner under the carousel (its art is a class
-   background) and the app page's player, whose focused control layer lies over the <video>. */
-html.GamepadMode body .gpfocus:not(:has(img, video, picture, [style*="background-image"])):not([style*="background-image"]):not(:is(.tab_item, .tab_row_item, .search_result_row, .wishlist_row, .home_page_takeunder, [data-featuretarget="gamehighlight-gamepadcarousel"] *)) {
+   background) and the app page's player, whose focused control layer lies over the <video>.
+   And the app page's About This Game, a long text that the d-pad scrolls while it keeps the
+   focus: as the ink bar it was one ink block the height of the page, all cream text. */
+html.GamepadMode body .gpfocus:not(:has(img, video, picture, [style*="background-image"])):not([style*="background-image"]):not(:is(.tab_item, .tab_row_item, .search_result_row, .wishlist_row, .home_page_takeunder, [data-featuretarget="gamehighlight-gamepadcarousel"] *, [data-featuretarget="about-this-game"] > div > *)) {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
   outline: none !important;
@@ -948,14 +951,14 @@ html.GamepadMode body .gpfocus:not(:has(img, video, picture, [style*="background
   text-shadow: none !important;
   animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1 !important;
 }
-html.GamepadMode body .gpfocus:not(:has(img, video, picture, [style*="background-image"])):not([style*="background-image"]):not(:is(.tab_item, .tab_row_item, .search_result_row, .wishlist_row, .home_page_takeunder, [data-featuretarget="gamehighlight-gamepadcarousel"] *)) :where(*:not(svg, svg *)) {
+html.GamepadMode body .gpfocus:not(:has(img, video, picture, [style*="background-image"])):not([style*="background-image"]):not(:is(.tab_item, .tab_row_item, .search_result_row, .wishlist_row, .home_page_takeunder, [data-featuretarget="gamehighlight-gamepadcarousel"] *, [data-featuretarget="about-this-game"] > div > *)) :where(*:not(svg, svg *)) {
   color: var(--nier-paper-hi) !important;
   background-color: transparent !important;
 }
-html.GamepadMode body .gpfocus:not(:has(img, video, picture, [style*="background-image"])):not(:is(.home_page_takeunder, [data-featuretarget="gamehighlight-gamepadcarousel"] *)) :is(svg, svg path) { fill: var(--nier-paper-hi) !important; }
+html.GamepadMode body .gpfocus:not(:has(img, video, picture, [style*="background-image"])):not(:is(.home_page_takeunder, [data-featuretarget="gamehighlight-gamepadcarousel"] *, [data-featuretarget="about-this-game"] > div > *)) :is(svg, svg path) { fill: var(--nier-paper-hi) !important; }
 html.GamepadMode body .gpfocus::placeholder { color: var(--nier-paper-hi) !important; opacity: 0.7; }
 
-html.GamepadMode body .gpfocus:is(:has(img, video, picture, [style*="background-image"]), [style*="background-image"], .home_page_takeunder, [data-featuretarget="gamehighlight-gamepadcarousel"] *):not(:is(.tab_item, .tab_row_item, .search_result_row, .wishlist_row)) {
+html.GamepadMode body .gpfocus:is(:has(img, video, picture, [style*="background-image"]), [style*="background-image"], .home_page_takeunder, [data-featuretarget="gamehighlight-gamepadcarousel"] *, [data-featuretarget="about-this-game"] > div > *):not(:is(.tab_item, .tab_row_item, .search_result_row, .wishlist_row)) {
   outline: none !important;
   border-color: transparent !important;
   border-radius: 0 !important;
@@ -1096,15 +1099,16 @@ html body [data-featuretarget="discounts-and-events"] a > div:first-child + div:
   padding: 0 4px;
 }
 
-/* section tabs (tag and sale pages): Steam marks the open tab only by its colour, the
-   container's --SaleTabActiveColor (Steam blue), the others a light grey (a hashed rule; no
-   attribute tells them apart). That colour now draws a rule under each tab: ink under the open
-   one; under the others an ink line at a fifth, from the grey (the lighter the colour, the
-   fainter the ink: ink stays whole). Where relative colours are unknown, the colour itself */
+/* section tabs (tag and sale pages): Steam marks the open tab by the container's
+   --SaleTabActiveColor (Steam blue), in its text and in an underline (the tab's ::after, filled
+   only on the open tab; a hashed rule, no attribute tells the tabs apart). With that colour ink,
+   the underline is the open tab's ink rule; a faint ink layer over every underline gives the
+   others a faint one (ink over ink stays ink). Not from the tab's colour: the closed tabs' grey
+   would need a relative colour, which Steam's browser drops */
 html body [style*="--SaleTabActiveColor"] { --SaleTabActiveColor: var(--nier-ink) !important; }
-html body [style*="--SaleTabActiveColor"] [id^="Tab_"][role="button"]:not(.gpfocus) {
-  box-shadow: inset 0 -3px 0 currentColor !important;
-  box-shadow: inset 0 -3px 0 rgb(from currentColor 74 71 64 / calc((255 - r) / 181)) !important;
+html body [style*="--SaleTabActiveColor"] [id^="Tab_"][role="button"]:not(.gpfocus)::after {
+  height: 3px !important;
+  background-image: linear-gradient(rgba(74, 71, 64, 0.19), rgba(74, 71, 64, 0.19)) !important;
 }
 /* a section's subtitle: Steam halves its opacity, which a dark page can afford; here soft ink */
 html body [class~='SaleSectionSubtitle'] { opacity: 1 !important; color: var(--nier-ink-soft) !important; }
@@ -1166,7 +1170,8 @@ html.GamepadMode body [data-featuretarget] h2 { border-top-color: var(--nier-lin
 /* --- the client's look on the store's own titles and bars --------------------------------
    Section headings take the client's group heading (settings.css): a small ink square, caps
    in the page ink, regular weight, wide tracking, and a hairline to the end of the row where
-   the heading spans it. Steam draws them in four styles (sentence case at 600, caps at
+   the heading spans it (headings Steam shrink-wraps beside nothing are let span their row).
+   Steam draws them in four styles (sentence case at 600, caps at
    0.14em, 18px medium, 26px bold). React headings are found by their role; SaleSectionHeader
    is an old client name, so by attribute; the calendar's (no role) by its place above its
    subtitle */
@@ -1188,14 +1193,22 @@ html.GamepadMode body :is(.home_title, .home_section_title, [class~='SaleSection
   vertical-align: 0.12em;
   background: var(--nier-ink) !important;
 }
-html.GamepadMode body .home_section_title::after {
-  content: "";
+html.GamepadMode body :is(.home_title, .home_section_title, [class~='SaleSectionHeader'], [data-featuretarget] [role="heading"], [data-featuretarget="personal-calendar-home"] > div > div:last-child > div > div:first-child > div:only-child > div:first-child:not(:only-child)) {
+  display: flex !important;
+  align-items: center !important;
+}
+html.GamepadMode body :is(.home_title, .home_section_title, [class~='SaleSectionHeader'], [data-featuretarget] [role="heading"], [data-featuretarget="personal-calendar-home"] > div > div:last-child > div > div:first-child > div:only-child > div:first-child:not(:only-child))::after {
+  content: "" !important;
   flex: 1;
   align-self: center;
   height: 1px;
   margin-left: 16px;
   background: var(--nier-line) !important;
 }
+html.GamepadMode body :is(.home_title, [data-featuretarget="discounts-and-events"] [role="heading"]),
+html.GamepadMode body [class~='SaleSectionLabelCtn'] > div:first-child:has(> [class~='SaleSectionHeader']) { flex: 1 1 auto !important; }
+html.GamepadMode body .title_grid:has(> .home_section_title) { grid-template-columns: minmax(0, 1fr) auto !important; }
+html.GamepadMode body [data-featuretarget="personal-calendar-home"] > div > div:last-child > div > div:first-child > div:only-child:has(> div:first-child:not(:only-child)) { flex: 1 1 auto !important; }
 /* page titles (a tag's or category's hub, the app's name in its summary): the client's title,
    in its colour and weight, tracked, with the ghost copy right and down */
 html.GamepadMode body [class~='ContentHubTitle'],

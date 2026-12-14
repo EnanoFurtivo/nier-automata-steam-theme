@@ -128,13 +128,25 @@ the same way first does.
   cards the ink bar, every discount salmon, calendar media printed, 0 console errors. Fixed after
   it: a focused calendar day had no frame on screen (computed, but covered): Valve zooms its
   picture 5% on focus, past the day's edge; the zoom is now clipped to the day.
+- 2026-12-14, Steam Deck (stable), main 8e35cd2 (the design pass, ddbad4d), 0 off-palette on
+  home, Portal 2 and the RPG category, never two ink bars at once (none at load): the menu's
+  guard, the headings' one style, the home list tabs' rules, the hub title and the app's name
+  with the ghost copy, the discovery queue on paper. Changed after it:
+  - the closed section tabs' rule was still Steam's grey: Steam's browser drops a relative
+    colour from currentColor (`rgb(from currentColor ...)`), so the fallback drew the grey.
+    The rule is now the tab's own underline (its ::after, filled with --SaleTabActiveColor on
+    the open tab only, transparent on the others) with a faint ink layer over it on every tab.
+  - the hairline only on two headings: the others were shrink-wrapped (a grid's first column,
+    a flex row's first item, the calendar's column); they span their row now.
+  - the focused About This Game was one ink block 1326px tall with cream text (the d-pad
+    scrolls it and keeps the focus): it is framed as pictures are.
 - 2026-12-14, Steam Deck (stable), main ae6108a (ffc285f), 0 off-palette on home, Portal 2 and the
   RPG category: the calendar day framed all round (its link a block, one box), on the first day
   and one further right; the bundle card's salmon chip; the ink line over "About This Game";
   the full trailer's label cream on black; the open tab's rule follows a tab opened with A.
   Changed after it: the closed tabs' rule was Steam's light grey (a hashed rule sets it); it is
   now ink at a fifth, derived from that grey by a relative colour (the open tab's ink stays
-  whole).
+  whole). Not drawn on the Deck (see the next look).
 - 2026-12-14, Steam Deck (stable), main d2bab1d (the batched look: home, Portal 2, wishlist, the
   RPG category), 0 theme console errors: every deal discount and "Up to" a salmon chip; capsule,
   banner and player frames; calendar media printed; the achievements, Early Access and demo
@@ -201,6 +213,7 @@ labels are faint on bright art. The recommendation carousels' tag lines are loos
 - The ProtonDB plugin's badge floats over the app page: another plugin's, left alone.
 - The d-pad traces on the TV moved only partly (the probe opened a new virtual pad for each
   press); a trace with one pad held open would confirm every focus state live.
-- Not seen live yet: the design pass (above); the closed tabs' faint ink rule (relative
-  colour), the tag page's subtitle (the RPG category has none), Steam's 5% zoom on a focused
+- Not seen live yet: the closed tabs' faint ink rule (the underline with an ink layer), the
+  headings' hairlines to the row's end, the About panel framed, the accessibility features'
+  rows (Features is the right column: right from About), the tag page's subtitle (the RPG category has none), Steam's 5% zoom on a focused
   day (not seen to fire), the app page's recommendation and creator links framed.
