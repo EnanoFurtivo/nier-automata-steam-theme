@@ -12,10 +12,11 @@ from shared.tests.live.desktop import glitch_rules
 
 CSS = sorted((DESKTOP / "css").rglob("*.css"))
 
-# (file, substring of the problem): reported 2026-12-13, pending in the desktop theme
+# substrings of problems reported 2026-12-13 and pending in the desktop theme; matched in any
+# file, since the store CSS moves to desktop/css/store/
 KNOWN = (
-    ("gamepage.css", ".appactionbutton_PlayButton:hover .appactionbutton_ButtonText"),
-    ("store.css", ":is(.tab_item, .tab_row_item, .search_result_row):hover"),
+    ".appactionbutton_PlayButton:hover .appactionbutton_ButtonText",   # dev-desktop
+    ":is(.tab_item, .tab_row_item, .search_result_row):hover",          # dev-store-desktop
 )
 
 
@@ -23,7 +24,7 @@ def findings():
     out = []
     for f in CSS:
         for p in glitch_rules.problems(glitch_rules.glitch_selectors(f.read_text(encoding="utf-8"))):
-            out.append((f.name, p))
+            out.append((f.relative_to(DESKTOP).as_posix(), p))
     return out
 
 
@@ -33,13 +34,12 @@ class DesktopGlitchRulesTest(unittest.TestCase):
         self.assertGreater(len(sels), 0, "ninguna regla de desktop/css corre el glitch")
 
     def test_no_new_findings(self):
-        new = [f"{name}: {p}" for name, p in findings()
-               if not any(name == kf and ks in p for kf, ks in KNOWN)]
+        new = [f"{name}: {p}" for name, p in findings() if not any(k in p for k in KNOWN)]
         self.assertEqual(new, [])
 
     def test_known_still_present(self):
         found = findings()
-        fixed = [k for k in KNOWN if not any(name == k[0] and k[1] in p for name, p in found)]
+        fixed = [k for k in KNOWN if not any(k in p for _, p in found)]
         if fixed:
             self.skipTest(f"ya corregidos, sacarlos de KNOWN: {fixed}")
 
