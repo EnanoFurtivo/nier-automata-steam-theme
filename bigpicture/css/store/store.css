@@ -837,6 +837,14 @@ html.GamepadMode body :is(.home_title, .home_section_title, [class~='SaleSection
 }
 html.GamepadMode body :is(.home_title, [data-featuretarget="discounts-and-events"] [role="heading"]),
 html.GamepadMode body [class~='SaleSectionLabelCtn'] > div:first-child:has(> [class~='SaleSectionHeader']) { flex: 1 1 auto !important; }
+html.GamepadMode body [class~='SaleSectionLabelCtn'] > div:first-child:has(> [class~='SaleSectionHeader'] + [class~='SaleSectionSubtitle'])::after {
+  content: "" !important;
+  flex: 1;
+  align-self: center;
+  height: 1px;
+  margin-left: 16px;
+  background: var(--nier-line) !important;
+}
 html.GamepadMode body .title_grid:has(> .home_section_title) { grid-template-columns: minmax(0, 1fr) auto !important; }
 html.GamepadMode body [data-featuretarget="personal-calendar-home"] > div > div:last-child > div > div:first-child > div:only-child:has(> div:first-child:not(:only-child)) { flex: 1 1 auto !important; }
 html.GamepadMode body [class~='SaleSectionForCustomCSS'] > div:nth-child(2) > div:first-child > div:only-child > a[class~='Focusable']:only-child { font-size: 18px !important; }
