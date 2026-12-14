@@ -652,6 +652,7 @@
   display: flex !important;
   align-items: center;
   gap: 12px;
+  color: var(--nier-title) !important;
 }
 .downloads_SectionTitle::before {
   content: "";
@@ -681,7 +682,7 @@
   border-image: linear-gradient(var(--nier-ink), var(--nier-ink)) 1 0 / 1px 0 / 3px 0 !important;
 }
 .downloads_SectionItem:hover :is(.downloads_Name, .downloads_Value, .downloads_SectionItemStatus, .downloads_StartTime,
-    .downloads_ContentType, .downloads_DragHandle, .downloads_Text, .downloads_ContentTypes) { color: inherit !important; }
+    .downloads_ContentType, .downloads_DragHandle, .downloads_Text, .downloads_ContentTypes) { color: var(--nier-paper-hi) !important; }
 .downloads_SectionItem:hover :is(.downloads_Value, .downloads_StartTime, .downloads_SectionItemStatus) { opacity: 0.85; }
 .downloads_SectionItem:hover .downloads_Button:not(:hover) { background: transparent !important; color: inherit !important; }
 :is(.downloads_SectionItem .downloads_Button, .downloadgraph_Button) {
