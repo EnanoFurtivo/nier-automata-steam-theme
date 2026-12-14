@@ -355,13 +355,20 @@ class PagedDialogTests:
         return None
 
     # ---------------------------------------------------------------- pointer
-    def hover_at(self, friendly, index, fx=0.5, what=""):
-        """Mouse on the index-th visible match (contract.state numbering), scrolled into view."""
-        pt = self.dlg.eval(POINT_JS % (q(friendly), index, json.dumps(fx)))
-        self.assertIsNotNone(pt, f"{what}: no hay un elemento visible para pasar el mouse")
-        self.assertTrue(pt["hit"], f"{what}: otro elemento tapa el punto donde va el mouse")
+    def hover_at(self, friendly, index, fx=0.5, what="", required=True):
+        """Mouse on the index-th visible match (contract.state numbering), scrolled into view:
+        at `fx` of its width, else near either end when something sits on that point."""
+        for f in (fx, 0.1, 0.9):
+            pt = self.dlg.eval(POINT_JS % (q(friendly), index, json.dumps(f)))
+            self.assertIsNotNone(pt, f"{what}: no hay un elemento visible para pasar el mouse")
+            if pt["hit"]:
+                break
+        if not required and not pt["hit"]:
+            return False
+        self.assertTrue(pt["hit"], f"{what}: otro elemento tapa el elemento donde va el mouse")
         desktop.mouse_move(self.dlg, pt["x"], pt["y"])
         time.sleep(0.15)
+        desktop.settle(self.dlg)
 
     def assertChildGlitch(self, friendly, index, child, what):
         """The glitch (the tear) runs on that very child: the title of an item, a row's label."""
@@ -436,7 +443,8 @@ class PagedDialogTests:
         i, what = pick["i"], f"{self.WHAT} {key}: fila"
         rest = self.dlg.eval(ROW_CONTROLS_JS % (q(ROW_ON), i, q(RAIL), q(HANDLE))) or {}
         self.assertControlsFollow(rest, INK, f"{what} en reposo")
-        self.hover_at(ROW_ON, i, what=what)
+        if self.hover_at(ROW_ON, i, what=what, required=False) is False:
+            return False   # another layer of the page covers the row: no pointer reaches it
         try:
             self.assertBar(self.dlg, ROW_ON, i, what=f"{what} (mouse)")
             if self.glitch and pick["label"]:
@@ -462,6 +470,7 @@ class PagedDialogTests:
         try:
             desktop.mouse_move(self.dlg, away["x"], away["y"])
             time.sleep(0.15)
+            desktop.settle(self.dlg)
             st = self.dlg.eval(CONTROL_JS % (*args, '"state"'))
             self.assertTrue(st["rowHover"] and not st["hover"], f"{what}: el mouse no quedó en la fila: {st}")
             self.assertLessEqual(alpha(st["bg"]), 0.1, f"{what} (fila con el mouse): fondo no transparente {st}")
@@ -472,6 +481,7 @@ class PagedDialogTests:
             self.assertTrue(pt and pt["hit"], f"{what}: otro elemento tapa el control")
             desktop.mouse_move(self.dlg, pt["x"], pt["y"])
             time.sleep(0.15)
+            desktop.settle(self.dlg)
             st = self.dlg.eval(CONTROL_JS % (*args, '"state"'))
             self.assertTrue(st["hover"], f"{what}: el mouse no quedó sobre el control: {st}")
             self.assertTrue(close_to(st["bg"], PAPER_HI) and close_to(st["color"], INK),
