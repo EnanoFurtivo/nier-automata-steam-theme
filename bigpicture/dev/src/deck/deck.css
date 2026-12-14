@@ -78,7 +78,6 @@
   :root .mainmenu_Menu::before {
     padding-bottom: 8px;
     font-size: 24px;
-    text-shadow: -8px 6px 0 rgba(74, 71, 64, 0.18);
     background:
       linear-gradient(var(--nier-ink), var(--nier-ink)) left 10px / 12px 12px no-repeat,
       repeating-linear-gradient(90deg, rgba(74, 71, 64, 0.55) 0 1px, transparent 1px 22px) left bottom / 100% 6px no-repeat;
@@ -91,6 +90,13 @@
     padding-top: calc(var(--nier-list-top) - 10px - var(--nier-mm-top)) !important;
   }
   :root .mainmenu_Menu:has(.mainmenu_RunnningAppSeparator) > .mainmenu_ItemOuter { --nier-fh: 30px; }
+  /* the running game's own column (logo, Resume game … Exit game) is Steam's, y 40 to 494
+     (under its 40px bar, over its 40px footer). The logo (72px, 10px margins) and eight 40px
+     bars needed 482px: the column scrolled from its top and Exit game ended at y 514, half
+     under the clip (test-deck, in game). Here its bars match the first column's (30px, 15px
+     type) and the logo is 56px tall with 6px margins: centred, they run from y 87 to 441 */
+  :root ._xfZ18oWU_NavigationMenuItem { --nier-fh: 30px; font-size: 15px !important; }
+  :root img._xfZ18oWU_CurrentGameLogo { height: 56px !important; margin: 6px 20px !important; }
 }
 
 /* --- a 16:10 screen ---------------------------------------------------------------------
