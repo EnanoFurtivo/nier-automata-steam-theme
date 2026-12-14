@@ -18,15 +18,15 @@ client; the rest is read from code.
 
 ## Measured
 
-| | Steam Deck (Steam beta, English) | Living-room TV (Steam stable, 4K) |
+| | Steam Deck (English) | Living-room TV (Steam stable, 4K) |
 |---|---|---|
-| user agent | `... Valve Steam Gamepad [Steam Deck Beta]/default/<build> ...` | `... Valve Steam Gamepad ...` |
+| user agent | `... Valve Steam Gamepad [Steam Deck Stable]/default/<build> ...` (`[Steam Deck Beta]` on beta) | `... Valve Steam Gamepad ...` |
 | page target | the page itself (title = page title), no overlay | same |
-| viewport | 854x386 CSS px at DPR 1.5 | 1500x697 CSS px at DPR 2.56 |
+| viewport | 854x410 CSS px at DPR 1.5 (stable, nothing else on screen; 854x386 on beta, 854x376 with other UI up) | 1500x697 CSS px at DPR 2.56 |
 | layout | responsive (`max-width: 910px` matches): mobile layout | desktop layout plus the gamepad sheets |
 | `<html>` (classic pages) | `responsive client GamepadMode BasicUI gpnav_active` | same |
 | `<html>` (React pages) | `GamepadMode BasicUI responsive touch` | same |
-| storepages injection | (its CSS Loader copy predated the tab) | **yes**: store-assets, store and the option files bound to storepages |
+| storepages injection | **yes** (stable): the same seven styles | **yes**: store-assets, store and the option files bound to storepages (7 styles) |
 
 - **Other stylesheets.** With the gamepad UA the server adds `store_gamepad.css`,
   `shared_gamepad.css`, `home_gamepad.css` / `search_gamepad.css` / `game_gamepad.css` and
@@ -75,6 +75,22 @@ Injected on `storepages` (`~https://store.steampowered.com~`), in this order:
 When the desktop store CSS changes, re-copy layer 2 from it (same transform) and update the
 commit in the header.
 
+### What CSS Loader changes when it injects
+
+CSS Loader does not inject the file as written (`css_inject.py` in the plugin):
+
+- every `.name` and every `[class~="name"]` (also `*=`, `^=`, `|=`, double quotes only) whose
+  name is an *older* value in `css_translations.json` becomes the client's latest hash. Some
+  store names are old client names (`StoreSaleDiscountBox`, `StoreSalePriceWidgetContainer`,
+  `SaleSectionCtn`, `WidgetHeaderCtn`, `subtitle`, ...): written that way they stop matching on
+  the store. The store source writes class attribute selectors with single quotes, which it
+  leaves alone;
+- every backslash is doubled, so a CSS escape (`content: "\25B8"`) shows as text. Write the
+  character itself.
+
+`store_assets.py --check` fails on either form in `src/store/store.css`. Offline renders that
+inject the built file directly do not show this; mapping it the same way first does.
+
 ## Offline rendering: what snapshots can and cannot show
 
 - They show the page at any viewport with any CSS, with no request to Steam. Live captures keep
@@ -86,10 +102,29 @@ commit in the header.
   Offline shots must force `animation-duration: 0s; transition: none`, or the glitch's first
   cut hides half of every focused element.
 - Blocking URLs breaks loading styles from the archive: emulate the network offline instead.
+- A page saved while the theme was loaded carries the theme's CSS as `cid:` stylesheets. To try
+  new CSS on it, disable those sheets first (any sheet whose rules mention `--nier-`), or the
+  old rules still win.
+- Lazy React sections (the home page's personal calendar) are empty in a saved page unless they
+  were scrolled into view before saving.
+
+## Live checks
+
+- 2026-12-14, Steam Deck (stable), theme main 5ff251c: no Steam blue or green left; rows, chips,
+  the cart and the app page's blocks take the ink bar; capsules the paper gap and frame. Fixed
+  after it: the player's control layer and the wide home banner were drawn as ink bars over their
+  picture; the home calendar's capsules were faded by layer 2's charts rule; trailers played
+  unprinted; focused classic buttons (`.btn_*`) are white with black text in Valve's sheet.
+- 2026-12-14, living-room TV (stable, latam), the same build, 0 console errors: the same two ink
+  bars over the player and the banner, the calendar faded, and the bundle discounts green: CSS
+  Loader had rewritten the `[class~="..."]` selectors (above). Fixed with them. Also fixed: a
+  focused calendar day swaps in a trailer or screenshot that played unprinted, and a bundle's
+  purchase card (it holds its items' icons) took the picture frame instead of the ink bar.
+  Left: the ProtonDB Badges plugin's badge over the app page (another plugin); one oversized
+  first frame in the cart, gone on the next press (not the theme: its glitch only shifts).
 
 ## Open
 
 - The ProtonDB plugin's badge floats over the app page: another plugin's, left alone.
 - The d-pad traces on the TV moved only partly (the probe opened a new virtual pad for each
   press); a trace with one pad held open would confirm every focus state live.
-- Steam Deck captures of the app page and the wishlist.
