@@ -805,14 +805,14 @@ html body [class~='AppVideoCtn'] .Panel:has(> video) > :is(div:has(+ video), vid
   text-shadow: 0 0 3px rgba(74, 71, 64, 0.9), 0 1px 2px rgba(74, 71, 64, 0.9) !important;
 }
 html.GamepadMode body [data-featuretarget] h2 { border-top-color: var(--nier-line) !important; }
-html.GamepadMode body :is(.home_title, .home_section_title, [class~='SaleSectionHeader'], [data-featuretarget] [role="heading"], [data-featuretarget="personal-calendar-home"] > div > div:last-child > div > div:first-child > div:only-child > div:first-child:not(:only-child), [class~='SaleSectionForCustomCSS'] > div:nth-child(2) > div:first-child > div:only-child > a[class~='Focusable']:only-child) {
+html.GamepadMode body :is(.home_title, .home_section_title, [class~='SaleSectionHeader'], [data-featuretarget] [role="heading"], [data-featuretarget="personal-calendar-home"] > div > div:last-child > div > div:first-child > div:only-child > div:first-child:not(:only-child), [class~='SaleSectionForCustomCSS'] > div:nth-child(2) > div:first-child > div:only-child > a[class~='Focusable']:only-child, .newonsteam_buckets .bucket > h2, .home_tabs_content > h2.tab_content_title, h2#steam_curators_home_suggested_curators) {
   color: var(--nier-ink) !important;
   font-weight: 400 !important;
   text-transform: uppercase !important;
   letter-spacing: 0.16em !important;
   text-shadow: none !important;
 }
-html.GamepadMode body :is(.home_title, .home_section_title, [class~='SaleSectionHeader'], [data-featuretarget] [role="heading"], [data-featuretarget="personal-calendar-home"] > div > div:last-child > div > div:first-child > div:only-child > div:first-child:not(:only-child), [class~='SaleSectionForCustomCSS'] > div:nth-child(2) > div:first-child > div:only-child > a[class~='Focusable']:only-child)::before {
+html.GamepadMode body :is(.home_title, .home_section_title, [class~='SaleSectionHeader'], [data-featuretarget] [role="heading"], [data-featuretarget="personal-calendar-home"] > div > div:last-child > div > div:first-child > div:only-child > div:first-child:not(:only-child), [class~='SaleSectionForCustomCSS'] > div:nth-child(2) > div:first-child > div:only-child > a[class~='Focusable']:only-child, .newonsteam_buckets .bucket > h2, .home_tabs_content > h2.tab_content_title, h2#steam_curators_home_suggested_curators)::before {
   content: "" !important;
   display: inline-block;
   flex: none;
@@ -823,11 +823,11 @@ html.GamepadMode body :is(.home_title, .home_section_title, [class~='SaleSection
   vertical-align: 0.12em;
   background: var(--nier-ink) !important;
 }
-html.GamepadMode body :is(.home_title, .home_section_title, [class~='SaleSectionHeader'], [data-featuretarget] [role="heading"], [data-featuretarget="personal-calendar-home"] > div > div:last-child > div > div:first-child > div:only-child > div:first-child:not(:only-child), [class~='SaleSectionForCustomCSS'] > div:nth-child(2) > div:first-child > div:only-child > a[class~='Focusable']:only-child) {
+html.GamepadMode body :is(.home_title, .home_section_title, [class~='SaleSectionHeader'], [data-featuretarget] [role="heading"], [data-featuretarget="personal-calendar-home"] > div > div:last-child > div > div:first-child > div:only-child > div:first-child:not(:only-child), [class~='SaleSectionForCustomCSS'] > div:nth-child(2) > div:first-child > div:only-child > a[class~='Focusable']:only-child, .newonsteam_buckets .bucket > h2, .home_tabs_content > h2.tab_content_title, h2#steam_curators_home_suggested_curators) {
   display: flex !important;
   align-items: center !important;
 }
-html.GamepadMode body :is(.home_title, .home_section_title, [class~='SaleSectionHeader'], [data-featuretarget] [role="heading"], [data-featuretarget="personal-calendar-home"] > div > div:last-child > div > div:first-child > div:only-child > div:first-child:not(:only-child), [class~='SaleSectionForCustomCSS'] > div:nth-child(2) > div:first-child > div:only-child > a[class~='Focusable']:only-child)::after {
+html.GamepadMode body :is(.home_title, .home_section_title, [class~='SaleSectionHeader'], [data-featuretarget] [role="heading"], [data-featuretarget="personal-calendar-home"] > div > div:last-child > div > div:first-child > div:only-child > div:first-child:not(:only-child), [class~='SaleSectionForCustomCSS'] > div:nth-child(2) > div:first-child > div:only-child > a[class~='Focusable']:only-child, .newonsteam_buckets .bucket > h2, .home_tabs_content > h2.tab_content_title, h2#steam_curators_home_suggested_curators)::after {
   content: "" !important;
   flex: 1;
   align-self: center;
@@ -848,6 +848,12 @@ html.GamepadMode body [class~='SaleSectionLabelCtn'] > div:first-child:has(> [cl
 html.GamepadMode body .title_grid:has(> .home_section_title) { grid-template-columns: minmax(0, 1fr) auto !important; }
 html.GamepadMode body [data-featuretarget="personal-calendar-home"] > div > div:last-child > div > div:first-child > div:only-child:has(> div:first-child:not(:only-child)) { flex: 1 1 auto !important; }
 html.GamepadMode body [class~='SaleSectionForCustomCSS'] > div:nth-child(2) > div:first-child > div:only-child > a[class~='Focusable']:only-child { font-size: 18px !important; }
+html.GamepadMode body h2#steam_curators_home_suggested_curators > b:first-child { margin-right: 0.45em; }
+html.GamepadMode body h2.pageheader {
+  font-size: 26px !important;
+  text-transform: uppercase !important;
+}
+html.GamepadMode body h2.pageheader,
 html.GamepadMode body [class~='ContentHubTitle'],
 html.GamepadMode body [class~='SaleBackground'] > div > h1,
 html.GamepadMode body [data-featuretarget="gamehighlight-gamepadcarousel"] [role="button"]:first-child > div:only-child > div:nth-child(2):last-child > div:first-child > span:only-child {
@@ -901,6 +907,14 @@ html.GamepadMode body .curator_header_ctn :is(svg, svg path) { fill: var(--nier-
 html.GamepadMode body .curator_header_ctn img.ext { filter: brightness(0) opacity(0.7) !important; }
 html.GamepadMode body .curator_header_ctn .follow_controls > :not([class*='btn_']) { background: linear-gradient(var(--nier-strip), var(--nier-strip)) var(--nier-paper) !important; }
 html.GamepadMode body img[src*="/public/images/v6/ico/"] { filter: brightness(0) opacity(0.7) !important; }
+html.GamepadMode body .responsive_page_frame .responsive_page_menu_ctn.localmenu {
+  background: var(--nier-paper) !important;
+  box-shadow: inset 2px 0 0 var(--nier-ink), -6px 0 18px rgba(74, 71, 64, 0.25) !important;
+}
+html.GamepadMode body .responsive_page_frame.localmenu_active .responsive_page_content_overlay {
+  background: rgba(210, 204, 181, 0.7) !important;
+}
+html.GamepadMode body [class~='BB_Table'] :is(tr, th, td) { border-color: var(--nier-line) !important; }
 html.GamepadMode body :focus { outline: none !important; }
 html.GamepadMode body div:empty[style*="left:"][style*="top:"][style*="width:"][style*="height:"] {
   outline: none !important;
