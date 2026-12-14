@@ -117,4 +117,4 @@ Unofficial fan theme. NieR:Automata belongs to Square Enix; this theme is not af
 ```
 
 **Images** (in this order): library home, a game page, a context menu, Settings and the
-Carátulas option comparison. They are made locally and not committed yet.
+Carátulas option comparison, from `screenshots/desktop/`.

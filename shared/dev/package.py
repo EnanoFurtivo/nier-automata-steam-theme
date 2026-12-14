@@ -47,9 +47,14 @@ THEMES = {
             "screenshots/11-caratulas.jpg",
         ],
     },
-    # no store images yet: the package warns instead of failing
     "desktop": {"dir": "desktop", "name": "NieR-Automata Desktop", "branch": "store-desktop",
-                "images": []},
+                "images": [
+                    "screenshots/desktop/01-biblioteca.jpg",
+                    "screenshots/desktop/02-juego.jpg",
+                    "screenshots/desktop/03-menu-contextual.jpg",
+                    "screenshots/desktop/04-configuracion.jpg",
+                    "screenshots/desktop/05-caratulas.jpg",
+                ]},
 }
 THEME = os.path.join(REPO, THEMES["bigpicture"]["dir"])  # default theme folder
 
