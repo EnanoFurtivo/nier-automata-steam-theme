@@ -33,6 +33,9 @@
       "QuickAccess",
       "MainMenu"
     ],
+    "css/deck/deck.css": [
+      "everywhere"
+    ],
     "css/shell.css": [
       "bigpicture"
     ],
