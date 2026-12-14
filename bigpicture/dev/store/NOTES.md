@@ -128,6 +128,13 @@ the same way first does.
   cards the ink bar, every discount salmon, calendar media printed, 0 console errors. Fixed after
   it: a focused calendar day had no frame on screen (computed, but covered): Valve zooms its
   picture 5% on focus, past the day's edge; the zoom is now clipped to the day.
+- 2026-12-14, Steam Deck (stable), main ae6108a (ffc285f), 0 off-palette on home, Portal 2 and the
+  RPG category: the calendar day framed all round (its link a block, one box), on the first day
+  and one further right; the bundle card's salmon chip; the ink line over "About This Game";
+  the full trailer's label cream on black; the open tab's rule follows a tab opened with A.
+  Changed after it: the closed tabs' rule was Steam's light grey (a hashed rule sets it); it is
+  now ink at a fifth, derived from that grey by a relative colour (the open tab's ink stays
+  whole).
 - 2026-12-14, Steam Deck (stable), main d2bab1d (the batched look: home, Portal 2, wishlist, the
   RPG category), 0 theme console errors: every deal discount and "Up to" a salmon chip; capsule,
   banner and player frames; calendar media printed; the achievements, Early Access and demo
@@ -168,6 +175,6 @@ package check's `STEAM_VARS`). That colour, remapped to ink, now draws a rule un
 - The ProtonDB plugin's badge floats over the app page: another plugin's, left alone.
 - The d-pad traces on the TV moved only partly (the probe opened a new virtual pad for each
   press); a trace with one pad held open would confirm every focus state live.
-- Not seen live yet: the calendar day's frame (block links), the purchase card's chip, the
-  gamepad headings' line, the category trailer's label, the tag page's subtitle (the RPG
-  category has none), the open tab's rule following a tab opened with A.
+- Not seen live yet: the closed tabs' faint ink rule (relative colour), the tag page's subtitle
+  (the RPG category has none), Steam's 5% zoom on a focused day (not seen to fire), the app
+  page's recommendation and creator links framed.
