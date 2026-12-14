@@ -55,10 +55,16 @@
 ._TabContentsScroll {
   padding-bottom: calc(var(--gamepadui-current-footer-height, 40px) + 16px) !important;
 }
-/* scrolling a focused row into view stops above the bottom guard, not under it */
+/* scrolling a focused row into view stops above the bottom guard and clear of the fade over
+   it (the mask above: footer + band inset), with room for the bar's offset shadow, so a
+   focused ink bar at the bottom is never half faded into the paper. Steam's focus scrolling
+   reads the scroller's computed scroll-padding. Also the downloads list and the achievements
+   page's scrolling box (the design system's Overflow box), which are neither. */
 .DialogContent,
-._TabContentsScroll {
-  scroll-padding-bottom: calc(var(--gamepadui-current-footer-height, 40px) + 16px) !important;
+._TabContentsScroll,
+.downloads_ItemListScrollWrapper,
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"] [class~="_2TSlFWDDfIzDdGWNXFfeFV"] {
+  scroll-padding-bottom: calc(var(--gamepadui-current-footer-height, 40px) + var(--nier-band-inset) + 12px) !important;
 }
 .header_Header.header_OverrideHeaderBackground,
 .header_Header.header_SuppressInteraction { background: var(--nier-grid), var(--nier-vignette) 0 0 / 100vw 100vh no-repeat, var(--nier-deco) 0 0 / 100vw 100vh no-repeat, var(--nier-pattern) 0 0 / var(--nier-pattern-size), var(--nier-paper) !important; }
