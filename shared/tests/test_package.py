@@ -84,7 +84,8 @@ class ManifestCheckTests(unittest.TestCase):
         patch = self.manifest["patches"]["Teclado en pantalla"]
         self.assertEqual(patch["type"], "checkbox")
         self.assertEqual(patch["default"], "Yes")
-        self.assertEqual(patch["values"]["Yes"], {"css/keyboard.css": ["bigpicture"]})
+        self.assertEqual(patch["values"]["Yes"], {"css/keyboard.css": ["bigpicture"],
+                                                  "css/deck/keyboard.css": ["bigpicture"]})
         self.assertEqual(patch["values"]["No"], {})
 
     def test_search_not_tied_to_keyboard_toggle(self):
