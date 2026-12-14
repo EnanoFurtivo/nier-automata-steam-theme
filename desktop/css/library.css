@@ -46,8 +46,8 @@
 .gamelistdropdown_CheckboxWithImage svg :is(path, line, polyline, circle) { stroke: currentColor !important; }
 .gamelistdropdown_Bar .gamelistdropdown_CheckboxWithImage svg [fill="none"] { fill: none !important; }
 .gamelistdropdown_CheckboxWithImage:not(.gamelistdropdown_Disabled):hover { background: var(--nier-strip) !important; }
-.gamelistdropdown_CheckboxWithImage.gamelistdropdown_Active,
-.gamelistdropdown_CheckboxWithImage.gamelistdropdown_Active:hover {
+.gamelistdropdown_CheckboxWithImage:is(.gamelistdropdown_Active,.RQcpt2-HN6o-),
+.gamelistdropdown_CheckboxWithImage:is(.gamelistdropdown_Active,.RQcpt2-HN6o-):hover {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
 }
@@ -321,8 +321,8 @@
   box-shadow: 0 1px 0 var(--nier-line), 0 -1px 0 var(--nier-line) !important;
 }
 .libraryhomenewupdates_EventTime { color: var(--nier-ink-soft) !important; letter-spacing: 0.08em; }
-.libraryhomenewupdates_PartnerEventRowCapsule > div:not(.libraryhomenewupdates_HoversEnabled):not(.libraryhomenewupdates_GameIconAndName),
-.libraryhomenewupdates_PartnerEventRowCapsule > div:not(.libraryhomenewupdates_HoversEnabled):not(.libraryhomenewupdates_GameIconAndName) * {
+.libraryhomenewupdates_PartnerEventRowCapsule > div:not(:is(.libraryhomenewupdates_HoversEnabled,.kf0RX4OzpYw-)):not(.libraryhomenewupdates_GameIconAndName),
+.libraryhomenewupdates_PartnerEventRowCapsule > div:not(:is(.libraryhomenewupdates_HoversEnabled,.kf0RX4OzpYw-)):not(.libraryhomenewupdates_GameIconAndName) * {
   color: var(--nier-ink) !important;
 }
 .libraryhomenewupdates_GameIconAndName {
@@ -349,11 +349,15 @@
   border-radius: 0 !important;
 }
 .libraryhomenewupdates_EventOptions:hover > div { background-color: var(--nier-ink) !important; }
-:is(.libraryhomenewupdates_HoversEnabled:hover, .gpfocus > .libraryhomenewupdates_HoversEnabled) .libraryhomenewupdates_EventSummaryContainer {
+.libraryhomenewupdates_EventOptions > div::after {
+  background-color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+:is(:is(.libraryhomenewupdates_HoversEnabled,.kf0RX4OzpYw-):hover, .gpfocus > :is(.libraryhomenewupdates_HoversEnabled,.kf0RX4OzpYw-)) .libraryhomenewupdates_EventSummaryContainer {
   background-color: color-mix(in srgb, var(--nier-panel) 90%, transparent) !important;
 }
-:is(.libraryhomenewupdates_HoversEnabled:hover, .gpfocus > .libraryhomenewupdates_HoversEnabled) .libraryhomenewupdates_EventSummaryText { color: var(--nier-ink) !important; }
-:is(.libraryhomenewupdates_HoversEnabled:hover, .gpfocus > .libraryhomenewupdates_HoversEnabled) .libraryhomenewupdates_EventSummaryType {
+:is(:is(.libraryhomenewupdates_HoversEnabled,.kf0RX4OzpYw-):hover, .gpfocus > :is(.libraryhomenewupdates_HoversEnabled,.kf0RX4OzpYw-)) .libraryhomenewupdates_EventSummaryText { color: var(--nier-ink) !important; }
+:is(:is(.libraryhomenewupdates_HoversEnabled,.kf0RX4OzpYw-):hover, .gpfocus > :is(.libraryhomenewupdates_HoversEnabled,.kf0RX4OzpYw-)) .libraryhomenewupdates_EventSummaryType {
   color: var(--nier-ink-soft) !important;
   letter-spacing: 0.14em;
 }
