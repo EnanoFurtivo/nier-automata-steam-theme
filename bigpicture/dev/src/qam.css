@@ -12,16 +12,33 @@
 
 .quickaccessmenu_QuickAccessMenu {
   /* where the window lies on the screen: under Big Picture's bar and guard, ending above the
-     bottom guard (--nier-chrome-h shorter than the screen); over a game, the whole screen height */
+     bottom guard (--nier-chrome-h shorter than the screen); over a game, the whole screen
+     height. Its left edge is --nier-qam-x from the screen's right edge: 400px of the 854px
+     window show (shell.css), all of it while a chat is open (below) */
   --nier-qam-screen-h: calc(100vh + var(--nier-chrome-h));
   --nier-qam-top: var(--nier-chrome-top);
+  --nier-qam-x: 400px;
+  --nier-qam-screen-w: calc(var(--nier-qam-screen-h) * 16 / 9);
+  --nier-qam-at: calc(var(--nier-qam-x) - var(--nier-qam-screen-w)) calc(0px - var(--nier-qam-top));
   --nier-rail: linear-gradient(90deg, rgba(74, 71, 64, 0.24) 0 10px, transparent 10px 13px, rgba(74, 71, 64, 0.32) 13px 15px);
   position: relative;
-  background: transparent !important;
   border-left: none !important;
   box-shadow: none !important;
   color: var(--nier-ink) !important;
+  /* Translucent fills over a transparent window come out dark: gamescope blends the window
+     with each fill's colour already multiplied by its alpha (a 0.4 strip over the paper read
+     (131,127,112) instead of (163,156,138), measured on the Deck; the TV does the same, see
+     mainmenu.css). So the window is not transparent: it paints the page's own layers, fixed to
+     the screen where Big Picture's veil (shell.css) draws them behind it, and the option bars,
+     the focused tab and the sliders' empty segments blend inside the window, in their colours. */
+  background-color: var(--nier-paper) !important;
+  background-image: var(--nier-grid-h), var(--nier-grid-v), var(--nier-vignette), var(--nier-deco), var(--nier-pattern) !important;
+  background-repeat: repeat, repeat, no-repeat, no-repeat, repeat !important;
+  background-size: auto, auto, var(--nier-qam-screen-w) var(--nier-qam-screen-h), var(--nier-qam-screen-w) var(--nier-qam-screen-h), var(--nier-pattern-size) !important;
+  background-position: var(--nier-qam-at), var(--nier-qam-at), var(--nier-qam-at), var(--nier-qam-at), var(--nier-qam-at) !important;
+  background-attachment: fixed !important;
 }
+.QAMFriendExpanded .quickaccessmenu_QuickAccessMenu { --nier-qam-x: 100vw; }
 .quickaccessmenu_Menu,
 .quickaccessmenu_TabGroupPanel,
 .quickaccessmenu_AllTabContents { background: transparent !important; box-shadow: none !important; }
@@ -205,9 +222,8 @@
    its own.) */
 .quickaccessmenu_Title,
 .remoteplay_QuickAccessTitle {
-  --nier-qam-screen-w: calc(var(--nier-qam-screen-h) * 16 / 9);
-  --nier-qam-at: calc(400px - var(--nier-qam-screen-h) * 16 / 9) calc(0px - var(--nier-qam-top));
-  /* (the grid takes Big Picture's period here: opt/scanlines-menus.css) */
+  /* (--nier-qam-at and its sizes come from the window, above; the grid takes Big Picture's
+     period here: opt/scanlines-menus.css) */
   box-shadow: none !important;
   color: var(--nier-title) !important;
   font-size: 21px !important;
@@ -239,7 +255,7 @@
     var(--nier-pattern) !important;
   background-repeat: no-repeat, no-repeat, repeat, repeat, no-repeat, no-repeat, repeat !important;
   background-size: 13px 13px, 100% 6px, auto, auto, var(--nier-qam-screen-w) var(--nier-qam-screen-h), var(--nier-qam-screen-w) var(--nier-qam-screen-h), var(--nier-pattern-size) !important;
-  background-position: 0 calc(12px + 0.65em - 6.5px), 0 100%, var(--nier-qam-at), var(--nier-qam-at), var(--nier-qam-at), var(--nier-qam-at), 0 0 !important;
+  background-position: 0 calc(12px + 0.65em - 6.5px), 0 100%, var(--nier-qam-at), var(--nier-qam-at), var(--nier-qam-at), var(--nier-qam-at), var(--nier-qam-at) !important;
   background-attachment: scroll, scroll, fixed, fixed, fixed, fixed, fixed !important;
   z-index: 5;
 }
