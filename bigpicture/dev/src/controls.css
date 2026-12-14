@@ -311,7 +311,7 @@ button.DialogButton.gpfocus,
    over a black veil, but base.css hands the system's text colours to the ink, so the rest of
    the list read ink on slate. Here it is a context menu's sheet (dialogs.css): paper framed in
    ink over the modal veil, ink options with the ■ marker, the current one on a deeper strip,
-   the focused one the ink bar. */
+   the focused one the ink bar (data-focused once the pad moves, :focus as the list opens). */
 [class~="b6REwy0BZ4AsRkjoOYX0G"]:has(> [role="listbox"]) {
   background: rgba(74, 71, 64, 0.55) !important;
   backdrop-filter: blur(4px) grayscale(0.8) sepia(0.25) !important;
@@ -341,7 +341,7 @@ button.DialogButton.gpfocus,
   background: currentColor;
 }
 [class~="_1PUg8GjnBeN7rBK-dcyQFl"][class~="_1i6AhxSEgz1FAUyiEt1Xsk"][role="listbox"] [class~="_20oF9tLSfptitLraDOp6X6"][role="option"][data-selected="true"] { background: var(--nier-strip-hi) !important; }
-[class~="_1PUg8GjnBeN7rBK-dcyQFl"][class~="_1i6AhxSEgz1FAUyiEt1Xsk"][role="listbox"] [class~="_20oF9tLSfptitLraDOp6X6"][role="option"]:is([data-focused="true"], .gpfocus) {
+[class~="_1PUg8GjnBeN7rBK-dcyQFl"][class~="_1i6AhxSEgz1FAUyiEt1Xsk"][role="listbox"] [class~="_20oF9tLSfptitLraDOp6X6"][role="option"]:is([data-focused="true"], .gpfocus, :focus) {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
 }
