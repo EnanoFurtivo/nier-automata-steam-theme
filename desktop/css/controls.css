@@ -6,6 +6,7 @@
   border: 0 !important;
   border-radius: 0 !important;
   box-shadow: none !important;
+  font-weight: 400 !important;
   letter-spacing: var(--nier-track);
   text-shadow: none !important;
 }
@@ -37,3 +38,7 @@
 .DialogInput:focus:where(:root:not(.GamepadMode), :root:not(.GamepadMode) *),
 .DialogTextInputBase:focus:where(:root:not(.GamepadMode), :root:not(.GamepadMode) *) { box-shadow: inset 0 0 0 1px var(--nier-ink) !important; }
 :is(.DialogInput, .DialogTextInputBase):where(:root:not(.GamepadMode), :root:not(.GamepadMode) *)::placeholder { color: var(--nier-ink-soft) !important; }
+.avatarHolder:where(:root:not(.GamepadMode), :root:not(.GamepadMode) *) .avatar { border-color: var(--nier-line) !important; box-shadow: none !important; }
+.avatarHolder:where(:root:not(.GamepadMode), :root:not(.GamepadMode) *) .avatarStatus { background: var(--nier-ink-mute) !important; }
+.avatarHolder:is(.online, .ingame):where(:root:not(.GamepadMode), :root:not(.GamepadMode) *) .avatarStatus { background: var(--nier-mint) !important; }
+.avatarHolder.awayOrSnooze:where(:root:not(.GamepadMode), :root:not(.GamepadMode) *) .avatarStatus { opacity: 0.5; }

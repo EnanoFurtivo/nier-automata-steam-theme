@@ -90,6 +90,24 @@
     var(--nier-pattern) 0 0 / var(--nier-pattern-size),
     var(--nier-paper) !important;
 }
+/* the bottom of the window is the guard: a list that runs past it slides out under a short
+   fade (--nier-band-inset, as the pages in shell.css and the sheets in dialogs.css) instead of
+   being cut flat on it, and its last row can scroll clear of that fade. The friends list
+   scrolls on its own (Steam: padding 8px, no room), every other tab in the panel. */
+.quickaccessmenu_TabGroupPanel:not(:has(.friendlistListContainer)),
+.FriendsListAndChatsSteamDeck .friendlistListContainer {
+  -webkit-mask-image: linear-gradient(#000 calc(100% - var(--nier-band-inset)), transparent) !important;
+  mask-image: linear-gradient(#000 calc(100% - var(--nier-band-inset)), transparent) !important;
+}
+.quickaccessmenu_TabGroupPanel:not(:has(.friendlistListContainer))::after {
+  content: "";
+  flex: none;
+  height: calc(var(--nier-band-inset) + 8px);
+}
+.FriendsListAndChatsSteamDeck .friendlistListContainer {
+  padding-bottom: calc(var(--nier-band-inset) + 8px) !important;
+  scroll-padding-bottom: calc(var(--nier-band-inset) + 12px) !important;
+}
 /* Steam's faint white hairline right of the tab icons: off */
 .quickaccessmenu_TabsWithFooter::after,
 .quickaccessmenu_Tabs::after { display: none !important; }
@@ -269,7 +287,8 @@
   text-shadow: var(--nier-title-ghost) !important;
   text-transform: uppercase;
   white-space: normal !important;
-  text-wrap: balance;
+  /* !important: the white-space shorthand above is !important and sets text-wrap too */
+  text-wrap: balance !important;
   overflow: visible !important;
   position: relative;
   padding-left: 30px !important;
@@ -856,10 +875,11 @@
 
 /* CSS Loader: a theme's options chevron sat alone on a row of its own under the theme, a strip
    box beside an empty row that read as an empty drop-down. It becomes a small handle tucked
-   under the theme's toggle, as wide as the toggle, level with the version line; the row is
-   lifted by the space it no longer needs (--nier-cl-lift: chip top 8px under the toggle). */
+   under the theme's toggle, as wide as the toggle, beside the version line; the row is lifted
+   by the space it no longer needs (--nier-cl-lift: handle top 10px under the toggle, room for
+   the focus rule above the focused handle, measured on the TV). */
 .quickaccessmenu_TabGroupPanel div[class~="CSSLoader_QAM_CollapseButton_Container"] {
-  --nier-cl-lift: 34px;
+  --nier-cl-lift: 32px;
   position: relative;
   z-index: 1;
   margin-top: calc(-1 * var(--nier-cl-lift)) !important;
@@ -867,7 +887,7 @@
 }
 .quickaccessmenu_TabGroupPanel div[class~="CSSLoader_QAM_CollapseButton_Container"] .gamepaddialog_FieldChildrenInner > .DialogButton:has(> svg:only-child) {
   width: 68px !important;
-  height: 22px !important;
+  height: 18px !important;
   min-height: 0 !important;
   pointer-events: auto;
 }

@@ -12,7 +12,6 @@ html.ModalDialogPopup .PopupFullWindow {
 html:not(.ModalDialogPopup) .ModalPosition_Content > .DialogContent {
   background:
     var(--nier-grid),
-    var(--nier-vignette) 0 0 / 100% 100% no-repeat,
     var(--nier-pattern) 0 0 / var(--nier-pattern-size),
     var(--nier-paper) !important;
   box-shadow: 0 0 0 1px var(--nier-ink), var(--nier-shadow) !important;
@@ -165,7 +164,10 @@ html:not(.ModalDialogPopup) .ModalPosition_Content > .DialogContent {
   padding-left: 14px !important;
   padding-right: 14px !important;
 }
-.pagedsettings_PagedSettingsDialog .DialogBody { padding-left: 28px !important; }
+.pagedsettings_PagedSettingsDialog .DialogBody {
+  padding-left: 28px !important;
+  overflow-x: hidden !important;
+}
 .pagedsettings_PagedSettingsDialog .DialogHeader { margin-left: 28px !important; margin-right: 12px !important; }
 .pagedsettings_PagedSettingsDialog .DialogBody .DialogHeader { margin-left: 0 !important; margin-top: -4px !important; }
 :is(.PopupFullWindow, .ModalPosition) .DialogHeader {
@@ -422,14 +424,32 @@ html:not(.ModalDialogPopup) .ModalPosition_Content > .DialogContent {
   border-radius: 0 !important;
   box-shadow: none !important;
   text-shadow: none !important;
+  font-weight: 400 !important;
   letter-spacing: 0.06em;
 }
+:is(.PopupFullWindow, .ModalPosition) .Shared_Radio_Group .RadioButton::before { background: var(--nier-line) !important; }
 :is(.PopupFullWindow, .ModalPosition) .Shared_Radio_Group .RadioButton:hover {
   background: var(--nier-strip-hi) !important;
 }
 :is(.PopupFullWindow, .ModalPosition) .Shared_Radio_Group .RadioButton[aria-checked="true"] {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
+}
+:is(.PopupFullWindow, .ModalPosition) ._zzZzSSlx_BetaRadioButton input[type="radio"] {
+  appearance: none !important;
+  width: 10px !important;
+  height: 10px !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: inset 0 0 0 1px var(--nier-ink) !important;
+}
+:is(.PopupFullWindow, .ModalPosition) ._zzZzSSlx_BetaRadioButton input[type="radio"]:checked { background: var(--nier-ink) !important; }
+:is(.PopupFullWindow, .ModalPosition) ._zzZzSSlx_BetaRow.appproperties_Selected ._zzZzSSlx_BetaRadioButton input[type="radio"] {
+  box-shadow: inset 0 0 0 1px var(--nier-paper-hi) !important;
+}
+:is(.PopupFullWindow, .ModalPosition) ._zzZzSSlx_BetaRow.appproperties_Selected ._zzZzSSlx_BetaRadioButton input[type="radio"]:checked {
+  background: var(--nier-paper-hi) !important;
 }
 :is(.PopupFullWindow, .ModalPosition) .DialogCheckbox {
   background: var(--nier-paper-lt) !important;
@@ -485,8 +505,18 @@ html:not(.ModalDialogPopup) .ModalPosition_Content > .DialogContent {
 }
 .contentmanagement_ContentManagement :is(.contentmanagement_AppInfoItem, ._tTQwnZZA_OtherInfo) :is(svg, svg *) { fill: var(--nier-ink-soft) !important; }
 .contentmanagement_ContentManagement .contentmanagement_AppHeader {
+  font-size: 13px !important;
   letter-spacing: 0.14em;
   text-transform: uppercase;
+}
+.contentmanagement_ContentManagement .contentmanagement_AppHeader::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin: 0 10px 0.12em 0;
+  vertical-align: middle;
+  background: currentColor;
 }
 .contentmanagement_ContentManagement .contentmanagement_Rule { background: var(--nier-line) !important; height: 1px !important; }
 .contentmanagement_ContentManagement .sortingdropdowncontrolbutton_SortingDropDownControlButton { color: var(--nier-ink) !important; }
@@ -660,3 +690,52 @@ html:not(.ModalDialogPopup) .ModalPosition_Content > .DialogContent {
 [class~="ModalPosition_Dismiss"] .closeButton:hover svg line { stroke: var(--nier-paper-hi) !important; }
 .personastatusicons_PersonaStatusIcon svg,
 .personastatusicons_PersonaStatusIcon svg * { fill: currentColor !important; }
+:is(.PopupFullWindow, .ModalPosition) div[role="combobox"] {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  font-weight: 400 !important;
+  letter-spacing: var(--nier-track);
+}
+:is(.PopupFullWindow, .ModalPosition) div[role="combobox"]:is(:hover, [aria-expanded="true"]) {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  box-shadow: var(--nier-shadow) !important;
+}
+:is(.PopupFullWindow, .ModalPosition) div[role="combobox"] * { color: inherit !important; }
+:is(.PopupFullWindow, .ModalPosition) div[role="combobox"] svg,
+:is(.PopupFullWindow, .ModalPosition) div[role="combobox"] svg * { fill: currentColor !important; }
+._mP9RJOCZ_TopList ._mP9RJOCZ_StickyHeader {
+  background: var(--nier-grid), var(--nier-paper) !important;
+  backdrop-filter: none !important;
+  border: 0 !important;
+  border-image: none !important;
+  box-shadow: 0 1px 0 var(--nier-ink) !important;
+}
+._mP9RJOCZ_TopList ._mP9RJOCZ_StickyHeader ._mP9RJOCZ_TopListTitle {
+  color: var(--nier-title) !important;
+  font-family: inherit !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.16em !important;
+  padding-left: 22px !important;
+  background: linear-gradient(var(--nier-ink), var(--nier-ink)) left 0 top calc(23px + 0.36em) / 10px 10px no-repeat !important;
+  text-shadow: var(--nier-title-ghost) !important;
+}
+._mP9RJOCZ_ButtonBox {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  letter-spacing: var(--nier-track);
+}
+._mP9RJOCZ_ButtonBox * { color: inherit !important; }
+._mP9RJOCZ_ButtonBox svg,
+._mP9RJOCZ_ButtonBox svg * { fill: currentColor !important; }
+._mP9RJOCZ_ButtonBox._mP9RJOCZ_Active,
+._mP9RJOCZ_ButtonBox._mP9RJOCZ_Interactable:not(._mP9RJOCZ_Disabled):hover {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  box-shadow: var(--nier-shadow) !important;
+}
+._mP9RJOCZ_ButtonBox._mP9RJOCZ_Disabled { background: var(--nier-strip) !important; opacity: 0.45 !important; }

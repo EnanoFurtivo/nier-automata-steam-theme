@@ -33,7 +33,7 @@
     --nier-chrome-bottom: 66px;   /* 4px offset + 42px strip + 2px gap + 16px guard + 2px gap */
     --nier-band-inset: 20px;
     /* ruled page titles (MENÚ, the power page) and their first bar, 22 and 44px higher: the
-       power page's six entries end above the bottom fade, 10px under its 30px title */
+       power page's entries start 10px under its 30px title (their size: --- fit --- below) */
     --nier-title-top: 70px;
     --nier-list-top: 132px;
     --nier-guard:
@@ -146,6 +146,17 @@
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 3;
     overflow-wrap: normal;
+  }
+  /* the power page has seven entries, Cancel last under a third rule: with 36px bars and
+     the rules' 8 + 10px margins Cancel ran from y 455 to 491, a sliver of a bar faded under
+     the bottom guard (dev-bigpicture, from the Deck's screenshot). With 32px bars (the main
+     menu's) and 6px around each rule it ends at y 440, clear of the fade (448 to 468) and
+     with room for the focused bar's shadow; a group still stands 21px from the next */
+  :root .gamepadcontextmenu_BasicContextMenuModal:has(> .gamepadcontextmenu_BasicContextMenuContainer > .gamepadcontextmenu_contextMenuContents > [tone="destructive"] + [tone="destructive"] + [role="separator"] + [tone="destructive"] + [tone="destructive"]) .gamepadcontextmenu_contextMenuItem {
+    --nier-fh: 32px;
+  }
+  :root .gamepadcontextmenu_BasicContextMenuModal:has(> .gamepadcontextmenu_BasicContextMenuContainer > .gamepadcontextmenu_contextMenuContents > [tone="destructive"] + [tone="destructive"] + [role="separator"] + [tone="destructive"] + [tone="destructive"]) .gamepadcontextmenu_ContextMenuSeparator {
+    margin: 6px 0 !important;
   }
 
   /* --- small text -----------------------------------------------------------------------
