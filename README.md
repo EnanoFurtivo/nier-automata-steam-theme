@@ -1,27 +1,25 @@
-# NieR:Automata themes for Steam
+# NieR:Automata for Steam's game mode
 
-Two [CSS Loader](https://docs.deckthemes.com/) themes (CSS Loader is a
-[Decky Loader](https://github.com/SteamDeckHomebrew/decky-loader) plugin) that dress Steam as
-the NieR:Automata menus. You get beige paper with a fine grid, faint diagonals and a vignette,
-and dark grey ink. Options sit on bars with a solid square in front, and the focused one turns
-into an ink bar with cream text and NieR's cursor beside it. Titles carry a faint "ghost" copy,
-and a short glitch plays when the focus moves. The themes only inject CSS. They never touch
-Steam's files or any plugin's, and turning them off in CSS Loader brings Steam's own look back
-straight away.
+**NieR-Automata** is a [CSS Loader](https://docs.deckthemes.com/) theme that dresses Steam's game
+mode as the NieR:Automata menus. That covers Big Picture, SteamOS game mode and the Steam Deck.
+CSS Loader is a [Decky Loader](https://github.com/SteamDeckHomebrew/decky-loader) plugin.
 
-This repository holds both themes:
+You get beige paper with a fine grid, faint diagonals and a vignette, and dark grey ink. Options
+sit on bars with a solid square in front, and the focused one turns into an ink bar with cream
+text and NieR's cursor on its left. Dotted guards run along the top and bottom of the screen.
+Titles carry a faint "ghost" copy, and a short glitch plays when the focus moves.
 
-| Theme | Folder | Dresses | CSS Loader target | Version |
-|---|---|---|---|---|
-| **NieR-Automata** (shown as NieR:Automata) | [`bigpicture/`](bigpicture/) | Steam's game mode: Big Picture, SteamOS game mode and the Steam Deck's screen | System-Wide | v1.0.0 |
-| **NieR-Automata Desktop** (shown as NieR:Automata Desktop) | [`desktop/`](desktop/) | The desktop Steam client | Desktop | v0.1 |
+The theme only injects CSS. It never touches Steam's files or any plugin's, and turning it off
+in CSS Loader brings Steam's own look back straight away. It is an unofficial fan theme with no
+game assets (see [Licence and credits](#licence-and-credits)).
 
-This is an unofficial fan project with no game assets. See [Licence and credits](#licence-and-credits).
+A sister theme for the desktop client, **NieR-Automata Desktop**, lives in
+[`desktop/`](desktop/) (see [below](#nier-automata-desktop)).
 
 ## Screenshots
 
-These show NieR-Automata (game mode) on a 4K TV with every option at its default. They were
-taken in privacy mode, so avatars are ink squares and account and friends' names are covered.
+These were taken on a 4K TV with every option at its default. They were taken in privacy mode,
+so avatars are ink squares and account and friends' names are covered.
 
 <!-- Gallery: `python3 -m shared.dev.tools.gallery` rewrites these files under the same names.
      Captions follow its SHOTS list (shared/dev/tools/gallery.py). Every screenshots/NN-*.jpg must
@@ -40,8 +38,6 @@ The Carátulas (covers) option: Color original, Sepia and Paleta NieR.
 
 ## What it covers
 
-### NieR-Automata (game mode)
-
 - **Big Picture:**
   - home and its tabs, and every library tab;
   - game pages, with the ProtonDB, compatibility and family badges and the Manage menu;
@@ -53,59 +49,33 @@ The Carátulas (covers) option: Color original, Sepia and Paleta NieR.
 - **Notification toasts.**
 - **While a game runs:** Steam's in-game menus (main menu, quick access, Achievements, Guides,
   Notes, Game recording and controller configuration).
-- **The Steam Deck's screen.** The Deck shows Big Picture at 1280×800 (16:10). Its adjustments
-  ship in the same theme, so there is nothing extra to install:
-  - the guards above and below the page are smaller, and so are the help strip's labels, so
-    more of the page fits;
-  - the main menu fits the screen, with or without a game running, and so does the running
-    game's own column;
-  - quick access and the page's paper layers are sized for a 16:10 screen;
-  - a fix for the on-screen keyboard (under the Teclado en pantalla option).
-
-  These rules follow the screen's size, not the device: a Deck docked to a TV gets the TV look.
-- **Store pages**, as Big Picture shows them (see [below](#store-pages-inside-the-client)).
-
-### NieR-Automata Desktop
-
-The desktop client's windows:
-
-- **The main window:** the title bar with Steam's menus, the top navigation, the URL bar and
-  the bottom bar.
-- **The library:** the game list, the library home and game pages.
-- **Friends:** the friends list and chat.
-- **Menus:** the title-bar menus, the top-navigation dropdowns, the account and notification
-  menus, and a game's right-click menu.
-- **Dialogs:** Settings, a game's Properties and other dialogs.
+- **The Steam Deck** (see below).
 - **Store pages** (see below).
 
-Rows and buttons turn into the ink focus bar on hover and on keyboard selection. More detail is
-in [desktop/README.md](desktop/README.md).
+### On the Steam Deck
 
-### Store pages inside the client
+The Deck shows Big Picture at 1280×800 (16:10). Its adjustments ship in the same theme, so there
+is nothing extra to install:
 
-Both themes also dress the Steam store (store.steampowered.com) when Steam opens it inside the
-client, through CSS Loader's `storepages` tab. There is no separate switch for it: it comes on
-with the theme.
+- the guards above and below the page are smaller, and so are the help strip's labels, so more
+  of the page fits;
+- the main menu fits the screen, with or without a game running, and so does the running game's
+  own column;
+- quick access and the page's paper layers are sized for a 16:10 screen;
+- a fix for the on-screen keyboard (under the Teclado en pantalla option).
 
-- **NieR-Automata** dresses the store as Big Picture shows it. That is Steam's gamepad layout,
-  and the narrow layout on the Steam Deck. The d-pad focus is drawn the Big Picture way: the ink
-  bar on rows, buttons and menus, and a paper gap with an ink frame around pictures.
-- **NieR-Automata Desktop** drops Steam's panels and gradients so the paper shows through. Text
-  is in ink, and buttons are option strips that turn into the ink bar on hover. Pictures stay,
-  and the Carátulas option prints them like the rest.
+These rules follow the screen's size, not the device: a Deck docked to a TV gets the TV look.
 
-### What works with what
+### Store pages
 
-| | NieR-Automata | NieR-Automata Desktop |
-|---|---|---|
-| Big Picture / SteamOS game mode | Yes | No |
-| Steam Deck screen | Yes, with its own adjustments | No |
-| Desktop Steam client | No | Yes |
-| Store pages inside the client | Yes (gamepad layout) | Yes |
-| Decky plugins in quick access | Yes, with extra rules for ProtonDB Badges and EmuDecky | n/a (no Decky plugins there) |
-| HDR adjustment option | Yes | No |
-| Steam stable client | Yes | Yes |
-| Steam beta client | Not yet | Not yet |
+The theme also dresses the Steam store (store.steampowered.com) when Big Picture opens it,
+through CSS Loader's `storepages` tab. There is no separate switch for it: it comes on with the
+theme.
+
+- It follows Steam's gamepad layout of the store, and the narrow layout on the Steam Deck.
+- The d-pad focus is drawn the Big Picture way: the ink bar on rows, buttons and menus, and a
+  paper gap with an ink frame around pictures.
+- Every option except Íconos del menú and Teclado en pantalla applies there too.
 
 ## Requirements
 
@@ -113,16 +83,14 @@ with the theme.
   installed from the Decky store.
 - The **stable** Steam client. **The Steam beta client is not supported yet.** The beta's new
   build changed every class name in Steam's UI. Until CSS Loader's translations cover it, the
-  themes match almost nothing there. That work happens on separate branches (see
-  [DEVELOPMENT.md](shared/docs/DEVELOPMENT.md#beta-lane)).
-- For the desktop theme on a desktop Linux system: open Big Picture once to reach the Decky
-  store. CSS Loader then also styles the desktop client.
+  theme matches almost nothing there. That work is tracked in
+  [DEVELOPMENT.md](shared/docs/DEVELOPMENT.md#beta-lane).
 
 Tested on a 4K TV, a Steam Deck and a desktop PC.
 
 ## Install
 
-The themes are **not on the DeckThemes store yet**. Install them by hand:
+The theme is **not on the DeckThemes store yet**. Install it by hand:
 
 1. Install Decky Loader and, from its store, CSS Loader.
 2. Get this repository. Either clone it:
@@ -133,29 +101,24 @@ The themes are **not on the DeckThemes store yet**. Install them by hand:
    ```
 
    or download it from GitHub (**Code → Download ZIP**) and extract it with a tool that keeps
-   symbolic links, such as `unzip`. Each theme folder links to `shared/fonts`, `shared/art` and
+   symbolic links, such as `unzip`. The theme folder links to `shared/fonts`, `shared/art` and
    `LICENSE`, so keep the whole repository together.
-3. From the repository root, copy the theme you want into CSS Loader's themes folder. The `-L`
-   flag copies the linked fonts and art as real files.
+3. From the repository root, copy the theme into CSS Loader's themes folder. The `-L` flag
+   copies the linked fonts and art as real files.
 
    ```sh
-   # NieR-Automata (game mode, Big Picture, Steam Deck)
    cp -rL bigpicture/. ~/homebrew/themes/NieR-Automata
-
-   # NieR-Automata Desktop (desktop client)
-   cp -rL desktop/. "$HOME/homebrew/themes/NieR-Automata Desktop"
    ```
 
-   Keep these folder names exactly as shown. The CSS loads its fonts and art from
-   `/themes_custom/<theme name>/`.
+   Keep the folder name `NieR-Automata` exactly as shown. The CSS loads its fonts and art from
+   `/themes_custom/NieR-Automata/`.
 4. Open the quick access menu (`…` button), then the plug icon, then **CSS Loader**, and turn on
-   **NieR:Automata** or **NieR:Automata Desktop**. If the theme isn't listed, reload the themes
-   in CSS Loader.
+   **NieR:Automata**. If it isn't listed, reload the themes in CSS Loader.
 
 To follow the repository with `git pull` instead of copying, link the folder:
-`python3 shared/dev/link_theme.py --theme bigpicture` (or `--theme desktop`). This makes
-`~/homebrew/themes/<theme name>` a link to the theme folder in your clone. It leaves an
-existing real folder alone, so move a copied install out of the way first.
+`python3 shared/dev/link_theme.py --theme bigpicture`. This makes `~/homebrew/themes/NieR-Automata`
+a link to `bigpicture/` in your clone. It leaves an existing real folder alone, so move a copied
+install out of the way first.
 
 ### Updating
 
@@ -166,20 +129,17 @@ and a reload are enough.
 
 ### Turning it off (or if something breaks)
 
-- **Normally:** turn the theme off in CSS Loader. Steam looks as it always does, straight away.
+- **Normally:** turn **NieR:Automata** off in CSS Loader. Steam looks as it always does,
+  straight away.
 - **If you can't reach the menu:** switch to desktop mode and open
-  `~/homebrew/themes/NieR-Automata/config_USER.json` (or the `NieR-Automata Desktop` one).
-  Set `"active": false` there, or move the theme folder out of `~/homebrew/themes/`. Then go
-  back to game mode.
+  `~/homebrew/themes/NieR-Automata/config_USER.json`. Set `"active": false` there, or move the
+  `NieR-Automata` folder out of `~/homebrew/themes/`. Then go back to game mode.
 - **Last resort:** disable CSS Loader in Decky (Decky settings → Plugins).
 
 ## Options
 
-You change the options in CSS Loader: quick access menu → CSS Loader → the theme. The desktop
-theme's options are also in the CSS Loader desktop app. The option labels are in Spanish on
-purpose, as in the themes' manifests. The English gloss is in brackets.
-
-### NieR-Automata
+You change the options in CSS Loader: quick access menu → CSS Loader → NieR:Automata. The option
+labels are in Spanish on purpose, as in the theme's manifest. The English gloss is in brackets.
 
 | Option | Values | Default | What it does |
 |---|---|---|---|
@@ -194,18 +154,6 @@ purpose, as in the themes' manifests. The English gloss is in brackets.
 
 Every option except Íconos del menú and Teclado en pantalla also applies to the store pages.
 
-### NieR-Automata Desktop
-
-| Option | Values | Default | What it does |
-|---|---|---|---|
-| Glitch al enfocar (glitch on focus) | Yes / No | Yes | Plays a short tear and colour split on hover and on keyboard selection. |
-| Cuadrícula (grid) | No / Suaves (soft) / Marcadas (strong) | Marcadas | Draws a fine grid of horizontal and vertical lines on the paper. |
-| Carátulas (covers) | Color original / Sepia / Paleta NieR (NieR palette) | Sepia | Prints game art and avatars in sepia or in the menu palette. Color original leaves them as Steam shows them. |
-| Tipografía (typeface) | M PLUS 1p / Zen Kaku Gothic / Steam (Motiva Sans) | M PLUS 1p | Sets the typeface for all text. |
-
-All four apply to the store pages too. The desktop theme has no background pattern, menu icon,
-keyboard or HDR option.
-
 ## Compatibility
 
 ### Decky plugins
@@ -213,7 +161,7 @@ keyboard or HDR option.
 Steam's own controls that a plugin uses (quick access rows, toggles, dropdowns, buttons,
 dialogs, context menus and toasts) follow the theme everywhere, so most plugins look at home
 without any special rule. Two plugins draw parts of their UI themselves, and those parts have
-extra rules in NieR-Automata:
+extra rules:
 
 | Plugin | Version checked | What is dressed |
 |---|---|---|
@@ -221,14 +169,12 @@ extra rules in NieR-Automata:
 | [EmuDecky](https://github.com/EmuDeck/EmuDecky) | 1.0.2-1 | The quick access panel, the cheat sheet pages and the CloudSync toasts. These rules were written from the plugin's source and have not been checked live yet. |
 
 Plugin files are never touched, and turning the theme off gives each plugin its own look back.
-Details are in [shared/docs/COMPATIBILITY.md](shared/docs/COMPATIBILITY.md). The desktop
-client runs no Decky plugins.
+Details are in [shared/docs/COMPATIBILITY.md](shared/docs/COMPATIBILITY.md).
 
 ### Audio (optional)
 
-The themes are CSS only, and **this repository contains no audio files**. NieR's sounds come
-from the [Audio Loader](https://github.com/DeckThemes/SDH-AudioLoader) Decky plugin, with two
-packs:
+The theme is CSS only, and **this repository contains no audio files**. NieR's sounds come from
+the [Audio Loader](https://github.com/DeckThemes/SDH-AudioLoader) Decky plugin, with two packs:
 
 - **Sound effects:** the NieR Perfect YoRHa OS Sound FX pack, another author's work on the
   DeckThemes store.
@@ -237,13 +183,14 @@ packs:
   template in [`audio/menu-music/`](audio/menu-music/pack.json) together with your file.
 
 The recommended music volume is 0.15. One known issue: Audio Loader also plays the menu music in
-the desktop session when Steam is open there. Setup and details are in [shared/docs/AUDIO.md](shared/docs/AUDIO.md).
+the desktop session when Steam is open there. Setup and details are in
+[shared/docs/AUDIO.md](shared/docs/AUDIO.md).
 
 ### HDR
 
 With HDR on in game mode, gamescope's SDR→HDR conversion leaves the paper washed out, whiter
-and flatter. NieR-Automata's **Ajuste para HDR** option darkens the paper and keeps its hue and
-its contrast with the ink:
+and flatter. The **Ajuste para HDR** option darkens the paper and keeps its hue and its contrast
+with the ink:
 
 | Value | Paper lightness | Saturation |
 |---|---|---|
@@ -251,18 +198,18 @@ its contrast with the ink:
 | Medio | about 12 % darker | 15 % less |
 | Fuerte | about 18 % darker | 25 % less |
 
-Only the theme's colours change: covers are left alone. The desktop theme has no HDR option.
+Only the theme's colours change: covers are left alone.
 
 ## Troubleshooting
 
 - **Steam looks wrong and you want it back to normal.** See
   [Turning it off](#turning-it-off-or-if-something-breaks).
 - **The theme barely changes anything.** Check that Steam is on the stable client. The beta
-  client isn't supported yet. In Big Picture, the channel is under Settings › System › Steam
-  Client Update Channel.
+  client isn't supported yet. The channel is under Settings › System › Steam Client Update
+  Channel.
 - **Text shows in a fallback font, or the backdrop art is missing.** The theme folder in
-  `~/homebrew/themes/` must be named exactly `NieR-Automata` or `NieR-Automata Desktop`, and it
-  must hold real `fonts/` and `art/` folders. Install with `cp -rL` as shown above.
+  `~/homebrew/themes/` must be named exactly `NieR-Automata`, and it must hold real `fonts/` and
+  `art/` folders. Install with `cp -rL` as shown above.
 - **An update doesn't show.** Reload the themes in CSS Loader after copying.
 - **The paper looks washed out with HDR on.** Try Ajuste para HDR (Suave, Medio or Fuerte).
 - **You want Steam's own on-screen keyboard.** Set Teclado en pantalla to No.
@@ -272,12 +219,69 @@ Only the theme's colours change: covers are left alone. The desktop theme has no
   [Open an issue](https://github.com/EnanoFurtivo/nier-automata-steam-theme/issues) with the
   plugin's name and version and a screenshot.
 
+## NieR-Automata Desktop
+
+**NieR-Automata Desktop** (`desktop/`, shown as NieR:Automata Desktop, CSS Loader target
+Desktop) is the sister theme for the **desktop** Steam client. It uses the same palette,
+typefaces and focus bar.
+
+**Status:**
+
+- It is at **v0.1**.
+- It is not on the DeckThemes store either, and it hasn't had the store audit yet.
+- There are no screenshots of it here.
+- As with the main theme, the Steam beta client isn't supported yet.
+
+**What it dresses:**
+
+- the main window: the title bar with Steam's menus, the top navigation, the URL bar and the
+  bottom bar;
+- the library: the game list, the library home and game pages;
+- the friends list and chat;
+- Steam's menus;
+- Settings, a game's Properties and other dialogs;
+- store pages opened in the desktop client. There, Steam's panels and gradients are dropped so
+  the paper shows through, and buttons become option strips.
+
+Rows and buttons turn into the ink focus bar on hover and on keyboard selection. It has no
+Decky plugin rules, since the desktop client runs no Decky plugins.
+
+**Install.** You need Decky Loader with CSS Loader, as above. On a desktop Linux system, open
+Big Picture once to reach the Decky store; CSS Loader then also styles the desktop client.
+
+1. From the repository root, run:
+
+   ```sh
+   cp -rL desktop/. "$HOME/homebrew/themes/NieR-Automata Desktop"
+   ```
+
+   Keep that folder name exactly as shown.
+2. Turn on **NieR:Automata Desktop** in CSS Loader.
+
+You can also link it instead of copying, with
+`python3 shared/dev/link_theme.py --theme desktop`. Change its options from Big Picture's quick
+access menu (CSS Loader → NieR:Automata Desktop) or from the CSS Loader desktop app.
+
+| Option | Values | Default | What it does |
+|---|---|---|---|
+| Glitch al enfocar (glitch on focus) | Yes / No | Yes | Plays a short tear and colour split on hover and on keyboard selection. |
+| Cuadrícula (grid) | No / Suaves (soft) / Marcadas (strong) | Marcadas | Draws a fine grid of horizontal and vertical lines on the paper. |
+| Carátulas (covers) | Color original / Sepia / Paleta NieR (NieR palette) | Sepia | Prints game art and avatars in sepia or in the menu palette. Color original leaves them as Steam shows them. |
+| Tipografía (typeface) | M PLUS 1p / Zen Kaku Gothic / Steam (Motiva Sans) | M PLUS 1p | Sets the typeface for all text. |
+
+All four options also apply to the store pages. The desktop theme has no background pattern,
+menu icon, keyboard or HDR option. More detail is in [desktop/README.md](desktop/README.md).
+
 ## Contributing
 
-[CONTRIBUTING.md](CONTRIBUTING.md) explains how to propose a change and how the branches work.
-[shared/docs/DEVELOPMENT.md](shared/docs/DEVELOPMENT.md) covers the repository layout, the
-commands, the branches and the Steam Deck, store and beta lanes. Publishing to DeckThemes is
-covered in [shared/docs/STORE.md](shared/docs/STORE.md) and
+Pull requests go against `main`. [CONTRIBUTING.md](CONTRIBUTING.md) explains how to propose a
+change. [shared/docs/DEVELOPMENT.md](shared/docs/DEVELOPMENT.md) covers:
+
+- the repository layout;
+- the build and test commands;
+- how the Steam Deck, store-page and beta work is organised.
+
+Publishing to DeckThemes is covered in [shared/docs/STORE.md](shared/docs/STORE.md) and
 [shared/docs/COMPLIANCE.md](shared/docs/COMPLIANCE.md).
 
 <details>
