@@ -43,6 +43,7 @@
   --nier-red: #b0483a;          /* destructive (reads better on a TV than salmon) */
   /* accents, only on small indicators (a square, a number, a dot) */
   --nier-salmon: #bb9a7e;       /* downloads, warnings     */
+  --nier-salmon-ink: #6f5038;   /* the same accent as text on the paper (4.5:1; salmon itself is 1.6:1) */
   --nier-yellow: #e5dba8;       /* achievements, new items */
   --nier-mint: #6fb39a;         /* friends online          */
 

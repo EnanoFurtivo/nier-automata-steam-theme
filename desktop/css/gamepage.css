@@ -59,10 +59,10 @@
 }
 .appactionbutton_PlayButton svg,
 .appactionbutton_PlayButton svg * { fill: var(--nier-paper-hi) !important; }
-.appactionbutton_PlayButton:hover .appactionbutton_ButtonText {
+.appactionbutton_PlayButton:is(:hover, :focus-visible, .gpfocus) .appactionbutton_ButtonText {
   animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1, var(--nier-glitch-text) var(--nier-glitch-time) steps(1, end) 1;
 }
-.appactionbutton_PlayButton:hover { background: var(--nier-ink-soft) !important; }
+.appactionbutton_PlayButton:is(:hover, :focus-visible, .gpfocus) { background: var(--nier-ink-soft) !important; }
 .appdetailssection_AppDetailsSectionContainer,
 .appdetailssection_RightColumnSection,
 .appdetailsgameinfopanel_Container,

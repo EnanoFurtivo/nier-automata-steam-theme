@@ -34,10 +34,15 @@ body :is(.desc, .date, .release_date, .tab_item_details, .search_released, .resp
   color: var(--nier-ink-soft) !important;
 }
 a:hover { color: var(--nier-ink) !important; text-decoration: underline 1px var(--nier-ink) !important; }
+html body a:is(.tab_item, .tab_row_item, .search_result_row, .wishlist_row):hover,
+html body a:is(.tab_item, .tab_row_item, .search_result_row, .wishlist_row):hover * { text-decoration: none !important; }
 body :is(h2, .home_section_title, .home_page_content > h2, .page_content > h2) {
   text-transform: uppercase;
   letter-spacing: 0.14em !important;
   font-weight: 400 !important;
+}
+html body :is(.game_page_autocollapse, .game_area_description, .block_header) h2 {
+  background: linear-gradient(var(--nier-line), var(--nier-line)) left bottom / 100% 1px no-repeat !important;
 }
 .game_review_summary.positive,
 .game_review_summary.mixed,
@@ -52,8 +57,8 @@ body button {
   box-shadow: none !important;
   text-shadow: none !important;
 }
-body :is(a, button, div)[class*="btn_"] > span,
-body :is(a, button, div)[class*="btnv6_"] > span {
+body :is(a, button, div, span)[class*="btn_"] > span:not([class*="btn"]),
+body :is(a, button, div, span)[class*="btnv6_"] > span:not([class*="btn"]) {
   background: transparent !important;
   color: inherit !important;
   border-radius: 0 !important;
@@ -64,17 +69,34 @@ body button:hover {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
 }
-body :is(a, button, div)[class*="btn_"]:hover *,
-body :is(a, button, div)[class*="btnv6_"]:hover *,
+body :is(a, button, div, span)[class*="btn_"]:hover *,
+body :is(a, button, div, span)[class*="btnv6_"]:hover *,
 body button:hover * { color: var(--nier-paper-hi) !important; }
-body :is(.btn_green_steamui, .btn_green_white_innerfade, .btn_addtocart, .btn_blue_steamui) {
+html body a[href*="/checkout/"] {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  border-radius: 0 !important;
+  border-style: solid !important;
+  border-width: 0 !important;
+  border-image: linear-gradient(var(--nier-ink), var(--nier-ink)) 1 0 / 1px 0 / 3px 0 !important;
+}
+html body a[href*="/checkout/"] * { color: var(--nier-paper-hi) !important; background: transparent !important; }
+html body img[src*="/images/checkout/"] { filter: var(--nier-art-filter, none); }
+body button span:not([style*="background"]) {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+body button svg:not([class*="Spinner"]),
+body button svg:not([class*="Spinner"]) :is(g, path) { fill: currentColor !important; }
+body img[src^="data:image/png"] { filter: grayscale(1) brightness(0.45) sepia(0.3); }
+html body :is(.btn_green_steamui, .btn_green_white_innerfade, .btn_blue_steamui) {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
   border-style: solid !important;
   border-width: 0 !important;
   border-image: linear-gradient(var(--nier-ink), var(--nier-ink)) 1 0 / 1px 0 / 3px 0 !important;
 }
-body :is(.btn_green_steamui, .btn_green_white_innerfade, .btn_addtocart, .btn_blue_steamui) * {
+html body :is(.btn_green_steamui, .btn_green_white_innerfade, .btn_blue_steamui) * {
   color: var(--nier-paper-hi) !important;
   letter-spacing: 0.1em;
 }
@@ -86,7 +108,7 @@ body :is(.discount_prices, .discount_final_price, .game_purchase_price, .price) 
   background: transparent !important;
   color: var(--nier-ink) !important;
 }
-body .discount_original_price { color: var(--nier-ink-mute) !important; }
+body .discount_original_price { color: var(--nier-ink-soft) !important; }
 body :is(input[type="text"], input[type="search"], input:not([type]), textarea, select) {
   background: var(--nier-paper-lt) !important;
   color: var(--nier-ink) !important;
@@ -95,12 +117,13 @@ body :is(input[type="text"], input[type="search"], input:not([type]), textarea, 
   box-shadow: inset 0 0 0 1px var(--nier-line) !important;
 }
 body :is(input, textarea)::placeholder { color: var(--nier-ink-mute) !important; }
-body :is(.app_tag, .tab_item_top_tags span, .top_tag) {
+body :is(.app_tag, .top_tag) {
   background: transparent !important;
   box-shadow: inset 0 0 0 1px var(--nier-line) !important;
   border-radius: 0 !important;
   color: var(--nier-ink-soft) !important;
 }
+body :is(.tab_item_top_tags, .tab_item_tags) span { background: transparent !important; box-shadow: none !important; }
 body svg:not([class*="Spinner"]) { fill: currentColor; }
 body [style*="background-image"][style*="store_item_assets"] {
   filter: var(--nier-art-filter, none);
@@ -109,17 +132,19 @@ html body :is(.tab_item, .tab_row_item, .search_result_row, .wishlist_row, .home
   background: transparent !important;
   border-radius: 0 !important;
   position: relative;
+  overflow: visible !important;   
 }
-html body :is(.tab_item, .tab_row_item, .search_result_row):is(:hover, .focus) {
+html body :is(.tab_item, .tab_row_item, .search_result_row):is(:hover, .focus, :focus-visible) {
   background: var(--nier-ink) !important;
   border-style: solid !important;
   border-width: 0 !important;
   border-image: linear-gradient(var(--nier-ink), var(--nier-ink)) 1 0 / 1px 0 / 3px 0 !important;
 }
-html body :is(.tab_item, .tab_row_item, .search_result_row):is(:hover, .focus) :is(div, span, a, p, b, strong) {
+html body :is(.tab_item, .tab_row_item, .search_result_row):focus-visible { outline: none !important; }
+html body :is(.tab_item, .tab_row_item, .search_result_row):is(:hover, .focus, :focus-visible) :is(div, span, a, p, b, strong) {
   color: var(--nier-paper-hi) !important;
 }
-html body :is(.tab_item, .tab_row_item, .search_result_row):is(:hover, .focus)::before {
+html body :is(.tab_item, .tab_row_item, .search_result_row):is(:hover, .focus, :focus-visible)::before {
   content: "" !important;
   position: absolute;
   left: -30px;
@@ -130,7 +155,7 @@ html body :is(.tab_item, .tab_row_item, .search_result_row):is(:hover, .focus)::
   background: var(--nier-cursor) center / 22px 12px no-repeat !important;
   pointer-events: none;
 }
-html body :is(.tab_item, .tab_row_item, .search_result_row):hover :is(.tab_item_name, .title, [class*="name"]) {
+html body :is(.tab_item, .tab_row_item, .search_result_row):is(:hover, .focus, :focus-visible) :is(.tab_item_name, .title, [class*="name"]) {
   animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1, var(--nier-glitch-text) var(--nier-glitch-time) steps(1, end) 1;
 }
 html body .home_tab_button,
@@ -148,12 +173,15 @@ html body .home_tab_button.active *,
 html body .home_tab_button:hover * { color: var(--nier-paper-hi) !important; }
 html body .home_tab_button::after,
 html body .home_tab_button.active::after { display: none !important; }
+html body .btn_addtocart { background: transparent !important; }
+html body :is(.btn_green_steamui, .btn_green_white_innerfade, .btn_blue_steamui):hover { background: var(--nier-ink-soft) !important; }
+html body .game_page_background_ctn img { display: none !important; }
 html body .home_gift_card_link {
   background: var(--nier-strip) !important;
   border-radius: 0 !important;
 }
 html body .home_gift_card_link img { filter: grayscale(1) brightness(0.45); }
-html body a:not([class*="btn"]):not([style*="background"]) {
+html body a:not([class*="btn"]):not([style*="background"]):not(:is(.tab_item, .tab_row_item, .search_result_row, .wishlist_row, .home_tab_button, [href*="/checkout/"])) {
   background-color: transparent !important;
   background-image: none !important;
 }
@@ -168,6 +196,57 @@ html body :is([class*="btn_"], [class*="btnv6_"]) :is(i, img, [class*="ico_"]) {
 html body :is([class*="btn_"], [class*="btnv6_"]):hover :is(i, img, [class*="ico_"]) {
   filter: grayscale(1) brightness(2.2) sepia(0.25);
 }
+html body :is(.search_review_summary, .tab_filter_control_exclude) {
+  filter: grayscale(1) brightness(0.42) sepia(0.3);
+}
+html body .platform_img { filter: brightness(0.3) sepia(0.3); opacity: 0.8 !important; }
+html body .search_result_row:is(:hover, :focus-visible) :is(.search_review_summary, .platform_img) {
+  filter: grayscale(1) brightness(2.2) sepia(0.25);
+}
+html body .search_result_row:is(:hover, :focus-visible) .platform_img { filter: sepia(0.25); }
+html body .tab_filter_control_checkbox {
+  background: transparent !important;
+  box-shadow: inset 0 0 0 1px var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+html body .tab_filter_control.checked .tab_filter_control_checkbox {
+  background: var(--nier-ink) !important;
+  box-shadow: inset 0 0 0 1px var(--nier-ink), inset 0 0 0 4px var(--nier-paper-lt) !important;
+}
+html body .tab_filter_control:hover .tab_filter_control_label { text-decoration: underline 1px var(--nier-ink); }
+html body input.range_input { -webkit-appearance: none !important; appearance: none !important; background: transparent !important; }
+html body input.range_input::-webkit-slider-runnable-track {
+  height: 1px;
+  background: var(--nier-ink) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html body input.range_input::-webkit-slider-thumb {
+  -webkit-appearance: none !important;
+  width: 10px;
+  height: 10px;
+  margin-top: -5px;
+  background: var(--nier-ink) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: 0 0 0 2px var(--nier-paper), 0 0 0 3px var(--nier-ink) !important;
+}
+html body .game_hover_box {
+  background: var(--nier-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: 0 0 0 1px var(--nier-ink), 0 0 0 4px var(--nier-paper), 0 0 0 5px var(--nier-ink), var(--nier-shadow) !important;
+}
+html body #global_hover :is(div, span, a, p, h4, b, strong) { color: var(--nier-paper-hi) !important; }
+html body #global_hover .hover_title { letter-spacing: 0.14em; text-transform: uppercase; font-weight: 400 !important; }
+html body #global_hover :is(.hover_release, .tags_title, .hover_body_block, .hover_details_block_full) { opacity: 0.8; }
+html body #global_hover .app_tag {
+  box-shadow: inset 0 0 0 1px rgba(236, 230, 210, 0.55) !important;
+  background: transparent !important;
+}
+html body #global_hover .rule { border-color: rgba(236, 230, 210, 0.35) !important; }
+html body #global_hover .hover_arrow_left,
+html body #global_hover .hover_arrow_right { display: none !important; }
+html body #global_hover img:not([src*="avatar"]) { filter: grayscale(1) brightness(2) sepia(0.25); }
 html body :is(.game_area_details_specs_ctn .icon img, [class*="ResultIcon"], [class*="CheckIcon"]) {
   filter: grayscale(1) brightness(0.5) sepia(0.3);
 }
