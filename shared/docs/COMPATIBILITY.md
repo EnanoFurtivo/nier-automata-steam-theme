@@ -28,7 +28,7 @@ Both are in the Decky store (Decky menu › store icon).
 | Tier dot on library capsules | A 22px square paper chip with the page grid and an ink atom; red for "borked", muted ink when unknown. Steam's controller / Steam Deck icons and the family "N copies" chip beside it get the same chip. |
 | Analysis dialog (chart button) | Theme dialog; the plugin's light-on-dark text, blue tab rule and chart colours are mapped to ink, soft ink and the theme's red. |
 | Settings in quick access | Standard theme rows and toggles. |
-| Badge on the Steam store page | Not themed: the store is a web page outside CSS Loader's reach. |
+| Badge on the Steam store page | Left as the plugin draws it: the theme styles the store pages (its `storepages` tab) but has no rule for the badge. |
 
 ## EmuDecky
 

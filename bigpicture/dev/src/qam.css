@@ -12,16 +12,67 @@
 
 .quickaccessmenu_QuickAccessMenu {
   /* where the window lies on the screen: under Big Picture's bar and guard, ending above the
-     bottom guard (148px shorter than the screen); over a game, the whole screen height */
-  --nier-qam-screen-h: calc(100vh + 148px);
-  --nier-qam-top: 68px;
+     bottom guard (--nier-chrome-h shorter than the screen); over a game, the whole screen
+     height. Its left edge is --nier-qam-x from the screen's right edge: 400px of the 854px
+     window show (shell.css), all of it while a chat is open (below) */
+  /* Steam sizes the window from the placeholder's box rounded out to whole px plus one, then
+     to device px, so the window is 1 to 2.4px taller than its box (the TV's: 697.27 for
+     695.75; its store windows too). 100vh + the chrome overshot the screen by that much, and
+     x 16/9 put the grid's columns half a period off at the panel's edge (2.7px). Rounded
+     down to whole px, less 1.25px, it is within a px of the box: the fallback. The box itself
+     moves by a fraction between runs (696.14 another day), so where the screen is a common
+     size it is taken exactly from the media features, below. (The Deck takes its width from
+     100vw instead: deck/deck.css.) */
+  --nier-qam-screen-h: calc(round(down, 100vh, 1px) - 1.25px + var(--nier-chrome-h));
+  --nier-qam-top: var(--nier-chrome-top);
+  --nier-qam-x: 400px;
+  --nier-qam-screen-w: calc(var(--nier-qam-screen-h) * 16 / 9);
+  --nier-qam-at: calc(var(--nier-qam-x) - var(--nier-qam-screen-w)) calc(0px - var(--nier-qam-top));
   --nier-rail: linear-gradient(90deg, rgba(74, 71, 64, 0.24) 0 10px, transparent 10px 13px, rgba(74, 71, 64, 0.32) 13px 15px);
   position: relative;
-  background: transparent !important;
   border-left: none !important;
   box-shadow: none !important;
   color: var(--nier-ink) !important;
+  /* Translucent fills over a transparent window come out dark: gamescope blends the window
+     with each fill's colour already multiplied by its alpha (a 0.4 strip over the paper read
+     (131,127,112) instead of (163,156,138), measured on the Deck; the TV does the same, see
+     mainmenu.css). So the window is not transparent: it paints the page's own layers, fixed to
+     the screen where Big Picture's veil (shell.css) draws them behind it, and the option bars,
+     the focused tab and the sliders' empty segments blend inside the window, in their colours.
+     Every layer is screen-sized, the grid's too: left at auto, a fixed grid tiles the
+     window's own size, and its rows restarted out of phase 629px down (the TV's capture). */
+  background-color: var(--nier-paper) !important;
+  background-image: var(--nier-grid-h), var(--nier-grid-v), var(--nier-vignette), var(--nier-deco), var(--nier-pattern) !important;
+  background-repeat: repeat, repeat, no-repeat, no-repeat, repeat !important;
+  background-size: var(--nier-qam-screen-w) var(--nier-qam-screen-h), var(--nier-qam-screen-w) var(--nier-qam-screen-h), var(--nier-qam-screen-w) var(--nier-qam-screen-h), var(--nier-qam-screen-w) var(--nier-qam-screen-h), var(--nier-pattern-size) !important;
+  background-position: var(--nier-qam-at), var(--nier-qam-at), var(--nier-qam-at), var(--nier-qam-at), var(--nier-qam-at) !important;
+  background-attachment: fixed !important;
 }
+/* a chat open: the whole window shows, its right edge on the screen's. That edge is 854px in,
+   the box's width (the window came out 855.08 wide on the TV, the rounding above), or the
+   window's own width where the screen is narrower (the Deck's 853.33) */
+.QAMFriendExpanded .quickaccessmenu_QuickAccessMenu { --nier-qam-x: min(100vw, 854px); }
+/* the screen's exact size where it is a common one: device-width and -height are the screen in
+   CSS px in every window, rounded down to whole px (Big Picture's own viewport is a device px
+   taller some runs, the window's box with it). The width is what places the grid's columns
+   at the panel's edge; the height sizes the layers and the grid's period. The TV's 1500 x
+   843.75 reads 1500 x 843: there the height is the width's 16:9 */
+@media (min-device-width: 1279.9px) and (max-device-width: 1280.1px) { .quickaccessmenu_QuickAccessMenu:not(.quickaccessmenu_HeaderAndFooterVisible) { --nier-qam-screen-w: 1280px; } }
+@media (min-device-width: 1365.9px) and (max-device-width: 1366.1px) { .quickaccessmenu_QuickAccessMenu:not(.quickaccessmenu_HeaderAndFooterVisible) { --nier-qam-screen-w: 1366px; } }
+@media (min-device-width: 1439.9px) and (max-device-width: 1440.1px) { .quickaccessmenu_QuickAccessMenu:not(.quickaccessmenu_HeaderAndFooterVisible) { --nier-qam-screen-w: 1440px; } }
+@media (min-device-width: 1499.9px) and (max-device-width: 1500.1px) { .quickaccessmenu_QuickAccessMenu:not(.quickaccessmenu_HeaderAndFooterVisible) { --nier-qam-screen-w: 1500px; } }
+@media (min-device-width: 1535.9px) and (max-device-width: 1536.1px) { .quickaccessmenu_QuickAccessMenu:not(.quickaccessmenu_HeaderAndFooterVisible) { --nier-qam-screen-w: 1536px; } }
+@media (min-device-width: 1599.9px) and (max-device-width: 1600.1px) { .quickaccessmenu_QuickAccessMenu:not(.quickaccessmenu_HeaderAndFooterVisible) { --nier-qam-screen-w: 1600px; } }
+@media (min-device-width: 1919.9px) and (max-device-width: 1920.1px) { .quickaccessmenu_QuickAccessMenu:not(.quickaccessmenu_HeaderAndFooterVisible) { --nier-qam-screen-w: 1920px; } }
+@media (min-device-width: 2559.9px) and (max-device-width: 2560.1px) { .quickaccessmenu_QuickAccessMenu:not(.quickaccessmenu_HeaderAndFooterVisible) { --nier-qam-screen-w: 2560px; } }
+@media (min-device-height: 719.9px) and (max-device-height: 720.1px) { .quickaccessmenu_QuickAccessMenu:not(.quickaccessmenu_HeaderAndFooterVisible) { --nier-qam-screen-h: 720px; } }
+@media (min-device-height: 767.9px) and (max-device-height: 768.1px) { .quickaccessmenu_QuickAccessMenu:not(.quickaccessmenu_HeaderAndFooterVisible) { --nier-qam-screen-h: 768px; } }
+@media (min-device-height: 799.9px) and (max-device-height: 800.1px) { .quickaccessmenu_QuickAccessMenu:not(.quickaccessmenu_HeaderAndFooterVisible) { --nier-qam-screen-h: 800px; } }
+@media (min-device-width: 1499.9px) and (max-device-width: 1500.1px) and (min-device-height: 842.9px) and (max-device-height: 843.1px) { .quickaccessmenu_QuickAccessMenu:not(.quickaccessmenu_HeaderAndFooterVisible) { --nier-qam-screen-h: 843.75px; } }
+@media (min-device-height: 863.9px) and (max-device-height: 864.1px) { .quickaccessmenu_QuickAccessMenu:not(.quickaccessmenu_HeaderAndFooterVisible) { --nier-qam-screen-h: 864px; } }
+@media (min-device-height: 899.9px) and (max-device-height: 900.1px) { .quickaccessmenu_QuickAccessMenu:not(.quickaccessmenu_HeaderAndFooterVisible) { --nier-qam-screen-h: 900px; } }
+@media (min-device-height: 1079.9px) and (max-device-height: 1080.1px) { .quickaccessmenu_QuickAccessMenu:not(.quickaccessmenu_HeaderAndFooterVisible) { --nier-qam-screen-h: 1080px; } }
+@media (min-device-height: 1439.9px) and (max-device-height: 1440.1px) { .quickaccessmenu_QuickAccessMenu:not(.quickaccessmenu_HeaderAndFooterVisible) { --nier-qam-screen-h: 1440px; } }
 .quickaccessmenu_Menu,
 .quickaccessmenu_TabGroupPanel,
 .quickaccessmenu_AllTabContents { background: transparent !important; box-shadow: none !important; }
@@ -32,8 +83,8 @@
   --nier-qam-screen-h: 100vh;
   --nier-qam-top: 0px;
   background:
-    var(--nier-grid-h) calc(400px - 100vh * 16 / 9) 0,
-    var(--nier-grid-v) calc(400px - 100vh * 16 / 9) 0,
+    var(--nier-grid-h) calc(400px - 100vh * 16 / 9) 0 / calc(100vh * 16 / 9) 100vh,
+    var(--nier-grid-v) calc(400px - 100vh * 16 / 9) 0 / calc(100vh * 16 / 9) 100vh,
     var(--nier-vignette) calc(400px - 100vh * 16 / 9) 0 / calc(100vh * 16 / 9) 100vh no-repeat,
     var(--nier-deco) calc(400px - 100vh * 16 / 9) 0 / calc(100vh * 16 / 9) 100vh no-repeat,
     var(--nier-pattern) 0 0 / var(--nier-pattern-size),
@@ -68,7 +119,7 @@
 .quickaccessmenu_Tabs { scroll-margin-right: 400px !important; }
 /* the rail between the tab icons and the panel, in the band between the guards */
 .quickaccessmenu_Menu {
-  background: var(--nier-rail) 52px 22px / 15px calc(100% - 44px) no-repeat !important;
+  background: var(--nier-rail) 52px var(--nier-band-inset) / 15px calc(100% - 2 * var(--nier-band-inset)) no-repeat !important;
 }
 
 /* --- tab rail ------------------------------------------------------------- */
@@ -178,6 +229,13 @@
     var(--nier-paper-lt) !important;
   box-shadow: none !important;
 }
+/* over a game the help strip and the dot band above it (its ::before) run to the screen's right
+   edge: the newer client sizes the footer to Steam's 348px panel (quickaccessmenu Footer, no
+   friendly name), 52px short of the 400px the window shows here. The slid-in window (a chat
+   open, an expanded view) keeps Steam's full 854px */
+.footer_QuickAccessFooter[class~="_1pXuHJtgXQuvdofxG00pKR"] { width: 400px !important; }
+.QAMFriendExpanded .footer_QuickAccessFooter[class~="_1pXuHJtgXQuvdofxG00pKR"],
+.quickaccessmenu_ViewPlaceholder[class~="O_8CAFWLuCw8vwTgsYBIb"] .footer_QuickAccessFooter[class~="_1pXuHJtgXQuvdofxG00pKR"] { width: 854px !important; }
 .footer_QuickAccessFooter .actionbuttonlegenditem_ActionButtonLabel {
   color: var(--nier-ink) !important;
   font-size: 15px !important;
@@ -192,22 +250,21 @@
 /* --- titles ----------------------------------------------------------------- 
    A ruled page title like the main menu's MENÚ: solid square, ghost copy, tick ruler under a
    1px rule. Decky keeps plugin titles sticky over their scrolling rows, so the title carries the
-   page's layers placed against the screen (the window sits 400px from the right edge, 68px
-   down, and is the screen height minus the 148px of bars and guards): it reads as the same
+   page's layers placed against the screen (the window sits 400px from the right edge,
+   --nier-chrome-top down, and is the screen height minus --nier-chrome-h): it reads as the same
    paper while rows slide under it. (Remote Play Together, with a game running, has a title of
    its own.) */
 .quickaccessmenu_Title,
 .remoteplay_QuickAccessTitle {
-  --nier-qam-screen-w: calc(var(--nier-qam-screen-h) * 16 / 9);
-  --nier-qam-at: calc(400px - var(--nier-qam-screen-h) * 16 / 9) calc(0px - var(--nier-qam-top));
-  /* (the grid takes Big Picture's period here: opt/scanlines-menus.css) */
+  /* (--nier-qam-at and its sizes come from the window, above; the grid takes Big Picture's
+     period here: opt/scanlines-menus.css) */
   box-shadow: none !important;
   color: var(--nier-title) !important;
   font-size: 21px !important;
-  font-weight: 300 !important;
-  letter-spacing: 0.12em !important;
+  font-weight: var(--nier-title-weight) !important;
+  letter-spacing: var(--nier-title-track) !important;
   line-height: 1.3 !important;
-  text-shadow: -8px 6px 0 rgba(74, 71, 64, 0.18) !important;
+  text-shadow: var(--nier-title-ghost) !important;
   text-transform: uppercase;
   white-space: normal !important;
   overflow: visible !important;
@@ -231,8 +288,8 @@
     var(--nier-deco),
     var(--nier-pattern) !important;
   background-repeat: no-repeat, no-repeat, repeat, repeat, no-repeat, no-repeat, repeat !important;
-  background-size: 13px 13px, 100% 6px, auto, auto, var(--nier-qam-screen-w) var(--nier-qam-screen-h), var(--nier-qam-screen-w) var(--nier-qam-screen-h), var(--nier-pattern-size) !important;
-  background-position: 0 calc(12px + 0.65em - 6.5px), 0 100%, var(--nier-qam-at), var(--nier-qam-at), var(--nier-qam-at), var(--nier-qam-at), 0 0 !important;
+  background-size: 13px 13px, 100% 6px, var(--nier-qam-screen-w) var(--nier-qam-screen-h), var(--nier-qam-screen-w) var(--nier-qam-screen-h), var(--nier-qam-screen-w) var(--nier-qam-screen-h), var(--nier-qam-screen-w) var(--nier-qam-screen-h), var(--nier-pattern-size) !important;
+  background-position: 0 calc(12px + 0.65em - 6.5px), 0 100%, var(--nier-qam-at), var(--nier-qam-at), var(--nier-qam-at), var(--nier-qam-at), var(--nier-qam-at) !important;
   background-attachment: scroll, scroll, fixed, fixed, fixed, fixed, fixed !important;
   z-index: 5;
 }
@@ -350,6 +407,26 @@
 /* the volume pop-up and notifications inside the panel */
 .quickaccessmenu_ViewPlaceholder { background: transparent !important; }
 
+/* --- performance tab: the battery (handhelds) -------------------------------------------
+   Steam draws it white (inline colour) with a green charge (pink under 20%) and yellow marks
+   for a slow charger, its level ("Full", "85%") and projected time white. Here it is an ink
+   drawing like the tab icons: outline, bolt and marks in the text colour, the charge in that
+   colour at 40% so the bolt reads over it, and on the focused row (the ink bar, clickable when
+   full or on a slow charger) all of it turns cream with the text. A low charge in the salmon
+   of the low-battery toast. ("Advanced View" below it is a plain DialogButton: already the
+   strip with ink text at rest, the ink bar focused, controls.css.) */
+.quickaccesscontrols_BatterySectionContainer :is(.quickaccesscontrols_BatteryIcon > div, .quickaccesscontrols_BatteryPercentageLabel, .quickaccesscontrols_BatteryDetailsLabels > *) {
+  color: var(--nier-ink) !important;
+}
+.gamepaddialog_Field:is(.gpfocus, .gpfocuswithin) .quickaccesscontrols_BatterySectionContainer :is(.quickaccesscontrols_BatteryIcon > div, .quickaccesscontrols_BatteryPercentageLabel, .quickaccesscontrols_BatteryDetailsLabels > *) {
+  color: var(--nier-paper-hi) !important;
+}
+.quickaccesscontrols_BatteryIcon rect { fill: currentColor !important; fill-opacity: 0.4; }
+.quickaccesscontrols_BatteryIcon rect[fill="#E01D79"] { fill: var(--nier-salmon) !important; fill-opacity: 1; }
+.quickaccesscontrols_BatteryIcon path[fill="#FFC82C"] { fill: currentColor !important; }
+/* the slow-charger mark's cut-out was painted in Steam's dark background */
+.quickaccesscontrols_BatteryIcon path[fill="#0E141B"] { fill: transparent !important; }
+
 /* --- friends and chat ("Amigos y chat" tab) ----------------------------------
    Name colours and status lines of every .friend row live in base.css (they also
    show up in Big Picture); this is the panel itself: list column, filters, groups,
@@ -372,14 +449,34 @@
 }
 .FriendsListAndChatsSteamDeck .friendGroup { border-top-color: var(--nier-line) !important; }
 
-/* title and filter icons */
+/* title and filter icons. The list's title ("FAVORITOS", "AMIGOS"…) is a ruled title like the
+   other tabs' and the main menu's MENÚ (mainmenu.css): square, ghost copy offset as there, tick
+   ruler under an ink rule. Steam set it 16px in, on the rail, its ghost almost on the text; the
+   whole top section (title, sub-tab strip and its hairline) now starts at the rows' left edge
+   (the lists' 30px indent), clear of the rail, as MENÚ starts at its bars. Its text lines up
+   with the other tabs' titles: the friends panel starts 14px higher (Steam gives back
+   PanelOuterNav's top padding), so 14 + the titles' 12px. Steam's #QuickAccess-Menu rule wins
+   anything without !important here (the uppercase never applied). */
+.FriendsListAndChatsSteamDeck .FriendsListSteamDeckTopSection { margin-left: 30px !important; }
 .FriendsListAndChatsSteamDeck .TabPanelHeader {
+  --nier-th-top: 26px;
+  height: auto !important;
+  margin: 0 !important;
+  padding: var(--nier-th-top) 0 12px 30px !important;
   color: var(--nier-title) !important;
-  font-weight: 300 !important;
-  text-transform: uppercase;
-  letter-spacing: 0.14em !important;
-  text-shadow: -5px 3px 0 rgba(74, 71, 64, 0.16) !important;
+  font-size: 21px !important;
+  font-weight: var(--nier-title-weight) !important;
+  line-height: 1.3 !important;
+  text-transform: uppercase !important;
+  letter-spacing: var(--nier-title-track) !important;
+  text-shadow: var(--nier-title-ghost) !important;
+  border-bottom: 1px solid var(--nier-ink);
+  background:
+    linear-gradient(var(--nier-ink), var(--nier-ink)) 0 calc(var(--nier-th-top) + 0.65em - 6.5px) / 13px 13px no-repeat,
+    repeating-linear-gradient(90deg, rgba(74, 71, 64, 0.55) 0 1px, transparent 1px 22px) left bottom / 100% 6px no-repeat !important;
 }
+/* beside an open chat the column already starts under the guard (24px, below): Steam's 3px */
+.QAMFriendExpanded .FriendsListAndChatsSteamDeck .TabPanelHeader { --nier-th-top: 3px; }
 .FriendsListAndChatsSteamDeck :is(.AddFriendButton, .NewChatGroupButton) {
   background: transparent !important;
   color: var(--nier-ink) !important;
@@ -482,6 +579,38 @@
 /* sizes for a 3 m couch: status line, counters, recent-chat time */
 .FriendsListAndChatsSteamDeck .personanameandstatus_richPresenceContainer,
 .FriendsListAndChatsSteamDeck .personanameandstatus_richPresenceContainer * { font-size: 14px !important; }
+/* the status lines ("Última conexión: hace 6 horas", the game, its rich presence) read whole:
+   the label takes the row (Steam caps it at 238px), the line loses Steam's 24px end padding
+   (room for a fade mask its own CSS writes invalid, so nothing is drawn there) and any
+   tracking. Each line gets a box its 14px glyphs fit (M PLUS 1p: 17px from accent to
+   descender); Steam's were 12-15px, built for its 10-12px text, and cut it top and bottom.
+   With no chat open the list column also takes the panel's width (Steam shrinks it to its
+   300px minimum beside the chat column, hidden here), ending 16px short like the titles */
+.FriendsListAndChatsSteamDeck:has(> .SteamDeckChats.SteamDeckChatsHidden) > ._zwJA6Drf_FriendListContainerPanel {
+  flex: 1 1 auto !important;
+  padding-right: 16px !important;
+  box-sizing: border-box !important;
+}
+.FriendsListAndChatsSteamDeck .friend .labelHolder { max-width: none !important; }
+.FriendsListAndChatsSteamDeck .personanameandstatus_richPresenceLabel,
+.FriendsListAndChatsSteamDeck .personanameandstatus_richPresenceLabel * { letter-spacing: 0 !important; }
+.FriendsListAndChatsSteamDeck .personanameandstatus_richPresenceLabel {
+  line-height: 17px !important;
+  padding-inline-end: 0 !important;
+}
+/* a friend in game with a rich presence line has three lines (name, game, "At the Main Menu"):
+   Steam packs them into the 44px row (the last one 12px tall, its text cut). The lines stack at
+   their own height and the row grows to hold them, still fh * 0.22 from the next */
+.FriendsListAndChatsSteamDeck .personanameandstatus_statusAndName.personanameandstatus_threeLines ~ .personanameandstatus_richPresenceContainer .personanameandstatus_richPresenceLabel {
+  height: auto !important;
+  margin-top: 0 !important;
+}
+.FriendsListAndChatsSteamDeck .favoriteElement:has(.personanameandstatus_threeLines),
+.FriendsListAndChatsSteamDeck .friendGroup .friend:has(.personanameandstatus_threeLines) {
+  height: auto !important;
+  min-height: 44px;
+}
+.FriendsListAndChatsSteamDeck .favoriteElement:has(.personanameandstatus_threeLines) { padding: 3px 0 !important; }
 .FriendsListAndChatsSteamDeck .recentchatssteamdeck_Time {
   color: var(--nier-ink-soft) !important;
   font-size: 13px !important;
@@ -540,7 +669,7 @@
 
 /* the chat column, beside the list: the QAM's double rail runs between them */
 .QAMFriendExpanded .FriendsListAndChatsSteamDeck .SteamDeckChats {
-  background: var(--nier-rail) 0 22px / 15px calc(100% - 44px) no-repeat !important;
+  background: var(--nier-rail) 0 var(--nier-band-inset) / 15px calc(100% - 2 * var(--nier-band-inset)) no-repeat !important;
   padding-left: 22px !important;
   box-sizing: border-box !important;
 }
@@ -742,7 +871,7 @@
 .quickaccessmenu_Title .quickaccessmenu_Title > div {
   flex: 1 1 auto;
   min-width: 0;
-  padding-left: 6px; /* room for the ghost copy, which sits 6px to the left */
+  padding-right: 3px; /* room for the ghost copy, 0.14em (2.1px at 15px) to the right */
 }
 
 /* link rows (SteamGridDB: brand icon · link · QR): the link gives way so the QR button
@@ -841,6 +970,17 @@
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
 }
+/* the players' numbered slots (1-4): Steam paints each round badge inline in its player
+   colour (blue, green, red, orange). Square chips in the theme's own four, still one per
+   player: ink, mint, red, salmon, the number in cream (in ink on the two light ones) */
+.remoteplay_DropSlotNumber {
+  border-radius: 0 !important;
+  color: var(--nier-paper-hi) !important;
+}
+.remoteplay_DropSlotNumber[style*="rgb(0, 86, 214)"] { background-color: var(--nier-ink) !important; }
+.remoteplay_DropSlotNumber[style*="rgb(35, 108, 57)"] { background-color: var(--nier-mint) !important; color: var(--nier-ink) !important; }
+.remoteplay_DropSlotNumber[style*="rgb(183, 40, 40)"] { background-color: var(--nier-red) !important; }
+.remoteplay_DropSlotNumber[style*="rgb(208, 114, 45)"] { background-color: var(--nier-salmon) !important; color: var(--nier-ink) !important; }
 /* notifications: the list stands clear of the rail, leaving the cursor room on it */
 .quickaccesscontrols_QuickAccessNotifications { padding-left: 40px !important; box-sizing: border-box !important; }
 .quickaccesscontrols_QuickAccessNotifications .standardtemplates_StandardTemplateContainer { position: relative; overflow: visible !important; }

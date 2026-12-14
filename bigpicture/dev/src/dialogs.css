@@ -285,7 +285,7 @@
   height: 100vh !important;
   max-width: none !important;
   max-height: none !important;
-  background: var(--nier-rail) 16px 90px / 15px calc(100vh - 90px - 102px) no-repeat !important;
+  background: var(--nier-rail) 16px var(--nier-band-top) / 15px calc(100vh - var(--nier-band-top) - var(--nier-band-bottom)) no-repeat !important;
 }
 /* the top guard, where Big Picture's bar puts it */
 .gamepadcontextmenu_BasicContextMenuModal:has(> .gamepadcontextmenu_BasicContextMenuContainer > .gamepadcontextmenu_contextMenuContents > [tone="destructive"] + [tone="destructive"] + [role="separator"] + [tone="destructive"] + [tone="destructive"])::before {
@@ -300,24 +300,26 @@
 }
 .gamepadcontextmenu_BasicContextMenuModal:has(> .gamepadcontextmenu_BasicContextMenuContainer > .gamepadcontextmenu_contextMenuContents > [tone="destructive"] + [tone="destructive"] + [role="separator"] + [tone="destructive"] + [tone="destructive"]) > .gamepadcontextmenu_BasicContextMenuHeader {
   position: absolute !important;
-  top: 92px;
+  top: var(--nier-title-top);
   left: 52px;
   width: max-content !important;
   min-width: 272px;
   max-width: none;
   box-sizing: border-box;
   margin: 0 !important;
-  padding: 0 0 12px 30px !important;
+  /* 30px on the right as on the left: the box is as wide as its text, and the ruler under it
+     ended just past the last letter's ghost */
+  padding: 0 30px 12px 30px !important;
   text-align: left;
   overflow-wrap: normal;
   border-bottom: 1px solid var(--nier-ink);
   color: var(--nier-title) !important;
   font-size: 30px !important;
-  font-weight: 300 !important;
-  letter-spacing: 0.3em !important;
+  font-weight: var(--nier-title-weight) !important;
+  letter-spacing: var(--nier-title-track) !important;
   line-height: 1.3 !important;
   white-space: nowrap;
-  text-shadow: -10px 7px 0 rgba(74, 71, 64, 0.18) !important;
+  text-shadow: var(--nier-title-ghost) !important;
   box-shadow: none !important;
   background:
     linear-gradient(var(--nier-ink), var(--nier-ink)) left 13px / 13px 13px no-repeat,
@@ -325,7 +327,7 @@
 }
 .gamepadcontextmenu_BasicContextMenuModal:has(> .gamepadcontextmenu_BasicContextMenuContainer > .gamepadcontextmenu_contextMenuContents > [tone="destructive"] + [tone="destructive"] + [role="separator"] + [tone="destructive"] + [tone="destructive"]) > .gamepadcontextmenu_BasicContextMenuContainer {
   position: absolute !important;
-  top: 176px;
+  top: var(--nier-list-top);
   left: 0;
   width: 340px !important;
   margin: 0 !important;

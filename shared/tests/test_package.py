@@ -84,7 +84,8 @@ class ManifestCheckTests(unittest.TestCase):
         patch = self.manifest["patches"]["Teclado en pantalla"]
         self.assertEqual(patch["type"], "checkbox")
         self.assertEqual(patch["default"], "Yes")
-        self.assertEqual(patch["values"]["Yes"], {"css/keyboard.css": ["bigpicture"]})
+        self.assertEqual(patch["values"]["Yes"], {"css/keyboard.css": ["bigpicture"],
+                                                  "css/deck/keyboard.css": ["bigpicture"]})
         self.assertEqual(patch["values"]["No"], {})
 
     def test_search_not_tied_to_keyboard_toggle(self):
@@ -119,6 +120,16 @@ class ManifestCheckTests(unittest.TestCase):
             errs = package.check_css_variables(["css/a.css"], tmp)
         self.assertEqual(len(errs), 1)
         self.assertIn("--paper", errs[0])
+
+    def test_store_palette_overrides_allowed(self):
+        # Valve's store namespaces may be overridden; look-alike names stay errors.
+        ok = ["--gpStoreDarkerGrey", "--gpBackground-Neutral", "--gpColor-Green",
+              "--color-blue-7", "--color-text-light-body", "--color-neutral-10"]
+        bad = ["--gpMine", "--color-mine", "--color-blue-100", "--gpColor-"]
+        for name in ok:
+            self.assertTrue(package.STEAM_VAR_PATTERNS.match(name), name)
+        for name in bad:
+            self.assertFalse(package.STEAM_VAR_PATTERNS.match(name), name)
 
     def test_keyboard_toggle_check(self):
         self.assertEqual(package.check_keyboard_toggle(self.manifest, self.files, ROOT), [])
@@ -250,9 +261,12 @@ class StoreDocTests(unittest.TestCase):
         import re
         with open(os.path.join(SHARED, "docs", "STORE.md"), encoding="utf-8") as fh:
             doc = fh.read()
-        desc = re.search(r"\*\*Description\*\*.*?```\n(.*?)```", doc, re.S).group(1).strip()
-        self.assertLessEqual(len(desc), package.MAX_DESCRIPTION)
-        self.assertIn("not affiliated", desc)
+        descs = re.findall(r"\*\*Description\*\* \(.*?```\n(.*?)```", doc, re.S)
+        self.assertEqual(len(descs), len(package.THEMES), "one store description per theme")
+        for desc in descs:
+            desc = desc.strip()
+            self.assertLessEqual(len(desc), package.MAX_DESCRIPTION)
+            self.assertIn("not affiliated", desc)
 
 
 if __name__ == "__main__":

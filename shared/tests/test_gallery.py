@@ -172,6 +172,40 @@ class RestoreTest(unittest.TestCase):
         self.assertFalse(any(isinstance(e, tuple) and e[0] == "shot" for e in state["log"]))
         self.assertIn("privacy_off", state["log"])
 
+    def test_keys_are_followed_by_steam_default_glyphs(self):
+        """Keys switch the help strip to keyboard glyphs; before the next capture a virtual
+        pad is plugged in and out with no input, which puts back STEAM / A / B."""
+        g = gallery.Gallery.__new__(gallery.Gallery)
+        g.running = lambda: []
+        g.steam = mock.MagicMock()
+        g.wait_no_toast = lambda: None
+        g.keyed = False
+        pg = mock.Mock()
+        with mock.patch.object(gallery.time, "sleep"):
+            g.default_glyphs()
+            g.steam.virtual_gamepad.assert_not_called()
+            g.key(pg, "down")
+            g.default_glyphs()
+            g.steam.virtual_gamepad.assert_called_once_with(first_input=None)
+            g.default_glyphs()  # nothing typed since: no second pad
+            g.steam.virtual_gamepad.assert_called_once()
+
+    def test_wait_still_returns_after_two_quiet_reads(self):
+        g = gallery.Gallery.__new__(gallery.Gallery)
+        pg = mock.Mock()
+        pg.eval.side_effect = [2, 0, 1, 0, 0, "never read"]
+        with mock.patch.object(gallery.time, "sleep"):
+            g.wait_still(pg)
+        self.assertEqual(pg.eval.call_count, 5)
+
+    def test_wait_no_toast_waits_for_the_late_toast_to_come_and_go(self):
+        g = gallery.Gallery.__new__(gallery.Gallery)
+        g.toasts = mock.Mock()
+        g.toasts.eval.side_effect = [False, False, True, True, True, False, "never read"]
+        with mock.patch.object(gallery.time, "sleep"):
+            g.wait_no_toast()
+        self.assertEqual(g.toasts.eval.call_count, 6)
+
     def test_key_refuses_while_a_game_runs(self):
         g = gallery.Gallery.__new__(gallery.Gallery)
         g.running = lambda: [250900]
@@ -193,6 +227,121 @@ class PrivacyTermsTest(unittest.TestCase):
         css = (SHARED / "dev" / "tools" / "privacy_mode.css").read_text(encoding="utf-8")
         self.assertIn("avatar", css)
         self.assertIn("[data-nier-redact]", gallery.REDACT_CSS)
+
+    def test_display_name_and_its_words_are_terms(self):
+        """Settings and Quick access show only part of the display's stored name, so each of
+        its words with a letter (3+ characters) is a term too; bare numbers are not."""
+        t = gallery.device_terms(["HDMI-A-1 ACME Vista 27\"XQ81 9"])
+        self.assertEqual(t, ["HDMI-A-1 ACME Vista 27\"XQ81 9", "HDMI-A-1", "ACME", "Vista",
+                             "27\"XQ81"])
+        self.assertEqual(gallery.device_terms(["", None, "  "]), [])
+
+    def test_names_js_reads_the_display_name(self):
+        self.assertIn("strDisplayName", gallery.NAMES_JS)
+        self.assertIn("device: []", gallery.NAMES_JS)
+
+    def test_redaction_outranks_the_themes_important_colours(self):
+        """A theme rule with `color: … !important` and more classes beat the plain
+        [data-nier-redact] rule and left a friend's name legible on the ink: the rule now
+        carries two ids' worth of specificity and clears the text fill too."""
+        css = gallery.REDACT_CSS
+        self.assertIn("[data-nier-redact]:not(#nier-a):not(#nier-b) *", css)
+        self.assertIn("-webkit-text-fill-color: transparent !important", css)
+
+    def test_a_name_inside_a_longer_line_is_inked_alone_and_put_back(self):
+        """Settings shows the display's name inside one text node with its label ("Escala de
+        pantalla: <name>"): inking the whole element painted a full-width bar. The node is
+        split for the capture and the original node put back by privacy_off."""
+        self.assertIn("__nierSplits", gallery.REDACT_JS)
+        self.assertIn("replaceWith", gallery.REDACT_JS)
+        self.assertIn("__nierSplits", gallery.UNREDACT_JS)
+        self.assertIn("insertBefore(r.orig", gallery.UNREDACT_JS)
+
+    def test_short_terms_count_only_as_whole_words_in_both_scripts(self):
+        """A friend's 4-letter name inked the "medi" of the menu's "Multimedia". The redaction
+        and the leak check share one matcher, so they never disagree on what is a name."""
+        for js in (gallery.REDACT_JS, gallery.LEAKS_JS):
+            self.assertIn(gallery.TERM_HITS_JS, js)
+            self.assertNotIn("s.includes(x)", js)
+        self.assertIn("x.length < 5", gallery.TERM_HITS_JS)
+        self.assertNotIn("%", gallery.TERM_HITS_JS)  # both scripts are %-formatted
+
+    def test_leak_check_flags_text_still_painted_under_the_ink(self):
+        self.assertIn("webkitTextFillColor", gallery.LEAKS_JS)
+        self.assertIn("'bajo la tinta'", gallery.LEAKS_JS)
+
+
+class ToastTimingTest(unittest.TestCase):
+    def _fake(self, shown):
+        """A Gallery whose toasts window answers `shown` in turn; records the order of events."""
+        g = gallery.Gallery.__new__(gallery.Gallery)
+        log = []
+        g.running = lambda: []
+        g.keyed = True
+        g.go = lambda path, wait=2.0: log.append(("go", path))
+        g.default_glyphs = lambda: log.append("glyphs")
+        reads = iter(shown)
+        g.toast_shown = lambda: log.append("read") or next(reads)
+        g.wait_still = lambda pg, timeout=10: log.append("still")
+        g.wait_toast_settled = lambda timeout=3: log.append("settled")
+        g.wait_toasts_quiet = lambda quiet=8.0, timeout=60: log.append("quiet")
+        g.toast_is_test = lambda: log.append("is test") or True
+        g.sh = mock.Mock()
+        g.sh.eval.side_effect = lambda js, **kw: log.append("notify") if "TestDownload" in js else None
+        g.bp, g.toasts = mock.Mock(), mock.Mock()
+        g.privacy_on = lambda: log.append("privacy")
+        g.capture = lambda tag, pages=None, toast=False: log.append(("capture", toast)) or "im"
+        return g, log
+
+    def test_toast_slot_clears_the_pad_toasts_before_the_test_notification(self):
+        """The pad plugged in for Steam's default glyphs makes its own toasts; the slot used to
+        wait those out after triggering the test notification, so the capture missed it and
+        the next slot (covers) caught it instead."""
+        g, log = self._fake([False, True])
+        with mock.patch.object(gallery, "crop_toast", lambda im: im), \
+                mock.patch.object(gallery.time, "sleep"):
+            self.assertEqual(g.s_toast(), "im")
+        # glyphs first, then a quiet spell with no toast (the pad's "Control desconectado"
+        # comes ~6 s after "conectado"), notify, wait until a toast is up (False, True), let
+        # its slide-in end, make sure it is the test one, capture with the toast allowed.
+        # Not wait_still on the toasts window: the toast runs a finite animation for as long as
+        # it is up (~6.7 s), so "no animation left" meant "the toast is gone".
+        self.assertEqual(log, [("go", "/library/home"), "glyphs", "quiet", "notify",
+                               "read", "read", "settled", "is test", "privacy",
+                               ("capture", True)])
+
+    def test_toast_slot_refuses_another_toast(self):
+        g, log = self._fake([True])
+        g.toast_is_test = lambda: False
+        with mock.patch.object(gallery.time, "sleep"), self.assertRaises(RuntimeError):
+            g.s_toast()
+        self.assertNotIn(("capture", True), log)
+
+    def test_quiet_means_no_toast_for_the_whole_spell(self):
+        g = gallery.Gallery.__new__(gallery.Gallery)
+        clock = iter([0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 99])
+        reads = iter([True, False, True, False, False, False, False, False, False, False,
+                      False, False, False, False])
+        g.toast_shown = lambda: next(reads)
+        with mock.patch.object(gallery.time, "sleep"), \
+                mock.patch.object(gallery.time, "time", lambda: next(clock)):
+            g.wait_toasts_quiet(quiet=8.0)
+        self.assertEqual(next(reads), False)  # stopped 8 s after the last toast (t=3 → t=11)
+
+    def test_toast_settles_when_its_box_holds_for_two_reads(self):
+        g = gallery.Gallery.__new__(gallery.Gallery)
+        g.toasts = mock.Mock()
+        g.toasts.eval.side_effect = [None, [1500, 900, 300, 20], [1420, 900, 300, 20],
+                                     [1420, 900, 300, 20], "never read"]
+        with mock.patch.object(gallery.time, "sleep"):
+            g.wait_toast_settled()
+        self.assertEqual(g.toasts.eval.call_count, 4)
+
+    def test_other_captures_wait_for_any_toast_to_go(self):
+        g, log = self._fake([True, True, False])
+        with mock.patch.object(gallery.time, "sleep"):
+            g.wait_toasts_gone()
+        self.assertEqual(log, ["read", "read", "read"])
 
 
 @unittest.skipIf(Image is None, "hace falta Pillow")
@@ -216,6 +365,17 @@ class EncodingTest(unittest.TestCase):
         self.assertEqual(out.getpixel((300, 500)), (255, 0, 0))
         self.assertEqual(out.getpixel((640, 500)), gallery.INK)  # gutter
         self.assertEqual(out.getpixel((1600, 500)), (0, 0, 255))
+
+    def test_cover_crop_keeps_the_panel_shape_and_skips_the_help_strip(self):
+        """The crop is only scaled, never stretched, into its panel, and it stops above the
+        bottom help strip (which starts at about 94% of the screen height)."""
+        left, top, width, bottom = gallery.COVER_CROP
+        crop_ratio = (width * 3840) / ((bottom - top) * 2160)
+        panel_ratio = gallery.COVER_PANEL[0] / gallery.COVER_PANEL[1]
+        self.assertAlmostEqual(crop_ratio, panel_ratio, places=2)
+        self.assertLessEqual(bottom, 0.93)
+        self.assertGreaterEqual(top, 0.05)  # below the clock header
+        self.assertLessEqual(left + width, 1.0)
 
     def test_jpeg_has_marker_and_fits_the_limit(self):
         noisy = Image.effect_noise((1920, 1080), 90).convert("RGB")

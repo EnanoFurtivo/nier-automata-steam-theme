@@ -24,6 +24,18 @@
 
 /* --- Tokens ---------------------------------------------------------------- */
 :root {
+  /* Big Picture's chrome at the TV's 1500x844 CSS px: the top bar with its guard, the help strip
+     with its guard, and the band inside them where the lists and the double rails live. Every
+     surface places itself from these; a screen-specific file (the Steam Deck's) only redefines
+     them in its own @media. Derived values are separate names so each keeps one meaning. */
+  --nier-chrome-top: 68px;      /* 40px bar + 24px guard + 4px gap                          */
+  --nier-chrome-bottom: 80px;   /* 6px offset + 42px strip + 4px gap + 24px guard + 4px gap */
+  --nier-chrome-h: calc(var(--nier-chrome-top) + var(--nier-chrome-bottom));   /* 148px  */
+  --nier-band-inset: 22px;      /* rails and list viewports start and end this far inside  */
+  --nier-band-top: calc(var(--nier-chrome-top) + var(--nier-band-inset));      /* 90px   */
+  --nier-band-bottom: calc(var(--nier-chrome-bottom) + var(--nier-band-inset)); /* 102px */
+  --nier-title-top: 92px;       /* a ruled page title (MENÚ, Encender/Apagar)               */
+  --nier-list-top: 176px;       /* the first option bar under such a title                  */
   /* NieR's yellowish paper (hue ~47), measured on the game's menus; on screen the Cuadrícula
      grid darkens it ~6%, landing on the game's #c7c1ab */
   --nier-paper: #d2ccb5;        /* background paper                         */
@@ -35,6 +47,12 @@
   --nier-ink-soft: #55524a;     /* secondary text                           */
   --nier-ink-mute: #858170;     /* disabled, decoration only                */
   --nier-title: #5d5b4e;        /* big page titles (with their ghost copy)  */
+  /* the page titles' ghost copy: right and down as in the game, in em so it follows each
+     title's size (the TV's 30px MENÚ, the Deck's 24px, the Quick Access 21px); the desktop
+     theme's token, with its weight and tracking */
+  --nier-title-ghost: 0.14em 0.12em 0 rgba(74, 71, 64, 0.38);
+  --nier-title-weight: 400;
+  --nier-title-track: 0.16em;
   --nier-strip: rgba(128, 119, 106, 0.4);   /* resting option bar, darker and a touch redder than the paper (on screen ~#b1aa97, NieR's) */
   --nier-strip-hi: rgba(110, 105, 88, 0.55); /* hovered / current page                */
   --nier-active: #6e6a5c;       /* selected item of a column that lost focus */
@@ -253,10 +271,11 @@ a:not([class]),
 /* achievement icons everywhere (Logros page in game and out, game page, friends): Steam's
    rare-achievement rays (the div before the <img>) and its orange glow around the icon are
    off; the icon is a printed tile with an ink hairline and goes through the Carátulas filter
-   like the covers (opt/art.css matches its /images/apps/ source). Matched by structure: the
-   module's class names change between windows. */
-div:has(> div + img[src*="/images/apps/"]) > div:first-child { display: none !important; }
-div:has(> div + img[src*="/images/apps/"]) > img {
+   like the covers (opt/art.css matches its /images/apps/ source; the Steam beta client loads
+   it from /clientassets/achievements/). Matched by structure: the module's class names change
+   between windows. */
+div:has(> div + :is(img[src*="/images/apps/"], img[src*="/clientassets/achievements/"])) > div:first-child { display: none !important; }
+div:has(> div + :is(img[src*="/images/apps/"], img[src*="/clientassets/achievements/"])) > img {
   box-shadow: 0 0 0 1px var(--nier-ink) !important;
   border-radius: 0 !important;
 }

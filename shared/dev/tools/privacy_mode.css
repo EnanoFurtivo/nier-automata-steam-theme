@@ -7,7 +7,8 @@
 img[src*="//avatars."],
 img[src*="/avatars/"],
 img[src*="avatar"],
-img[src*="/community_assets/images/items/"] {
+/* Points Shop startup-movie choices (role="radio") are not avatars: leave them visible */
+img[src*="/community_assets/images/items/"]:not([role="radio"] > img) {
   content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3Crect width='1' height='1' fill='%234e4b42'/%3E%3C/svg%3E") !important;
   filter: none !important;
 }

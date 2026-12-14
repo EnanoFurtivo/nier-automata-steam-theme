@@ -20,7 +20,10 @@ base.css's tokens change, then bigpicture/dev/build.py. Needs fontTools and brot
 (pip install fonttools brotli).
 
 Usage: python3 bigpicture/dev/store/store_assets.py [--check]
-  --check: exit 1 if the generated file is out of date (writes nothing)
+  --check: exit 1 if the generated file is out of date (writes nothing), or if
+           src/store/store.css holds text CSS Loader would change when it injects it:
+           a double-quoted class attribute selector ([class~="Name"] becomes the client's
+           hash when Name is an old client class) or a backslash (it doubles them)
 """
 import base64
 import io
@@ -36,6 +39,7 @@ FONTS = os.path.join(THEME, "fonts")
 ART = os.path.join(THEME, "art", "backdrop.svg")
 BASE = os.path.join(DEV, "src", "base.css")
 OUT = os.path.join(DEV, "src", "store", "generated", "store-assets.css")
+STORE_CSS = os.path.join(DEV, "src", "store", "store.css")
 
 # Basic Latin to Latin Extended-A/B, general punctuation, currency, letterlike symbols,
 # arrows and the geometric shapes (the theme's squares and triangles)
@@ -91,7 +95,8 @@ def tokens(base_css):
     device-pixel media queries and the keyframes the store rules use, comments dropped."""
     css = re.sub(r"/\*.*?\*/", "", base_css, flags=re.S)
     root = block(css, css.index(":root {"))
-    root = re.sub(r"\n\s*--nier-(deco|ctl-[a-z]+):[^;]*;", "", root)   # ctl: controller art only
+    # whole lines: the data URLs hold ";" themselves (svg+xml;utf8)
+    root = re.sub(r"\n[ \t]*--nier-(deco|ctl-[a-z]+):[^\n]*", "", root)   # ctl: controller art only
     root = re.sub(r"[ \t]+\n", "\n", root)
     root = re.sub(r"\n\s*\n+", "\n", root)
     media = re.findall(r"@media \([^)]*resolution[^{]*\{[^{}]*\{[^{}]*\}\s*\}", css)
@@ -120,9 +125,51 @@ def render():
     return "".join(parts)
 
 
+def loader_mapped_names():
+    """The class names CSS Loader rewrites in `.name` (every value of a uid in
+    css_translations.json but its latest, as css_inject.py builds CLASS_MAPPINGS), from the
+    file the build reads; empty when there is none."""
+    sys.path.insert(0, os.path.dirname(THEME))
+    try:
+        from shared.dev.build import DEFAULT_TRANSLATIONS
+        import json
+        with open(DEFAULT_TRANSLATIONS, encoding="utf-8") as fh:
+            data = json.load(fh)
+    except (ImportError, OSError, ValueError):
+        return set()
+    finally:
+        sys.path.pop(0)
+    return {old for values in data.values() if isinstance(values, list) for old in values[:-1]}
+
+
+def loader_unsafe(path=STORE_CSS):
+    """Lines of the store source that CSS Loader's injection would alter (css_inject.py:
+    it maps `.name` and `[class<op>="name"]` through css_translations.json, and doubles
+    backslashes). Store pages use the web site's names, so none may apply to them. A `.name`
+    is checked against css_translations.json when it is there (store pages share names such
+    as AppVideoCtn with the client); the other two need no file. Comments are left out, as
+    the build drops them."""
+    with open(path, encoding="utf-8") as fh:
+        css = re.sub(r"/\*.*?\*/", lambda m: re.sub(r"[^\n]", " ", m.group(0)), fh.read(), flags=re.S)
+    mapped = loader_mapped_names()
+    out = []
+    for no, line in enumerate(css.split("\n"), 1):
+        names = re.findall(r"\.([_a-zA-Z]+[_a-zA-Z0-9-]*)", line)   # as css_inject.py, strings too
+        if (re.search(r'\[class[*^|~$]?="', line) or "\\" in line
+                or any(n in mapped for n in names)):
+            out.append(f"{os.path.relpath(path, THEME)}:{no}: {line.strip()[:100]}")
+    return out
+
+
 def main():
     text = render()
     if "--check" in sys.argv[1:]:
+        unsafe = loader_unsafe()
+        if unsafe:
+            print("CSS Loader would rewrite these store lines (use [class~='Name'] for class "
+                  "names, literal characters, no backslash escapes):")
+            print("\n".join("  " + u for u in unsafe))
+            return 1
         try:
             with open(OUT, encoding="utf-8") as fh:
                 current = fh.read()

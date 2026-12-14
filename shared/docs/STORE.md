@@ -18,6 +18,12 @@ assets. Nothing here is submitted automatically: you submit with your own accoun
 Still open before a first submission: test on the Steam beta channel (COMPLIANCE.md row 4);
 the desktop theme also needs store images and its own audit.
 
+## Known gaps (store pages inside the client)
+
+- **Desktop, cart with items:** not verified. No saved cart-line markup exists (every saved
+  cart is empty), and the test policy forbids adding items to an account's cart. The cart's
+  empty state, totals and buttons are themed and checked.
+
 ## Building the package
 
 From the repo root:
@@ -62,7 +68,8 @@ previous commit of that store branch.
    - **Subfolder:** empty
 4. Metadata: **Theme Target** `Use JSON Value`; **Images**: the ones in
    `dist/<theme>/imagenes/`, in order (the first is the cover); **Description**: always paste
-   the one below (left empty, the store replaces the long one with `theme.json`'s short one).
+   that theme's text from the sections below (left empty, the store replaces the long one with
+   `theme.json`'s short one).
 5. Read the terms, wait the 10 seconds, tick the box and submit. The submission waits for
    manual review (updates too); up to 2 can be pending, and resubmitting the same name
    replaces the pending one.
@@ -76,12 +83,12 @@ instead of the three values. Store help: its [Discord](https://discord.gg/HsU72K
 
 **Target:** System-Wide.
 
-**Description** (the store accepts up to 1000 characters; this one has 920):
+**Description** (the store accepts up to 1000 characters; this one has 984):
 
 ```
 Paper, ink and squares: Steam's game mode dressed as the NieR:Automata menus.
 
-Beige paper with a fine grid, dark ink, option bars with a solid square, the focused option inverted with the NieR cursor, dotted borders, ghosted titles and a short glitch as you move. Covers the main menu, Quick Access (Decky included), home, library, game pages, settings, on-screen keyboard, search, context menus, dialogs and notifications.
+Beige paper with a fine grid, dark ink, option bars with a solid square, the focused option inverted with the NieR cursor, dotted borders, ghosted titles and a short glitch as you move. Covers the main menu, Quick Access (Decky included), home, library, game pages, settings, on-screen keyboard, search, context menus, dialogs and notifications. Steam store pages included. Adapted to the Steam Deck's screen.
 
 Options: background pattern, focus glitch, grid (off / soft / strong), artwork (original / sepia / NieR palette), menu icons (squares or Steam's), on-screen keyboard on/off, typeface (M PLUS 1p / Zen Kaku Gothic / Motiva Sans) and an HDR adjustment.
 
@@ -90,3 +97,24 @@ Unofficial fan theme. NieR:Automata belongs to Square Enix; this theme is not af
 
 **Images** (in this order): main menu, home, library, quick access and the Carátulas option
 comparison.
+
+## Store texts (desktop theme)
+
+**Display name:** NieR:Automata Desktop (`display_name`; the folder stays `NieR-Automata Desktop`).
+
+**Target:** Desktop.
+
+**Description** (the store accepts up to 1000 characters; this one has 878):
+
+```
+Paper, ink and squares: the Steam desktop client dressed as the NieR:Automata menus.
+
+Beige paper with a fine grid and the backdrop's long diagonals and arcs, dark ink, translucent option bars, the hovered or selected item as a solid ink bar with the NieR cursor, headings that run on as a hairline and a short glitch as you move. Covers the library, game pages, friends and chat, menus, dialogs, Settings and the store pages the client shows.
+
+Options: focus glitch, grid (off / soft / strong), artwork (original / sepia / NieR palette) and typeface (M PLUS 1p / Zen Kaku Gothic / Motiva Sans).
+
+Unofficial fan theme. NieR:Automata belongs to Square Enix; this theme is not affiliated with or endorsed by Square Enix, PlatinumGames or Valve; no game assets. Fonts: M PLUS 1p and Zen Kaku Gothic New (SIL OFL 1.1). Source (MIT): github.com/EnanoFurtivo/nier-automata-steam-theme
+```
+
+**Images** (in this order): library home, a game page, a context menu, Settings and the
+Carátulas option comparison. They are made locally and not committed yet.

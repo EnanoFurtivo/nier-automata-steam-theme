@@ -12,6 +12,14 @@
 @font-face { font-family: "NieR Zen"; ascent-override: 107.4%; descent-override: 37.4%; line-gap-override: 0%; font-weight: 450 1000; font-display: block;
   src: url("/themes_custom/NieR-Automata/fonts/ZenKakuGothicNew-Medium.woff2") format("woff2"); }
 :root {
+  --nier-chrome-top: 68px;      
+  --nier-chrome-bottom: 80px;   
+  --nier-chrome-h: calc(var(--nier-chrome-top) + var(--nier-chrome-bottom));   
+  --nier-band-inset: 22px;      
+  --nier-band-top: calc(var(--nier-chrome-top) + var(--nier-band-inset));      
+  --nier-band-bottom: calc(var(--nier-chrome-bottom) + var(--nier-band-inset)); 
+  --nier-title-top: 92px;       
+  --nier-list-top: 176px;       
   --nier-paper: #d2ccb5;        
   --nier-paper-hi: #ece6d2;     
   --nier-paper-lt: #e0dac1;     
@@ -21,6 +29,9 @@
   --nier-ink-soft: #55524a;     
   --nier-ink-mute: #858170;     
   --nier-title: #5d5b4e;        
+  --nier-title-ghost: 0.14em 0.12em 0 rgba(74, 71, 64, 0.38);
+  --nier-title-weight: 400;
+  --nier-title-track: 0.16em;
   --nier-strip: rgba(128, 119, 106, 0.4);   
   --nier-strip-hi: rgba(110, 105, 88, 0.55); 
   --nier-active: #6e6a5c;       
@@ -162,8 +173,8 @@ a:not([class]),
   text-underline-offset: 0.18em;
 }
 ::selection { background: var(--nier-ink); color: var(--nier-paper-hi); }
-div:has(> div + img[src*="/images/apps/"]) > div:first-child { display: none !important; }
-div:has(> div + img[src*="/images/apps/"]) > img {
+div:has(> div + :is(img[src*="/images/apps/"], img[src*="/clientassets/achievements/"])) > div:first-child { display: none !important; }
+div:has(> div + :is(img[src*="/images/apps/"], img[src*="/clientassets/achievements/"])) > img {
   box-shadow: 0 0 0 1px var(--nier-ink) !important;
   border-radius: 0 !important;
 }

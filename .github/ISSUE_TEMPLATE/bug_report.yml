@@ -1,0 +1,99 @@
+name: Bug report
+description: Something in Steam looks wrong or breaks with one of the themes on.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Turning the theme off in CSS Loader brings Steam's own look back
+        at once; if the problem stays with the theme off, it comes from Steam or another plugin.
+
+  - type: dropdown
+    id: theme
+    attributes:
+      label: Theme
+      options:
+        - NieR:Automata (game mode / Big Picture)
+        - NieR:Automata Desktop (desktop client)
+        - Both
+    validations:
+      required: true
+
+  - type: dropdown
+    id: channel
+    attributes:
+      label: Steam client channel
+      options:
+        - Stable
+        - Beta
+    validations:
+      required: true
+
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where it happens
+      multiple: true
+      options:
+        - Game mode (SteamOS or another gamescope session)
+        - Big Picture on a desktop session
+        - Steam Deck
+        - Desktop client
+        - Store pages
+    validations:
+      required: true
+
+  - type: input
+    id: css-loader
+    attributes:
+      label: CSS Loader version
+    validations:
+      required: true
+
+  - type: input
+    id: decky
+    attributes:
+      label: Decky Loader version
+    validations:
+      required: true
+
+  - type: input
+    id: other
+    attributes:
+      label: Theme version, options and other plugins (optional)
+      description: The theme's version in CSS Loader, any option you changed from its default, and the name and version of any Decky plugin involved.
+
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens, and what you expected
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Select ...
+        3. See ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: >-
+        Drag images here. Before you upload, crop or cover any personal data: account and
+        persona names, avatars, friends' names, Steam IDs, e-mail addresses, and paths or host
+        names that contain your user name.
+
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: My screenshots and text show no personal data.
+          required: true

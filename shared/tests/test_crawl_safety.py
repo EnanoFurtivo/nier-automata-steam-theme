@@ -25,7 +25,20 @@ class BlocklistTest(unittest.TestCase):
                      "Desinstalar", "Eliminar de Favoritos", "Restablecer", "Borrar caché",
                      "Reparar carpeta", "Salir del juego", "Instalar", "Actualizar", "Comprar",
                      "Aceptar", "Confirmar", "Enviar", "Activar", "Desactivar", "JUGAR",
-                     "cerrar SESION", "Ver y desinstalar"):
+                     "cerrar SESION", "Ver y desinstalar", "Cambiar de cuenta"):
+            for kind in ("button", "dropdown", "nav"):
+                self.assertFalse(crawl.may_activate(kind, text), f"{kind} {text!r}")
+
+    def test_never_presses_blocklisted_english(self):
+        """Steam in English: the same immediate actions, in Steam's English wording."""
+        for text in ("Shut Down", "Restart", "Suspend", "Sleep", "Format SD Card",
+                     "Check for Updates", "Sign Out", "Switch to Desktop", "Exit Big Picture",
+                     "Uninstall", "Remove from Favorites", "Reset", "Clear Download Cache",
+                     "Repair Library Folder", "Exit Game", "Quit", "Install", "Update", "Buy",
+                     "Accept", "Confirm", "Send", "Enable", "Disable", "PLAY", "Stop",
+                     "Download", "Disconnect", "Forget", "Block", "Mute", "Verify", "Invite",
+                     "Apply", "Save", "Redeem", "Pair", "Launch", "View and uninstall",
+                     "Change Account", "Shutdown"):
             for kind in ("button", "dropdown", "nav"):
                 self.assertFalse(crawl.may_activate(kind, text), f"{kind} {text!r}")
 
@@ -33,6 +46,15 @@ class BlocklistTest(unittest.TestCase):
         self.assertFalse(crawl.is_blocklisted("Actualizaciones automáticas"))
         self.assertFalse(crawl.is_blocklisted("Desactivado"))
         self.assertFalse(crawl.is_blocklisted("3840x2160@60"))
+        self.assertFalse(crawl.is_blocklisted("Downloads"))
+        self.assertFalse(crawl.is_blocklisted("Automatic updates"))
+        self.assertFalse(crawl.is_blocklisted("Startup Movie"))
+
+    def test_settings_pages_named_after_an_action_stay_reachable(self):
+        """"Remote Play" is a Settings page in both languages, not the game page's Play."""
+        self.assertFalse(crawl.is_blocklisted("Remote Play"))
+        self.assertTrue(crawl.may_activate("nav", "Remote Play"))
+        self.assertTrue(crawl.is_blocklisted("Play"))
 
     def test_toggles_sliders_rows_never(self):
         for kind in ("toggle", "slider", "item", "input"):
@@ -43,6 +65,13 @@ class BlocklistTest(unittest.TestCase):
         self.assertTrue(crawl.may_activate("button", "Ver perfil"))
         self.assertFalse(crawl.may_activate("button", "Vista avanzada"))
         self.assertFalse(crawl.may_activate("button", "Verlo todo"))  # "Ver" as a whole word
+
+    def test_buttons_only_if_they_open_something_english(self):
+        self.assertTrue(crawl.may_activate("button", "Adjust Display Colors"))
+        self.assertTrue(crawl.may_activate("button", "View Profile"))
+        self.assertTrue(crawl.may_activate("button", "Manage"))
+        self.assertFalse(crawl.may_activate("button", "Advanced view"))
+        self.assertFalse(crawl.may_activate("button", "Viewer"))  # "View" as a whole word
 
     def test_dropdowns_and_navigation_allowed(self):
         self.assertTrue(crawl.may_activate("dropdown", "Nativa (3840x2160)"))

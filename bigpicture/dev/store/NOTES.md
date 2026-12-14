@@ -1,0 +1,180 @@
+# Store pages in Big Picture: notes
+
+How the Steam store (store.steampowered.com) looks and behaves when Big Picture or gaming mode
+opens it, and how `css/store/` themes it. Facts marked **measured** come from probes on a real
+client; the rest is read from code.
+
+## Method
+
+- Steam rate-limits the house's public IP after a few minutes of crawling. Each page is fetched
+  **once** as MHTML (through `desktop/dev/store/store_shots.py`, the only tool that talks to
+  Steam, with its shared budget: one navigation at a time, at least 15 s apart, at most 40 an
+  hour) and the CSS is iterated offline on those snapshots, network off.
+- Big Picture snapshots must be captured **in Big Picture**: the server answers the gamepad
+  user agent with other stylesheets (below), so desktop-UA snapshots do not show this site.
+- Captures with an account (owned games, wishlist) show its name, avatar and friends: they stay
+  in `~/.cache/nier-store-dev/snapshots/web/session/` and are never committed or shared
+  unmasked.
+
+## Measured
+
+| | Steam Deck (English) | Living-room TV (Steam stable, 4K) |
+|---|---|---|
+| user agent | `... Valve Steam Gamepad [Steam Deck Stable]/default/<build> ...` (`[Steam Deck Beta]` on beta) | `... Valve Steam Gamepad ...` |
+| page target | the page itself (title = page title), no overlay | same |
+| viewport | 854x410 CSS px at DPR 1.5 (stable, nothing else on screen; 854x386 on beta, 854x376 with other UI up) | 1500x697 CSS px at DPR 2.56 |
+| layout | responsive (`max-width: 910px` matches): mobile layout | desktop layout plus the gamepad sheets |
+| `<html>` (classic pages) | `responsive client GamepadMode BasicUI gpnav_active` | same |
+| `<html>` (React pages) | `GamepadMode BasicUI responsive touch` | same |
+| storepages injection | **yes** (stable): the same seven styles | **yes**: store-assets, store and the option files bound to storepages (7 styles) |
+
+- **Other stylesheets.** With the gamepad UA the server adds `store_gamepad.css`,
+  `shared_gamepad.css`, `home_gamepad.css` / `search_gamepad.css` / `game_gamepad.css` and
+  `shared_responsive.css`. The app page in Big Picture is a React page of its own (feature
+  targets `summary-bar-top`, `purchase-options`, `interest-buttons`, `recommendation-reasons`,
+  `franchise-notice`, `appreviews`...), not the desktop app page.
+- **Big Picture keeps its frame**: its header with the URL bar above the page and its help strip
+  below. Those belong to the `bigpicture` tab, not to `storepages`.
+- **Focus is a class.** Valve's web nav (`FocusNavController`, `legacyWebFocusNavController`)
+  moves it with the d-pad and marks the focused element `.gpfocus`, its ancestors
+  `.gpfocuswithin`; React items also carry `.Focusable`. `document.activeElement` follows.
+  No `:hover` ever matches. Valve's own marks: white faces with black text (pills, buttons,
+  menus), light frames (capsules, the search field) and, on React pages, a ring: an empty div
+  the nav script moves over the focused element (inline `left/top/width/height`).
+- **Palettes are variables.** The gamepad sheets paint with `--gpStore*Grey`,
+  `--gpSystem*Grey`, `--gpBackground-*`, `--gpColor-*`, `--gpShadow-*`,
+  `--gpGradient-StoreBackground` and `--gpCorner-*`. The newer React components use a
+  Radix-style design palette: `--color-<hue>-1..12` (blue is the root accent, greyneutral the
+  dull tone, storegreen the buy colour), `--color-accent-*` / `--color-dull-*` pointing at a hue
+  by `data-accent-color` / `data-dull-color`, and `--color-text-{body,green,yellow,red}-*`.
+  Chips and labels pass them inline (`style="--background: var(--color-blue-5)"`).
+- **Fixed colours remain** in hashed classes (Steam blue `#1a9fff` / `#199fff`, green
+  `#59bf40`): the Deck "verified" tick, the reasons' ticks, the DLC "RECOMENDADOS" label. Hashes
+  change with every deploy, so these are matched by stable feature targets or by the SVG's path.
+- **Type**: Motiva Sans, 12-16px body; on the TV 13px at DPR 2.56 reads fine from the sofa.
+
+## How `css/store/` is built
+
+Injected on `storepages` (`~https://store.steampowered.com~`), in this order:
+
+1. `generated/store-assets.css`, made by `store_assets.py` from `dev/src/base.css`: the six
+   fonts as Latin-subset WOFF2 data URLs, base.css's tokens (without the controller filters and
+   the deco), the `--nier-dpx` resolution rules, the glitch / blink keyframes and the deco as an
+   inline SVG. A web page cannot load `/themes_custom/...`, so `base.css` and `controls.css` are
+   not injected here. `store_assets.py --check` fails when the file is stale.
+2. `store.css`, three layers:
+   1. base: the font, scrollbars, selection;
+   2. the web site, a copy of the desktop theme's `desktop/dev/src/store/store.css` (the commit
+      is in the header) with every `:hover` state written `:is(:hover, .gpfocus)`;
+   3. gamepad: the `--gp*` and `--color-*` palettes remapped to the NieR tokens, the d-pad focus
+      drawn the Big Picture way (rows: the ink bar with its rules and the pod cursor; buttons,
+      menus, chips: the ink bar with cream text; anything holding a picture: a paper gap and an
+      ink frame, as the library's covers), Valve's focus marks off, and the fixed colours above.
+3. The option files bound to storepages (pattern, glitch, scanlines, art, font, hdr).
+
+When the desktop store CSS changes, re-copy layer 2 from it (same transform) and update the
+commit in the header.
+
+### What CSS Loader changes when it injects
+
+CSS Loader does not inject the file as written (`css_inject.py` in the plugin):
+
+- every `.name` and every `[class~="name"]` (also `*=`, `^=`, `|=`, double quotes only) whose
+  name is an *older* value in `css_translations.json` becomes the client's latest hash. Some
+  store names are old client names (`StoreSaleDiscountBox`, `StoreSalePriceWidgetContainer`,
+  `SaleSectionCtn`, `WidgetHeaderCtn`, `AppVideoCtn`, `subtitle`, ...): written that way they
+  stop matching on the store. The store source writes those as class attribute selectors with
+  single quotes, which it leaves alone;
+- every backslash is doubled, so a CSS escape (`content: "\25B8"`) shows as text. Write the
+  character itself.
+
+`store_assets.py --check` fails on a double-quoted class selector or a backslash in
+`src/store/store.css`, and on a `.name` that the translations file maps (when the build finds
+that file). Offline renders that inject the built file directly do not show this; mapping it
+the same way first does.
+
+## Offline rendering: what snapshots can and cannot show
+
+- They show the page at any viewport with any CSS, with no request to Steam. Live captures keep
+  the classes Steam's scripts had set (`responsive`, `GamepadMode`, `.gpfocus`), so the layout
+  is the device's.
+- Scripts do not run: no carousels, no video, no hydrated state. Some React buttons match
+  `:disabled` in the saved page (wishlist, follow, ignore) and render at Valve's 35% opacity.
+- **The animation clock does not run**: an animation or transition stays on its first frame.
+  Offline shots must force `animation-duration: 0s; transition: none`, or the glitch's first
+  cut hides half of every focused element.
+- Blocking URLs breaks loading styles from the archive: emulate the network offline instead.
+- A page saved while the theme was loaded carries the theme's CSS as `cid:` stylesheets. To try
+  new CSS on it, disable those sheets first (any sheet whose rules mention `--nier-`), or the
+  old rules still win.
+- Lazy React sections (the home page's personal calendar) are empty in a saved page unless they
+  were scrolled into view before saving.
+
+## Live checks
+
+- 2026-12-14, Steam Deck (stable), theme main 5ff251c: no Steam blue or green left; rows, chips,
+  the cart and the app page's blocks take the ink bar; capsules the paper gap and frame. Fixed
+  after it: the player's control layer and the wide home banner were drawn as ink bars over their
+  picture; the home calendar's capsules were faded by layer 2's charts rule; trailers played
+  unprinted; focused classic buttons (`.btn_*`) are white with black text in Valve's sheet.
+- 2026-12-14, living-room TV (stable, latam), the same build, 0 console errors: the same two ink
+  bars over the player and the banner, the calendar faded, and the bundle discounts green: CSS
+  Loader had rewritten the `[class~="..."]` selectors (above). Fixed with them. Also fixed: a
+  focused calendar day swaps in a trailer or screenshot that played unprinted, and a bundle's
+  purchase card (it holds its items' icons) took the picture frame instead of the ink bar.
+  Left: the ProtonDB Badges plugin's badge over the app page (another plugin); one oversized
+  first frame in the cart, gone on the next press (not the theme: its glitch only shifts).
+- 2026-12-14, living-room TV, main 44d36cf (83ab264 + 9444224): player and banner framed, bundle
+  cards the ink bar, every discount salmon, calendar media printed, 0 console errors. Fixed after
+  it: a focused calendar day had no frame on screen (computed, but covered): Valve zooms its
+  picture 5% on focus, past the day's edge; the zoom is now clipped to the day.
+- 2026-12-14, Steam Deck (stable), main ae6108a (ffc285f), 0 off-palette on home, Portal 2 and the
+  RPG category: the calendar day framed all round (its link a block, one box), on the first day
+  and one further right; the bundle card's salmon chip; the ink line over "About This Game";
+  the full trailer's label cream on black; the open tab's rule follows a tab opened with A.
+  Changed after it: the closed tabs' rule was Steam's light grey (a hashed rule sets it); it is
+  now ink at a fifth, derived from that grey by a relative colour (the open tab's ink stays
+  whole).
+- 2026-12-14, Steam Deck (stable), main d2bab1d (the batched look: home, Portal 2, wishlist, the
+  RPG category), 0 theme console errors: every deal discount and "Up to" a salmon chip; capsule,
+  banner and player frames; calendar media printed; the achievements, Early Access and demo
+  chips; the open tab's rule and the focused tab. Fixed after it:
+  - the calendar day's frame, still two ticks at its left corners. Valve focuses the day's
+    link, an inline `a` around a block picture, so the frame went round the two empty bits of
+    line before and after it (the zoom was not the cause). Plain Focusable links that wrap a
+    block picture are blocks now; two more on the app page (recommendation, creator avatar).
+  - a focused purchase card turned its discount cream; it keeps the salmon chip, as rows do.
+  - "About This Game" and the other gamepad headings: Valve's rule over them from
+    `--section-divider` (Steam blue), now the theme's line.
+  - the category page's trailer label ("Trailer Preview | Dota 2") was ink, unreadable on the
+    full trailer Steam swaps in once the focus moves (black until it plays): cream with a halo,
+    as the app page's player. The black box is Steam's player.
+  A focused wishlist row takes the picture frame (it holds the capsule), not the ink bar: as
+  meant; the Early Access label and the chips inside stay readable.
+- 2026-12-14, Steam Deck (stable), main 7ad3843 (with the CSS Loader fix): bundle discounts
+  salmon, banner and player framed, calendar whole. Fixed after it: the Discounts & Events deal
+  discounts (React price block, no readable class) had no chip; the player's title and time were
+  ink on the film.
+
+## Offline scan
+
+Every saved page (Deck 854x410, TV 1500x697: home, app pages owned and not, search, cart, tag,
+age gate, wishlist) rendered with the built CSS, mapped as CSS Loader maps it, and every visible
+element checked for colours off the NieR palette (saturated and far from every token) and text
+under 2.6:1 against the first solid background behind it. Without the theme it lists Steam's
+green chips, blue review texts and pink capsule labels; with it, 2026-12-14, it found three:
+the Deck's "Includes 2 Achievement Sets" (cream text, its ink bar emptied by the gamepad
+sheet), the wishlist's "Early Access" chip (Steam blue) and the franchise notice (cream on its
+art: a false positive, the art is a sibling). A look at each page found two more: the tag
+page's section subtitle (Steam's half opacity) and its tabs: the open one was unmarked, since
+Steam marks it only by its colour (the container's `--SaleTabActiveColor`, allowed by the
+package check's `STEAM_VARS`). That colour, remapped to ink, now draws a rule under each tab.
+
+## Open
+
+- The ProtonDB plugin's badge floats over the app page: another plugin's, left alone.
+- The d-pad traces on the TV moved only partly (the probe opened a new virtual pad for each
+  press); a trace with one pad held open would confirm every focus state live.
+- Not seen live yet: the closed tabs' faint ink rule (relative colour), the tag page's subtitle
+  (the RPG category has none), Steam's 5% zoom on a focused day (not seen to fire), the app
+  page's recommendation and creator links framed.
