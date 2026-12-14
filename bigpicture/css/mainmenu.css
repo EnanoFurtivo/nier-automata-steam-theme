@@ -48,6 +48,7 @@ html:root {
   overflow: visible !important;
   height: calc(100% - var(--nier-mm-top)) !important;
   max-height: calc(100% - var(--nier-mm-top)) !important;
+  margin-bottom: 0 !important;
 }
 .mainmenu_Menu:not(:is(.mainmenu_Collapsed,[class~='_3I23qeyanGptsMyU2bKr8w'],._1dYGeZbWvl8-)) { width: 372px !important; min-width: 372px !important; }
 .mainmenu_Container > .mainmenu_Menu > :is(.mainmenu_FooterBoxShadow,[class~='_3kHmfV9Pej6JhVOBMGhcgq'],._6tf-xUSaQ6s-) { display: none !important; }
