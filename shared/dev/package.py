@@ -227,6 +227,13 @@ STEAM_VARS = {
     "--color-blue-7", "--color-blue-8", "--color-blue-9", "--color-blue-10", "--color-blue-11",
     "--background",
 }
+# Steam store pages: the theme overrides Valve's own palettes there, the store's gamepad
+# variables (--gp*) and the React design system's colour scale (--color-*). Only these two
+# Valve namespaces are accepted by pattern; anything new the theme declares stays --nier-*.
+STEAM_VAR_PATTERNS = re.compile(
+    r"^--gp(?:(?:Store|System)\w*Grey|(?:Background|Color|Shadow|Gradient|Corner)-[A-Za-z-]+)$"
+    r"|^--color-(?:[a-z]+-\d{1,2}|text-[a-z]+-[a-z]+)$"
+)
 VAR_DECL_RE = re.compile(r"(?<![\w(-])(--[A-Za-z0-9_-]+)\s*:")
 KEYBOARD_SELECTOR = "virtualkeyboard_"
 
@@ -244,7 +251,8 @@ def check_css_variables(files, root=THEME):
     for rel, css in _css_texts(files, root):
         css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
         for var in sorted(set(VAR_DECL_RE.findall(css))):
-            if not var.startswith(CSS_VAR_PREFIX) and var not in STEAM_VARS:
+            if (not var.startswith(CSS_VAR_PREFIX) and var not in STEAM_VARS
+                    and not STEAM_VAR_PATTERNS.match(var)):
                 errors.append(f"{rel}: la variable {var} no lleva el prefijo {CSS_VAR_PREFIX}")
     return errors
 
