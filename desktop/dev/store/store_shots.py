@@ -346,6 +346,10 @@ class Tab:
                   deviceScaleFactor=1, mobile=False)
         self.call("Network.enable")
         self.call("Page.enable")
+        # a headless tab never has window focus, so :focus-visible and :focus-within would
+        # never match: pretend it has
+        with contextlib.suppress(cdp.CDPError):
+            self.call("Emulation.setFocusEmulationEnabled", enabled=True)
 
     def offline(self):
         """Nothing leaves this tab: the network is off. (No URL blocking on top: it would also
