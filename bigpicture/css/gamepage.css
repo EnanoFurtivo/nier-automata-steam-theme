@@ -257,6 +257,28 @@
   border-radius: 0 !important;
   box-shadow: inset 0 0 0 1px var(--nier-ink) !important;
 }
+.ESnJOFxgfPQ- > :last-child {
+  background: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 0 0 1px var(--nier-ink) !important;
+}
+.tfw018uk03s- {
+  background: var(--nier-yellow) !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 0 0 1px var(--nier-ink) !important;
+}
+.tfw018uk03s-.DnJgqLVhD34- { background: var(--nier-salmon) !important; }
+.EuYeqeoEgCU- {
+  background-color: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 0 0 1px var(--nier-ink) !important;
+}
+.EuYeqeoEgCU-::after {
+  background-color: var(--nier-yellow) !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 0 0 1px var(--nier-ink) !important;
+}
+.EuYeqeoEgCU-._7JHo85-6YU8-::after { background-color: var(--nier-salmon) !important; }
 .appdetailsplaysection_DownloadProgressBar,
 .downloads_ProgressBar {
   border-radius: 0 !important;

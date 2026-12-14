@@ -310,6 +310,38 @@
   border-radius: 0 !important;
   box-shadow: inset 0 0 0 1px var(--nier-ink) !important;
 }
+/* (beta client) The Steam beta of Dec 2026 replaced the summary bar with a segmented bar,
+   one segment per achievement set (DLC sets plum). Its classes are new, so they are written
+   as the beta's raw names: they exist only on that client and match nothing on stable.
+   Box ESnJOFxgfPQ- > [callout labels, while one is shown] + unclassed grid track (the last
+   child: Steam's dull-1 fill, rounded) > one tfw018uk03s- per set + an empty locked cell. */
+.ESnJOFxgfPQ- > :last-child {
+  background: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 0 0 1px var(--nier-ink) !important;
+}
+.tfw018uk03s- {
+  background: var(--nier-yellow) !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 0 0 1px var(--nier-ink) !important;
+}
+.tfw018uk03s-.DnJgqLVhD34- { background: var(--nier-salmon) !important; }
+/* (beta client) The rewritten achievements page (and each achievement's own progress) draws
+   its bars with Steam's generic progress bar plus EuYeqeoEgCU- (small: X8EQ5tMtlHk-, DLC:
+   _7JHo85-6YU8-); the fill is the bar's ::after. Coloured directly rather than through
+   Steam's --color-progress-bar-* properties, which the package check does not allow. The
+   old achievementspage/achievementslist bars are no longer rendered there. */
+.EuYeqeoEgCU- {
+  background-color: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 0 0 1px var(--nier-ink) !important;
+}
+.EuYeqeoEgCU-::after {
+  background-color: var(--nier-yellow) !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 0 0 1px var(--nier-ink) !important;
+}
+.EuYeqeoEgCU-._7JHo85-6YU8-::after { background-color: var(--nier-salmon) !important; }
 /* downloads: salmon progress */
 .appdetailsplaysection_DownloadProgressBar,
 .downloads_ProgressBar {
