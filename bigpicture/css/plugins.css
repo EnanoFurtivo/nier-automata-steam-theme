@@ -70,3 +70,45 @@ img[src*="/plugins/EmuDecky/assets/"][alt="Hotkeys"] {
   filter: var(--nier-ctl-thin) !important;
 }
 img[src*="/plugins/EmuDecky/assets/steamdecklogo"] { filter: var(--nier-ctl-thin) !important; }
+div[style*="background: orange"][style*="border-radius: 50%"] {
+  background: var(--nier-salmon) !important;
+  border-radius: 0 !important;
+  width: 8px !important;
+  height: 8px !important;
+}
+:has(> .deckyErrorBoundary) { background: transparent !important; }
+.deckyErrorBoundary { color: var(--nier-ink) !important; }
+.deckyErrorBoundary .likely-occured-msg {
+  color: var(--nier-ink) !important;
+  font-weight: 400 !important;
+  letter-spacing: var(--nier-track);
+}
+.deckyErrorBoundary .panel-section { background: var(--nier-strip) !important; border-radius: 0 !important; }
+.deckyErrorBoundary .panel-header { font-weight: 400 !important; letter-spacing: 0.22em; }
+.deckyErrorBoundary :is(button, select) {
+  background: var(--nier-strip-hi) !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+.deckyErrorBoundary :is(button, select):focus { background: var(--nier-ink) !important; color: var(--nier-paper-hi) !important; }
+.deckyErrorBoundary .flex-row { flex-wrap: wrap; gap: 4px; }
+.deckyErrorBoundary .row-item:not(:last-child)::after { background: var(--nier-line) !important; }
+.deckyErrorBoundary .swipe-prompt span { background: transparent !important; }
+.deckyErrorBoundary .swipe-prompt::before,
+.deckyErrorBoundary .swipe-prompt::after { border-bottom-color: var(--nier-line) !important; }
+div[style*="margin-top: 40px"][style*="rgb(14, 20, 27)"] { background: transparent !important; }
+[class~="CSSLoader_ThemeCard_Container"] {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+}
+.gpfocuswithin[class~="CSSLoader_ThemeCard_Container"] {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  box-shadow: var(--nier-shadow) !important;
+}
+[class~="CSSLoader_ThemeCard_Title"] { font-weight: 400 !important; letter-spacing: var(--nier-track); }
+[class~="CSSLoader_ThemeCard_SubTitle"] { opacity: 0.8; }
+[class~="CSSLoader_ThemeCard_NotifBubble"] {
+  background: linear-gradient(135deg, var(--nier-salmon) 50%, transparent 51%) !important;
+  color: var(--nier-ink) !important;
+}
