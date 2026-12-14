@@ -745,9 +745,18 @@ html body :is(.slider_left, .slider_right) > span { filter: grayscale(1) brightn
 
 /* sale and event pages: the event's page-wide art printed in the palette and half faded; jump
    links as strips (the event's own CSS forces a navy colour on them) */
-html body [class~='SaleBackground'] [style*="background-image"][style*="/images/"] {
+html body [class~='SaleBackground'] [style*="background-image"][style*="/images/"]:not(:has(*)) {
   filter: var(--nier-art-filter) !important;
   opacity: 0.5;
+}
+/* art behind content (a hub's section, as the category's "DLC for your games"): faded as a whole,
+   its heading and capsules faded with it. The art alone is printed in the paper's hue (its
+   luminosity over the paper) and washed with paper: an inset shadow paints over the
+   background and under the content */
+html body [class~='SaleBackground'] [style*="background-image"][style*="/images/"]:has(*) {
+  background-color: var(--nier-paper) !important;
+  background-blend-mode: luminosity !important;
+  box-shadow: inset 0 0 0 100vmax rgba(210, 204, 181, 0.7) !important;
 }
 html body div.SaleCustomCSS .jumplinkbuttons a.LinkButton {
   background: var(--nier-strip) !important;
@@ -1258,6 +1267,17 @@ html.GamepadMode body [class~='SaleSectionLabelCtn'] > div:first-child:has(> a >
 html.GamepadMode body .title_grid:has(> .home_section_title) { grid-template-columns: minmax(0, 1fr) auto !important; }
 html.GamepadMode body [data-featuretarget="personal-calendar-home"] > div > div:last-child > div > div:first-child > div:only-child:has(> div:first-child:not(:only-child)) { flex: 1 1 auto !important; }
 html.GamepadMode body [class~='SaleSectionForCustomCSS'] > div:nth-child(2) > div:first-child > div:only-child > a[class~='Focusable']:only-child { font-size: 18px !important; }
+/* a heading that is a link, or sits in one, focused: the ink bar, so its text and square are
+   the bar's cream (the heading rule above is ink, and as weighty as its longest selector:
+   :not(#nier-none) adds an id's weight) */
+html.GamepadMode body a.gpfocus:not(#nier-none) > [class~='SaleSectionHeader'],
+html.GamepadMode body [class~='SaleSectionForCustomCSS'] > div:nth-child(2) > div:first-child > div:only-child > a[class~='Focusable']:only-child.gpfocus:not(#nier-none) {
+  color: var(--nier-paper-hi) !important;
+}
+html.GamepadMode body a.gpfocus:not(#nier-none) > [class~='SaleSectionHeader']::before,
+html.GamepadMode body [class~='SaleSectionForCustomCSS'] > div:nth-child(2) > div:first-child > div:only-child > a[class~='Focusable']:only-child.gpfocus:not(#nier-none)::before {
+  background: var(--nier-paper-hi) !important;
+}
 /* the curators' heading sets its first word in bold: in the flex row the space after it is
    lost, so it is the bold word's margin */
 html.GamepadMode body h2#steam_curators_home_suggested_curators > b:first-child { margin-right: 0.45em; }

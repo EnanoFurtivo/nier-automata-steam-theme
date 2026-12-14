@@ -134,6 +134,14 @@ the same way first does.
   cards the ink bar, every discount salmon, calendar media printed, 0 console errors. Fixed after
   it: a focused calendar day had no frame on screen (computed, but covered): Valve zooms its
   picture 5% on focus, past the day's edge; the zoom is now clipped to the day.
+- 2026-12-14, TV (4K), main 2e1f356 (93ee0df), recheck of the TV look: the report flag is the
+  ink bar only; the right column's panels framed on all four sides; "DLC para tus juegos"
+  with its hairline to "Ver todo"; the specials headings beside a subtitle with theirs, and
+  its title as the category's. Changed after it: that heading link focused (the pad does not
+  reach it there; given the focus by script) was ink on ink: a heading in a focused link, and
+  the specials' event heading links, take the bar's cream; the DLC section was faded whole
+  (its wrapper holds the hub's art and the section): only art layers with nothing in them are
+  faded; art behind content is printed in the paper's hue and washed with paper.
 - 2026-12-14, Steam Deck (stable), main 40b2d41 (0b3ce62, the second coverage set), 0
   off-palette, one mark per step: New Releases' and the curators' titles and headings, the
   Steam Deck hub's tables (the line). Changed after it: the curators' More button sat against
