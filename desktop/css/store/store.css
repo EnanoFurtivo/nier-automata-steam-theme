@@ -769,3 +769,4 @@ html:where(:not(.GamepadMode)) body .friend_block_holder .friend_block_avatar im
 html:where(:not(.GamepadMode)) body .friend_block_holder:is(.friend_status_online, .friend_status_in-game) .friend_block_avatar img {
   background: var(--nier-mint) !important;
 }
+html:where(:not(.GamepadMode)) body :is(input, progress, meter) { accent-color: var(--nier-ink); }
