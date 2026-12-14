@@ -693,6 +693,43 @@ div.appdetailsachievementssection_Achieved:not(.Panel),
 [class~="_2c-xpzS0W1WUVgT3vTqNDB"] > svg :is(path, rect, circle, ellipse, polygon) { fill: var(--nier-ink) !important; }
 :is([class~="_3k-7tOV7O_0MhjP-JHg-lR"], [class~="_2-RSM47O-vDauDjiXL-VUs"]) { display: none !important; }
 
+/* the page title (the game's name, Steam's largest heading): a NieR page title like Settings
+   and Properties, uppercase, light, tracked, with its ghost copy (Steam: mixed case, medium
+   weight, no tracking) */
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) h1[class~="Ena8Nl7MJg7YAYsWql_jo"] {
+  color: var(--nier-title) !important;
+  font-weight: var(--nier-title-weight) !important;
+  letter-spacing: var(--nier-title-track) !important;
+  text-transform: uppercase;
+  text-shadow: var(--nier-title-ghost) !important;
+}
+/* "LOGROS DESBLOQUEADOS (568)" / "LOGROS BLOQUEADOS": ■ LABEL ───── like the sections of the
+   game page and of Downloads (Steam: a heavy grey label). Steam marks only these two labels
+   with its heavy weight in the description colour. */
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) span[style*="--font-weight-heavy"][style*="--color-text-body-description"] {
+  display: flex !important;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  color: var(--nier-ink) !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.24em !important;
+  text-transform: uppercase;
+}
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) span[style*="--font-weight-heavy"][style*="--color-text-body-description"]::before {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  background: var(--nier-ink);
+}
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) span[style*="--font-weight-heavy"][style*="--color-text-body-description"]::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--nier-line);
+}
+
 /* Steam's amber: "86 raros" */
 .gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [style*="--color-amber-10"] { color: var(--nier-ink) !important; }
 /* "32 amigos juegan este juego": focused, the ink bar (grown by a 4px ink shadow) */
