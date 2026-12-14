@@ -616,6 +616,53 @@ html body img._xfZ18oWU_CurrentGameLogo {
   text-shadow: var(--nier-title-ghost) !important;
 }
 ._xfZ18oWU_AppColumnContent [class~="_1wBkhCdENmqPO3srTfk8wb"] { color: var(--nier-ink-soft) !important; }
+
+/* Logros in game: the same table as Big Picture's achievements page (gamepage.css), which is
+   keyed to that page's root; this window's page has another root, so the column is the scope.
+   Rows: an ink rule between them (Steam: slate), icons on a 1px ink ring; focused (Steam marks
+   these rows with :focus, not .gpfocus), the ink bar with cream text. The scroller keeps room
+   under the last row for the bar's shadow instead of cutting it at its edge. */
+._xfZ18oWU_AppColumnContent [class~="ZjLfk-YYYg2BeAX0wJt3k"] { border-bottom-color: var(--nier-line) !important; }
+._xfZ18oWU_AppColumnContent img[class~="M5YgSyrfvCXXY_XYhYzcl"] { box-shadow: 0 0 0 1px var(--nier-ink) !important; }
+._xfZ18oWU_AppColumnContent [class~="ZjLfk-YYYg2BeAX0wJt3k"]:is(:focus, :focus-visible, :focus-within, .gpfocus) {
+  outline: none !important;
+  background: var(--nier-ink) !important;
+  box-shadow: var(--nier-shadow) !important;
+}
+._xfZ18oWU_AppColumnContent [class~="ZjLfk-YYYg2BeAX0wJt3k"]:is(:focus, :focus-visible, :focus-within, .gpfocus) * { color: var(--nier-paper-hi) !important; }
+._xfZ18oWU_AppColumnContent [class~="ZBrEpMlUTpZXA3Jtzp7Td"] { scroll-padding-bottom: 12px !important; }
+/* the game's name over the table: the NieR page title (Steam: mixed case, bold) */
+._xfZ18oWU_AppColumnContent h1[class~="_12ldq1_X5RuLWAAs_ODwt7"]:not([class~="ZjLfk-YYYg2BeAX0wJt3k"] h1) {
+  color: var(--nier-title) !important;
+  font-weight: var(--nier-title-weight) !important;
+  letter-spacing: var(--nier-title-track) !important;
+  text-transform: uppercase;
+  text-shadow: var(--nier-title-ghost) !important;
+}
+/* "LOGROS DESBLOQUEADOS (n)" / "LOGROS BLOQUEADOS": ■ LABEL ─────, as in Big Picture */
+._xfZ18oWU_AppColumnContent span[style*="--font-weight-heavy"][style*="--color-text-body-description"] {
+  display: flex !important;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  color: var(--nier-ink) !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.24em !important;
+  text-transform: uppercase;
+}
+._xfZ18oWU_AppColumnContent span[style*="--font-weight-heavy"][style*="--color-text-body-description"]::before {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  background: var(--nier-ink);
+}
+._xfZ18oWU_AppColumnContent span[style*="--font-weight-heavy"][style*="--color-text-body-description"]::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--nier-line);
+}
 ._xfZ18oWU_AppColumnContent [class~="vJoi89k1UUR_Bs4fH6ZHG"] {
   display: flex !important;
   align-items: center;

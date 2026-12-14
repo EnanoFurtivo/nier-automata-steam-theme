@@ -118,4 +118,4 @@
   background: linear-gradient(var(--nier-line), var(--nier-line)) center / 1px 60% no-repeat !important;
   box-shadow: none !important;
 }
-.virtualkeyboard_TouchpadPointer :is(circle, path) { fill: var(--nier-ink) !important; }
+.virtualkeyboard_TouchpadPointer :is(circle, path) { fill: var(--nier-ink) !important; stroke: var(--nier-ink) !important; }
