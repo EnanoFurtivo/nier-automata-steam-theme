@@ -936,6 +936,17 @@
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
 }
+/* the players' numbered slots (1-4): Steam paints each round badge inline in its player
+   colour (blue, green, red, orange). Square chips in the theme's own four, still one per
+   player: ink, mint, red, salmon, the number in cream (in ink on the two light ones) */
+.remoteplay_DropSlotNumber {
+  border-radius: 0 !important;
+  color: var(--nier-paper-hi) !important;
+}
+.remoteplay_DropSlotNumber[style*="rgb(0, 86, 214)"] { background-color: var(--nier-ink) !important; }
+.remoteplay_DropSlotNumber[style*="rgb(35, 108, 57)"] { background-color: var(--nier-mint) !important; color: var(--nier-ink) !important; }
+.remoteplay_DropSlotNumber[style*="rgb(183, 40, 40)"] { background-color: var(--nier-red) !important; }
+.remoteplay_DropSlotNumber[style*="rgb(208, 114, 45)"] { background-color: var(--nier-salmon) !important; color: var(--nier-ink) !important; }
 /* notifications: the list stands clear of the rail, leaving the cursor room on it */
 .quickaccesscontrols_QuickAccessNotifications { padding-left: 40px !important; box-sizing: border-box !important; }
 .quickaccesscontrols_QuickAccessNotifications .standardtemplates_StandardTemplateContainer { position: relative; overflow: visible !important; }
