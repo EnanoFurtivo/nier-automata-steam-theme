@@ -134,6 +134,8 @@ the same way first does.
   cards the ink bar, every discount salmon, calendar media printed, 0 console errors. Fixed after
   it: a focused calendar day had no frame on screen (computed, but covered): Valve zooms its
   picture 5% on focus, past the day's edge; the zoom is now clipped to the day.
+- 2026-12-14, TV (4K), main 8c25364 (9a7883c): the curators' heading reads "MENTORES
+  RECOMENDADOS" (the bold word bold), hairline and More as before.
 - 2026-12-14, TV (4K), main a1ef9ce (01aa3fb): the category's DLC section at full ink (its
   art does not show there: the gradient-and-picture rule clears it), its heading link focused
   cream on the ink bar (the pad still skips that link: given the class by script); the
@@ -316,8 +318,21 @@ names its base game and is not behind the age check:
 - `news`: fine, but for the "See all upcoming" count badge, a slate box Steam paints by hashed
   classes only (left as is). Sign In there is dimmed because it is disabled when signed out.
 
-Not seen in Big Picture yet: recommended, the discovery queue page, labs, gift cards, vr,
-about, login.
+A third set (6 loads): `digitalgiftcards`, `labs`, `recommended`, `vr`, `about`, and
+`explore` (signed out it lands on the login page, left alone):
+
+- `h2.pageheader` is a page title only in a page header (`.page_header_ctn`): the
+  recommendations page sets it on its sections, which take the group heading (18px).
+- gift cards: the title takes the client's title, the white Steam mark above it is ink.
+- labs: the headings (h1s) take the group heading; the experiments' buttons, floating on a
+  black shadow, are strips at rest; the blue Steam Labs logo is ink.
+- recommendations: the highlight's blue pointer up to its heading is the line.
+- about: the white Steam and Steamworks marks and the platform icons are ink, the navy
+  illustrations printed as the store's other art.
+- vr: fine (a genre-like hub; the trailer's poster did not load offline).
+
+Not seen in Big Picture: the login page (it needs a signed-out session, and the session
+profile stays signed in), the discovery queue's landing (signed in only).
 
 ## Open
 
