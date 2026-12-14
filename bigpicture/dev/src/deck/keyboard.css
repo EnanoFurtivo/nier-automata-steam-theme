@@ -1,0 +1,8 @@
+/* ==========================================================================
+   NieR-Automata · Steam Deck: on-screen keyboard     option: Teclado en pantalla
+   The Deck's adaptations of keyboard.css. A System-Wide theme styles the keyboard
+   only through a checkbox option (shared/dev/package.py, check_keyboard_toggle),
+   so this file is injected by "Teclado en pantalla" = Yes, after css/keyboard.css,
+   never by the inject list. Every rule sits inside @media, as in deck.css.
+   Placeholder until theme.json injects it: the rules land in the next push.
+   ========================================================================== */
