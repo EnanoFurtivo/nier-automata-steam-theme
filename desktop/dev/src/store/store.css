@@ -417,10 +417,7 @@ html body a.store_main_capsule { box-shadow: none !important; }
 html body .main_reason_topseller img { filter: brightness(0) opacity(0.7); }
 
 /* the tab section's preview: the video is game art, tags are frames like .app_tag */
-html body #tab_preview_container video.tab_preview_video {
-  background: transparent !important;
-  filter: var(--nier-art-filter, none);
-}
+html body #tab_preview_container video.tab_preview_video { background: transparent !important; }
 html body #tab_preview_container .tags a {
   text-decoration: none !important;
   box-shadow: inset 0 0 0 1px var(--nier-line) !important;
@@ -656,7 +653,9 @@ html body [role="combobox"] {
 html body [role="combobox"]:hover { background: var(--nier-ink) !important; }
 html body [role="combobox"]:hover * { color: var(--nier-paper-hi) !important; }
 html body button ~ a:not([class*='btn']) { background: var(--nier-strip) !important; }
-html body div:has(> div [role="combobox"]) h2 { letter-spacing: 0.06em !important; }
+/* (only the gate's own heading, the sibling of the date pickers' row: a looser match took the
+   tracking off every app-page section heading) */
+html body section div:has(> div [role="combobox"]) > div > h2 { letter-spacing: 0.06em !important; }
 
 /* ==========================================================================
    cart, wishlist, Points Shop, charts, explore, sale pages
@@ -718,6 +717,7 @@ html body div.padding-left-large.padding-bottom-large:has(> div.margin-bottom-me
   flex-wrap: wrap;
   row-gap: 10px;
   max-width: 100%;
+  font-weight: 400 !important;   /* Steam's 800: titles are light, as in the game */
 }
 html body div.padding-left-large.padding-bottom-large:has(> div.margin-bottom-medium + div[style*="align-self: flex-end"]) > div[style*="align-self"] {
   flex: 0 0 auto;
@@ -809,9 +809,6 @@ html body #dlc_show_all_link .pulldown::after {
   background: currentColor !important;
   clip-path: polygon(0 0, 100% 0, 50% 100%);
 }
-
-/* Points Shop: startup movies and animated items play as videos: the art filter, as on images */
-html body [data-featuretarget="points-shop"] video { filter: var(--nier-art-filter, none) !important; }
 
 /* Points Shop: the points coin by every price is a blue-grey SVG with its own fills: printed in
    the palette, keeping its shape */
@@ -1026,3 +1023,77 @@ html body .slider_ctn :is(.slider_left, .slider_right):hover > span { filter: gr
 html body [data-featuretarget="appreviews"] * { border-color: var(--nier-line) !important; }
 html body [data-featuretarget="appreviews"] button img { filter: brightness(0) opacity(0.7); }
 html body [data-featuretarget="appreviews"] button:hover img { filter: brightness(0) invert(0.92) sepia(0.2); }
+
+/* ==========================================================================
+   design pass: titles as in the game (the client's pass 3), film as art
+   ========================================================================== */
+
+/* page titles, as the client's (collections, Settings, dialogs): ■ TITLE in light caps with the
+   game's ghost copy (right and down, ~40 % ink). One per page: the app's name, a content hub's
+   name, the specials and charts headings, the old pages' header (/explore/new) */
+html body :is(#appHubAppName, div[class~='ContentHubTitle'], [class~='SaleBackground'] h1,
+  [class~='SteamChartsShell'] h1, h2.pageheader) {
+  color: var(--nier-title) !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+  text-shadow: var(--nier-title-ghost, 0.14em 0.12em 0 rgba(74, 71, 64, 0.38)) !important;
+}
+html body :is(#appHubAppName, div[class~='ContentHubTitle'], [class~='SaleBackground'] h1,
+  [class~='SteamChartsShell'] h1, h2.pageheader)::before {
+  content: "";
+  display: inline-block;
+  width: 0.42em;
+  height: 0.42em;
+  margin-right: 0.5em;
+  vertical-align: 0.14em;
+  background: var(--nier-ink) !important;
+}
+/* Steam's 800-weight posters, at a size light caps carry */
+html body :is(div[class~='ContentHubTitle'], [class~='SaleBackground'] h1) { font-size: 44px !important; line-height: 1.25 !important; }
+html body :is([class~='SteamChartsShell'] h1, h2.pageheader) { font-size: 30px !important; }
+html body #appHubAppName { font-size: 24px !important; padding-bottom: 0.14em; }
+
+/* section titles: the ■ the library's shelves, the dialogs' and the game page's headings carry */
+html body :is(.home_title, .home_section_title, #discounts_and_events_title, div[class~='SaleSectionHeader'],
+  .leftcol :is(h2.gradientbg, .game_area_description > h2:not(.bb_tag), .early_access_announcements h2, .game_page_autocollapse > h2))::before {
+  content: "";
+  display: inline-block;
+  flex: none;
+  align-self: center;   /* in the flex headers (sale sections) too */
+  width: 7px;
+  height: 7px;
+  margin: 0 10px 0.14em 0;
+  vertical-align: middle;
+  background: currentColor !important;
+}
+/* the events heading spreads its parts (space-between): the ■ and the title stay together on the
+   left, "See all" keeps the right */
+html body .leftcol .early_access_announcements h2 { justify-content: flex-start !important; }
+html body .leftcol .early_access_announcements h2 > a { margin-left: auto !important; }
+/* "Explora tu lista de descubrimientos" and the like: light, as every title */
+html body [class~='WidgetHeaderCtn'] div { font-weight: 400 !important; }
+
+/* app page, right column: its block names (Languages, Awards, Points Shop items, popular tags,
+   "You may also like") as quiet captions, as the review rows' labels above them */
+html body .rightcol :is(.block_title, .glance_tags_label, .block.heading) {
+  font-size: 11px !important;
+  text-transform: uppercase;
+  letter-spacing: 0.14em !important;
+  color: var(--nier-ink-soft) !important;
+}
+
+/* film is game art too: the art filter, as on pictures (the app page's trailer and the animated
+   pictures in descriptions, content-hub trailers, the tab preview, Points movies) and the players
+   events embed (YouTube); Steam's own frames (sign-in) stay as they are */
+html body video,
+html body iframe:not([src*="steampowered.com"]):not([src*="steamcommunity.com"]):not([src*="steamstatic.com"]) {
+  filter: var(--nier-art-filter, none) !important;
+}
+
+/* content hubs: the featured game's art behind the title, faint as the charts' hero and fading
+   at its foot, so the title and the tabs sit on the paper */
+html body [class~='ContentHubSalePage'] [class~='SaleCustomCSS'] > div[style*="background-image"][style*="/store_item_assets/"] {
+  opacity: 0.22 !important;
+  -webkit-mask-image: linear-gradient(#000 45%, transparent);
+}
