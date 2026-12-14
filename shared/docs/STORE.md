@@ -18,6 +18,12 @@ assets. Nothing here is submitted automatically: you submit with your own accoun
 Still open before a first submission: test on the Steam beta channel (COMPLIANCE.md row 4);
 the desktop theme also needs store images and its own audit.
 
+## Known gaps (store pages inside the client)
+
+- **Desktop, cart with items:** not verified. No saved cart-line markup exists (every saved
+  cart is empty), and the test policy forbids adding items to an account's cart. The cart's
+  empty state, totals and buttons are themed and checked.
+
 ## Building the package
 
 From the repo root:
