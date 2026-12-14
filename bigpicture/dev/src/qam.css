@@ -546,7 +546,18 @@
 .FriendsListAndChatsSteamDeck .groupName hr {
   border: 0 !important;
   height: 1px;
+  margin: 0 0 0 10px !important;
   background: var(--nier-line) !important;
+}
+/* Steam gives only the in-game group its hr; the others (CONECTADOS, DESCONECTADOS, tags) get
+   the same hairline drawn here */
+.FriendsListAndChatsSteamDeck .groupName:not(:has(> hr))::after {
+  content: "";
+  flex: 1 1 auto;
+  min-width: 12px;
+  height: 1px;
+  margin-inline-start: 10px;
+  background: var(--nier-line);
 }
 
 /* a focused group header (it collapses its group): the ink bar with cream label, square,
@@ -559,6 +570,7 @@
 .FriendsListAndChatsSteamDeck .groupName.gpfocus::before { background: var(--nier-paper-hi); }
 .FriendsListAndChatsSteamDeck .groupName.gpfocus .groupCount { color: var(--nier-paper-hi) !important; }
 .FriendsListAndChatsSteamDeck .groupName.gpfocus hr { background: rgba(236, 230, 210, 0.55) !important; }
+.FriendsListAndChatsSteamDeck .groupName.gpfocus::after { background: rgba(236, 230, 210, 0.55); }
 
 /* group chats */
 .ChatRoomGroupAvatar {
