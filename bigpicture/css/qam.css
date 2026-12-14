@@ -407,7 +407,16 @@
 .FriendsListAndChatsSteamDeck .groupName hr {
   border: 0 !important;
   height: 1px;
+  margin: 0 0 0 10px !important;
   background: var(--nier-line) !important;
+}
+.FriendsListAndChatsSteamDeck .groupName:not(:has(> hr))::after {
+  content: "";
+  flex: 1 1 auto;
+  min-width: 12px;
+  height: 1px;
+  margin-inline-start: 10px;
+  background: var(--nier-line);
 }
 .FriendsListAndChatsSteamDeck .groupName.gpfocus {
   background: var(--nier-ink) !important;
@@ -417,6 +426,7 @@
 .FriendsListAndChatsSteamDeck .groupName.gpfocus::before { background: var(--nier-paper-hi); }
 .FriendsListAndChatsSteamDeck .groupName.gpfocus .groupCount { color: var(--nier-paper-hi) !important; }
 .FriendsListAndChatsSteamDeck .groupName.gpfocus hr { background: rgba(236, 230, 210, 0.55) !important; }
+.FriendsListAndChatsSteamDeck .groupName.gpfocus::after { background: rgba(236, 230, 210, 0.55); }
 .ChatRoomGroupAvatar {
   background: var(--nier-ink) !important;
   border-radius: 0 !important;

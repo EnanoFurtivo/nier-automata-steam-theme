@@ -125,7 +125,9 @@
 .gamepadpagedsettings_Separator {
   background: var(--nier-line) !important;
   height: 1px !important;
-  margin: 10px 0 14px !important;
+  /* 22px to the bars on both sides: the focus rules stand ~5px off a focused bar, so the
+     separator no longer stacks on them as a third line (it was 10px off the rule) */
+  margin: 14px 0 22px !important;
 }
 
 /* --- page title ------------------------------------------------------------------------ */

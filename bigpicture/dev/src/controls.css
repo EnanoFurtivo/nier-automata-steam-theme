@@ -250,9 +250,12 @@ button.DialogButton {
   text-shadow: none !important;
 }
 .DialogButton svg { color: inherit !important; }
+/* the default choice (Confirmar, Aceptar…) reads heavier than the others: the deeper strip in
+   an ink frame, while a secondary button is the plain strip. (It was the light panel, which
+   read lighter than "Cancelar".) Focused, either one is the ink bar */
 .DialogButton.Primary,
 button.DialogButton.Primary {
-  background: var(--nier-panel) !important;
+  background: var(--nier-strip-hi) !important;
   box-shadow: inset 0 0 0 1px var(--nier-ink) !important;
 }
 .DialogButton:disabled,
