@@ -66,11 +66,11 @@ html:root {
   justify-content: flex-start !important;
   box-sizing: border-box;
   /* the list starts under the title block (screen y 176) */
-  padding: calc(176px - var(--nier-mm-top)) 0 24px !important;
+  padding: calc(var(--nier-list-top) - var(--nier-mm-top)) 0 24px !important;
   /* rails in the band between the guards (screen 68 + 22 to 844 - 80 - 22), then the page's
      layers placed against the screen's corner, not the column's */
   background:
-    var(--nier-rail) 16px calc(90px - var(--nier-mm-top)) / 15px calc(var(--nier-vh100, 100vh) - 90px - 102px) no-repeat,
+    var(--nier-rail) 16px calc(var(--nier-band-top) - var(--nier-mm-top)) / 15px calc(var(--nier-vh100, 100vh) - var(--nier-band-top) - var(--nier-band-bottom)) no-repeat,
     var(--nier-grid-h) 0 calc(0px - var(--nier-mm-top)),
     var(--nier-grid-v) 0 calc(0px - var(--nier-mm-top)),
     var(--nier-vignette) 0 calc(0px - var(--nier-mm-top)) / var(--nier-screen) no-repeat,
@@ -79,7 +79,7 @@ html:root {
     var(--nier-paper) !important;
   /* only the band between the guards: Big Picture's top bar, guards and help strip show
      above and below (the window is screen-tall) */
-  clip-path: inset(calc(68px - var(--nier-mm-top)) 0 80px 0);
+  clip-path: inset(calc(var(--nier-chrome-top) - var(--nier-mm-top)) 0 var(--nier-chrome-bottom) 0);
   border: none !important;
   box-shadow: none !important;
   overflow: visible !important;
@@ -95,9 +95,9 @@ html:root {
   display: block !important;
   position: absolute !important;
   left: 354px !important;
-  top: calc(90px - var(--nier-mm-top)) !important;
+  top: calc(var(--nier-band-top) - var(--nier-mm-top)) !important;
   width: 15px !important;
-  height: calc(var(--nier-vh100, 100vh) - 90px - 102px) !important;
+  height: calc(var(--nier-vh100, 100vh) - var(--nier-band-top) - var(--nier-band-bottom)) !important;
   margin: 0 !important;
   transform: none !important;
   opacity: 1 !important;
@@ -118,7 +118,7 @@ html:root {
 .mainmenu_Menu::before {
   content: "MENU";
   position: absolute;
-  top: calc(92px - var(--nier-mm-top));
+  top: calc(var(--nier-title-top) - var(--nier-mm-top));
   left: 52px;
   width: 272px;
   box-sizing: border-box;
@@ -275,7 +275,7 @@ html:root {
 }
 .mainmenu_Menu.mainmenu_Collapsed > .mainmenu_ItemOuter { visibility: hidden !important; }
 ._xfZ18oWU_AppRunningControls._xfZ18oWU_Collapsed > ._xfZ18oWU_NavigationColumn {
-  background: var(--nier-rail) 12px 50px / 15px calc(var(--nier-vh100, 100vh) - 90px - 102px) no-repeat !important;
+  background: var(--nier-rail) 12px 50px / 15px calc(var(--nier-vh100, 100vh) - var(--nier-band-top) - var(--nier-band-bottom)) no-repeat !important;
 }
 ._xfZ18oWU_ScrollMask { background: transparent !important; }
 /* with the first column open (focus on the game entry) Steam lays the second column and the
