@@ -282,7 +282,7 @@ button.DialogButton.gpfocus,
   background: currentColor;
 }
 [class~="_1PUg8GjnBeN7rBK-dcyQFl"][class~="_1i6AhxSEgz1FAUyiEt1Xsk"][role="listbox"] [class~="_20oF9tLSfptitLraDOp6X6"][role="option"][data-selected="true"] { background: var(--nier-strip-hi) !important; }
-[class~="_1PUg8GjnBeN7rBK-dcyQFl"][class~="_1i6AhxSEgz1FAUyiEt1Xsk"][role="listbox"] [class~="_20oF9tLSfptitLraDOp6X6"][role="option"]:is([data-focused="true"], .gpfocus) {
+[class~="_1PUg8GjnBeN7rBK-dcyQFl"][class~="_1i6AhxSEgz1FAUyiEt1Xsk"][role="listbox"] [class~="_20oF9tLSfptitLraDOp6X6"][role="option"]:is([data-focused="true"], .gpfocus, :focus) {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
 }
