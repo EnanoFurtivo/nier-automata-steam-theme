@@ -386,7 +386,22 @@
 .ModalOverlayContent .gamepaddialog_Field.gamepaddialog_HighlightOnFocus.gpfocus { anchor-name: --nier-modal-focus; }
 .ModalOverlayContent .gamepaddialog_Field.gpfocuswithin::before,
 .ModalOverlayContent .gamepaddialog_Field.gamepaddialog_HighlightOnFocus.gpfocus::before { content: none !important; }
-.ModalOverlayContent :is(.gamepaddialog_ModalPosition > .DialogContent, .GenericConfirmDialog):has(.gamepaddialog_Field)::after {
+/* a text field straight on the sheet, with no option bar around it (Exportar disposición:
+   title and description): Steam focuses the input itself. Focused, it takes the theme's focus,
+   an ink field with cream text and caret, and the pod beside it like a row (the deeper strip
+   of controls.css read as no mark next to the resting fields) */
+.ModalOverlayContent .DialogInputLabelGroup :is(.DialogInput, .DialogTextInputBase).gpfocus:not(.gamepaddialog_Field *) { anchor-name: --nier-modal-focus; }
+.ModalOverlayContent .DialogInputLabelGroup :is(.DialogInput, .DialogTextInputBase):is(.gpfocus, :focus):not(.gamepaddialog_Field *) {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  caret-color: var(--nier-paper-hi) !important;
+  border-bottom-color: var(--nier-ink) !important;
+  box-shadow: var(--nier-shadow) !important;
+}
+.ModalOverlayContent .DialogInputLabelGroup :is(.DialogInput, .DialogTextInputBase):is(.gpfocus, :focus):not(.gamepaddialog_Field *)::placeholder {
+  color: color-mix(in srgb, var(--nier-paper-hi) 60%, transparent) !important;
+}
+.ModalOverlayContent :is(.gamepaddialog_ModalPosition > .DialogContent, .GenericConfirmDialog):has(.gamepaddialog_Field, .DialogInputLabelGroup :is(.DialogInput, .DialogTextInputBase))::after {
   content: "" !important;
   position: absolute !important;
   left: -56px !important;
@@ -405,7 +420,7 @@
     var(--nier-grid),
     var(--nier-paper) !important;
 }
-.ModalOverlayContent :is(.gamepaddialog_ModalPosition > .DialogContent, .GenericConfirmDialog):has(.gamepaddialog_Field.gpfocuswithin, .gamepaddialog_Field.gamepaddialog_HighlightOnFocus.gpfocus)::before {
+.ModalOverlayContent :is(.gamepaddialog_ModalPosition > .DialogContent, .GenericConfirmDialog):has(.gamepaddialog_Field.gpfocuswithin, .gamepaddialog_Field.gamepaddialog_HighlightOnFocus.gpfocus, .DialogInputLabelGroup :is(.DialogInput, .DialogTextInputBase).gpfocus)::before {
   content: "" !important;
   position: absolute !important;
   position-anchor: --nier-modal-focus;
