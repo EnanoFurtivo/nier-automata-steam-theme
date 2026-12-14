@@ -82,14 +82,16 @@ CSS Loader does not inject the file as written (`css_inject.py` in the plugin):
 - every `.name` and every `[class~="name"]` (also `*=`, `^=`, `|=`, double quotes only) whose
   name is an *older* value in `css_translations.json` becomes the client's latest hash. Some
   store names are old client names (`StoreSaleDiscountBox`, `StoreSalePriceWidgetContainer`,
-  `SaleSectionCtn`, `WidgetHeaderCtn`, `subtitle`, ...): written that way they stop matching on
-  the store. The store source writes class attribute selectors with single quotes, which it
-  leaves alone;
+  `SaleSectionCtn`, `WidgetHeaderCtn`, `AppVideoCtn`, `subtitle`, ...): written that way they
+  stop matching on the store. The store source writes those as class attribute selectors with
+  single quotes, which it leaves alone;
 - every backslash is doubled, so a CSS escape (`content: "\25B8"`) shows as text. Write the
   character itself.
 
-`store_assets.py --check` fails on either form in `src/store/store.css`. Offline renders that
-inject the built file directly do not show this; mapping it the same way first does.
+`store_assets.py --check` fails on a double-quoted class selector or a backslash in
+`src/store/store.css`, and on a `.name` that the translations file maps (when the build finds
+that file). Offline renders that inject the built file directly do not show this; mapping it
+the same way first does.
 
 ## Offline rendering: what snapshots can and cannot show
 
@@ -126,6 +128,29 @@ inject the built file directly do not show this; mapping it the same way first d
   cards the ink bar, every discount salmon, calendar media printed, 0 console errors. Fixed after
   it: a focused calendar day had no frame on screen (computed, but covered): Valve zooms its
   picture 5% on focus, past the day's edge; the zoom is now clipped to the day.
+- 2026-12-14, Steam Deck (stable), main ae6108a (ffc285f), 0 off-palette on home, Portal 2 and the
+  RPG category: the calendar day framed all round (its link a block, one box), on the first day
+  and one further right; the bundle card's salmon chip; the ink line over "About This Game";
+  the full trailer's label cream on black; the open tab's rule follows a tab opened with A.
+  Changed after it: the closed tabs' rule was Steam's light grey (a hashed rule sets it); it is
+  now ink at a fifth, derived from that grey by a relative colour (the open tab's ink stays
+  whole).
+- 2026-12-14, Steam Deck (stable), main d2bab1d (the batched look: home, Portal 2, wishlist, the
+  RPG category), 0 theme console errors: every deal discount and "Up to" a salmon chip; capsule,
+  banner and player frames; calendar media printed; the achievements, Early Access and demo
+  chips; the open tab's rule and the focused tab. Fixed after it:
+  - the calendar day's frame, still two ticks at its left corners. Valve focuses the day's
+    link, an inline `a` around a block picture, so the frame went round the two empty bits of
+    line before and after it (the zoom was not the cause). Plain Focusable links that wrap a
+    block picture are blocks now; two more on the app page (recommendation, creator avatar).
+  - a focused purchase card turned its discount cream; it keeps the salmon chip, as rows do.
+  - "About This Game" and the other gamepad headings: Valve's rule over them from
+    `--section-divider` (Steam blue), now the theme's line.
+  - the category page's trailer label ("Trailer Preview | Dota 2") was ink, unreadable on the
+    full trailer Steam swaps in once the focus moves (black until it plays): cream with a halo,
+    as the app page's player. The black box is Steam's player.
+  A focused wishlist row takes the picture frame (it holds the capsule), not the ink bar: as
+  meant; the Early Access label and the chips inside stay readable.
 - 2026-12-14, Steam Deck (stable), main 7ad3843 (with the CSS Loader fix): bundle discounts
   salmon, banner and player framed, calendar whole. Fixed after it: the Discounts & Events deal
   discounts (React price block, no readable class) had no chip; the player's title and time were
@@ -150,6 +175,6 @@ package check's `STEAM_VARS`). That colour, remapped to ink, now draws a rule un
 - The ProtonDB plugin's badge floats over the app page: another plugin's, left alone.
 - The d-pad traces on the TV moved only partly (the probe opened a new virtual pad for each
   press); a trace with one pad held open would confirm every focus state live.
-- Not seen live yet: the deal chips, the player overlay, the wishlist chips, the tag page's
-  subtitle and open tab, the achievements chip, the calendar day's frame (one batched live
-  look covers them).
+- Not seen live yet: the closed tabs' faint ink rule (relative colour), the tag page's subtitle
+  (the RPG category has none), Steam's 5% zoom on a focused day (not seen to fire), the app
+  page's recommendation and creator links framed.

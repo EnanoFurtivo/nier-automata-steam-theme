@@ -39,6 +39,10 @@ DENYLIST = Path(__file__).with_name("privacy_denylist.local")
 FONT = REPO / "shared" / "fonts" / "MPLUS1p-Regular.woff2"
 
 GAME = 250900            # The Binding of Isaac: Rebirth: its page is shown, never launched
+# the game page slot: NieR Replicant ver.1.22474487139... (not installed, little playtime, a
+# quiet grey hero) on its game-info tab, which shows no friends; never installed or launched
+PAGE_GAME = 1113560
+PAGE_TAB = "INFORMACIÓN DEL JUEGO"
 WIDTH = 1920             # every full-screen image: 1920x1080 (half of the 4K capture)
 MAX_BYTES = 1 << 20      # CSS Loader store limit per image
 MARKER = b"nier-privacy"  # JPEG Comment that privacy_check requires
@@ -77,7 +81,9 @@ class Shot:
 SHOTS = (
     Shot("01-inicio.jpg", "Home", ("navigate /library/home",)),
     Shot("02-biblioteca.jpg", "Library", ("navigate /library",)),
-    Shot("03-juego.jpg", "Game page", (f"navigate /library/app/{GAME} (not launched)",)),
+    Shot("03-juego.jpg", "Game page",
+         (f"navigate /library/app/{PAGE_GAME} (not installed, not launched)",
+          f"select the «{PAGE_TAB.capitalize()}» tab", "wait out Steam's remote-play tip")),
     Shot("04-menu.jpg", "Main menu", ("navigate /library/home", "open main menu")),
     Shot("05-configuracion.jpg", "Settings › Display",
          ("navigate /settings/display", "key right (page list → content)", "key down")),
@@ -89,7 +95,8 @@ SHOTS = (
          (f"navigate /library/app/{GAME} (not launched)", "open the Manage (gear) menu",
           "move focus to «Propiedades…» and press Enter")),
     Shot("09-teclado.jpg", "On-screen keyboard",
-         ("navigate /search", "focus the search field", "show the virtual keyboard")),
+         ("navigate /search", "put back Steam's default glyphs before the keyboard opens",
+          "focus the search field", "show the virtual keyboard (with no trackpad cursors)")),
     Shot("10-toast.jpg", "Notification (detail)",
          ("navigate /library/home", f"NotificationStore.TestDownloadComplete({GAME}) (local test)",
           "crop the bottom-right quarter at 1:1"), kind="toast"),
@@ -236,6 +243,21 @@ def private_terms(names, denylist=()):
     return sorted(out, key=len, reverse=True)
 
 
+def device_terms(names):
+    """Terms for the display's name. Steam stores a longer name than the one Settings and
+    Quick access show (they show part of it), so besides the whole name every word of it with
+    a letter and at least 3 characters is a term: the shown part is then covered whatever Steam
+    trims. A bare number ("65") is not, it would cover unrelated text."""
+    out = []
+    for name in names:
+        name = (name or "").strip()
+        if not name:
+            continue
+        out.append(name)
+        out += [w for w in name.split() if len(w) >= 3 and any(c.isalpha() for c in w)]
+    return out
+
+
 def mask(text):
     return f"{text[:1]}*** ({len(text)} car.)"
 
@@ -254,10 +276,12 @@ def run_restore(steps):
 # --------------------------------------------------------------------------- live parts
 
 # Names on screen that identify the user: own account and persona, friends' personas and
-# nicknames. Every source is optional (Steam's internals move); the run refuses to start if
-# not even the user's own persona name is found, since then nothing could be checked.
+# nicknames, and the display's name (the TV model, shown in Settings › Display and Quick
+# access as "Escala de pantalla: …"). Every source is optional (Steam's internals move); the
+# run refuses to start if not even the user's own persona name is found, since then nothing
+# could be checked.
 NAMES_JS = r"""(() => {
-  const out = {self: [], friends: []};
+  const out = {self: [], friends: [], device: []};
   const add = (k, v) => { if (typeof v === 'string' && v.trim()) out[k].push(v.trim()); };
   const tryit = f => { try { f(); } catch (e) {} };
   tryit(() => { const u = App.m_CurrentUser; add('self', u.strAccountName);
@@ -269,28 +293,75 @@ NAMES_JS = r"""(() => {
     add('friends', f.display_name); } });
   tryit(() => { for (const f of friendStore.allFriends) {
     add('friends', f.persona && f.persona.m_strPlayerName); add('friends', f.display_name); } });
+  tryit(() => add('device', settingsStore.m_Settings.strDisplayName));
+  tryit(() => add('device', settingsStore.m_ClientSettings.display_name));
   return out;
 })()"""
 
 # Marks (data-nier-redact) every element whose own visible text holds a private term; the
-# privacy <style> paints those as ink blocks. Returns how many were marked.
+# privacy <style> paints those as ink blocks. When the terms cover only part of a longer line
+# ("Escala de pantalla: <display name>" is one text node), the node is swapped for three, the
+# covered part in its own marked <span>, so only the name gets the ink; UNREDACT_JS puts the
+# original node back (the same node object, so React's reference to it stays good). Returns
+# how many were marked.
+# Where a term occurs in a lowercased text, as [start, end] pairs. A term under 5 characters
+# counts only as a whole word: a friend called "Medi" is a name on screen, the "medi" inside
+# "Multimedia" is not. Longer terms count anywhere (a name glued to other text stays covered).
+TERM_HITS_JS = r"""
+  const WORD = /[\p{L}\p{N}]/u;
+  const hits = (s, x) => { const out = [];
+    for (let i = s.indexOf(x); i >= 0; i = s.indexOf(x, i + 1)) {
+      const j = i + x.length;
+      if (x.length < 5 && ((i > 0 && WORD.test(s[i - 1])) || (j < s.length && WORD.test(s[j])))) continue;
+      out.push([i, j]);
+    }
+    return out; };
+"""
+
 REDACT_JS = r"""((terms) => {
-  const T = terms.map(t => t.toLowerCase());
+  const T = terms.map(t => t.toLowerCase());""" + TERM_HITS_JS + r"""
+  const splits = window.__nierSplits || (window.__nierSplits = []);
   let n = 0;
+  const nodes = [];
   const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-  for (let t = w.nextNode(); t; t = w.nextNode()) {
-    const s = (t.nodeValue || '').toLowerCase();
-    if (!s.trim() || !T.some(x => s.includes(x))) continue;
+  for (let t = w.nextNode(); t; t = w.nextNode()) nodes.push(t);
+  for (const t of nodes) {
+    const raw = t.nodeValue || '', s = raw.toLowerCase();
+    if (!s.trim() || !T.some(x => hits(s, x).length)) continue;
     const el = t.parentElement;
-    if (el && !el.hasAttribute('data-nier-redact')) { el.setAttribute('data-nier-redact', ''); n++; }
+    if (!el || el.closest('[data-nier-redact]')) continue;
+    let a = Infinity, b = -1;
+    for (const x of T)
+      for (const [i, j] of hits(s, x)) { a = Math.min(a, i); b = Math.max(b, j); }
+    if (b - a >= 0.6 * s.trim().length) { el.setAttribute('data-nier-redact', ''); n++; continue; }
+    const mid = document.createElement('span');
+    mid.setAttribute('data-nier-redact', '');
+    mid.textContent = raw.slice(a, b);
+    const parts = [document.createTextNode(raw.slice(0, a)), mid, document.createTextNode(raw.slice(b))];
+    t.replaceWith(...parts);
+    splits.push({orig: t, parts});
+    n++;
   }
   return n;
 })(%s)"""
 
-# What would still leak: visible text with a private term outside a redacted element, and
-# visible avatar images not replaced by the ink square.
+# Undoes REDACT_JS: the split text nodes back first, then the marks.
+UNREDACT_JS = r"""(() => {
+  for (const r of (window.__nierSplits || []).reverse()) {
+    const first = r.parts[0];
+    if (first.parentNode) { first.parentNode.insertBefore(r.orig, first); r.parts.forEach(p => p.remove()); }
+  }
+  delete window.__nierSplits;
+  document.getElementById('nier-privacy')?.remove();
+  for (const e of document.querySelectorAll('[data-nier-redact]')) e.removeAttribute('data-nier-redact');
+  return 1;
+})()"""
+
+# What would still leak: visible text with a private term outside a redacted element or still
+# painted inside one (a colour that beat the ink rule), and visible avatar images not replaced
+# by the ink square.
 LEAKS_JS = r"""((terms) => {
-  const T = terms.map(t => t.toLowerCase());
+  const T = terms.map(t => t.toLowerCase());""" + TERM_HITS_JS + r"""
   const shown = e => { const r = e.getBoundingClientRect();
     return r.width > 1 && r.height > 1 && r.bottom > 0 && r.right > 0 && r.top < innerHeight &&
       r.left < innerWidth && e.checkVisibility({opacityProperty: true, visibilityProperty: true}); };
@@ -299,9 +370,12 @@ LEAKS_JS = r"""((terms) => {
   for (let t = w.nextNode(); t; t = w.nextNode()) {
     const s = (t.nodeValue || '').toLowerCase();
     const el = t.parentElement;
-    if (!el || el.closest('[data-nier-redact]') || !shown(el)) continue;
-    const i = T.findIndex(x => s.includes(x));
-    if (i >= 0) out.push({kind: 'texto', term: i});
+    if (!el || !shown(el)) continue;
+    const i = T.findIndex(x => hits(s, x).length);
+    if (i < 0) continue;
+    if (!el.closest('[data-nier-redact]')) { out.push({kind: 'texto', term: i}); continue; }
+    const c = getComputedStyle(el), clear = v => /^rgba\(.*,\s*0\)$/.test(v) || v === 'transparent';
+    if (!clear(c.webkitTextFillColor) || !clear(c.color)) out.push({kind: 'bajo la tinta', term: i});
   }
   const av = /avatar|\/community_assets\/images\/items\//i;
   for (const img of document.images) {
@@ -318,18 +392,34 @@ LEAKS_JS = r"""((terms) => {
   return out;
 })(%s)"""
 
+# Two :not(#id) give the rule the specificity of two ids: a theme rule with `color: …
+# !important` and a few classes (a friend's name on the game page's activity) used to win over
+# a plain [data-nier-redact] and leave the name legible on the ink.
 REDACT_CSS = """
-[data-nier-redact], [data-nier-redact] * {
+[data-nier-redact]:not(#nier-a):not(#nier-b), [data-nier-redact]:not(#nier-a):not(#nier-b) * {
   color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
   text-shadow: none !important;
 }
-[data-nier-redact] { background: #4e4b42 !important; }
+[data-nier-redact]:not(#nier-a):not(#nier-b) { background: #4e4b42 !important; }
 """
 
 RUNNING_JS = "SteamUIStore.RunningApps.map(a => a.appid)"
 KBD_JS = "SteamUIStore.ActiveWindowInstance.m_VirtualKeyboardManager.%s()"
 MENU_SEL = ".contextMenuItem"
 FOCUSED_IMG_JS = "!!document.querySelector('.gpfocus img')"  # a focused capsule
+# the game page's tabs (ACTIVIDAD ... INFORMACIÓN DEL JUEGO): click one, read the selected one
+TAB_CLICK_JS = ("(() => { const t = [...document.querySelectorAll('[role=tab]')]"
+                ".find(e => e.innerText.trim().toUpperCase() === %s); if (t) t.click(); return !!t; })()")
+TAB_SELECTED_JS = ("(document.querySelector('[role=tab][aria-selected=true]') || {})"
+                   ".innerText?.trim().toUpperCase() || ''")
+# a not-installed game another PC can stream shows a "Consejo: Puedes jugar este juego de forma
+# remota..." tip for a few seconds, in Steam's blue
+REMOTE_TIP_JS = ("[...document.querySelectorAll('*')].some(e => !e.childElementCount"
+                 " && /^Consejo:/.test(e.textContent.trim()))")
+# the keyboard's trackpad cursors: two blue dots Steam adds when a pad comes or goes while the
+# keyboard is open (the keys themselves draw no circles)
+KBD_CURSORS_JS = "document.querySelectorAll('.Layout_qwerty svg circle').length"
 # finite animations and transitions still running (route changes zoom the page in, and a heavy
 # cover filter can slow that down); endless ones (glitch, spinners) do not count
 BUSY_JS = r"""document.getAnimations().filter(a => a.playState === 'running'
@@ -337,6 +427,11 @@ BUSY_JS = r"""document.getAnimations().filter(a => a.playState === 'running'
 # any visible text in the notifications window (e.g. "Control desconectado" after the pad)
 TOAST_TEXT_JS = r"""[...document.querySelectorAll('body *')].some(e => !e.childElementCount
   && (e.textContent || '').trim() && e.getBoundingClientRect().height > 0)"""
+# where the toast's first visible text sits: its slide-in has ended once this holds still
+TOAST_BOX_JS = r"""(() => { const e = [...document.querySelectorAll('body *')].find(e =>
+  !e.childElementCount && (e.textContent || '').trim() && e.getBoundingClientRect().height > 0);
+  if (!e) return null; const r = e.getBoundingClientRect();
+  return [r.left, r.top, r.width, r.height].map(v => Math.round(v)); })()"""
 QAM_QUICK_SETTINGS = 4   # DFL.Navigation.OpenQuickAccessMenu tab of Quick settings
 
 
@@ -416,6 +511,51 @@ class Gallery:
         while time.time() < end and self.toast_shown():
             time.sleep(0.4)
 
+    def wait_toasts_gone(self, timeout=30):
+        """Until no toast is up (one left over would land in an ordinary capture)."""
+        end = time.time() + timeout
+        while self.toast_shown() and time.time() < end:
+            time.sleep(0.4)
+
+    def wait_toasts_quiet(self, quiet=8.0, timeout=60):
+        """Until no toast has been up for `quiet` seconds. The pad that puts back Steam's glyphs
+        announces itself twice: "Control conectado", then "Control desconectado" about 6 s
+        after it leaves, so one toast coming and going is not the end of them."""
+        end = time.time() + timeout
+        last = time.time()
+        while True:
+            now = time.time()
+            if now >= end:
+                return
+            if self.toast_shown():
+                last = now
+            elif now - last >= quiet:
+                return
+            time.sleep(0.4)
+
+    def toast_is_test(self):
+        """Whether the toast up names the test notification's game."""
+        name = self.sh.eval(f"appStore.GetAppOverviewByAppID({GAME})?.display_name ?? ''") or ""
+        text = self.toasts.eval("document.body.innerText") or ""
+        return bool(name) and name.casefold() in text.casefold()
+
+    def wait_toast_shown(self, timeout=10):
+        end = time.time() + timeout
+        while not self.toast_shown() and time.time() < end:
+            time.sleep(0.25)
+
+    def wait_toast_settled(self, timeout=3):
+        """Until the toast's box reads the same twice (its slide-in has ended). Not wait_still:
+        a toast runs a finite animation for as long as it is up, so waiting for no animation
+        waits until it is gone."""
+        prev, end = None, time.time() + timeout
+        while time.time() < end:
+            box = self.toasts.eval(TOAST_BOX_JS)
+            if box and box == prev:
+                return
+            prev = box
+            time.sleep(0.15)
+
     def go(self, path, wait=2.0):
         self.steam.close_side_menus()
         time.sleep(0.3)
@@ -449,9 +589,12 @@ class Gallery:
         if not found.get("self"):
             raise PrivacyLeak("no se pudo leer el nombre de la cuenta: no habría cómo verificar "
                               "que no aparece en las capturas")
-        self.terms = private_terms(found["self"] + found.get("friends", []), load_denylist())
+        device = device_terms(found.get("device", []))
+        self.terms = private_terms(found["self"] + found.get("friends", []) + device,
+                                   load_denylist())
         self.log(f"  modo privacidad: {len(self.terms)} nombres a tapar "
-                 f"({len(found['self'])} propios, {len(found.get('friends', []))} de amigos)")
+                 f"({len(found['self'])} propios, {len(found.get('friends', []))} de amigos, "
+                 f"{len(device)} de la pantalla)")
 
     def privacy_on(self):
         css = json.dumps(self.privacy_css)
@@ -465,13 +608,10 @@ class Gallery:
                 pg.eval(js)
 
     def privacy_off(self):
-        js = ("(() => { document.getElementById('nier-privacy')?.remove();"
-              " for (const e of document.querySelectorAll('[data-nier-redact]'))"
-              " e.removeAttribute('data-nier-redact'); return 1; })()")
         errors = []
         for pg in self.pages():
             try:
-                pg.eval(js)
+                pg.eval(UNREDACT_JS)
             except Exception as exc:  # noqa: BLE001
                 if pg is not self.toasts:
                     errors.append(repr(exc))
@@ -487,16 +627,22 @@ class Gallery:
             for leak in pg.eval(LEAKS_JS % json.dumps(self.terms)) or []:
                 if leak["kind"] == "texto":
                     leaks.append(f"{name}: nombre visible {mask(self.terms[leak['term']])}")
+                elif leak["kind"] == "bajo la tinta":
+                    leaks.append(f"{name}: nombre legible bajo la tinta "
+                                 f"{mask(self.terms[leak['term']])}")
                 else:
                     leaks.append(f"{name}: {leak['kind']}")
         if leaks:
             raise PrivacyLeak("; ".join(leaks))
 
     # ---- capture
-    def capture(self, tag, pages=None):
-        """Privacy check, then a 4K gamescope screenshot; returns the PIL image."""
+    def capture(self, tag, pages=None, toast=False):
+        """Privacy check, then a 4K gamescope screenshot; returns the PIL image. Waits until
+        no toast is up, unless `toast` (the notification slot)."""
         from PIL import Image
         self.default_glyphs()
+        if not toast:
+            self.wait_toasts_gone()
         self.wait_still(self.bp)
         time.sleep(self.SETTLE)
         self.check_privacy(pages or [("Big Picture", self.bp)])
@@ -526,7 +672,15 @@ class Gallery:
         return fit_full(self.capture("biblioteca"))
 
     def s_juego(self):
-        self.go(f"/library/app/{GAME}", 3.0)
+        self.go(f"/library/app/{PAGE_GAME}", 3.0)
+        if not self.bp.eval(TAB_CLICK_JS % json.dumps(PAGE_TAB)):
+            raise RuntimeError(f"no está la pestaña «{PAGE_TAB}» en la página del juego")
+        self.steam.wait_for(self.bp, f"({TAB_SELECTED_JS}) === {json.dumps(PAGE_TAB)}", timeout=6)
+        end = time.time() + 15
+        while self.bp.eval(REMOTE_TIP_JS):
+            if time.time() >= end:
+                raise RuntimeError("el consejo de juego remoto no se fue de la página del juego")
+            time.sleep(0.5)
         return fit_full(self.capture("juego"))
 
     def s_menu(self):
@@ -600,18 +754,31 @@ class Gallery:
 
     def s_teclado(self):
         self.go("/search", 2.0)
+        # the pad that puts back Steam's glyphs leaves two trackpad cursors on an open keyboard:
+        # plug it in and out before the keyboard opens, and type nothing after
+        self.default_glyphs()
         self.bp.eval("document.querySelector('input')?.focus()")
         self.sh.eval(KBD_JS % "SetVirtualKeyboardVisible")
         time.sleep(1.5)
+        if self.bp.eval(KBD_CURSORS_JS):
+            raise RuntimeError("el teclado en pantalla muestra los cursores del trackpad")
         return fit_full(self.capture("teclado"))
 
     def s_toast(self):
         self.go("/library/home")
+        # the pad that puts back Steam's glyphs makes its own toasts ("Control conectado", and
+        # "desconectado" ~6 s later): let them all come and go before the test notification
+        self.default_glyphs()
+        self.wait_toasts_quiet()
         self.sh.eval(f"Promise.resolve(NotificationStore.TestDownloadComplete({GAME})).then(() => 1)",
                      await_promise=True)
-        time.sleep(0.6)
+        self.wait_toast_shown()
+        self.wait_toast_settled()  # its slide-in has ended (it stays up ~6.7 s)
+        if not self.toast_is_test():
+            raise RuntimeError("el aviso en pantalla no es el de prueba")
         self.privacy_on()  # the toasts window may have just been created
-        im = self.capture("toast", [("Big Picture", self.bp), ("notificaciones", self.toasts)])
+        im = self.capture("toast", [("Big Picture", self.bp), ("notificaciones", self.toasts)],
+                          toast=True)
         return crop_toast(im)
 
     def s_caratulas(self):

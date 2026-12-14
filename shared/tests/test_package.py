@@ -261,9 +261,12 @@ class StoreDocTests(unittest.TestCase):
         import re
         with open(os.path.join(SHARED, "docs", "STORE.md"), encoding="utf-8") as fh:
             doc = fh.read()
-        desc = re.search(r"\*\*Description\*\*.*?```\n(.*?)```", doc, re.S).group(1).strip()
-        self.assertLessEqual(len(desc), package.MAX_DESCRIPTION)
-        self.assertIn("not affiliated", desc)
+        descs = re.findall(r"\*\*Description\*\* \(.*?```\n(.*?)```", doc, re.S)
+        self.assertEqual(len(descs), len(package.THEMES), "one store description per theme")
+        for desc in descs:
+            desc = desc.strip()
+            self.assertLessEqual(len(desc), package.MAX_DESCRIPTION)
+            self.assertIn("not affiliated", desc)
 
 
 if __name__ == "__main__":

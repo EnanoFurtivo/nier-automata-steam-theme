@@ -35,12 +35,17 @@
   :root .mainmenu_Menu::before {
     padding-bottom: 8px;
     font-size: 24px;
-    text-shadow: -8px 6px 0 rgba(74, 71, 64, 0.18);
     background:
       linear-gradient(var(--nier-ink), var(--nier-ink)) left 10px / 12px 12px no-repeat,
       repeating-linear-gradient(90deg, rgba(74, 71, 64, 0.55) 0 1px, transparent 1px 22px) left bottom / 100% 6px no-repeat;
   }
   :root :is(.mainmenu_ItemOuter,[class~='_1BbM8Qq8OL5N8gL4PYH397']) { --nier-fh: 32px; }
+  :root .mainmenu_Menu:has(.mainmenu_RunnningAppSeparator) {
+    padding-top: calc(var(--nier-list-top) - 10px - var(--nier-mm-top)) !important;
+  }
+  :root .mainmenu_Menu:has(.mainmenu_RunnningAppSeparator) > :is(.mainmenu_ItemOuter,[class~='_1BbM8Qq8OL5N8gL4PYH397']) { --nier-fh: 30px; }
+  :root ._xfZ18oWU_NavigationMenuItem { --nier-fh: 30px; font-size: 15px !important; }
+  :root img._xfZ18oWU_CurrentGameLogo { height: 56px !important; margin: 6px 20px !important; }
 }
 @media (min-height: 300px) and (min-device-height: 471px) and (max-device-height: 600px)
   and (min-device-aspect-ratio: 3/2) and (max-device-aspect-ratio: 17/10) {

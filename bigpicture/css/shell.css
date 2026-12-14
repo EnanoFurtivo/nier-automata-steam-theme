@@ -61,7 +61,7 @@
 .header_WirelessIcon.gpfocuswithin svg path,
 .gpfocus > .header_WirelessIcon svg path { fill: var(--nier-paper-hi) !important; }
 .header_CurrentUserAvatar img,
-.header_Avatar img { border-radius: 0 !important; }
+.header_Avatar img { border-radius: 0 !important; box-shadow: none !important; }
 .steamavatar_avatarFrame { display: none !important; }
 .searchbar_SearchFieldBackground {
   background: transparent !important;
