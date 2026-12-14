@@ -14,6 +14,40 @@ from shared.tests.live.contract import ThemeCase
 
 TOASTS = "notificationtoasts_uid2"
 
+# where the plates are now, and whether a finite animation is playing right now: the toast's
+# 300ms slide-in plays at once, its fade-out waits out a 5s delay first and must not count
+PLATES_JS = r"""JSON.stringify([[...document.querySelectorAll(%s)].map(e => {
+  const r = e.getBoundingClientRect(); return [r.x, r.y, r.width, r.height].map(Math.round); }),
+  document.getAnimations().some(a => { if (a.playState !== 'running') return false;
+    const t = a.effect?.getComputedTiming?.(); if (!t || t.iterations === Infinity) return false;
+    const now = a.currentTime ?? 0; return now >= t.delay && now < t.delay + t.activeDuration; })])"""
+
+
+def wait_plates_still(page, plate, timeout=5.0):
+    """Wait until the toast has slid in: its plates keep the same box over two reads and no
+    finite animation runs. A capture taken mid slide-in shows the plates' right edges apart."""
+    js = PLATES_JS % json.dumps(plate)
+    last, end = None, time.time() + timeout
+    while time.time() < end:
+        boxes, busy = json.loads(page.eval(js))
+        if boxes and not busy and boxes == last:
+            return True
+        last = boxes
+        time.sleep(0.15)
+    return False
+
+
+def wait_plates_gone(page, plate, timeout=12.0):
+    """Wait until no toast plate is left, so the next test toast is not queued behind one
+    still on screen (the capture would catch the old plate and the new one sliding in)."""
+    js = f"!document.querySelector({json.dumps(plate)})"
+    end = time.time() + timeout
+    while time.time() < end:
+        if page.eval(js):
+            return True
+        time.sleep(0.3)
+    return False
+
 
 class MainMenuTest(ThemeCase):
     def test_main_menu(self):
@@ -93,11 +127,14 @@ class ToastsTest(ThemeCase):
                                ".notificationcontent_LowBattery")
         for t in avail:
             with self.subTest(toast=t):
+                self.assertTrue(wait_plates_gone(toasts, plate), "un toast anterior sigue en pantalla")
                 shared.eval(f"Promise.resolve(NotificationStore.{t}{tests[t]}).then(() => 1)", await_promise=True)
                 try:
                     steam.wait_for(toasts, f"!!document.querySelector({json.dumps(plate)})", timeout=4)
                 except TimeoutError:
                     self.skipTest(f"{t}: no apareció el toast")
+                self.assertTrue(wait_plates_still(toasts, plate),
+                                f"{t}: el toast no terminó de entrar en 5 s")
                 # the toast window is transparent around the plate: no paper minimum, no grid
                 # on the window itself (the plate carries it, see test_plate_has_grid)
                 self.check_surface(toasts, f"toast {t[4:]}", paper=0, grid=False, settle=0.3)
@@ -106,4 +143,4 @@ class ToastsTest(ThemeCase):
                     || [...e.querySelectorAll('*')].some(c => getComputedStyle(c).backgroundImage
                          .includes('repeating-linear-gradient')))""")
                 self.assertTrue(grid, f"{t}: la placa del toast sin cuadrícula")
-                time.sleep(6)  # let it leave before the next one
+        wait_plates_gone(toasts, plate)  # the last one leaves before the next test
