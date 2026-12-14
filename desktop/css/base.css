@@ -43,6 +43,7 @@
   --nier-font: "NieR MPlus";
   --nier-track: 0.06em;         
   --nier-ticks: repeating-linear-gradient(90deg, var(--nier-ink) 0 1px, transparent 1px 22px);
+  --nier-title-ghost: 0.14em 0.12em 0 rgba(74, 71, 64, 0.38);
   --nier-dpx: 0.01px;
   --nier-pattern: none;
   --nier-grid-h: none;
