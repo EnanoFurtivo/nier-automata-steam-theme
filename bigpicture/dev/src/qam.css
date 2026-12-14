@@ -871,7 +871,7 @@
 .quickaccessmenu_Title .quickaccessmenu_Title > div {
   flex: 1 1 auto;
   min-width: 0;
-  padding-right: 3px; /* room for the ghost copy, which sits ~3px to the right (inherited from the 21px title) */
+  padding-right: 3px; /* room for the ghost copy, 0.14em (2.1px at 15px) to the right */
 }
 
 /* link rows (SteamGridDB: brand icon · link · QR): the link gives way so the QR button
