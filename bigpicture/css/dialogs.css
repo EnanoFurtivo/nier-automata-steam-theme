@@ -249,7 +249,7 @@
   max-width: none;
   box-sizing: border-box;
   margin: 0 !important;
-  padding: 0 0 12px 30px !important;
+  padding: 0 30px 12px 30px !important;
   text-align: left;
   overflow-wrap: normal;
   border-bottom: 1px solid var(--nier-ink);
