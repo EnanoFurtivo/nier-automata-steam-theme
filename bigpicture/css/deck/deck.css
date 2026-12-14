@@ -53,7 +53,7 @@
   :root ._xfZ18oWU_AppRunningControls._xfZ18oWU_Collapsed > ._xfZ18oWU_NavigationColumn {
     background-position: 12px calc(var(--nier-band-top) - 40px) !important;
   }
-  :root .quickaccessmenu_HeaderAndFooterVisible .quickaccessmenu_Tabs > ._2zh9IsDz_TabList {
+  :root .quickaccessmenu_Tabs > ._2zh9IsDz_TabList {
     min-height: 0 !important;
   }
   :root .quickaccessmenu_HeaderAndFooterVisible .quickaccessmenu_KeyboardButton {

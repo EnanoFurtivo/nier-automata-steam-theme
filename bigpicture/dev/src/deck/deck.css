@@ -112,15 +112,23 @@
     background-position: 12px calc(var(--nier-band-top) - 40px) !important;
   }
 
+  /* --- Quick Access's tab rail ------------------------------------------------------------
+     The theme's rail kept its tabs at 64px, where Steam's shrink to fit the window. Out of a
+     game the window is 410px tall: Decky's tab made seven, 448px, and the whole panel
+     scrolled 38px with the last tab, the bell tab and the plugin's title cut at the top
+     (test-deck, decky-deck). Here the tabs share the window, as Steam's do: 58.6px each
+     with seven, and six keep their 64px */
+  :root .quickaccessmenu_Tabs > ._2zh9IsDz_TabList {
+    min-height: 0 !important;
+  }
+
   /* --- Quick Access over a game ---------------------------------------------------------
      The rail holds seven 64px tabs (the game's first) from y 40 to 488 and the keyboard
      button under them: it hung from y 494 to 530, under the help strip, with only a sliver
-     of its keys showing left of the strip's double bar (test-deck, in game). Here the tabs
-     share what is left above the button, which stops 2px over the bottom guard (y 470):
-     55px each (48 with an eighth tab), the button from y 432 to 468 */
-  :root .quickaccessmenu_HeaderAndFooterVisible .quickaccessmenu_Tabs > ._2zh9IsDz_TabList {
-    min-height: 0 !important;
-  }
+     of its keys showing left of the strip's double bar (test-deck, in game). With the rail
+     shrinking (above) the tabs share what is left above the button, which stops 2px over
+     the bottom guard (y 470): 55px each (48 with an eighth tab), the button from y 432 to
+     468 */
   :root .quickaccessmenu_HeaderAndFooterVisible .quickaccessmenu_KeyboardButton {
     flex-shrink: 0 !important;
     margin-bottom: 26px !important;
