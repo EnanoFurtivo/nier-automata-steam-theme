@@ -134,6 +134,9 @@ the same way first does.
   cards the ink bar, every discount salmon, calendar media printed, 0 console errors. Fixed after
   it: a focused calendar day had no frame on screen (computed, but covered): Valve zooms its
   picture 5% on focus, past the day's edge; the zoom is now clipped to the day.
+- 2026-12-14, TV (4K), main 5125cd9 (ae5cb01): the family page's open tab keeps its ink rule
+  and the others the faint one at rest and as focus walks down the page; the focused tab the ink
+  bar; one mark per step, 0 off-palette.
 - 2026-12-14, TV (4K), main 46914f2 (7456d8a), the family management page: the "Me" chip,
   the role icons in ink (on focused tiles too), the avatars without shadow, the side menu's
   active item (ink bar focused, a 2px ink rule at rest, no blue); one mark per step down the
