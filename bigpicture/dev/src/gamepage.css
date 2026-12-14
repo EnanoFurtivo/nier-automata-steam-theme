@@ -484,10 +484,20 @@ div.appdetailsachievementssection_Achieved:not(.Panel),
 .appactivityday_PrimaryAchievement:is(.gpfocus, :focus) .appdetailsachievementssection_TextSection :is(.appdetailsachievementssection_Name, .appdetailsachievementssection_Desc, .appdetailsachievementssection_Stats) {
   color: var(--nier-paper-hi) !important;
 }
-/* the «…y N logros más» card beside them: the same ink bar when focused, its texts cream */
+/* the «…y N logros más» card beside them: the same ink bar when focused, its texts cream. Not
+   the sections' paper-and-ink ring (above): the carousel row clips it to the card's height,
+   leaving two side rules; the ink bar is the mark. Its link line ends in an ellipsis instead
+   of being cut at the card's edge */
+.appdetailssection_AppDetailsSection .appdetailsachievementssection_RemainderContainer.appdetailsachievementssection_Featured.Panel.Focusable:is(.gpfocus, :focus),
 .appdetailsachievementssection_RemainderContainer.appdetailsachievementssection_Featured:is(.gpfocus, :focus) {
   background: var(--nier-ink) !important;
-  box-shadow: var(--nier-shadow) !important;
+  box-shadow: none !important;
+}
+.appdetailsachievementssection_RemainderContainer .appdetailsachievementssection_TextSection { min-width: 0 !important; overflow: hidden; }
+.appdetailsachievementssection_RemainderContainer .appdetailsachievementssection_TextSection .appdetailsachievementssection_Desc {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .appdetailsachievementssection_RemainderContainer.appdetailsachievementssection_Featured:is(.gpfocus, :focus) .appdetailsachievementssection_TextSection :is(.appdetailsachievementssection_Name, .appdetailsachievementssection_Desc) {
   color: var(--nier-paper-hi) !important;

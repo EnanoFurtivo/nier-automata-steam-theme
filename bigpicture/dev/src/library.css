@@ -727,6 +727,12 @@ img[src*="steamstatic.com/"] + div:empty {
    (settings.css): the first row clears the guard, the last one the help strip */
 .gamepadpage_GamepadPage.gamepadpage_PadForHeader:has(._wEPhzApt_FullHeight) { padding-top: var(--basicui-header-height, var(--nier-chrome-top)) !important; }
 .gamepadpage_GamepadPage.gamepadpage_PadForFooter:has(._wEPhzApt_FullHeight) { padding-bottom: var(--gamepadui-current-footer-height, var(--nier-chrome-bottom)) !important; }
+/* the viewer of one screenshot or clip is placed against the screen (top 0, 40px above the
+   bottom), so the picture's top 68px sat under the bar: between the bar and the help strip */
+.BasicUI ._wEPhzApt_OpenedItemContainer {
+  top: var(--basicui-header-height, var(--nier-chrome-top)) !important;
+  bottom: var(--gamepadui-current-footer-height, var(--nier-chrome-bottom)) !important;
+}
 /* screenshot / clip thumbnails: focused, Steam turns their 2px border white and lays a copy of
    the picture behind them, saturated and blurred 50px (the violet halo). The halo is off; the
    focus is the capsules' frame: the border stays clear as the paper gap, an ink ring outside it.

@@ -15,7 +15,13 @@
      bottom guard (--nier-chrome-h shorter than the screen); over a game, the whole screen
      height. Its left edge is --nier-qam-x from the screen's right edge: 400px of the 854px
      window show (shell.css), all of it while a chat is open (below) */
-  --nier-qam-screen-h: calc(100vh + var(--nier-chrome-h));
+  /* Steam sizes the window from the placeholder's box rounded out to whole px plus one, then
+     to device px, so the window is 1 to 2.4px taller than its box (the TV's: 697.27 for
+     695.75; its store windows too). 100vh + the chrome overshot the screen by that much, and
+     x 16/9 put the grid's columns half a period off at the panel's edge (2.7px). Rounded
+     down to whole px, less 1.25px, it is the TV's box exactly. (The Deck takes its width
+     from 100vw instead: deck/deck.css.) */
+  --nier-qam-screen-h: calc(round(down, 100vh, 1px) - 1.25px + var(--nier-chrome-h));
   --nier-qam-top: var(--nier-chrome-top);
   --nier-qam-x: 400px;
   --nier-qam-screen-w: calc(var(--nier-qam-screen-h) * 16 / 9);
@@ -40,7 +46,10 @@
   background-position: var(--nier-qam-at), var(--nier-qam-at), var(--nier-qam-at), var(--nier-qam-at), var(--nier-qam-at) !important;
   background-attachment: fixed !important;
 }
-.QAMFriendExpanded .quickaccessmenu_QuickAccessMenu { --nier-qam-x: 100vw; }
+/* a chat open: the whole window shows, its right edge on the screen's. That edge is 854px in,
+   the box's width (the window came out 855.08 wide on the TV, the rounding above), or the
+   window's own width where the screen is narrower (the Deck's 853.33) */
+.QAMFriendExpanded .quickaccessmenu_QuickAccessMenu { --nier-qam-x: min(100vw, 854px); }
 .quickaccessmenu_Menu,
 .quickaccessmenu_TabGroupPanel,
 .quickaccessmenu_AllTabContents { background: transparent !important; box-shadow: none !important; }
