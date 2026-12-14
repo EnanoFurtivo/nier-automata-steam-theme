@@ -532,6 +532,16 @@ def cmd_list(args):
 
 
 # --- offline: open a snapshot, theme it ---------------------------------------------------
+STRIP_THEME_JS = r"""(() => { let n = 0;
+  for (const s of document.styleSheets) {
+    if (!(s.href || '').startsWith('cid:')) continue;
+    let text = '';
+    try { text = [...s.cssRules].map(r => r.cssText).join(' '); } catch (e) { continue; }
+    if (/--nier|NieR MPlus/.test(text)) { s.disabled = true; n++; }
+  }
+  return n; })()"""
+
+
 def open_snapshot(br, args, spec, css):
     path = find_snapshot(args.profile, spec)
     if not path:
@@ -541,6 +551,9 @@ def open_snapshot(br, args, spec, css):
     tab.offline()
     tab.call("Page.navigate", url="file://" + path)
     tab.wait_loaded()
+    # captures from the Steam client already carry the theme CSS Loader had injected then
+    # (saved as cid: sheets): switch those off, so only the theme under test applies
+    tab.eval(STRIP_THEME_JS)
     if css:
         tab.inject(css)
     # the theme's fonts are data URLs with font-display: block: shoot once they are in
