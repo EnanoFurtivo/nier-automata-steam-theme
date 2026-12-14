@@ -916,6 +916,10 @@ html:not(.ModalDialogPopup) .ModalPosition_Content > .DialogContent {
 :is(.PopupFullWindow, .ModalPosition) [role="listbox"] [role="checkbox"][aria-checked="true"] > div { background: currentColor !important; }
 :is(.PopupFullWindow, .ModalPosition) [role="listbox"] [role="checkbox"] svg,
 :is(.PopupFullWindow, .ModalPosition) [role="listbox"] [role="checkbox"] svg * { fill: var(--nier-paper-hi) !important; }
+/* on the ink bar the box turns cream: hollow when off, filled with an ink tick when on */
+:is(.PopupFullWindow, .ModalPosition) [role="listbox"] [role="option"]:not([aria-disabled="true"]):is(:hover, [aria-selected="true"]) [role="checkbox"]:not([aria-checked="true"]) > div { background: transparent !important; }
+:is(.PopupFullWindow, .ModalPosition) [role="listbox"] [role="option"]:not([aria-disabled="true"]):is(:hover, [aria-selected="true"]) [role="checkbox"] svg,
+:is(.PopupFullWindow, .ModalPosition) [role="listbox"] [role="option"]:not([aria-disabled="true"]):is(:hover, [aria-selected="true"]) [role="checkbox"] svg * { fill: var(--nier-ink) !important; }
 
 /* --- Recordings & Screenshots (the desktop's Media window) ---------------------------
    Steam's dark blurred band with a blue title becomes paper with an ink foot; the title is a
@@ -957,6 +961,7 @@ html:not(.ModalDialogPopup) .ModalPosition_Content > .DialogContent {
 /* the dark glass band Steam lays over the foot of the window */
 ._mP9RJOCZ_DesktopBottomGlass {
   background: none !important;
+  backdrop-filter: none !important;
   border: 0 !important;
   box-shadow: none !important;
 }
