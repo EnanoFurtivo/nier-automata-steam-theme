@@ -91,16 +91,16 @@
 .appactionbutton_WaitingForShutdownSpinner { border-top-color: var(--nier-ink) !important; border-left-color: var(--nier-ink) !important; }
 .appdetailsplaysection_GameStat :is(.appdetailsplaysection_GameStatIcon, .appdetailsplaysection_GameStatIconForced) svg:not(.appdetailsplaysection_AchievementSVG),
 .appdetailsplaysection_GameStat .appdetailsplaysection_CloudIconSVG { color: var(--nier-ink) !important; }
-.appdetailsplaysection_Playtime :is(.appdetailsplaysection_PlaytimeIcon, .appdetailsplaysection_PlaytimeIconForced) svg { color: var(--nier-ink) !important; }
-.appdetailsplaysection_Playtime :is(.appdetailsplaysection_PlaytimeIcon, .appdetailsplaysection_PlaytimeIconForced) svg circle {
+.appdetailsplaysection_Playtime :is(.appdetailsplaysection_PlaytimeIcon, :is(.appdetailsplaysection_PlaytimeIconForced,.dVJ6UkNGIqg-)) svg { color: var(--nier-ink) !important; }
+.appdetailsplaysection_Playtime :is(.appdetailsplaysection_PlaytimeIcon, :is(.appdetailsplaysection_PlaytimeIconForced,.dVJ6UkNGIqg-)) svg circle {
   fill: var(--nier-ink) !important;
   stroke: var(--nier-ink) !important;
 }
-.appdetailsplaysection_Playtime :is(.appdetailsplaysection_PlaytimeIcon, .appdetailsplaysection_PlaytimeIconForced) svg polyline {
+.appdetailsplaysection_Playtime :is(.appdetailsplaysection_PlaytimeIcon, :is(.appdetailsplaysection_PlaytimeIconForced,.dVJ6UkNGIqg-)) svg polyline {
   fill: none !important;
   stroke: var(--nier-paper-hi) !important;
 }
-.appdetailsplaysection_Playtime :is(.appdetailsplaysection_PlaytimeIcon, .appdetailsplaysection_PlaytimeIconForced) svg path {
+.appdetailsplaysection_Playtime :is(.appdetailsplaysection_PlaytimeIcon, :is(.appdetailsplaysection_PlaytimeIconForced,.dVJ6UkNGIqg-)) svg path {
   fill: currentColor !important;
   stroke: none !important;
 }

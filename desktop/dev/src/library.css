@@ -442,6 +442,13 @@
   border-radius: 0 !important;
 }
 .libraryhomenewupdates_EventOptions:hover > div { background-color: var(--nier-ink) !important; }
+/* the Steam beta (Vite build) paints that hover on an overlay of the square instead, its ::after
+   (Steam blue with the white dots, faded in through --news-event-options-hovered): the same ink
+   under the same dots. Stable draws no ::after there. */
+.libraryhomenewupdates_EventOptions > div::after {
+  background-color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
 /* hovering an event shows its summary over the art: Steam veils it in navy with white and blue
    text; here a paper veil with ink text, as in Big Picture */
 :is(.libraryhomenewupdates_HoversEnabled:hover, .gpfocus > .libraryhomenewupdates_HoversEnabled) .libraryhomenewupdates_EventSummaryContainer {

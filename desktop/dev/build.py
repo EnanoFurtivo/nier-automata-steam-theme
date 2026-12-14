@@ -10,6 +10,10 @@ Output goes to desktop/css/ (what desktop/theme.json injects): never edit it by 
 css_translations.json is the file CSS Loader downloads into its themes folder
 (~/homebrew/themes/css_translations.json). Override with NIER_TRANSLATIONS=path.
 
+The raw class names in desktop/dev/aliases.txt (hand-written) are emitted next to their
+friendly names, `:is(.name,.raw)`: Steam beta classes that no translations list leads to (the
+beta writes some single-use hashes inline, where class mappers do not look).
+
 Usage: python3 desktop/dev/build.py
 """
 import os
@@ -20,6 +24,7 @@ THEME = os.path.dirname(HERE)
 REPO = os.path.dirname(THEME)
 SRC = os.path.join(HERE, "src")
 OUT = os.path.join(THEME, "css")
+ALIASES = os.path.join(HERE, "aliases.txt")
 TRANSLATIONS = os.environ.get(
     "NIER_TRANSLATIONS", os.path.expanduser("~/homebrew/themes/css_translations.json"))
 
@@ -35,7 +40,10 @@ HEADER = ("/* NieR-Automata Desktop theme for CSS Loader. Generated from desktop
           "by desktop/dev/build.py: edit the source, not this file. */\n")
 
 
-def build(src=SRC, out=OUT, translations=TRANSLATIONS):
+def build(src=SRC, out=OUT, translations=TRANSLATIONS, aliases=None):
+    """aliases: {name: (raw class, ...)}; default aliases.txt."""
+    if aliases is None:
+        aliases = shared.load_aliases(ALIASES)
     by_name = shared.load_lists(translations)
     used, unknown = set(), set()
     n = 0
@@ -50,7 +58,8 @@ def build(src=SRC, out=OUT, translations=TRANSLATIONS):
             with open(path, encoding="utf-8") as fh:
                 css = fh.read()
             # no previous-hash fallback: desktop Steam follows the latest translations
-            text = shared.transform(css, by_name, used, unknown, prev_for=frozenset())
+            text = shared.transform(css, by_name, used, unknown, prev_for=frozenset(),
+                                    aliases=aliases)
             with open(dst, "w", encoding="utf-8") as fh:
                 fh.write(HEADER.format(rel=rel) + text)
             n += 1
