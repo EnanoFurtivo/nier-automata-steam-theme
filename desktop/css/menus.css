@@ -212,6 +212,15 @@ html.contextmenu_ContextMenuPopup .contextmenu_contextMenu {
   letter-spacing: 0.14em !important;
   text-transform: uppercase;
 }
+.titlebarcontrols_AllNotificationsTitle::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin: 0 10px 0.12em 0;
+  vertical-align: middle;
+  background: currentColor;
+}
 .titlebarcontrols_AllNotificationsButton {
   background: var(--nier-strip) !important;
   color: var(--nier-ink) !important;
