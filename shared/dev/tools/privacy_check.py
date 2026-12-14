@@ -13,8 +13,12 @@ Exit 0 when clean, 1 when something was found, 2 when it could not run. It scans
 Generic rules live here: `config_USER.json`, audio files (by extension, and in the tree also
 by content: ID3, RIFF WAVE, OggS, fLaC, ftyp M4A), real home paths (`/home/` followed
 by a user name), Claude scratch paths (`/tmp/claude-` followed by the uid), authors or
-committers whose email is not a noreply address, and JPEG screenshots without the privacy
-marker (a JPEG Comment containing `nier-privacy`, written by the privacy-mode capture).
+committers whose email is not a noreply address, JPEG screenshots without the privacy
+marker (a JPEG Comment containing `nier-privacy`, written by the privacy-mode capture), any
+image (png, jpg, jpeg, webp, gif, bmp, avif) outside `screenshots/` (the README gallery, the
+only published images; the store images are taken from it), and any file under
+`shared/shots/`, the local screenshot library (shared/dev/tools/shots.py), that git tracks or
+would add.
 
 Personal strings (real email, name, machine paths) are read from the untracked file
 shared/dev/tools/privacy_denylist.local, one per line, `#` for comments, matched ignoring case. They
@@ -38,6 +42,10 @@ JPEG = (".jpg", ".jpeg")
 # screenshots that are not JPEGs cannot carry the marker, so they are never published
 SHOT_DIRS = ("screenshots/", ".shots/")
 SHOT_EXT = (".png", ".webp", ".gif", ".bmp")
+# images may only be committed under screenshots/; the screenshot library never
+IMAGE_EXT = (".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp", ".avif")
+PUBLIC_IMAGES = "screenshots/"
+LIBRARY = "shared/shots/"
 
 # (rule name, regex, how many characters of the match may be shown before masking)
 PATTERNS = (
@@ -135,6 +143,10 @@ class Checker:
             self.add(where, "archivo de audio", path)
         if low.endswith(SHOT_EXT) and any(d in "/" + low for d in ("/" + s for s in SHOT_DIRS)):
             self.add(where, "captura que no es JPEG (no lleva el marcador de privacidad)", path)
+        if low.startswith(LIBRARY):
+            self.add(where, "archivo de la biblioteca de capturas (shared/shots/) en git", path)
+        if low.endswith(IMAGE_EXT) and not low.startswith(PUBLIC_IMAGES):
+            self.add(where, "imagen fuera de screenshots/", path)
         self.scan_text(where, path)
 
     def check_jpeg(self, where, path, data):

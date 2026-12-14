@@ -8,6 +8,9 @@ __pycache__/
 screenshots/*
 !screenshots/*.jpg
 .shots/
+# The local screenshot library (shared/dev/tools/shots.py): never on GitHub. It also carries
+# its own .gitignore with `*`, for checkouts whose .gitignore is older than this line.
+shared/shots/
 # Never publish audio, anywhere in the tree (audio/ holds only pack templates; the music is
 # yours and gets installed by shared/dev/tools/audio_pack.py straight into Audio Loader's folder)
 *.mp3

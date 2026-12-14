@@ -42,6 +42,17 @@ KEYS = {
 }
 
 
+# viewport position and size in CSS pixels (the visual viewport when there is one), the
+# device pixel ratio, and the scrollable document's size
+CAPTURE_METRICS_JS = """(() => {
+  const v = window.visualViewport, d = document.documentElement;
+  return {x: v ? v.pageLeft : scrollX, y: v ? v.pageTop : scrollY,
+          w: v ? v.width : innerWidth, h: v ? v.height : innerHeight,
+          dpr: devicePixelRatio || 1,
+          sw: Math.max(d.scrollWidth, innerWidth), sh: Math.max(d.scrollHeight, innerHeight)};
+})()"""
+
+
 class CDPError(Exception):
     pass
 
@@ -186,20 +197,32 @@ class _WebSocket:
         return self.reply(self.send(method, **params))
 
 
-class Page:
-    """A debugger target whose title matches `title_rx` (e.g. exact titles are fine)."""
+def matches(target, title_rx=None, url=None):
+    """True for a page target whose title matches `title_rx` (a regex) and whose URL contains
+    `url` (a substring); a criterion left as None is not checked."""
+    return (target.get("type") == "page"
+            and (title_rx is None or re.search(title_rx, target.get("title", "")) is not None)
+            and (url is None or url in target.get("url", "")))
 
-    def __init__(self, title_rx, host=None, port=None):
+
+class Page:
+    """A debugger target whose title matches `title_rx` (e.g. exact titles are fine) and, if
+    `url` is given, whose URL contains it."""
+
+    def __init__(self, title_rx=None, host=None, port=None, url=None):
         self.title_rx = title_rx
+        self.url = url
         self.host = host
         self.port = port
         self._ws = None
 
     def _connect(self):
         for t in targets(self.host, self.port):
-            if t.get("type") == "page" and re.search(self.title_rx, t.get("title", "")):
+            if matches(t, self.title_rx, self.url):
                 return _WebSocket(ws_url(t["webSocketDebuggerUrl"], self.host, self.port))
-        raise CDPError(f"no hay un objetivo que coincida con {self.title_rx!r}")
+        what = " y ".join(f"{k} {v!r}" for k, v in (("título", self.title_rx), ("URL", self.url))
+                          if v is not None)
+        raise CDPError(f"no hay un objetivo que coincida con {what or 'nada'}")
 
     def call(self, method, **params):
         """Send one request. Retries are narrow, because a resent Enter is a double Enter:
@@ -248,16 +271,28 @@ class Page:
         self.call("Input.dispatchKeyEvent", type="rawKeyDown", **base)
         self.call("Input.dispatchKeyEvent", type="keyUp", **base)
 
+    def capture(self, full_page=False):
+        """(PNG bytes, metrics) of what the window shows, at clip scale 1.
+
+        Always scale 1 (shrink afterwards): a clip scale below 1 makes Steam re-render the
+        window small for as long as captures run, and gamescope shows it that way on the TV
+        (the whole UI in the top-left corner; in a capture loop it shrinks and grows over and
+        over). The clip is in document coordinates, so it starts at the scroll position: a
+        clip at 0,0 of a scrolled page is blank. full_page: the whole scrollable document
+        (captureBeyondViewport; the page may re-layout while it is taken)."""
+        m = self.eval(CAPTURE_METRICS_JS)
+        if full_page:
+            clip = {"x": 0, "y": 0, "width": m["sw"], "height": m["sh"], "scale": 1.0}
+        else:
+            clip = {"x": m["x"], "y": m["y"], "width": m["w"], "height": m["h"], "scale": 1.0}
+        r = self.call("Page.captureScreenshot", format="png", clip=clip,
+                      captureBeyondViewport=bool(full_page))
+        return base64.b64decode(r["data"]), m
+
     def screenshot(self, path, scale=1):
-        # Always captured at scale 1 and shrunk afterwards: a clip scale below 1 makes Steam
-        # re-render the window small for as long as captures run, and gamescope shows it that
-        # way on the TV (the whole UI in the top-left corner; in a capture loop it shrinks
-        # and grows over and over).
-        w, h = self.eval("[innerWidth, innerHeight]")
-        r = self.call("Page.captureScreenshot", format="png",
-                      clip={"x": 0, "y": 0, "width": w, "height": h, "scale": 1.0})
+        data, _ = self.capture()
         with open(path, "wb") as fh:
-            fh.write(base64.b64decode(r["data"]))
+            fh.write(data)
         if scale != 1:
             from PIL import Image
             im = Image.open(path)
