@@ -266,6 +266,16 @@
   letter-spacing: 0.16em;
   font-weight: 400 !important;
 }
+.pageablecontainer_Name::before,
+.libraryhomeshowcases_CollectionDropDown .DialogDropDown_CurrentDisplay::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin: 0 10px 0.12em 0;
+  background: currentColor;
+  vertical-align: middle;
+}
 .libraryhomeshowcases_CountDisplay,
 .appgrid_SortingDropDownLabel { color: var(--nier-ink-soft) !important; letter-spacing: 0.1em; }
 .libraryhomeshowcases_Rule,
@@ -442,13 +452,25 @@
 .collectionview_OuterContainer { background: transparent !important; }
 .collectionview_Container { color: var(--nier-ink) !important; }
 .collectionview_CollectionName {
-  color: var(--nier-ink) !important;
-  letter-spacing: 0.14em;
+  color: var(--nier-title) !important;
+  font-size: 22px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.16em !important;
   text-transform: uppercase;
+  padding-left: 22px !important;
+  background: linear-gradient(var(--nier-ink), var(--nier-ink)) left 0 top 0.42em / 10px 10px no-repeat !important;
+  text-shadow: var(--nier-title-ghost) !important;
 }
 .collectionview_SectionCount { color: var(--nier-ink-soft) !important; }
-.collectionview_Rule,
 .appgrid_Rule { background: var(--nier-line) !important; border-color: var(--nier-line) !important; }
+.collectionview_Rule,
+.allcollections_Rule {
+  height: 6px !important;
+  border: 0 !important;
+  background:
+    linear-gradient(var(--nier-ink), var(--nier-ink)) left bottom / 100% 1px no-repeat,
+    repeating-linear-gradient(90deg, rgba(74, 71, 64, 0.55) 0 1px, transparent 1px 22px) left bottom / 100% 5px no-repeat !important;
+}
 .appgrid_AppGridSectionLabel { color: var(--nier-ink-soft) !important; letter-spacing: 0.14em; }
 .appgrid_LibraryImageBackgroundGlow { display: none !important; }
 .appgrid_SortingDropDown :is(.DialogDropDown_CurrentDisplay, [class~="DialogDropDown_Arrow"]) {
@@ -512,11 +534,15 @@
 .allcollections_ScrollContainer { background: transparent !important; }
 .allcollections_ScrollContainer .allcollections_Header { color: var(--nier-ink) !important; }
 .allcollections_Header .allcollections_Label {
-  color: var(--nier-ink) !important;
-  letter-spacing: 0.14em;
+  color: var(--nier-title) !important;
+  font-size: 22px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.16em !important;
   text-transform: uppercase;
+  padding-left: 22px !important;
+  background: linear-gradient(var(--nier-ink), var(--nier-ink)) left 0 top 0.42em / 10px 10px no-repeat !important;
+  text-shadow: var(--nier-title-ghost) !important;
 }
-.allcollections_Rule { background: var(--nier-line) !important; border-color: var(--nier-line) !important; }
 .allcollections_Header .infoicon_MoreInfoIcon {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
