@@ -627,15 +627,14 @@ class StoreAppPageTest(StoreCase):
         self.assertEqual(pale, [], f"texto secundario que no es ink-soft ni tinta: {pale[:8]}")
 
     def test_tag_hover(self):
-        """A user tag on hover: no Steam blue fill, ink text, no outline."""
+        """A user tag on hover is the ink bar with cream text (store.css), no Steam blue fill,
+        no outline."""
         self.store.eval("scrollTo(0, 0); 1")
         i = self.hover_row(APP_TAG, "etiqueta (mouse)")
         try:
             st = self.assertNoOutline(self.store, APP_TAG, i, what="etiqueta (mouse)")
-            self.assertTrue(close_to(st["color"], INK) or close_to(st["color"], INK_SOFT),
-                            f"etiqueta (mouse): texto que no es tinta: {st}")
-            self.assertTrue(alpha(st["bg"]) < 0.05 or close_to(st["bg"], INK),
-                            f"etiqueta (mouse): fondo que no es el papel ni la tinta: {st}")
+            self.assertTrue(close_to(st["bg"], INK), f"etiqueta (mouse): no es la barra de tinta: {st}")
+            self.assertTrue(close_to(st["color"], PAPER_HI), f"etiqueta (mouse): texto que no es crema: {st}")
         finally:
             desktop.park_mouse(self.store)
 
