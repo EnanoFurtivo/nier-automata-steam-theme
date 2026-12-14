@@ -196,6 +196,7 @@
   font: inherit !important;
   letter-spacing: inherit !important;
   text-transform: inherit !important;
+  text-shadow: inherit !important; 
 }
 .steamdeckcompatfilter_CompatFilterDialogRow.steamdeckcompatfilter_Center {
   background: var(--nier-strip) !important;
