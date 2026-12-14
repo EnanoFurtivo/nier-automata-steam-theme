@@ -691,10 +691,38 @@ html body [class~='StoreSalePriceWidgetContainer'] > span:first-child {
 }
 html body [class~='StoreSalePriceWidgetContainer'] div::before { border-color: var(--nier-ink-soft) !important; box-shadow: none !important; }
 
-/* Points Shop: featured sections lay the item's art, darkened and blurred, under their text and
-   cards: gone (the cards show the item);
+/* Points Shop: featured sections (sale items, game profiles) lay the item's art, darkened and
+   blurred, under their text and cards: gone (the cards show the item). Only that backdrop: the
+   cards of chat effects draw their own art the same way.
    Steam's UI pictures (points coin, mascots) in the art filter; the header's icon pattern quieter */
-html body div[style*="/community_assets/images/items/"] { display: none !important; }
+html body div[style*="/community_assets/images/items/"]:has(~ div.margin-bottom-medium) { display: none !important; }
+html body div[style*="/community_assets/images/items/"] { filter: var(--nier-art-filter, none); }
+/* with the backdrop gone (game profiles: a hero picture, gone with the decoration below), the
+   heading and its "See all" take the left column Steam kept for the art, beside the cards; on a
+   narrow window the cards wrap below */
+html body div.padding-left-large.padding-bottom-large:has(> div.margin-bottom-medium + div[style*="align-self: flex-end"]) {
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: flex-start !important;
+  column-gap: 20px;
+  box-shadow: none !important;   /* the game profiles' raised card frame */
+  border-radius: 0 !important;
+}
+html body div.padding-left-large.padding-bottom-large:has(> div.margin-bottom-medium + div[style*="align-self: flex-end"]) > div.margin-bottom-medium {
+  flex: 1 1 200px;
+  min-width: 0;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+}
+html body div.padding-left-large.padding-bottom-large:has(> div.margin-bottom-medium + div[style*="align-self: flex-end"]) > div.margin-bottom-medium div {
+  flex-wrap: wrap;
+  row-gap: 10px;
+  max-width: 100%;
+}
+html body div.padding-left-large.padding-bottom-large:has(> div.margin-bottom-medium + div[style*="align-self: flex-end"]) > div[style*="align-self"] {
+  flex: 0 0 auto;
+  margin-top: 0 !important;
+}
 html body img[src*="/images/applications/store/"] { filter: var(--nier-art-filter, none); }
 /* the Points Shop's own patterns laid behind the page and its sections (dots, a navy icon tile):
    decoration, gone */
@@ -920,8 +948,12 @@ html body [class~='contenthubmaincarousel'] button:has(> svg[class~='SVGIcon_Cut
 html body [class~='contenthubmaincarousel'] button:has(> svg[class~='SVGIcon_CutArrow']):hover { background: var(--nier-strip) !important; }
 html body [class~='contenthubmaincarousel'] img { box-shadow: none !important; }
 /* stroke-drawn SVG icons (the check box tick) stay open; their stroke follows the text */
-html body :is(div, span, button, a, th) svg :is(path, circle, ellipse, rect, polygon, line)[fill="none"] { fill: none !important; }
+html body :is(div, span, button, a, th) svg :is(path, circle, ellipse, rect, polygon, polyline, line)[fill="none"] { fill: none !important; }
 html body svg[class*='SVGIcon_'] [stroke^="url"] { stroke: currentColor !important; }
+/* white-stroked arrows (the reviews' "Show graph" chevrons: polylines stroked #ffffff) */
+html body svg :is(path, circle, ellipse, rect, polygon, polyline, line):is([stroke="#ffffff" i], [stroke="#fff" i], [stroke="white" i]) {
+  stroke: currentColor !important;
+}
 html body div:has(> [class~='DialogCheckbox_Container']) { opacity: 1 !important; }
 
 /* React carousels: the side buttons' chevrons were at 10 %: visible, full on hover */

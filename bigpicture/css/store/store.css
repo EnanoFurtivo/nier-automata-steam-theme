@@ -725,6 +725,8 @@ html.GamepadMode body .tab_filter_control_label.gpfocus { filter: grayscale(1) b
 html body :is([data-featuretarget="personal-calendar-home"], [data-featuretarget="discounts-and-events"], [data-featuretarget="discovery-queue-home"]) div.Panel > img[src*="/store_item_assets/"][alt=""] {
   opacity: 1 !important;
 }
+html.GamepadMode body a[class~='Focusable']:not([class*='-']):has(> div):has(img, video, picture, [style*="background-image"]) { display: block !important; }
+html.GamepadMode body a[class~='Focusable']:not([class*='-']):has(> img:only-child) { display: block !important; width: fit-content !important; }
 html.GamepadMode body [data-featuretarget="personal-calendar-home"] .gpfocus:has(img, video) { overflow: hidden !important; }
 html body video,
 html body [data-featuretarget="personal-calendar-home"] :is(img, canvas, [style*="background-image"]) {
@@ -742,6 +744,10 @@ html.GamepadMode body [data-featuretarget="purchase-options"] .gpfocus:not(butto
   background-color: transparent !important;
 }
 html.GamepadMode body [data-featuretarget="purchase-options"] .gpfocus:not(button):not(#nier-none) :is(svg, svg path) { fill: var(--nier-paper-hi) !important; }
+html.GamepadMode body [data-featuretarget="purchase-options"] .gpfocus:not(button):not(#nier-none) [class~='StoreSalePriceWidgetContainer'] > span:first-child:not(:only-child) {
+  background-color: var(--nier-salmon) !important;
+  color: var(--nier-ink) !important;
+}
 html body div[role="link"][aria-label]:has(> div:first-child + div:last-child > div + div:last-child) > div:first-child > div:only-child,
 html body [data-featuretarget="discounts-and-events"] a > div:first-child + div:last-child > div:only-child:not([role]):not(:has(*)) {
   background: var(--nier-salmon) !important;
@@ -778,6 +784,12 @@ html body [data-featuretarget="gamehighlight-gamepadcarousel"] video ~ div :is(d
   text-shadow: 0 0 3px rgba(74, 71, 64, 0.9), 0 1px 2px rgba(74, 71, 64, 0.9) !important;
 }
 html body [data-featuretarget="gamehighlight-gamepadcarousel"] video ~ div :is(svg, path) { fill: var(--nier-paper-hi) !important; }
+html body [class~='AppVideoCtn'] .Panel:has(> video) > :is(div:has(+ video), video ~ div),
+html body [class~='AppVideoCtn'] .Panel:has(> video) > :is(div:has(+ video), video ~ div) :is(div, span, a, p) {
+  color: var(--nier-paper-hi) !important;
+  text-shadow: 0 0 3px rgba(74, 71, 64, 0.9), 0 1px 2px rgba(74, 71, 64, 0.9) !important;
+}
+html.GamepadMode body [data-featuretarget] h2 { border-top-color: var(--nier-line) !important; }
 html.GamepadMode body :focus { outline: none !important; }
 html.GamepadMode body div:empty[style*="left:"][style*="top:"][style*="width:"][style*="height:"] {
   outline: none !important;

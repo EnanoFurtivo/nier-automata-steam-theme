@@ -97,17 +97,18 @@ html:not(.ModalDialogPopup) .ModalPosition_Content > .DialogContent {
   min-width: 212px !important;
   max-width: 300px !important;
 }
-/* "STEAM SETTINGS": the menu's title, ink caps with NieR's faint ghost copy */
+/* "STEAM SETTINGS" (the game's name in Properties): the menu's name above the list. One title
+   per screen, as in NieR: the page title carries the ghost, this is a quiet caption */
 .pagedsettings_PagedSettingsDialog_Title {
-  color: var(--nier-title) !important;
-  font-size: 15px !important;
+  color: var(--nier-ink-soft) !important;
+  font-size: 13px !important;
   font-weight: 400 !important;
-  letter-spacing: 0.16em !important;
+  letter-spacing: 0.2em !important;
   /* break between words only ("CONFIGURACIONES" was split mid-word) */
   overflow-wrap: normal !important;
   word-break: normal !important;
   text-transform: uppercase;
-  text-shadow: -5px 4px 0 rgba(74, 71, 64, 0.16) !important;
+  text-shadow: none !important;
   padding-left: 30px !important;
   padding-right: 18px !important;
 }
@@ -224,8 +225,8 @@ html:not(.ModalDialogPopup) .ModalPosition_Content > .DialogContent {
   position: relative;
   color: var(--nier-title) !important;
   font-size: 20px !important;
-  font-weight: 300 !important;
-  letter-spacing: 0.24em !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.16em !important;
   text-transform: uppercase !important;
   padding: 0 0 8px 22px !important;
   margin-bottom: 6px !important;
@@ -233,7 +234,7 @@ html:not(.ModalDialogPopup) .ModalPosition_Content > .DialogContent {
   background:
     linear-gradient(var(--nier-ink), var(--nier-ink)) left 0 top 0.42em / 10px 10px no-repeat,
     repeating-linear-gradient(90deg, rgba(74, 71, 64, 0.55) 0 1px, transparent 1px 22px) left bottom / 100% 5px no-repeat !important;
-  text-shadow: -7px 5px 0 rgba(74, 71, 64, 0.16) !important;
+  text-shadow: var(--nier-title-ghost) !important;
 }
 
 /* --- section headings: ■ LABEL ───────── ----------------------------------------- */

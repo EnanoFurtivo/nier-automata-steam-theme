@@ -1,6 +1,7 @@
 """Characterization of every key screen against the real Steam: paper surface,
 focused row inverted to ink, and no leftover Steam blue or pure white."""
 import json
+import re
 import tempfile
 import time
 import unittest
@@ -54,8 +55,26 @@ FOCUS_JS = """(() => {
   const e = document.querySelector('.gpfocus');
   if (!e) return null;
   const cs = getComputedStyle(e);
-  return {bg: cs.backgroundColor, color: cs.color, text: (e.innerText || '').trim().slice(0, 40)};
+  return {bg: cs.backgroundColor, color: cs.color, shadow: cs.boxShadow, text: (e.innerText || '').trim().slice(0, 40)};
 })()"""
+
+
+def _near(rgb_str, hex_color, tol=6):
+    m = re.match(r"rgba?\(\s*(\d+)[,\s]+(\d+)[,\s]+(\d+)", rgb_str or "")
+    if not m:
+        return False
+    want = (int(hex_color[1:3], 16), int(hex_color[3:5], 16), int(hex_color[5:7], 16))
+    return all(abs(int(g) - w) <= tol for g, w in zip(m.groups(), want))
+
+
+def ring_focus(f):
+    """A card (Home's What's New and the like) marks focus with a ring over its own surface
+    instead of turning ink: box-shadow 0 0 0 3px paper, 0 0 0 5px ink."""
+    rings = re.findall(r"(rgba?\([^)]*\)) 0px 0px 0px ([\d.]+)px", (f or {}).get("shadow") or "")
+    paper = [float(w) for c, w in rings if any(_near(c, h) for h in SURFACES + (PAPER_HI,))]
+    ink = [float(w) for c, w in rings if _near(c, INK)]
+    surface = (f or {}).get("bg") in ("rgba(0, 0, 0, 0)", "transparent") or any(_near(f["bg"], h) for h in SURFACES)
+    return bool(surface and paper and ink and max(ink) > min(paper))
 
 
 # The focused setting row (the focused control or one of its few nearest ancestors, while
@@ -106,7 +125,8 @@ class ScreenCase(LiveTestCase):
             super().tearDown()
 
     def check_screen(self, page, surface, focus=True):
-        """Surface paper/panel, focused element ink-on-paper-hi, no blue or white."""
+        """Surface paper/panel, focused element ink-on-paper-hi (or a card with the focus
+        ring, see ring_focus), no blue or white."""
         rows = self.computed(page, surface, ["background-color", "width", "height"])
         shown = [r for r in rows if float(r["width"][:-2] or 0) > 0 and float(r["height"][:-2] or 0) > 0]
         self.assertTrue(shown, f"{surface} no se ve en pantalla")
@@ -131,8 +151,9 @@ class ScreenCase(LiveTestCase):
         if focus:
             f = page.eval(FOCUS_JS)
             self.assertIsNotNone(f, "ningún elemento con .gpfocus")
-            self.assertColorClose(f["bg"], INK)
-            self.assertColorClose(f["color"], PAPER_HI)
+            if not ring_focus(f):  # rows turn ink; cards keep their surface and get the ring
+                self.assertColorClose(f["bg"], INK)
+                self.assertColorClose(f["color"], PAPER_HI)
         self.assertEqual(page.eval(OFFENDERS_JS), [], "elementos azules o blancos visibles")
         PENDING_DOM.difference_update(present_in_dom(page, PENDING_DOM))
 

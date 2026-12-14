@@ -492,7 +492,31 @@ html body [class~='StoreSalePriceWidgetContainer'] > span:first-child {
   color: var(--nier-ink) !important;
 }
 html body [class~='StoreSalePriceWidgetContainer'] div::before { border-color: var(--nier-ink-soft) !important; box-shadow: none !important; }
-html body div[style*="/community_assets/images/items/"] { display: none !important; }
+html body div[style*="/community_assets/images/items/"]:has(~ div.margin-bottom-medium) { display: none !important; }
+html body div[style*="/community_assets/images/items/"] { filter: var(--nier-art-filter, none); }
+html body div.padding-left-large.padding-bottom-large:has(> div.margin-bottom-medium + div[style*="align-self: flex-end"]) {
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: flex-start !important;
+  column-gap: 20px;
+  box-shadow: none !important;   
+  border-radius: 0 !important;
+}
+html body div.padding-left-large.padding-bottom-large:has(> div.margin-bottom-medium + div[style*="align-self: flex-end"]) > div.margin-bottom-medium {
+  flex: 1 1 200px;
+  min-width: 0;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+}
+html body div.padding-left-large.padding-bottom-large:has(> div.margin-bottom-medium + div[style*="align-self: flex-end"]) > div.margin-bottom-medium div {
+  flex-wrap: wrap;
+  row-gap: 10px;
+  max-width: 100%;
+}
+html body div.padding-left-large.padding-bottom-large:has(> div.margin-bottom-medium + div[style*="align-self: flex-end"]) > div[style*="align-self"] {
+  flex: 0 0 auto;
+  margin-top: 0 !important;
+}
 html body img[src*="/images/applications/store/"] { filter: var(--nier-art-filter, none); }
 html body div[style*="/images/applications/store/"] { background-image: none !important; }
 html body div.Panel > img[src*="/store_item_assets/"][alt=""] { opacity: 0.22 !important; }
@@ -636,8 +660,11 @@ html body [style*="--auto-advance-ratio"] {
 html body [class~='contenthubmaincarousel'] button:has(> svg[class~='SVGIcon_CutArrow']) { opacity: 1 !important; background: transparent !important; }
 html body [class~='contenthubmaincarousel'] button:has(> svg[class~='SVGIcon_CutArrow']):hover { background: var(--nier-strip) !important; }
 html body [class~='contenthubmaincarousel'] img { box-shadow: none !important; }
-html body :is(div, span, button, a, th) svg :is(path, circle, ellipse, rect, polygon, line)[fill="none"] { fill: none !important; }
+html body :is(div, span, button, a, th) svg :is(path, circle, ellipse, rect, polygon, polyline, line)[fill="none"] { fill: none !important; }
 html body svg[class*='SVGIcon_'] [stroke^="url"] { stroke: currentColor !important; }
+html body svg :is(path, circle, ellipse, rect, polygon, polyline, line):is([stroke="#ffffff" i], [stroke="#fff" i], [stroke="white" i]) {
+  stroke: currentColor !important;
+}
 html body div:has(> [class~='DialogCheckbox_Container']) { opacity: 1 !important; }
 html body :is(.carousel__back-button, .carousel__next-button) { opacity: 1 !important; }
 html body :is(.carousel__back-button, .carousel__next-button) > svg { opacity: 0.55 !important; }
