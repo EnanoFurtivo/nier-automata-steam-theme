@@ -81,8 +81,8 @@ area branch:
 
 | Branch | Sources | Output | Tools |
 |---|---|---|---|
-| `storepages-desktop` | `desktop/dev/src/store/` | `desktop/css/store/` | `desktop/dev/store/` (`store_fonts.py`) |
-| `storepages-bigpicture` | `bigpicture/dev/src/store/` | `bigpicture/css/store/` | `bigpicture/dev/store/` |
+| `storepages-desktop` | `desktop/dev/src/store/` | `desktop/css/store/` | `desktop/dev/store/` (`store_fonts.py`, `store_shots.py`) |
+| `storepages-bigpicture` | `bigpicture/dev/src/store/` | `bigpicture/css/store/` | `bigpicture/dev/store/` (`store_assets.py`; measurements in `NOTES.md`) |
 
 The theme's `dev/build.py` builds the store sources with the rest (`dev/src/store/x.css` →
 `css/store/x.css`); the store branch commits its own `css/store/` and is the only one the
@@ -92,10 +92,16 @@ rebuild check holds to it (the theme branch, in turn, is not held to `css/store/
 that needs the manifest (a new file to inject, a new tab, injecting `base.css` into the store
 pages, an option) goes in pieces: the store branch pushes its files, then the `bigpicture` or
 `desktop` branch adds the `theme.json` entry. Until it does, a new store file is built and
-packaged but not injected. The Big Picture theme already injects `css/store/store.css` (a
-placeholder) on its `storepages` tab and nothing else there; the desktop theme injects
-`css/store/generated/store-assets.css` and `css/store/store.css` on `storepages`, after
-`base.css` and `controls.css` from its `everywhere` tab.
+packaged but not injected. Both themes inject `css/store/generated/store-assets.css` and
+`css/store/store.css` on `storepages`:
+
+- **Big Picture:** its `everywhere` tab leaves the store out, so `base.css` is not injected
+  there and `store-assets.css` carries the fonts, the backdrop art and `base.css`'s tokens and
+  keyframes. The options that apply to the store pages list `storepages` in their values: Trama
+  de fondo, Glitch al enfocar, Cuadrícula, Carátulas, Tipografía and Ajuste para HDR (not Íconos
+  del menú or Teclado en pantalla).
+- **Desktop:** its `everywhere` tab includes `storepages`, so the store files come after
+  `base.css` and `controls.css`, and every option applies there too.
 
 The beta branches keep their whole theme folder, store paths included.
 
