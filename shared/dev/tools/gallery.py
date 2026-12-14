@@ -39,6 +39,10 @@ DENYLIST = Path(__file__).with_name("privacy_denylist.local")
 FONT = REPO / "shared" / "fonts" / "MPLUS1p-Regular.woff2"
 
 GAME = 250900            # The Binding of Isaac: Rebirth: its page is shown, never launched
+# the game page slot: NieR Replicant ver.1.22474487139... (not installed, little playtime, a
+# quiet grey hero) on its game-info tab, which shows no friends; never installed or launched
+PAGE_GAME = 1113560
+PAGE_TAB = "INFORMACIÓN DEL JUEGO"
 WIDTH = 1920             # every full-screen image: 1920x1080 (half of the 4K capture)
 MAX_BYTES = 1 << 20      # CSS Loader store limit per image
 MARKER = b"nier-privacy"  # JPEG Comment that privacy_check requires
@@ -77,7 +81,9 @@ class Shot:
 SHOTS = (
     Shot("01-inicio.jpg", "Home", ("navigate /library/home",)),
     Shot("02-biblioteca.jpg", "Library", ("navigate /library",)),
-    Shot("03-juego.jpg", "Game page", (f"navigate /library/app/{GAME} (not launched)",)),
+    Shot("03-juego.jpg", "Game page",
+         (f"navigate /library/app/{PAGE_GAME} (not installed, not launched)",
+          f"select the «{PAGE_TAB.capitalize()}» tab", "wait out Steam's remote-play tip")),
     Shot("04-menu.jpg", "Main menu", ("navigate /library/home", "open main menu")),
     Shot("05-configuracion.jpg", "Settings › Display",
          ("navigate /settings/display", "key right (page list → content)", "key down")),
@@ -89,7 +95,8 @@ SHOTS = (
          (f"navigate /library/app/{GAME} (not launched)", "open the Manage (gear) menu",
           "move focus to «Propiedades…» and press Enter")),
     Shot("09-teclado.jpg", "On-screen keyboard",
-         ("navigate /search", "focus the search field", "show the virtual keyboard")),
+         ("navigate /search", "put back Steam's default glyphs before the keyboard opens",
+          "focus the search field", "show the virtual keyboard (with no trackpad cursors)")),
     Shot("10-toast.jpg", "Notification (detail)",
          ("navigate /library/home", f"NotificationStore.TestDownloadComplete({GAME}) (local test)",
           "crop the bottom-right quarter at 1:1"), kind="toast"),
@@ -401,6 +408,18 @@ RUNNING_JS = "SteamUIStore.RunningApps.map(a => a.appid)"
 KBD_JS = "SteamUIStore.ActiveWindowInstance.m_VirtualKeyboardManager.%s()"
 MENU_SEL = ".contextMenuItem"
 FOCUSED_IMG_JS = "!!document.querySelector('.gpfocus img')"  # a focused capsule
+# the game page's tabs (ACTIVIDAD ... INFORMACIÓN DEL JUEGO): click one, read the selected one
+TAB_CLICK_JS = ("(() => { const t = [...document.querySelectorAll('[role=tab]')]"
+                ".find(e => e.innerText.trim().toUpperCase() === %s); if (t) t.click(); return !!t; })()")
+TAB_SELECTED_JS = ("(document.querySelector('[role=tab][aria-selected=true]') || {})"
+                   ".innerText?.trim().toUpperCase() || ''")
+# a not-installed game another PC can stream shows a "Consejo: Puedes jugar este juego de forma
+# remota..." tip for a few seconds, in Steam's blue
+REMOTE_TIP_JS = ("[...document.querySelectorAll('*')].some(e => !e.childElementCount"
+                 " && /^Consejo:/.test(e.textContent.trim()))")
+# the keyboard's trackpad cursors: two blue dots Steam adds when a pad comes or goes while the
+# keyboard is open (the keys themselves draw no circles)
+KBD_CURSORS_JS = "document.querySelectorAll('.Layout_qwerty svg circle').length"
 # finite animations and transitions still running (route changes zoom the page in, and a heavy
 # cover filter can slow that down); endless ones (glitch, spinners) do not count
 BUSY_JS = r"""document.getAnimations().filter(a => a.playState === 'running'
@@ -653,7 +672,15 @@ class Gallery:
         return fit_full(self.capture("biblioteca"))
 
     def s_juego(self):
-        self.go(f"/library/app/{GAME}", 3.0)
+        self.go(f"/library/app/{PAGE_GAME}", 3.0)
+        if not self.bp.eval(TAB_CLICK_JS % json.dumps(PAGE_TAB)):
+            raise RuntimeError(f"no está la pestaña «{PAGE_TAB}» en la página del juego")
+        self.steam.wait_for(self.bp, f"({TAB_SELECTED_JS}) === {json.dumps(PAGE_TAB)}", timeout=6)
+        end = time.time() + 15
+        while self.bp.eval(REMOTE_TIP_JS):
+            if time.time() >= end:
+                raise RuntimeError("el consejo de juego remoto no se fue de la página del juego")
+            time.sleep(0.5)
         return fit_full(self.capture("juego"))
 
     def s_menu(self):
@@ -727,9 +754,14 @@ class Gallery:
 
     def s_teclado(self):
         self.go("/search", 2.0)
+        # the pad that puts back Steam's glyphs leaves two trackpad cursors on an open keyboard:
+        # plug it in and out before the keyboard opens, and type nothing after
+        self.default_glyphs()
         self.bp.eval("document.querySelector('input')?.focus()")
         self.sh.eval(KBD_JS % "SetVirtualKeyboardVisible")
         time.sleep(1.5)
+        if self.bp.eval(KBD_CURSORS_JS):
+            raise RuntimeError("el teclado en pantalla muestra los cursores del trackpad")
         return fit_full(self.capture("teclado"))
 
     def s_toast(self):
