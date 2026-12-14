@@ -950,10 +950,18 @@ html.GamepadMode body a.experiment-button:not(.gpfocus) {
   box-shadow: none !important;
 }
 html.GamepadMode body img[src*="/labs/main/images/steam_labs_logo"] { filter: brightness(0) opacity(0.7) !important; }
-html.GamepadMode body .recommendation_highlight::after { border-bottom-color: var(--nier-line) !important; }
+html.GamepadMode body .recommendation_highlight::before,
+html.GamepadMode body .recommendation_highlight::after { border-color: transparent !important; }
+html body :is([class~='playerAvatar'], [class~='appHubIconHolder']):is([class~='online'], [class~='in-game']) img,
+html body :is(.friend_status_online, .friend_status_in-game) .friend_block_avatar img,
+html body :is(.avatar_block_status_online, .avatar_block_status_in-game) img { background: var(--nier-mint) !important; }
 html.GamepadMode body :is(.about_greeting_header .steam_logo, .logo_steamworks, .installer_list .platform_icon) img,
 html.GamepadMode body .giftcard_title > img.steamlogo_image { filter: brightness(0) opacity(0.7) !important; }
 html.GamepadMode body .about_cta .cta_hero img { filter: var(--nier-art-filter) !important; }
+html.GamepadMode body .online_stat_label:is(.gamers_online, .gamers_in_game)::before {
+  background: var(--nier-mint) !important;
+  border-radius: 0 !important;
+}
 html.GamepadMode body :focus { outline: none !important; }
 html.GamepadMode body div:empty[style*="left:"][style*="top:"][style*="width:"][style*="height:"] {
   outline: none !important;
