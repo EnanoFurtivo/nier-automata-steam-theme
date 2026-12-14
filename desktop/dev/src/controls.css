@@ -57,3 +57,15 @@
 .avatarHolder .avatarStatus { background: var(--nier-ink-mute) !important; }
 .avatarHolder:is(.online, .ingame) .avatarStatus { background: var(--nier-mint) !important; }
 .avatarHolder.awayOrSnooze .avatarStatus { opacity: 0.5; }
+
+/* --- tooltips: Steam's pale blue-grey card with dark text becomes an ink tag with cream text, in
+   every window */
+.tooltip_TextToolTip {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  border-radius: 0 !important;
+  box-shadow: var(--nier-shadow) !important;
+  text-shadow: none !important;
+  letter-spacing: 0.04em;
+}
+.tooltip_TextToolTip * { color: inherit !important; }
