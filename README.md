@@ -125,6 +125,19 @@ The in-game tests launch Isaac and quit it through Steam's "Exit game"; they are
 the game is not installed or another game is already running. While the game runs, input goes
 only through Steam's APIs or the virtual pad (`dev/tools/gamepad.py`), never the keyboard.
 
+### Regenerating the gallery
+
+```sh
+python3 -m dev.tools.gallery --dry-run      # list the steps, touch nothing
+python3 -m dev.tools.gallery [--only toast] # rewrite screenshots/*.jpg (or one of them)
+```
+
+It saves your option values, switches every option to its default, turns privacy mode on
+(avatars as ink squares, account and friends' names covered, checked before each capture),
+takes 4K gamescope screenshots and writes 1920 px JPEGs under 1 MiB with the privacy marker.
+At the end it always puts your options back, turns privacy mode off and returns home. No game
+is launched (the game page is Isaac's) and no key is sent while a game is running.
+
 ## Privacy
 
 The repository is public. Before every `git push`, from the repo root:
