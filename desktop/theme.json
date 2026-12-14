@@ -3,7 +3,7 @@
   "display_name": "NieR:Automata Desktop",
   "author": "EnanoFurtivo",
   "version": "v0.1",
-  "description": "Paper, ink and squares: makes the desktop Steam client feel like the NieR:Automata menus. Fan theme; bundles the free M PLUS 1p and Zen Kaku Gothic New fonts (SIL OFL).",
+  "description": "Paper, ink and squares: the Steam desktop client dressed as the NieR:Automata menus. Unofficial fan theme, not affiliated with or endorsed by Square Enix, PlatinumGames or Valve; no game assets. Fonts under SIL OFL 1.1.",
   "target": "Desktop",
   "manifest_version": 9,
   "tabs": {
