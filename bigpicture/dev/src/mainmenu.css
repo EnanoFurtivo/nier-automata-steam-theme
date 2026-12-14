@@ -85,6 +85,10 @@ html:root {
   overflow: visible !important;
   height: calc(100% - var(--nier-mm-top)) !important;
   max-height: calc(100% - var(--nier-mm-top)) !important;
+  /* Steam's 40px bottom margin belonged to its shorter column (100% - bar - 40px): kept with
+     this height, the column overflowed the window by 40px and the window's container, though
+     overflow: hidden, could scroll it up over the top guard (the Deck did, by 40px) */
+  margin-bottom: 0 !important;
 }
 .mainmenu_Menu:not(.mainmenu_Collapsed) { width: 372px !important; min-width: 372px !important; }
 /* the content rail at x 354 only while the focused entry opens a second column (the running
