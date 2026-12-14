@@ -27,23 +27,61 @@ JS uses wins. Ties, disagreements and anything else unsettled are left unmapped
 and reported, never guessed. steamui/ keeps files of older builds; only the
 files of the current build are read (see `live_files`).
 
+Hashes still unmapped then get a second look, with the mapped ones as anchors:
+
+  js        Rolldown inlines class strings where the JS uses them
+            (``U(hZi,!oe&&`kf0RX4OzpYw-`)`` for webpack's
+            `(0,g.A)(Ia().PartnerEventRowCapsule_Container,!$a&&Ia().HoversEnabled)`).
+            Two class reads a few tokens apart, one of them mapped, are aligned
+            with the beta reads of the mapped one's new hash that have the same
+            code between and around them (names blanked out): the read at the
+            other end is the class's new hash. A pairing counts only when it is
+            the only one on both sides.
+  compound  A compound selector of mapped classes and an unmapped one
+            (`.B-vCdL38RiJlhfSRgZv78._278jFDApipeB4kFsi44_F5:hover`) whose beta
+            form (`.mWdALOLaxxc-.?:hover`, mapped classes renamed) holds one
+            class the JS uses, as the stable form holds only the stable class.
+
+Together they must name one new hash; for a CSS tie it must be one of the tied
+classes; a beta class whose export key is known must share it. Rounds repeat
+while they map more, new mappings serving as anchors. A later mapping never
+unmaps an earlier one, and several candidates are reported (`usage`), never
+guessed.
+
+The stable build still uses the PREVIOUS hash of some lists (dev/build.py's
+`previous_hash`: the Steam-button main menu is another module than the one the
+latest hash names). Those that the stable build uses are matched too, in a
+pass that keeps every module whole, and land in the report ("previous": true)
+and the flat `--hash-map` {stable hash: beta hash}, not in the translations.
+
 `translate` does what CSS Loader does at injection time: it copies a built css/
 dir, rewriting every class name found in a translations list to that list's last
 value, so the theme can be tried with a translations file CSS Loader does not have.
+With --hash-map it first rewrites the [class~=/*=/^=...] values (either quotes)
+listed there, which covers dev/build.py's previous-hash fallbacks
+(`[class~='hash']`, which CSS Loader leaves alone).
 
 Usage:
     python3 -m shared.dev.tools.beta_map [map] --stable DIR --beta DIR \\
-        --translations stable.json --out beta-local.json [--report report.json]
+        --translations stable.json --out beta-local.json \\
+        [--hash-map hash-map.json] [--report report.json]
     python3 -m shared.dev.tools.beta_map translate --translations beta-local.json \\
-        --src css --out DIR
+        [--hash-map hash-map.json] --src css --out DIR
 """
 import argparse
 import json
 import os
 import re
 import sys
+from bisect import bisect_left
 from collections import Counter, defaultdict, namedtuple
 from difflib import SequenceMatcher
+
+_DEV = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if _DEV not in sys.path:
+    sys.path.insert(0, _DEV)
+
+from build import previous_hash  # noqa: E402  (shared/dev/build.py)
 
 # ---------------------------------------------------------------- JS bundles
 
@@ -163,6 +201,143 @@ def merge_modules(objects, is_hash, keep=None):
     return [m for m in modules if m]
 
 
+# ---------------------------------------------------------------- class reads in the JS
+
+# webpack: module `123:e=>{e.exports={...}}`, imported as `a=r(123)` (read `a.Key`)
+# or `a=r(123),b=r.n(a)` (read `b().Key`).
+WEBPACK_MODULE = re.compile(rf"(?<![\w$])(\d+):\(?({IDENT})\)?=>\{{\2\.exports=(?=\{{)")
+REQUIRE = re.compile(rf"(?<![\w$.])({IDENT})={IDENT}\((\d+)\)")
+REQUIRE_N = re.compile(rf"(?<![\w$.])({IDENT})={IDENT}\.n\(({IDENT})\)")
+READ_CALL = re.compile(rf"(?<![\w$.])({IDENT})\(\)\.({IDENT})")
+READ_DOT = re.compile(rf"(?<![\w$.])({IDENT})\.({IDENT})(?![\w$(])")
+# Vite/Rolldown: class strings inline, or through a name bound to one.
+STRING = re.compile(rf"{DQ_STR}|{TPL_STR}")
+NAME = re.compile(rf"(?<![\w$.])({IDENT})(?![\w$])(?!=[^=])")
+IMPORT_EXPORT = re.compile(r"(?<![\w$])(?:export|import)\s*\{[^{}]*\}")
+
+
+def webpack_modules(js):
+    """{module id: {key: value}} of the `id:e=>{e.exports={...}}` modules of `js`."""
+    out = defaultdict(dict)
+    for m in WEBPACK_MODULE.finditer(js):
+        obj = OBJECT_RX.match(js, m.end())
+        if obj:
+            for p in PROP_RX.finditer(obj.group(0)):
+                if p.group(2)[0] in "\"`":
+                    out[m.group(1)][p.group(1).strip('"')] = p.group(2)[1:-1]
+    return out
+
+
+def _before(defs, pos):
+    """The last (position, value) of the sorted `defs` before `pos`."""
+    i = bisect_left(defs, (pos,)) - 1
+    return defs[i] if i >= 0 else None
+
+
+def webpack_reads(js, modules, is_hash):
+    """[(start, end, hash)]: the CSS-module key reads of a webpack bundle.
+
+    Minified names are reused from scope to scope, so `a` is the closest
+    `a=r(ID)` before the read; the read counts only if module ID has the key.
+    """
+    req, req_n = defaultdict(list), defaultdict(list)
+    for m in REQUIRE.finditer(js):
+        if m.group(2) in modules:
+            req[m.group(1)].append((m.start(), m.group(2)))
+    for m in REQUIRE_N.finditer(js):
+        req_n[m.group(1)].append((m.start(), m.group(2)))
+    reads = []
+
+    def read(m, name, pos):
+        found = _before(req.get(name, ()), pos)
+        h = found and modules[found[1]].get(m.group(2))
+        if h and is_hash(h):
+            reads.append((m.start(), m.end(), h))
+    for m in READ_CALL.finditer(js):
+        found = _before(req_n.get(m.group(1), ()), m.start())
+        if found:
+            read(m, found[1], found[0])
+    for m in READ_DOT.finditer(js):
+        if m.group(1) in req:
+            read(m, m.group(1), m.start())
+    return sorted(reads)
+
+
+def esm_reads(js, is_hash):
+    """[(start, end, hash)]: class strings of an ES-module bundle, and names bound to one."""
+    bound, clash, binding = {}, set(), set()
+    for m in BINDING_RX.finditer(js):
+        name, value = m.group(1), m.group(2)[1:-1]
+        binding.add(m.start(2))
+        if bound.setdefault(name, value) != value:
+            clash.add(name)
+    names = {n: v for n, v in bound.items() if n not in clash and is_hash(v)}
+    clauses = [(m.start(), m.end()) for m in IMPORT_EXPORT.finditer(js)]
+    reads = [(m.start(), m.end(), m.group()[1:-1]) for m in STRING.finditer(js)
+             if m.start() not in binding and is_hash(m.group()[1:-1])]
+    for m in NAME.finditer(js) if names else ():
+        clause = _before(clauses, m.start() + 1)
+        if m.group(1) in names and not (clause and m.start() < clause[1]):
+            reads.append((m.start(), m.end(), names[m.group(1)]))
+    return sorted(reads)
+
+
+# Tokens of either direction (the text before a read is scanned reversed).
+JS_TOKEN_RX = re.compile(r"\"[^\"\\\n]*\"|'[^'\\\n]*'|`[^`\\$]*`|[\w$]+|===|!==|==!|==|!=|=!"
+                         r"|=>|>=|&&|\|\||\?\?|\?\.|\.\?|\.\.\.|\S")
+CALL_0 = ["(", "0", ",", "i", ".", "i", ")"]  # webpack's (0,m.fn)(...) is Rolldown's fn(...)
+SITE_GAP = 400   # chars between two reads of one site
+SITE_TOKENS = 60  # tokens between them
+CONTEXT = 6       # tokens compared on either side
+_READ = "\0"
+
+
+def _shape_tokens(tokens):
+    """Tokens with names as `i`, strings unquoted (`"div"` = `` `div` ``), reads as `#`."""
+    out = []
+    for t in tokens:
+        c = t[0]
+        out.append("s" + t[1:-1] if c in "\"'`" else "#" if c == _READ else t if c.isdigit()
+                   else "i" if c.isalnum() or c in "_$" else t)
+        if out[-7:] == CALL_0:
+            out[-7:] = ["i"]
+    return out
+
+
+def site_relations(js, reads):
+    """Yield (hash, side, shape, other hash) for two reads less than SITE_GAP chars apart.
+
+    side: ">" when `other` comes after `hash`, "<" before. shape: the tokens
+    between the two reads and CONTEXT tokens on either side, normalized.
+    """
+    starts = [r[0] for r in reads]
+
+    def text(a, b):  # js[a:b] with each read in it as one _READ char
+        a, parts = max(a, 0), []
+        for s, e, _ in reads[bisect_left(starts, a):bisect_left(starts, b)]:
+            if e <= b:
+                parts += [js[a:s], _READ]
+                a = e
+        return "".join(parts) + js[a:b]
+    before, after = {}, {}
+    for i, (s1, e1, h1) in enumerate(reads):
+        for j in range(i + 1, len(reads)):
+            s2, e2, h2 = reads[j]
+            if s2 - e1 > SITE_GAP:
+                break
+            mid = _shape_tokens(JS_TOKEN_RX.findall(text(e1, s2))) if s2 >= e1 else ()
+            if not mid or len(mid) > SITE_TOKENS:
+                continue
+            if i not in before:
+                rev = JS_TOKEN_RX.findall(text(s1 - 20 * CONTEXT, s1)[::-1])
+                before[i] = _shape_tokens([t[::-1] for t in rev[::-1]])[-CONTEXT:]
+            if j not in after:
+                after[j] = _shape_tokens(JS_TOKEN_RX.findall(text(e2, e2 + 20 * CONTEXT)))[:CONTEXT]
+            shape = "\1".join(before[i] + ["|"] + mid + ["|"] + after[j])
+            yield h1, ">", shape, h2
+            yield h2, "<", shape, h1
+
+
 # ---------------------------------------------------------------- stylesheets
 
 COMMENT = re.compile(r"/\*.*?\*/", re.S)
@@ -171,6 +346,7 @@ KEYFRAMES = re.compile(r"@(?:-webkit-)?keyframes\s+(-?[_a-zA-Z][\w-]*)")
 STRINGS = re.compile(r"url\([^)]*\)|\"[^\"]*\"|'[^']*'")
 PROPERTY = re.compile(r"(?:^|;)\s*(-*[a-zA-Z][\w-]*)\s*:")
 TOP_LEVEL_COMMA = re.compile(r",(?![^()]*\))")
+COMBINATOR = re.compile(r"[ >+~](?!=)(?![^()]*\))")  # in a _shape()d selector
 # Families the minifiers convert into each other (top/left... <-> inset, place-*).
 FAMILY_ALIAS = {"top": "inset", "right": "inset", "bottom": "inset", "left": "inset",
                 "place": "align", "justify": "align"}
@@ -250,27 +426,52 @@ class Build:
     """The live JS export objects and CSS rules of one steamui/ dir.
 
     names: class and @keyframes names of its CSS; in_js: the class names its JS
-    mentions (a class no script mentions never reaches the DOM).
+    mentions (a class no script mentions never reaches the DOM); webpack: the
+    CSS modules of a webpack build by module id.
     """
 
     def __init__(self, steamui):
         live = live_files(steamui)
-        self.objects, self.rules, scripts = [], {}, []
+        self.objects, self.rules, self.scripts = [], {}, []
         for rel in sorted(live):
             path = os.path.join(steamui, rel)
             if rel.endswith(".js"):
-                scripts.append(path)
+                self.scripts.append(path)
             elif rel.endswith(".css"):
                 self.rules[rel] = list(style_rules(_read(path)))
         self.names = {name for rules in self.rules.values() for _, prelude, _ in rules
                       for name in CLASS_SELECTOR.findall(prelude)}
         self.keyframes = {prelude[1:] for rules in self.rules.values()
                           for at_rule, prelude, _ in rules if at_rule == "@keyframes"}
-        self.in_js = set()
-        for path in scripts:
+        self.in_js, self.webpack = set(), defaultdict(dict)
+        for path in self.scripts:
             js = _read(path)
             self.objects += export_objects(js)
             self.in_js.update(t for t in JS_TOKEN.findall(js) if t in self.names)
+            if not is_es_module(path):
+                for module, props in webpack_modules(js).items():
+                    self.webpack[module].update(props)
+
+    def relations(self, is_hash):
+        """{(hash, side, shape): {other hash}} over the class reads of every script."""
+        out = defaultdict(set)
+        for path in self.scripts:
+            js = _read(path)
+            reads = (esm_reads(js, is_hash) if is_es_module(path)
+                     else webpack_reads(js, self.webpack, is_hash))
+            for h, side, shape, other in site_relations(js, reads):
+                out[h, side, shape].add(other)
+        return out
+
+    def compounds(self):
+        """The distinct compound selectors of the CSS (shape-normalized, @keyframes left out)."""
+        out = set()
+        for rules in self.rules.values():
+            for at_rule, prelude, _ in rules:
+                if at_rule != "@keyframes":
+                    for selector in TOP_LEVEL_COMMA.split(prelude):
+                        out.update(c for c in COMBINATOR.split(_shape(selector)) if c)
+        return out
 
     def index(self, shared, keep=None):
         """Set self.modules ([{key: hash}]) and self.items ({css file: [Item]}).
@@ -450,26 +651,14 @@ WHY = {
 }
 
 
-def match(stable, beta, translations):
-    """Map the current stable hashes of `translations` to beta hashes.
+def _decide(stable, beta, wanted, keys, shared, live):
+    """(report {stable hash: entry} for the hashes in `wanted`, stable modules, pairs).
 
-    Returns Result(mapping {stable: beta}, report {stable: {...}}, stats). A
-    report entry is {"beta", "via"} when mapped, else {"beta": None, "why"}
-    (a WHY key), with "candidates" [[beta hash, votes, used by JS]] for ties.
+    The stable modules keep only the hashes in `wanted`, and export objects that
+    share one of them are merged into one module, so each set of hashes gets its
+    own pass (see `match`).
     """
-    current = {vals[-1] for vals in translations.values() if vals}
-    keys = defaultdict(set)  # stable value -> class keys (uids are `prefix_Key`)
-    for uid, vals in translations.items():
-        for v in vals:
-            keys[v].add(uid.split("_", 1)[-1])
-    for props in stable.objects:  # also knows hashes the translations do not
-        for k, v in props.items():
-            keys[v].add(k)
-    shared = stable.names & beta.names  # unhashed (global) classes such as gpfocus
-    stable.index(shared, keep=current.__contains__)
-    beta.index(shared)
-    live = beta.in_js | beta.keyframes
-
+    stable.index(shared, keep=wanted.__contains__)
     votes, located = css_votes(stable, beta)
     css = css_decisions(votes, keys, live)
     pairs = pair_modules(stable.modules, beta.modules, css)
@@ -484,7 +673,7 @@ def match(stable, beta, translations):
     in_css = {h for items in stable.items.values() for it in items for h in it.hashes}
 
     report = {}
-    for h in sorted(current & (in_modules | in_css)):
+    for h in sorted(wanted & (in_modules | in_css)):
         k, c = by_keys.get(h), css.get(h)
         if k and c and k != c:
             report[h] = {"beta": None, "why": "conflict", "keys": k, "css": c}
@@ -501,25 +690,164 @@ def match(stable, beta, translations):
             report[h] = {"beta": None, "why": "not found"}
         else:
             report[h] = {"beta": None, "why": "no module"}
-    # one beta hash for classes with different keys: keep none of them
-    claimants = defaultdict(list)
+    _settle({}, report, keys, live)  # one beta class for classes with other keys: none kept
+    return report, len(stable.modules), len(pairs)
+
+
+def _settle(report, new, keys, live):
+    """Add the `new` entries to `report`, unmapping those that take a beta class held by
+    a class with another key (in `report` or in `new`): one beta class has one key."""
+    held, claims = defaultdict(list), defaultdict(list)
     for h, r in report.items():
         if r["beta"]:
-            claimants[r["beta"]].append(h)
-    for t, hs in claimants.items():
-        if len(hs) > 1 and not set.intersection(*(keys[h] for h in hs)):
+            held[r["beta"]].append(h)
+    for h, r in new.items():
+        if r["beta"]:
+            claims[r["beta"]].append(h)
+    for t, hs in claims.items():
+        if len(hs + held[t]) > 1 and not set.intersection(*(keys[h] for h in hs + held[t])):
             for h in hs:
-                report[h] = {"beta": None, "why": "shared", "candidates": [[t, 0, t in live]]}
-    mapping = {h: r["beta"] for h, r in report.items() if r["beta"]}
+                new[h] = {"beta": None, "why": "shared", "candidates": [[t, 0, t in live]]}
+    report.update(new)
+
+
+def compound_index(compounds, is_hash, rename):
+    """{compound with one hash as `.?`: {that hash}} for compounds of two hashes or more.
+
+    The compound's other hashes are renamed by `rename`; a compound with one
+    that `rename` does not know (None) gives no pattern for that hash.
+    """
+    out = defaultdict(set)
+    for c in compounds:
+        hashes = [n for n in CLASS_SELECTOR.findall(c) if is_hash(n)]
+        if len(hashes) < 2:
+            continue
+        names = {n: rename(n) for n in hashes}
+        for target in set(hashes):
+            if all(names[n] for n in hashes if n != target):
+                out[CLASS_SELECTOR.sub(lambda m: ".?" if m.group(1) == target else
+                                       "." + (names.get(m.group(1)) or m.group(1)), c)].add(target)
+    return out
+
+
+def usage_entry(entry, sources):
+    """The report entry of an unmapped hash given {source: Counter({beta hash: sites})}.
+
+    Mapped when the sources name one beta hash, which for a CSS tie (or a
+    "shared" class) must be one of its candidates; else `entry` plus "usage".
+    """
+    votes = sum(sources.values(), Counter())
+    t = next(iter(votes))
+    if len(votes) == 1 and t in [c[0] for c in entry.get("candidates", [[t]])]:
+        via = "+".join(source for source in ("js", "compound") if source in sources)
+        return {"beta": t, "via": via, "was": entry["why"]}
+    return dict(entry, usage=[[t, n] for t, n in votes.most_common()])
+
+
+def _usage(report, stable, beta, keys, shared, live):
+    """Map more of the report's unmapped hashes from JS usage sites and compound selectors.
+
+    See the module docstring (js, compound). A mapped entry gets "via" js,
+    compound or js+compound and "was" (its old "why"); an unmapped one with
+    several candidates gets "usage" [[beta hash, sites]]. Returns the rounds run.
+    """
+    def stable_hash(n):
+        return n in stable.names and n not in shared
+
+    def beta_hash(n):
+        return n in beta.names and n not in shared
+    stable_sites, beta_sites = stable.relations(stable_hash), beta.relations(beta_hash)
+    stable_compounds = stable.compounds()
+    beta_compounds = compound_index(beta.compounds(), beta_hash, lambda n: n)
+    beta_keys = defaultdict(set)  # from objects of two classes or more, not JSX's {className:a}
+    for props in beta.objects:
+        if sum(map(beta_hash, props.values())) > 1:
+            for k, v in props.items():
+                beta_keys[v].add(k)
+    todo = {h for h, r in report.items() if not r["beta"] and r["why"] != "conflict"}
+    rounds = 0
+    while todo:
+        rounds += 1
+        mapping = {h: r["beta"] for h, r in report.items() if r["beta"]}
+        found = defaultdict(lambda: defaultdict(Counter))  # stable -> source -> beta: sites
+
+        def vote(source, ss, ts):  # each side must name one class
+            if len(ss) == 1 and len(ts) == 1:
+                (s,), (t,) = ss, ts
+                if s in todo and (not beta_keys.get(t) or beta_keys[t] & keys[s]):
+                    found[s][source][t] += 1
+        for (a, side, shape), others in stable_sites.items():
+            if a in mapping:
+                vote("js", others, beta_sites.get((mapping[a], side, shape), ()))
+        for pattern, ss in compound_index(stable_compounds, stable_hash, mapping.get).items():
+            vote("compound", ss, {t for t in beta_compounds.get(pattern, ()) if t in live})
+        new = {}
+        for s, sources in found.items():
+            entry = usage_entry(report[s], sources)
+            if entry["beta"]:
+                new[s] = entry
+            else:
+                report[s] = entry
+        _settle(report, new, keys, live)
+        todo -= set(new)
+        if not any(r["beta"] for r in new.values()):
+            break
+    return rounds
+
+
+def match(stable, beta, translations):
+    """Map the current and previous stable hashes of `translations` to beta hashes.
+
+    Current: the last value of each list. Previous: the hash before it
+    (build.previous_hash), when the stable build uses it. Returns
+    Result(mapping {stable: beta}, report {stable: {...}}, stats). A report
+    entry is {"beta", "via"} when mapped, else {"beta": None, "why"} (a WHY
+    key), with "candidates" [[beta hash, votes, used by JS]] for ties; entries
+    of previous hashes also have "previous": True.
+
+    The previous hashes get a pass of their own that keeps every hash, current
+    ones included, so their modules stay whole and the CSS votes see every
+    rival; the current results stay those of the current pass. Then `_usage`
+    looks again at whatever is unmapped. A later mapping never unmaps an earlier
+    one: it is dropped if it takes a beta class held by a class with another key.
+    """
+    current = {vals[-1] for vals in translations.values() if vals}
+    previous = {previous_hash(vals) for vals in translations.values()} - {None} - current
+    keys = defaultdict(set)  # stable value -> class keys (uids are `prefix_Key`)
+    for uid, vals in translations.items():
+        for v in vals:
+            keys[v].add(uid.split("_", 1)[-1])
+    for props in stable.objects:  # also knows hashes the translations do not
+        for k, v in props.items():
+            keys[v].add(k)
+    shared = stable.names & beta.names  # unhashed (global) classes such as gpfocus
+    beta.index(shared)
+    live = beta.in_js | beta.keyframes
+
+    report, n_modules, n_pairs = _decide(stable, beta, current, keys, shared, live)
+    if previous:
+        both, _, _ = _decide(stable, beta, current | previous, keys, shared, live)
+        _settle(report, {h: r for h, r in both.items() if h in previous}, keys, live)
+    rounds = _usage(report, stable, beta, keys, shared, live)
+    for h in previous & report.keys():
+        report[h]["previous"] = True
     stats = {
-        "stable modules": len(stable.modules),
+        "stable modules": n_modules,
         "beta modules (export objects)": len(beta.modules),
-        "module pairs by keys": len(pairs),
-        "stable hashes": len(report),
-        "mapped": len(mapping),
-        "mapped via": dict(Counter(r["via"] for r in report.values() if r["beta"])),
-        "unmapped": dict(Counter(r["why"] for r in report.values() if not r["beta"])),
+        "module pairs by keys": n_pairs,
+        "usage rounds": rounds,
     }
+    for kind, hashes in (("current", current), ("previous", previous)):
+        entries = [r for h, r in report.items() if h in hashes]
+        stats.update({
+            f"{kind} hashes": len(entries),
+            f"{kind} mapped": sum(1 for r in entries if r["beta"]),
+            f"{kind} mapped via": dict(Counter(r["via"] for r in entries if r["beta"])),
+            f"{kind} unmapped": dict(Counter(r["why"] for r in entries if not r["beta"])),
+            f"{kind} unmapped with usage candidates":
+                sum(1 for r in entries if not r["beta"] and "usage" in r),
+        })
+    mapping = {h: r["beta"] for h, r in report.items() if r["beta"]}
     return Result(mapping, report, stats)
 
 
@@ -536,6 +864,8 @@ def extend(translations, mapping):
 # dev/build.py relies on for its previous-hash fallbacks).
 LOADER_CLASS = re.compile(r"\.([_a-zA-Z]+[_a-zA-Z0-9-]*)")
 LOADER_ATTR = re.compile(r'(\[class[*^|~]=")([_a-zA-Z0-9-]*)("\])')
+# [class~='value'], [class*="value"]...: either quotes, rewritten from a hash map.
+CLASS_ATTR = re.compile(r"""(\[class[*^|~$]?=(["']))([_a-zA-Z0-9-]+)(\2\])""")
 
 
 def loader_map(translations):
@@ -547,14 +877,24 @@ def loader_map(translations):
     return out
 
 
-def translate_css(css, mapping):
-    """Rewrite `.name` tokens and [class...="name"] values as CSS Loader would."""
+def translate_css(css, mapping, hashes=None):
+    """Rewrite `.name` tokens and [class...="name"] values as CSS Loader would.
+
+    First, with `hashes` ({stable hash: beta hash}, `map --hash-map`), the
+    [class...=value] values it lists, in either quotes: dev/build.py's
+    previous-hash fallbacks (`[class~='hash']`, which CSS Loader leaves alone).
+    A hash map names each class's own beta class, where CSS Loader would turn a
+    double-quoted previous hash into its list's last value.
+    """
+    if hashes:
+        css = CLASS_ATTR.sub(
+            lambda m: m.group(1) + hashes.get(m.group(3), m.group(3)) + m.group(4), css)
     css = LOADER_CLASS.sub(lambda m: "." + mapping.get(m.group(1), m.group(1)), css)
     return LOADER_ATTR.sub(
         lambda m: m.group(1) + mapping.get(m.group(2), m.group(2)) + m.group(3), css)
 
 
-def translate_dir(src, out, translations):
+def translate_dir(src, out, translations, hashes=None):
     """Write a translated copy of every .css file under `src` to `out`."""
     mapping = loader_map(translations)
     n = 0
@@ -564,7 +904,7 @@ def translate_dir(src, out, translations):
                 rel = os.path.relpath(os.path.join(root, name), src)
                 os.makedirs(os.path.dirname(os.path.join(out, rel)), exist_ok=True)
                 with open(os.path.join(out, rel), "w", encoding="utf-8") as fh:
-                    fh.write(translate_css(_read(os.path.join(root, name)), mapping))
+                    fh.write(translate_css(_read(os.path.join(root, name)), mapping, hashes))
                 n += 1
     return n
 
@@ -579,13 +919,22 @@ def main(argv=None):
     ap.add_argument("--out", required=True)
     if command == "translate":
         ap.add_argument("--src", required=True, help="built css/ dir")
+        ap.add_argument("--hash-map", help="{stable: beta} JSON from `map --hash-map`: also "
+                                           "rewrite the quoted [class...=hash] values it lists")
         args = ap.parse_args(argv)
         with open(args.translations, encoding="utf-8") as fh:
-            n = translate_dir(args.src, args.out, json.load(fh))
+            translations = json.load(fh)
+        hashes = None
+        if args.hash_map:
+            with open(args.hash_map, encoding="utf-8") as fh:
+                hashes = json.load(fh)
+        n = translate_dir(args.src, args.out, translations, hashes)
         print(f"translated {n} css files -> {args.out}")
         return 0
     ap.add_argument("--stable", required=True, help="steamui/ of the build the translations know")
     ap.add_argument("--beta", required=True, help="steamui/ of the new build")
+    ap.add_argument("--hash-map", help="write {stable hash: beta hash} (JSON) here, "
+                                       "previous hashes included")
     ap.add_argument("--report", help="write per-hash results (JSON) here")
     args = ap.parse_args(argv)
     with open(args.translations, encoding="utf-8") as fh:
@@ -593,15 +942,19 @@ def main(argv=None):
     result = match(Build(args.stable), Build(args.beta), translations)
     with open(args.out, "w", encoding="utf-8") as fh:
         json.dump(extend(translations, result.mapping), fh, indent=1)
+    if args.hash_map:
+        with open(args.hash_map, "w", encoding="utf-8") as fh:
+            json.dump(result.mapping, fh, indent=1, sort_keys=True)
     if args.report:
         with open(args.report, "w", encoding="utf-8") as fh:
             json.dump(result.report, fh, indent=1, sort_keys=True)
     for name, value in result.stats.items():
-        if name != "unmapped":
+        if not name.endswith("unmapped"):
             print(f"{name}: {value}")
-    print("unmapped:")
-    for why, n in sorted(result.stats["unmapped"].items(), key=lambda x: -x[1]):
-        print(f"  {n:6}  {why}: {WHY[why]}")
+            continue
+        print(f"{name}:")
+        for why, n in sorted(value.items(), key=lambda x: -x[1]):
+            print(f"  {n:6}  {why}: {WHY[why]}")
     print(f"wrote {args.out}")
     return 0
 
