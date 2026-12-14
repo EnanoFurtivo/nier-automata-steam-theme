@@ -236,8 +236,13 @@
     #000 calc(var(--basicui-header-height, 40px) + var(--nier-band-inset))) !important;
 }
 .gamepadui_Content .gamepadpagedsettings_PagedSettingsDialog_PageContent {
-  scroll-padding-bottom: calc(var(--gamepadui-current-footer-height, 40px) + 28px) !important;
   padding-bottom: calc(var(--gamepadui-current-footer-height, 40px) + 28px) !important;
+}
+/* a focused row (and its focus rules, about 7px under the bar) stops clear of the bottom
+   fade, as on every other page (shell.css); the page list too */
+.gamepadui_Content .gamepadpagedsettings_PagedSettingsDialog_PageContent,
+.gamepadpagedsettings_PagedSettingsDialog_PageList {
+  scroll-padding-bottom: calc(var(--gamepadui-current-footer-height, 40px) + var(--nier-band-inset) + 12px) !important;
 }
 
 /* --- rows with no label, only a button on the right ("Ajustar los colores de la pantalla",
