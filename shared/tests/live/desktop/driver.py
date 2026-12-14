@@ -25,6 +25,9 @@ import build as shared_build  # noqa: E402  (shared/dev/build.py: translation li
 THEME_NAME = "NieR-Automata Desktop"
 SHARED = "SharedJSContext"
 STORE_URL = "https://store.steampowered.com/"
+# true once CSS Loader has injected the theme in a window (it does so a few seconds after the
+# window opens)
+THEMED_JS = "!!getComputedStyle(document.documentElement).getPropertyValue('--nier-ink').trim()"
 
 # title-bar menus and Supernav popups: fixed English titles in every language
 MENU_TITLES = ("Steam Root Menu", "View Root Menu", "Friends Root Menu", "Games Root Menu",
@@ -145,11 +148,10 @@ def open_friends(timeout=5):
 
 
 def chat_page():
-    """Target of an open chat popup (`ChatWindow_*`), or None."""
-    try:
-        return popup_target("^ChatWindow")
-    except cdp.CDPError:
-        return None
+    """Target of an open chat popup (Steam names it `chat_ChatWindow_<n>_uid0`; its window title
+    is the friend's name), found by its DOM; None when no chat window is open."""
+    return find_by_probe("document.documentElement.classList.contains('ChatPopup') && "
+                         "!!document.querySelector('.chatWindow')")
 
 
 def store():
@@ -281,6 +283,23 @@ def park_mouse(pg):
     pg.call("Input.dispatchMouseEvent", type="mouseMoved", x=-50, y=-50, button="none")
 
 
+@contextlib.contextmanager
+def focused_window(pg):
+    """The window believes it has the OS focus for the block. Chromium matches :focus and
+    :focus-visible only in a focused window, and under the debugger Steam's windows rarely are
+    the focused one. The focus is dropped and the emulation turned off afterwards."""
+    pg.call("Emulation.setFocusEmulationEnabled", enabled=True)
+    try:
+        yield
+    finally:
+        for step in (lambda: pg.eval("document.activeElement?.blur?.(); 1"),
+                     lambda: pg.call("Emulation.setFocusEmulationEnabled", enabled=False)):
+            try:
+                step()
+            except (cdp.CDPError, OSError):
+                pass
+
+
 RECT_JS = """((sel, i) => {
   const els = [...document.querySelectorAll(sel)].filter(e => { const r = e.getBoundingClientRect();
     return r.width > 1 && r.height > 1 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth &&
@@ -297,13 +316,38 @@ def rect(pg, friendly, index=0):
     return pg.eval(RECT_JS % (json.dumps(selector(friendly)), index))
 
 
+HELD_JS = RECT_JS.replace("const e = els[i]; if (!e) return null;",
+                          "const e = els[i]; return !!e && e.matches(':hover');")
+assert HELD_JS != RECT_JS
+
+
 def hover(pg, friendly, index=0, settle=0.05):
-    """Mouse over the `index`-th visible match; returns its rect (None if there is none)."""
+    """Mouse over the `index`-th visible match; returns its rect (None if there is none). A
+    window covered by another one may miss a synthetic move: the pointer is moved again (one
+    pixel aside) while the element does not hold :hover."""
     r = rect(pg, friendly, index)
     if r:
         mouse_move(pg, r["x"], r["y"])
         time.sleep(settle)
+        sel = json.dumps(selector(friendly))
+        for dx in (1, -1):
+            if pg.eval(HELD_JS % (sel, index)):
+                break
+            mouse_move(pg, r["x"] + dx, r["y"])
+            time.sleep(max(settle, 0.25))
     return r
+
+
+SETTLE_JS = """Promise.race([
+  Promise.all(document.getAnimations().filter(a => a instanceof CSSTransition)
+                                      .map(a => a.finished.catch(() => 0))),
+  new Promise(r => setTimeout(r, %d))]).then(() => 1)"""
+
+
+def settle(pg, timeout=1.0):
+    """Wait (at most `timeout` s) for the CSS transitions running in the window to end: a
+    colour read while the theme fades a hover in is halfway between two states."""
+    pg.eval(SETTLE_JS % int(timeout * 1000), await_promise=True)
 
 
 def click_el(pg, friendly, index=0, button="left"):
@@ -335,7 +379,9 @@ def selector(friendly_css, raw=False):
     def rep(m):
         vals = _lists.get(m.group(1))
         if not vals:
-            if re.match(r"^_?[A-Za-z0-9]+_[A-Z]", m.group(1)):
+            # a typo in a module's class (`gamelistentry_Selectd`) fails loudly; Steam's global
+            # classes (`DialogInput_Wrapper`, `Shared_Radio_Group`) stay as they are
+            if m.group(1).split("_")[0] in _modules():
                 raise KeyError(f"nombre de clase de Steam desconocido: {m.group(1)}")
             return m.group(0)
         out = [vals[-1]]
@@ -344,6 +390,17 @@ def selector(friendly_css, raw=False):
             out.append(prev)
         return ":is(" + ",".join("." + h for h in out) + ")"
     return shared_build.CLASS_TOKEN.sub(rep, friendly_css)
+
+
+_module_names = None
+
+
+def _modules():
+    """Module prefixes of the hashed classes (`gamelistentry` of `gamelistentry_Selected`)."""
+    global _module_names
+    if _module_names is None:
+        _module_names = {k.split("_")[0] for k in _load() if shared_build.FRIENDLY_RX.match(k)}
+    return _module_names
 
 
 def readable(token):

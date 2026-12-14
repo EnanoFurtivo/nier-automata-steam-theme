@@ -490,6 +490,9 @@ class GameListTest(MainWindowCase):
             self.skipTest("el buscador de la lista no está a la vista")
         sel = json.dumps(desktop.selector(SEARCH))
         value = m.eval(f"document.querySelector({sel}).value")
+        stack = contextlib.ExitStack()
+        stack.enter_context(desktop.focused_window(m))
+        self.addCleanup(stack.close)
         m.eval(f"document.querySelector({sel}).focus()")
         try:
             desktop.wait_for(m, f"document.activeElement === document.querySelector({sel})", timeout=2)
@@ -497,7 +500,7 @@ class GameListTest(MainWindowCase):
             focused = f"{SEARCH}:focus"
             st = self.assertNoOutline(m, focused, what="buscador con el foco")
             self.assertIsNone(steam_colour(st["bg"]), f"buscador con el foco: fondo de Steam {st['bg']}")
-            for frame in (".gamelistsearchbar_Container", ".gamelistsearchbar_Container .DialogInput_Wrapper"):
+            for frame in (".gamelistsearchbar_Container", ".gamelistsearchbar_Container :has(> input)"):
                 self.assertNoOutline(m, frame, what="marco del buscador con el foco")
             ring = m.eval(f"getComputedStyle(document.querySelector({sel})).boxShadow")
             blue = [c for c in re.findall(r"rgba?\([^)]+\)", ring or "") if steam_colour(c) == "azul"]
