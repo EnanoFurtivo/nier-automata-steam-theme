@@ -614,6 +614,18 @@ html:root {
   --color-blue-10: var(--nier-ink-soft);
   --color-blue-11: var(--nier-ink-soft);
   --color-blue-12: var(--nier-ink);
+  --color-purple-1: var(--nier-paper);
+  --color-purple-2: var(--nier-paper-lt);
+  --color-purple-3: var(--nier-strip);
+  --color-purple-4: var(--nier-strip);
+  --color-purple-5: var(--nier-strip);
+  --color-purple-6: var(--nier-strip-hi);
+  --color-purple-7: var(--nier-line);
+  --color-purple-8: var(--nier-ink);
+  --color-purple-9: var(--nier-ink);
+  --color-purple-10: var(--nier-ink-soft);
+  --color-purple-11: var(--nier-ink-soft);
+  --color-purple-12: var(--nier-ink);
   --color-storegreen-1: var(--nier-paper);
   --color-storegreen-2: var(--nier-paper-lt);
   --color-storegreen-3: var(--nier-strip);
@@ -793,14 +805,14 @@ html body [class~='AppVideoCtn'] .Panel:has(> video) > :is(div:has(+ video), vid
   text-shadow: 0 0 3px rgba(74, 71, 64, 0.9), 0 1px 2px rgba(74, 71, 64, 0.9) !important;
 }
 html.GamepadMode body [data-featuretarget] h2 { border-top-color: var(--nier-line) !important; }
-html.GamepadMode body :is(.home_title, .home_section_title, [class~='SaleSectionHeader'], [data-featuretarget] [role="heading"], [data-featuretarget="personal-calendar-home"] > div > div:last-child > div > div:first-child > div:only-child > div:first-child:not(:only-child)) {
+html.GamepadMode body :is(.home_title, .home_section_title, [class~='SaleSectionHeader'], [data-featuretarget] [role="heading"], [data-featuretarget="personal-calendar-home"] > div > div:last-child > div > div:first-child > div:only-child > div:first-child:not(:only-child), [class~='SaleSectionForCustomCSS'] > div:nth-child(2) > div:first-child > div:only-child > a[class~='Focusable']:only-child) {
   color: var(--nier-ink) !important;
   font-weight: 400 !important;
   text-transform: uppercase !important;
   letter-spacing: 0.16em !important;
   text-shadow: none !important;
 }
-html.GamepadMode body :is(.home_title, .home_section_title, [class~='SaleSectionHeader'], [data-featuretarget] [role="heading"], [data-featuretarget="personal-calendar-home"] > div > div:last-child > div > div:first-child > div:only-child > div:first-child:not(:only-child))::before {
+html.GamepadMode body :is(.home_title, .home_section_title, [class~='SaleSectionHeader'], [data-featuretarget] [role="heading"], [data-featuretarget="personal-calendar-home"] > div > div:last-child > div > div:first-child > div:only-child > div:first-child:not(:only-child), [class~='SaleSectionForCustomCSS'] > div:nth-child(2) > div:first-child > div:only-child > a[class~='Focusable']:only-child)::before {
   content: "" !important;
   display: inline-block;
   flex: none;
@@ -811,11 +823,11 @@ html.GamepadMode body :is(.home_title, .home_section_title, [class~='SaleSection
   vertical-align: 0.12em;
   background: var(--nier-ink) !important;
 }
-html.GamepadMode body :is(.home_title, .home_section_title, [class~='SaleSectionHeader'], [data-featuretarget] [role="heading"], [data-featuretarget="personal-calendar-home"] > div > div:last-child > div > div:first-child > div:only-child > div:first-child:not(:only-child)) {
+html.GamepadMode body :is(.home_title, .home_section_title, [class~='SaleSectionHeader'], [data-featuretarget] [role="heading"], [data-featuretarget="personal-calendar-home"] > div > div:last-child > div > div:first-child > div:only-child > div:first-child:not(:only-child), [class~='SaleSectionForCustomCSS'] > div:nth-child(2) > div:first-child > div:only-child > a[class~='Focusable']:only-child) {
   display: flex !important;
   align-items: center !important;
 }
-html.GamepadMode body :is(.home_title, .home_section_title, [class~='SaleSectionHeader'], [data-featuretarget] [role="heading"], [data-featuretarget="personal-calendar-home"] > div > div:last-child > div > div:first-child > div:only-child > div:first-child:not(:only-child))::after {
+html.GamepadMode body :is(.home_title, .home_section_title, [class~='SaleSectionHeader'], [data-featuretarget] [role="heading"], [data-featuretarget="personal-calendar-home"] > div > div:last-child > div > div:first-child > div:only-child > div:first-child:not(:only-child), [class~='SaleSectionForCustomCSS'] > div:nth-child(2) > div:first-child > div:only-child > a[class~='Focusable']:only-child)::after {
   content: "" !important;
   flex: 1;
   align-self: center;
@@ -827,7 +839,9 @@ html.GamepadMode body :is(.home_title, [data-featuretarget="discounts-and-events
 html.GamepadMode body [class~='SaleSectionLabelCtn'] > div:first-child:has(> [class~='SaleSectionHeader']) { flex: 1 1 auto !important; }
 html.GamepadMode body .title_grid:has(> .home_section_title) { grid-template-columns: minmax(0, 1fr) auto !important; }
 html.GamepadMode body [data-featuretarget="personal-calendar-home"] > div > div:last-child > div > div:first-child > div:only-child:has(> div:first-child:not(:only-child)) { flex: 1 1 auto !important; }
+html.GamepadMode body [class~='SaleSectionForCustomCSS'] > div:nth-child(2) > div:first-child > div:only-child > a[class~='Focusable']:only-child { font-size: 18px !important; }
 html.GamepadMode body [class~='ContentHubTitle'],
+html.GamepadMode body [class~='SaleBackground'] > div > h1,
 html.GamepadMode body [data-featuretarget="gamehighlight-gamepadcarousel"] [role="button"]:first-child > div:only-child > div:nth-child(2):last-child > div:first-child > span:only-child {
   color: var(--nier-title) !important;
   font-weight: var(--nier-title-weight) !important;
@@ -859,6 +873,26 @@ html.GamepadMode body [data-featuretarget="features-section"] :is(summary, detai
 html.GamepadMode body [class~='WidgetHeaderCtn'] {
   background: linear-gradient(77deg, var(--nier-paper) 0% 45%, color-mix(in srgb, var(--nier-paper) 80%, transparent) 65%, transparent 88%) !important;
 }
+html body :is([style*="--background: var(--color-purple-7)"], [style*="--background: var(--color-blue-7)"]) { --background: var(--nier-strip) !important; }
+html body [style*='url("undefined")'] { background-color: transparent !important; background-image: none !important; }
+html.GamepadMode body :is(.btn_green_steamui, .btn_green_white_innerfade, .btn_blue_steamui):not(.gpfocus) {
+  background: linear-gradient(var(--nier-strip), var(--nier-strip)) var(--nier-paper) !important;
+  color: var(--nier-ink) !important;
+}
+html.GamepadMode body :is(.btn_green_steamui, .btn_green_white_innerfade, .btn_blue_steamui):not(.gpfocus) * { color: var(--nier-ink) !important; }
+html.GamepadMode body .curator_header_ctn { position: relative; isolation: isolate; }
+html.GamepadMode body .curator_header_ctn::before {
+  content: "" !important;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: linear-gradient(90deg, var(--nier-paper) 0% 38%, color-mix(in srgb, var(--nier-paper) 80%, transparent) 52%, transparent 72%) !important;
+}
+html.GamepadMode body .curator_header_ctn :is(svg, svg path) { fill: var(--nier-ink) !important; }
+html.GamepadMode body .curator_header_ctn img.ext { filter: brightness(0) opacity(0.7) !important; }
+html.GamepadMode body .curator_header_ctn .follow_controls > :not([class*='btn_']) { background: linear-gradient(var(--nier-strip), var(--nier-strip)) var(--nier-paper) !important; }
+html.GamepadMode body img[src*="/public/images/v6/ico/"] { filter: brightness(0) opacity(0.7) !important; }
 html.GamepadMode body :focus { outline: none !important; }
 html.GamepadMode body div:empty[style*="left:"][style*="top:"][style*="width:"][style*="height:"] {
   outline: none !important;
