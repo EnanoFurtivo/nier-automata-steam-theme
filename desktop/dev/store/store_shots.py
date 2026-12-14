@@ -26,11 +26,13 @@ The theme's CSS is what theme.json gives the `storepages` tab, in CSS Loader's o
 inject list, then each patch's default value). --css takes `theme` (default), `none` (Steam's
 own look) or a folder laid out like the theme folder (an older build: before/after pairs).
 
-Two throwaway browser profiles, never a personal one, each with its own debugger port (never
-8080, which is Steam's):
+Throwaway browser profiles, never a personal one, each with its own debugger port (never 8080,
+which is Steam's); shot and lint run in a third, `offline` (port 9335, `serve` keeps it up),
+so they never share a browser with a fetch:
   anon     (default, port 9333) logged out: everything that needs no account;
   session  (port 9334) logged in by the user by hand (`login` opens its window on the login
-           page): only for pages that need an account (wishlist, cart, owned / in-library
+           page), and kept that way: never log it out or delete it. Only for pages that need an
+           account (wishlist, cart, owned / in-library
            states, recommendations). Browse it read-only. Its screenshots blur the account's
            name and avatar, but check and crop them before showing them, and never commit them.
 Everything lives in ~/.cache/nier-store-dev/ (mode 700), outside the repo, shared by the
@@ -93,14 +95,12 @@ CLIENT_UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Ge
              "Chrome/126.0.6478.183 Safari/537.36 Valve Steam Client")
 CACHE = os.path.join(os.environ.get("XDG_CACHE_HOME") or os.path.expanduser("~/.cache"),
                      "nier-store-dev")
-PORTS = {"anon": 9333, "session": 9334}
+PORTS = {"anon": 9333, "session": 9334, "offline": 9335}
 
 # fetch budget against Steam's hosts, shared with every lane that uses this log
 GAP = 15            # seconds between two navigations
 PER_HOUR = 40       # navigations in any hour
 BACKOFF = 3600      # seconds without fetching after an "Oops" / 429 page
-STEAM_HOSTS = ("*steampowered.com*", "*steamcommunity.com*", "*steamstatic.com*",
-               "*steamcontent.com*", "*akamaihd.net*", "*steamserver.net*")
 
 # Named pages: the store's page types.
 PAGES = {
@@ -118,7 +118,6 @@ PAGES = {
     "tag": "tags/en/RPG/",
     "new": "explore/new/",
     "charts": "charts/topselling/global",
-    "freetoplay": "freetoplay/",
     "vr": "vr/",
     "steamdeck": "steamdeck/",
     "greatondeck": "greatondeck/",
@@ -144,13 +143,24 @@ def cookies(lang, age=True):
     return out
 
 
-# account bits blurred on screenshots of the session profile (names, avatars, wallet)
-MASK_CSS = """
-#global_actions, #account_pulldown, #account_dropdown, #header_wallet_balance, .user_avatar,
-.playerAvatar, [class*="avatar" i], [class*="persona" i], [class*="AccountName" i],
-[class*="username" i], .wishlist_header h2, [data-featuretarget="wishlist-header"] {
-  filter: blur(9px) !important;
-}
+# account bits blurred on screenshots of the session profile: avatars, persona names, friends,
+# the account menu and the wishlist's title (it carries the owner's name). Done in script, by
+# content as well as by class, because most of these are hashed React classes.
+MASK_JS = r"""
+(() => {
+  const blur = e => e.style.setProperty('filter', 'blur(10px)', 'important');
+  document.querySelectorAll('img, [style*="background-image"]').forEach(e => {
+    const u = e.currentSrc || e.src || e.getAttribute('style') || '';
+    if (/avatar/i.test(u)) blur(e);
+  });
+  document.querySelectorAll('[class*="avatar" i], [class*="persona" i], [class*="friend" i],' +
+    ' [class*="AccountName" i], [class*="username" i], #account_pulldown, #global_actions,' +
+    ' #header_wallet_balance, [class*="Wallet" i]').forEach(blur);
+  document.querySelectorAll('h1, h2, title').forEach(h => {
+    if (/deseados|wishlist/i.test(h.textContent)) blur(h);
+  });
+  return true;
+})()
 """
 
 
@@ -338,10 +348,10 @@ class Tab:
         self.call("Page.enable")
 
     def offline(self):
-        """Nothing leaves this tab: the network is off and Steam's hosts are blocked too."""
+        """Nothing leaves this tab: the network is off. (No URL blocking on top: it would also
+        stop the page's styles and images, which come out of the saved archive.)"""
         self.call("Network.emulateNetworkConditions", offline=True, latency=0,
                   downloadThroughput=-1, uploadThroughput=-1)
-        self.call("Network.setBlockedURLs", urls=list(STEAM_HOSTS))
 
     def inject(self, css):
         text = "\n".join(f"/* {name} */\n{t}" for name, t in css)
@@ -349,6 +359,12 @@ class Tab:
                   " if (!s) { s = document.createElement('style'); s.id = 'nier-theme'; }"
                   f" s.textContent = {json.dumps(text)};"
                   " (document.head || document.documentElement).appendChild(s); })()")
+        self.settle_transitions()
+
+    def settle_transitions(self):
+        """Jump Steam's colour transitions (set off by the theme arriving) to their end, so a
+        capture or a lint sees the themed page, not a frame between Steam's look and it."""
+        self.eval("document.getAnimations().forEach(a => { try { a.finish(); } catch (e) {} })")
 
     def capture(self):
         r = self.call("Page.captureScreenshot", format="png")
@@ -458,7 +474,14 @@ def cmd_fetch(args):
                     tab.setup(args.width, args.height)
                     tab.call("Network.setUserAgentOverride", userAgent=args.ua,
                              acceptLanguage="es-419,es")
-                    for name, value in cookies(args.lang, not spec.startswith("agecheck")):
+                    gate = spec.startswith("agecheck")
+                    if gate:
+                        # the profile keeps the age cookies of earlier pages: drop them so the
+                        # gate shows
+                        for name, _ in cookies(args.lang, True)[1:]:
+                            tab.call("Network.deleteCookies", name=name,
+                                     domain="store.steampowered.com", path="/")
+                    for name, value in cookies(args.lang, not gate):
                         tab.call("Network.setCookie", name=name, value=value,
                                  domain="store.steampowered.com", path="/", secure=True)
                     tab.call("Page.navigate", url=url)
@@ -485,8 +508,11 @@ def cmd_fetch(args):
                                  f"lang: {args.lang}\nviewport: {args.width}x{args.height}\n"
                                  f"ua: {args.ua}\nlane: {args.lane}\n"
                                  f"time: {time.strftime('%Y-%m-%d %H:%M:%S')}\n")
-                    print(f"{spec}: saved {len(mhtml) // 1024} KB -> {dest}"
-                          + (f" (landed on {final})" if final.rstrip('/') != url.rstrip('/') else ""))
+                    os.chmod(dest[:-6] + ".txt", 0o600)
+                    # (a logged-in page may land on an address with the account's id: not printed)
+                    moved = final.rstrip('/') != url.rstrip('/') and args.profile == "anon"
+                    print(f"{spec}: saved {len(mhtml) // 1024} KB -> {os.path.basename(dest)}"
+                          + (f" (landed on {final})" if moved else ""))
                     out.append(dest)
                     if args.stop_after and len(out) >= args.stop_after:
                         return
@@ -517,9 +543,12 @@ def open_snapshot(br, args, spec, css):
     tab.wait_loaded()
     if css:
         tab.inject(css)
+    # the theme's fonts are data URLs with font-display: block: shoot once they are in
+    with contextlib.suppress(cdp.CDPError):
+        tab.eval("Promise.race([document.fonts.ready.then(() => true),"
+                 " new Promise(r => setTimeout(r, 5000))])", await_promise=True)
     if args.profile == "session":
-        tab.eval("(() => { const s = document.createElement('style');"
-                 f" s.textContent = {json.dumps(MASK_CSS)}; document.documentElement.appendChild(s); }})()")
+        tab.eval(MASK_JS)
     time.sleep(args.settle)
     return tab
 
@@ -535,7 +564,7 @@ def save(img, path, scale):
 def cmd_shot(args):
     os.makedirs(args.out, exist_ok=True)
     css = css_bundle(args.css, args.theme)
-    br = Browser(args.profile, args.width, args.height)
+    br = Browser("offline", args.width, args.height)
     try:
         for spec in args.pages:
             tab = open_snapshot(br, args, spec, css)
@@ -581,7 +610,7 @@ PALETTE = {
     "panel-deep": "#bcb59e", "ink": "#4a4740", "ink-soft": "#55524a", "ink-mute": "#858170",
     "title": "#5d5b4e", "active": "#6e6a5c", "salmon": "#bb9a7e", "yellow": "#e5dba8",
     "mint": "#6fb39a", "red": "#b0483a", "bars": "#b1aa97", "strip": "#80776a",
-    "strip-hi": "#6e6958",
+    "strip-hi": "#6e6958", "grid": "#282620",
 }
 
 LINT_JS = r"""
@@ -617,6 +646,7 @@ LINT_JS = r"""
     for (const e of all) { const b = getComputedStyle(e).backgroundImage;
       if (b && b !== 'none' && /url\(/.test(b)) before.set(e, b); }
     sheet.disabled = false;
+    document.getAnimations().forEach(a => { try { a.finish(); } catch (e) {} });
     for (const [e, b] of before) {
       const r = e.getBoundingClientRect();
       if (r.width < 4 || r.height < 4) continue;
@@ -682,7 +712,7 @@ LINT_JS = r"""
 
 def cmd_lint(args):
     css = css_bundle(args.css, args.theme)
-    br = Browser(args.profile, args.width, args.height)
+    br = Browser("offline", args.width, args.height)
     report = {}
     try:
         for spec in args.pages:
@@ -726,6 +756,19 @@ def cmd_classes(args):
     return 1 if bad else 0
 
 
+def cmd_serve(args):
+    """Keep the offline browser running, so many shot / lint calls (in parallel too) reuse it."""
+    if alive(PORTS["offline"]):
+        print("already running on port", PORTS["offline"])
+        return
+    proc = launch("offline", args.width, args.height)
+    print(f"offline browser on port {PORTS['offline']} (pid {proc.pid}); Ctrl+C stops it")
+    try:
+        proc.wait()
+    except KeyboardInterrupt:
+        proc.terminate()
+
+
 def cmd_login(args):
     """Open the session profile in a window on the store's login page: the user logs in by
     hand (password or QR code). This is one navigation, so it waits its turn like fetch."""
@@ -741,7 +784,7 @@ def cmd_login(args):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--profile", choices=sorted(PORTS), default="anon")
+    ap.add_argument("--profile", choices=["anon", "session"], default="anon")
     ap.add_argument("--theme", choices=sorted(THEMES), default="desktop",
                     help="whose storepages CSS shot/lint/classes inject (default desktop)")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -787,6 +830,11 @@ def main():
 
     p = sub.add_parser("classes", help="store class names CSS Loader would rewrite")
     p.set_defaults(fn=cmd_classes)
+
+    p = sub.add_parser("serve", help="keep the offline browser running (port 9335)")
+    p.add_argument("--width", type=int, default=1440)
+    p.add_argument("--height", type=int, default=900)
+    p.set_defaults(fn=cmd_serve)
 
     p = sub.add_parser("login", help="session profile: log in by hand in a window")
     p.add_argument("--width", type=int, default=1280)

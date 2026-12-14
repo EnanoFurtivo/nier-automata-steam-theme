@@ -22,8 +22,10 @@ body {
 }
 body { background: transparent !important; }
 
-/* Steam's panels, bands and gradients: gone; inline image backgrounds are kept */
-body div:not([style*="background"]),
+/* Steam's panels, bands and gradients: gone; inline image backgrounds are kept. KEEP lists the
+   few pictures Steam sets from a class that are content, not decoration (inside :where(), so
+   the list adds no specificity to this rule). */
+body div:not([style*="background"]):not(:where(#game_area_metascore .logo)),
 body section:not([style*="background"]),
 body header,
 body footer,
@@ -33,6 +35,22 @@ body nav {
   box-shadow: none !important;
   border-color: var(--nier-line) !important;
 }
+/* glass panels (backdrop blur + darkening) only darken the paper under them: none, inline-styled
+   ones included (the Points Shop's cards) */
+body :is(div, section, a, span, nav, header) { backdrop-filter: none !important; }
+/* the same for inline gradients (sale and content-hub sections, navy page fills set in style=):
+   decoration, unlike inline url() art, which stays */
+body :is(div, section, a, span)[style*="gradient"]:not([style*="url("]) {
+  background-image: none !important;
+  background-color: transparent !important;
+}
+/* and inline solid fills (the Points Shop's brown item cards, navy event panels): the paper */
+body :is(div, section, a, span):is([style*="background-color"], [style*="background: rgb"]):not([style*="url("]) {
+  background-color: transparent !important;
+}
+/* text painted with its background (background-clip: text) would be empty once the background
+   goes: it is painted with its colour */
+body :is(div, span, a, p, h1, h2, h3, h4) { -webkit-text-fill-color: currentColor !important; }
 /* decorative shapes drawn in pseudo-elements (the dark band behind the specials carousel) */
 body div:not([style*="background"])::before,
 body div:not([style*="background"])::after {
@@ -47,9 +65,10 @@ body :is(div, span, a, p, h1, h2, h3, h4, h5, li, td, th, label, b, strong) {
   text-shadow: none !important;
 }
 body :is(.desc, .date, .release_date, .tab_item_details, .search_released, .responsive_secondrow,
-  .game_review_summary.not_enough_reviews, .user_reviews_count, .grid_label, .subtitle) {
+  .game_review_summary.not_enough_reviews, .user_reviews_count, .grid_label, [class~="subtitle"]) {
   color: var(--nier-ink-soft) !important;
 }
+body :is(i, em) { color: var(--nier-ink-soft) !important; }
 a:hover { color: var(--nier-ink) !important; text-decoration: underline 1px var(--nier-ink) !important; }
 /* list rows are links too: the ink bar marks them, not an underline under every line */
 html body a:is(.tab_item, .tab_row_item, .search_result_row, .wishlist_row):hover,
@@ -179,25 +198,25 @@ body [style*="background-image"][style*="store_item_assets"] {
 }
 
 /* --- lists: the NieR focus bar on the hovered / previewed row --------------- */
-html body :is(.tab_item, .tab_row_item, .search_result_row, .wishlist_row, .home_tabs_row a) {
+html body :is(.tab_item, .tab_row_item, .search_result_row, .game_area_dlc_row, .wishlist_row, .home_tabs_row a) {
   background: transparent !important;
   border-radius: 0 !important;
   position: relative;
   overflow: visible !important;   /* Steam clips the row, and with it the cursor in the margin */
 }
-html body :is(.tab_item, .tab_row_item, .search_result_row):is(:hover, .focus, :focus-visible) {
+html body :is(.tab_item, .tab_row_item, .search_result_row, .game_area_dlc_row):is(:hover, .focus, :focus-visible) {
   background: var(--nier-ink) !important;
   border-style: solid !important;
   border-width: 0 !important;
   border-image: linear-gradient(var(--nier-ink), var(--nier-ink)) 1 0 / 1px 0 / 3px 0 !important;
 }
 /* the bar is the focus mark: no browser ring on top of it */
-html body :is(.tab_item, .tab_row_item, .search_result_row):focus-visible { outline: none !important; }
-html body :is(.tab_item, .tab_row_item, .search_result_row):is(:hover, .focus, :focus-visible) :is(div, span, a, p, b, strong) {
+html body :is(.tab_item, .tab_row_item, .search_result_row, .game_area_dlc_row):focus-visible { outline: none !important; }
+html body :is(.tab_item, .tab_row_item, .search_result_row, .game_area_dlc_row):is(:hover, .focus, :focus-visible) :is(div, span, a, p, b, strong) {
   color: var(--nier-paper-hi) !important;
 }
 /* the cursor, in the page margin left of the row */
-html body :is(.tab_item, .tab_row_item, .search_result_row):is(:hover, .focus, :focus-visible)::before {
+html body :is(.tab_item, .tab_row_item, .search_result_row, .game_area_dlc_row):is(:hover, .focus, :focus-visible)::before {
   content: "" !important;
   position: absolute;
   left: -30px;
@@ -210,7 +229,7 @@ html body :is(.tab_item, .tab_row_item, .search_result_row):is(:hover, .focus, :
 }
 /* the tear runs on the row's text, never on the row that holds :hover; the tab preview's
    .focus (arrow keys) and keyboard focus tear it too */
-html body :is(.tab_item, .tab_row_item, .search_result_row):is(:hover, .focus, :focus-visible) :is(.tab_item_name, .title, [class*="name"]) {
+html body :is(.tab_item, .tab_row_item, .search_result_row, .game_area_dlc_row):is(:hover, .focus, :focus-visible) :is(.tab_item_name, .tab_item_title, .game_area_dlc_name, .title, [class*="name"]) {
   animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1, var(--nier-glitch-text) var(--nier-glitch-time) steps(1, end) 1;
 }
 
@@ -247,7 +266,7 @@ html body .home_gift_card_link img { filter: grayscale(1) brightness(0.45); }
 
 /* links that Steam paints as cards or pills (event cards, the Steam Deck "Learn more"):
    no dark gradient, no blue; cards become option strips */
-html body a:not([class*="btn"]):not([style*="background"]):not(:is(.tab_item, .tab_row_item, .search_result_row, .wishlist_row, .home_tab_button, [href*="/checkout/"])) {
+html body a:not([class*="btn"]):not([style*="background"]):not(:is(.tab_item, .tab_row_item, .search_result_row, .wishlist_row, .home_tab_button, [href*="/checkout/"], .home_page_takeunder)) {
   background-color: transparent !important;
   background-image: none !important;
 }
@@ -329,4 +348,389 @@ html body #global_hover img:not([src*="avatar"]) { filter: grayscale(1) brightne
 /* small status icons (green ticks, the yellow Steam Deck badge) in the palette */
 html body :is(.game_area_details_specs_ctn .icon img, [class*="ResultIcon"], [class*="CheckIcon"]) {
   filter: grayscale(1) brightness(0.5) sepia(0.3);
+}
+
+/* a discount on the hovered row: the salmon chip keeps its ink figure (cream on salmon is 2:1) */
+html body :is(.tab_item, .tab_row_item, .search_result_row, .game_area_dlc_row):is(:hover, .focus, :focus-visible) :is(.discount_pct, [class*="discount_pct"]) {
+  color: var(--nier-ink) !important;
+}
+
+/* carousel page markers: small strips, the current one ink */
+html body .carousel_thumbs > * {
+  background: var(--nier-strip) !important;
+  border-radius: 0 !important;
+}
+html body .carousel_thumbs > :is(.focus, :hover) { background: var(--nier-ink) !important; }
+
+/* carousel arrows: Steam's blue chevron picture is gone with every other background; NieR's
+   triangle instead, ink on a strip */
+html body .carousel_container .arrow {
+  background: var(--nier-strip) !important;
+  border-radius: 0 !important;
+}
+html body .carousel_container .arrow:hover { background: var(--nier-ink) !important; }
+html body .carousel_container .arrow { opacity: 1 !important; }
+html body .carousel_container .arrow > div {
+  background: var(--nier-ink) !important;
+  clip-path: polygon(20% 12%, 85% 50%, 20% 88%);
+}
+html body .carousel_container .arrow.left > div {
+  transform: none !important;
+  clip-path: polygon(80% 12%, 15% 50%, 80% 88%);
+}
+html body .carousel_container .arrow:hover > div { background: var(--nier-paper-hi) !important; }
+
+/* the footer's Valve and Steam marks (white pictures): ink */
+html body #footer :is(img, svg) { filter: brightness(0) opacity(0.7); }
+
+/* ==========================================================================
+   home
+   ========================================================================== */
+
+/* the store menu bar (React; only its data-featuretarget is stable): Steam fades its buttons to
+   45%, and once it sticks to the top its panel is a blur over the page: paper there instead */
+html body :is([data-featuretarget="store-menu-v7"], [role="navigation"]) button { opacity: 1 !important; }
+html body [role="navigation"] button svg,
+html body [role="navigation"] button svg path { fill: currentColor !important; }
+/* (pages of another build, such as /specials, have no data-featuretarget: found by structure) */
+html body :is([data-featuretarget="store-menu-v7"] > div > div > div > .Panel,
+              .Panel:has(> .Panel[role="navigation"])) {
+  background: var(--nier-grid), var(--nier-paper) !important;
+  backdrop-filter: none !important;
+  box-shadow: 0 1px 0 var(--nier-line) !important;
+}
+html body [data-featuretarget="store-menu-v7"] form { background: transparent !important; }
+
+/* the wide banner under the main carousel is art the page sets on the link's class */
+html body a.home_page_takeunder { filter: var(--nier-art-filter, none); }
+html body a.store_main_capsule { box-shadow: none !important; }
+
+/* "Lo más vendido" rank mark (a green and white picture): ink */
+html body .main_reason_topseller img { filter: brightness(0) opacity(0.7); }
+
+/* the tab section's preview: the video is game art, tags are frames like .app_tag */
+html body #tab_preview_container video.tab_preview_video {
+  background: transparent !important;
+  filter: var(--nier-art-filter, none);
+}
+html body #tab_preview_container .tags a {
+  text-decoration: none !important;
+  box-shadow: inset 0 0 0 1px var(--nier-line) !important;
+  padding: 0 6px;
+}
+
+/* "Explorar por categoría": art tiles with an ink label instead of white chips */
+html body .content_hub_capsule_ctn,
+html body .content_hub_capsule_ctn img { border-radius: 0 !important; box-shadow: none !important; }
+html body .content_hub_capsule_ctn img { filter: var(--nier-art-filter, none) !important; }
+html body .content_hub_capsule_ctn .label {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  border-radius: 0 !important;
+  letter-spacing: 0.14em;
+}
+
+/* the discovery queue banner: a paper fade keeps its text off the screenshots, and its
+   button (a div that took Steam blue from a class) is the ink bar */
+html body [data-featuretarget="discovery-queue-home"] [class~="WidgetHeaderCtn"] {
+  background: linear-gradient(90deg, var(--nier-paper) 0 40%, transparent 62%) !important;
+}
+html body [data-featuretarget="discovery-queue-home"] [class~="WidgetHeaderCtn"] > div:last-child {
+  display: inline-block;
+  cursor: pointer;
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  border-style: solid;
+  border-width: 0;
+  border-image: linear-gradient(var(--nier-ink), var(--nier-ink)) 1 0 / 1px 0 / 3px 0;
+}
+
+/* page dots of the React carousels (pure-react-carousel, stable names): square strips */
+html body .carousel__dot rect { fill: var(--nier-strip-hi) !important; rx: 0; }
+html body .carousel__dot span { background: transparent !important; }
+html body .carousel__dot--selected { background: var(--nier-ink) !important; }
+html body .carousel__dot--selected rect { fill: var(--nier-ink) !important; }
+
+/* ==========================================================================
+   search
+   ========================================================================== */
+
+/* the search button and the sort dropdown: Steam dims them to 45% (light text on navy reads at
+   that; ink on a strip does not) */
+html body :is(.searchbar_left button, #sort_by_trigger) { opacity: 1 !important; }
+
+/* filter blocks: each header is a strip with a mark, so the collapsed ones read as buttons */
+html body .search_collapse_block .block_header {
+  background: var(--nier-strip) !important;
+  padding: 3px 8px !important;
+  cursor: pointer;
+}
+html body .search_collapse_block .block_header:hover {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+}
+html body .search_collapse_block .block_header:hover * { color: var(--nier-paper-hi) !important; }
+html body .search_collapse_block.collapsed .block_header::after { content: "\25B8"; float: right; }
+
+/* the results-settings tab (Steam's gear picture is gone with the backgrounds): a strip with
+   three ink rules */
+html body .search_results_filtered_warning .settings_tab {
+  background:
+    linear-gradient(var(--nier-ink), var(--nier-ink)) center 36% / 16px 2px no-repeat,
+    linear-gradient(var(--nier-ink), var(--nier-ink)) center 50% / 16px 2px no-repeat,
+    linear-gradient(var(--nier-ink), var(--nier-ink)) center 64% / 16px 2px no-repeat,
+    var(--nier-strip) !important;
+}
+html body .search_results_filtered_warning .settings_tab:hover {
+  background:
+    linear-gradient(var(--nier-paper-hi), var(--nier-paper-hi)) center 36% / 16px 2px no-repeat,
+    linear-gradient(var(--nier-paper-hi), var(--nier-paper-hi)) center 50% / 16px 2px no-repeat,
+    linear-gradient(var(--nier-paper-hi), var(--nier-paper-hi)) center 64% / 16px 2px no-repeat,
+    var(--nier-ink) !important;
+}
+
+/* the tag filter's "exclude" mark (a blue picture) */
+html body .tab_filter_control_not img { filter: grayscale(1) brightness(0.42) sepia(0.3); }
+
+/* ==========================================================================
+   React content hubs and sales (/category, /genre, /specials, /sale, tag pages)
+   Their readable class names (SaleBackground, StoreSaleDiscountBox...) also exist in the Steam
+   client, so CSS Loader would rewrite .Name to a client hash: they are written [class~="Name"]
+   (`store_shots.py classes` checks).
+   Steam paints these with inline styles, which the blanket rule above leaves alone on
+   purpose (inline images are art): the navy fills and section gradients go here. Only
+   gradient styles are matched, so capsule art set with url() keeps its picture.
+   ========================================================================== */
+html body :is(.react_landing_background, [class~="SaleBackground"]) { background-color: transparent !important; }
+html body [class~="SaleSectionCtn"] div[style*="linear-gradient"] {
+  background-image: none !important;
+  background-color: transparent !important;
+  box-shadow: inset 0 0 0 1px var(--nier-line) !important;
+}
+/* the sticky section tab row: paper under it (Steam blurs the page through it) */
+html body [class~="SaleSectionTabListContainer"] > div:has(> [class~="SaleSectionTabContainer"]) {
+  background: var(--nier-grid), var(--nier-paper) !important;
+  backdrop-filter: none !important;
+  box-shadow: 0 1px 0 var(--nier-line) !important;
+}
+
+/* a capsule's reason banner (Última oportunidad, Más popular...): the ink label, salmon rule
+   instead of Steam's pink / green / orange */
+html body [class~="CapsuleDecorators"] > span {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  border-color: var(--nier-salmon) !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+html body [class~="CapsuleDecorators"] > span * { color: var(--nier-paper-hi) !important; }
+
+/* the React price widget: the discount is the salmon chip, as on the old pages */
+html body [class~="StoreSaleDiscountBox"] {
+  background: var(--nier-salmon) !important;
+  color: var(--nier-ink) !important;
+}
+html body [class~="StoreSalePriceWidgetContainer"] [class~="StoreSaleDiscountBox"] + div > div:first-child {
+  color: var(--nier-ink-soft) !important;
+}
+
+/* ==========================================================================
+   app pages (games, DLC, bundles, packages, the age gate)
+   ========================================================================== */
+
+/* the purchase boxes: a ruled frame, so the title, price and buttons read as one block */
+html body :is(.game_area_purchase_game, .bundle_contents_preview) {
+  background: transparent !important;
+  box-shadow: inset 0 0 0 1px var(--nier-line) !important;
+  border-radius: 0 !important;
+}
+
+/* section rules: every h2 Steam underlines with its blue gradient picture */
+html body :is(h2.gradientbg, .early_access_announcements h2) {
+  background: linear-gradient(var(--nier-line), var(--nier-line)) left bottom / 100% 1px no-repeat !important;
+}
+html body :is(h2.gradientbg span.note, h2 a) { border-color: var(--nier-line) !important; }
+
+/* "Leer más": the fade picture is gone, so the cut text fades out by a mask; the bar is a strip */
+html body .game_page_autocollapse_ctn.collapsed .game_page_autocollapse {
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 70px), transparent);
+}
+html body .game_page_autocollapse_readmore { background: var(--nier-strip) !important; letter-spacing: 0.14em; }
+html body .game_page_autocollapse_readmore:hover { background: var(--nier-ink) !important; color: var(--nier-paper-hi) !important; }
+
+/* system requirements tabs: the open one is the ink bar */
+html body .sysreq_tab { background: var(--nier-strip) !important; border-radius: 0 !important; padding: 2px 10px; }
+html body .sysreq_tab:is(.active, :hover) { background: var(--nier-ink) !important; color: var(--nier-paper-hi) !important; }
+html body .sysreq_tab:is(.active, :hover) * { color: var(--nier-paper-hi) !important; }
+
+/* tags: the hovered one is the ink bar; the "+" keeps its frame */
+html body .glance_tags .app_tag:hover {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  text-decoration: none !important;
+}
+html body .app_tag.add_button { box-shadow: inset 0 0 0 1px var(--nier-line) !important; }
+
+/* features list and pre-purchase label: their spans keep Steam's blue tint */
+html body :is(.game_area_features_list_ctn, [class~="StoreSalePrepurchaseLabel"]) span:not([style*="background"]) {
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* the logged-out "sign in to add to your wishlist" line: a strip band */
+html body .queue_overflow_ctn { background: var(--nier-strip) !important; padding: 6px 10px; }
+
+/* event cards: Steam lays a blurred, darkened copy of the event art under the title */
+html body a[class*="EventCtn"] > div[style*="background-image"] { display: none !important; }
+
+/* a franchise's banner (Dota): its art fades in from the right, the text sits on the strip */
+html body .franchise_notice { box-shadow: none !important; background: var(--nier-strip) !important; }
+html body .franchise_notice .background_image {
+  filter: var(--nier-art-filter, none);
+  -webkit-mask-image: linear-gradient(90deg, transparent 35%, #000 75%);
+}
+html body .franchise_notice .franchise_highlight { box-shadow: none !important; }
+
+/* Steam Awards chips and pictures */
+html body :is(.steamawards2022_app_banner_winner, .steamawards2021_app_banner_winner) {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+}
+html body a[class*="_app_square_ctn"] { border-color: var(--nier-line) !important; }
+html body :is(.steamawards_app_banner_right img, #AwardsDefault img, .communitylink_points_shop_item img) {
+  filter: var(--nier-art-filter, none);
+}
+/* the Metacritic mark (kept by the blanket rule's KEEP list), in ink */
+html body #game_area_metascore .logo { filter: grayscale(1) brightness(0.4); }
+
+/* the highlight player (React, only its feature target is stable): Steam's controls over the
+   film in cream on an ink fade, the selected thumbnail framed in ink, movie marks as ink chips */
+html body .gamehighlight_desktopcarousel video ~ div :is(div, span) { color: var(--nier-paper-hi) !important; }
+html body .gamehighlight_desktopcarousel video ~ div :is(svg, path) { fill: var(--nier-paper-hi) !important; }
+html body .gamehighlight_desktopcarousel div:has(> div[aria-label]) {
+  background: linear-gradient(transparent, rgba(74, 71, 64, 0.85)) !important;
+}
+html body .gamehighlight_desktopcarousel div[aria-label] > div > div:first-child { background: var(--nier-paper-hi) !important; }
+html body .gamehighlight_desktopcarousel img + div:has(> svg) {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  border-radius: 0 !important;
+}
+html body .gamehighlight_desktopcarousel div::after { border-color: var(--nier-ink) !important; border-radius: 0 !important; }
+html body .gamehighlight_desktopcarousel div:has(> svg) + div > div:only-child:empty {
+  background: var(--nier-strip-hi) !important;
+  box-shadow: inset 0 0 0 1px var(--nier-ink) !important;
+}
+
+/* React carousels ("Más como esto"...): the side and bottom buttons are clear until hovered,
+   their scrollbar thumb is ink */
+html body :is(.carousel__back-button, .carousel__next-button) { background: transparent !important; }
+html body :is(.carousel__back-button, .carousel__next-button):hover { background: var(--nier-strip) !important; }
+html body div[style*="inset-inline"]:empty { background: var(--nier-ink) !important; }
+
+/* the age gate: date pickers as fields, "Cancelar" a strip, the heading less spaced */
+html body [role="combobox"] {
+  background: var(--nier-paper-lt) !important;
+  box-shadow: inset 0 0 0 1px var(--nier-line) !important;
+  border-radius: 0 !important;
+}
+html body [role="combobox"]:hover { background: var(--nier-ink) !important; }
+html body [role="combobox"]:hover * { color: var(--nier-paper-hi) !important; }
+html body button ~ a:not([class*="btn"]) { background: var(--nier-strip) !important; }
+html body div:has(> div [role="combobox"]) h2 { letter-spacing: 0.06em !important; }
+
+/* ==========================================================================
+   cart, wishlist, Points Shop, charts, explore, sale pages
+   ========================================================================== */
+
+/* sign-in links Steam draws as a blue button (a span inside the link) */
+html body a[href*="/login/"] > span:only-child {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  border-style: solid !important;
+  border-width: 0 !important;
+  border-image: linear-gradient(var(--nier-ink), var(--nier-ink)) 1 0 / 1px 0 / 3px 0 !important;
+}
+html body a[href*="/login/"]:hover > span:only-child { background: var(--nier-ink-soft) !important; }
+
+/* React buttons that are links (data-accent-color: "Seguir comprando"...): a strip */
+html body a[data-accent-color] { background: var(--nier-strip) !important; }
+html body a[data-accent-color]:hover {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  text-decoration: none !important;
+}
+
+/* "Ver todos" pills of the Points Shop and the content hubs: a frame, full ink */
+html body a > button { opacity: 1 !important; background: transparent !important; box-shadow: inset 0 0 0 1px var(--nier-line) !important; }
+html body a > button:hover { background: var(--nier-ink) !important; color: var(--nier-paper-hi) !important; }
+
+/* the React price widget: the two-figure discount (a span) and the struck price's rule */
+html body [class~="StoreSalePriceWidgetContainer"] > span:first-child {
+  background: var(--nier-salmon) !important;
+  color: var(--nier-ink) !important;
+}
+html body [class~="StoreSalePriceWidgetContainer"] div::before { border-color: var(--nier-ink-soft) !important; box-shadow: none !important; }
+
+/* Points Shop: featured sections lay the item's art, darkened and blurred, under their text and
+   cards: gone (the cards show the item);
+   Steam's UI pictures (points coin, mascots) in the art filter; the header's icon pattern quieter */
+html body div[style*="/community_assets/images/items/"] { display: none !important; }
+html body img[src*="/images/applications/store/"] { filter: var(--nier-art-filter, none); }
+/* the Points Shop's own patterns laid behind the page and its sections (dots, a navy icon tile):
+   decoration, gone */
+html body div[style*="/images/applications/store/"] { background-image: none !important; }
+
+/* charts: the hero art faint under the title, rows on paper, the hovered row the ink bar */
+html body div.Panel > img[src*="/store_item_assets/"][alt=""] { opacity: 0.22 !important; }
+html body tbody tr:has(a[href*="/app/"]) { background: rgba(210, 204, 181, 0.78) !important; }
+html body tbody tr:has(a[href*="/app/"]):is(:hover, :focus-within) { background: var(--nier-ink) !important; }
+html body tbody tr:has(a[href*="/app/"]):is(:hover, :focus-within) :is(td, div, span, a) { color: var(--nier-paper-hi) !important; }
+html body tbody td > div[class*="Focusable"] > span {
+  background: transparent !important;
+  box-shadow: inset 0 0 0 1px currentColor !important;
+}
+
+/* /explore/new/: capsules without Steam's black shadow, the open section tab, the live badge,
+   the slider arrows */
+html body a:is(.newonsteam_headercap, .store_capsule) { box-shadow: none !important; }
+html body .home_tabs_row .home_tab.active { background: var(--nier-ink) !important; }
+html body .home_tabs_row .home_tab.active * { color: var(--nier-paper-hi) !important; }
+html body .store_capsule [class*="broadcast_live_stream"] {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  padding: 0 4px;
+}
+html body :is(.slider_left, .slider_right) > span { filter: grayscale(1) brightness(0.42) sepia(0.3); }
+
+/* sale and event pages: the event's page-wide art printed in the palette and half faded; jump
+   links as strips (the event's own CSS forces a navy colour on them) */
+html body [class~="SaleBackground"] [style*="background-image"][style*="/images/"] {
+  filter: var(--nier-art-filter) !important;
+  opacity: 0.5;
+}
+html body div.SaleCustomCSS .jumplinkbuttons a.LinkButton {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  padding: 4px 10px;
+}
+html body div.SaleCustomCSS .jumplinkbuttons a.LinkButton:hover {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+}
+
+/* Steam's named SVG icons (platforms, calendar, help, share) and the icons in buttons (review
+   votes: blue thumbs, yellow awards) set their own colour and fill: they follow the text, ink,
+   cream on an ink bar */
+html body :is(svg[class*="SVGIcon_"], svg.SocialShareIcon, th svg, button svg) { color: inherit !important; }
+html body :is(svg[class*="SVGIcon_"], svg.SocialShareIcon, th svg),
+html body :is(svg[class*="SVGIcon_"], svg.SocialShareIcon, th svg) :is(path, g, rect, circle),
+html body button svg :is(path, g, rect, circle, polygon) {
+  fill: currentColor !important;
+}
+
+/* game and item art that the theme's art filter list (opt/art.css) does not reach: profile
+   items of the Points Shop, embedded trailers */
+html body :is(img[src*="/economy/"], img[src*="/items/"], iframe[src*="youtube"]) {
+  filter: var(--nier-art-filter, none) !important;
 }
