@@ -134,6 +134,9 @@ the same way first does.
   cards the ink bar, every discount salmon, calendar media printed, 0 console errors. Fixed after
   it: a focused calendar day had no frame on screen (computed, but covered): Valve zooms its
   picture 5% on focus, past the day's edge; the zoom is now clipped to the day.
+- 2026-12-14, Steam Deck (stable), main 9dd077c (5a39d5f): the signed-in recommendations'
+  title is the client's title, the offline frames muted ink, the section headings unchanged;
+  0 off-palette (the checks now count the mint and the salmon as the palette's).
 - 2026-12-14, Steam Deck (stable), main e7cb739 (fa20006): the recommendations' pointer gone,
   the friends' online and in-game frames mint, about's dots mint squares. Changed after it:
   the signed-in title "Recommended for ..." (an h2.pageheader straight in the page_content,
