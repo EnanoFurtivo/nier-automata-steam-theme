@@ -1,5 +1,5 @@
 /* NieR-Automata Desktop theme for CSS Loader. Generated from desktop/dev/src/opt/grid.css by desktop/dev/build.py: edit the source, not this file. */
-html:root {
+html:root:where(:root:not(.GamepadMode), :root:not(.GamepadMode) *) {
   --nier-scan-period: round(calc(var(--nier-screen-h, 100vh) / 170), var(--nier-dpx));
   --nier-scan-line: round(calc(var(--nier-scan-period) * 0.22), var(--nier-dpx));
   --nier-scan-ink: rgba(40, 38, 32, calc(var(--nier-scan-alpha, 0.05) * var(--nier-scan-k, 1)));
