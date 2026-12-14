@@ -32,17 +32,9 @@
   }
   :root .mainbrowser_MainBrowserContainer { bottom: 25px !important; }
   :root .gamepadtoasts_GamepadToastPlaceholder:not(.gamepadtoasts_PositionTop) { bottom: 62px !important; }
-  :root .quickaccessmenu_QuickAccessMenu:not(.quickaccessmenu_HeaderAndFooterVisible) {
-    --nier-qam-screen-h: calc(100vh + 124px);
-    --nier-qam-top: 58px;
-  }
   :root .quickaccessmenu_QuickAccessMenu:not(.quickaccessmenu_HeaderAndFooterVisible) :is(.quickaccessmenu_Title, .remoteplay_QuickAccessTitle) {
     --nier-qam-screen-w: calc(var(--nier-qam-screen-h) * 16 / 10);
     --nier-qam-at: calc(400px - var(--nier-qam-screen-h) * 16 / 10) calc(0px - var(--nier-qam-top));
-  }
-  :root .virtualkeyboard_KeyboardBackspace {
-    font-size: 11px !important;
-    letter-spacing: 0 !important;
   }
 }
 @media (min-height: 471px) and (max-height: 600px) {

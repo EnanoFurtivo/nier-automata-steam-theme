@@ -58,28 +58,13 @@
   }
   /* web pages from Settings stop above the bottom guard (66px reserved, 41px the strip's) */
   :root .mainbrowser_MainBrowserContainer { bottom: 25px !important; }
-  /* the toasts and the Quick Access window follow the shorter chrome (qam.css still writes
-     its own sizes) */
+  /* the toasts follow the shorter chrome (the Quick Access window takes the variables) */
   :root .gamepadtoasts_GamepadToastPlaceholder:not(.gamepadtoasts_PositionTop) { bottom: 62px !important; }
-  :root .quickaccessmenu_QuickAccessMenu:not(.quickaccessmenu_HeaderAndFooterVisible) {
-    --nier-qam-screen-h: calc(100vh + 124px);
-    --nier-qam-top: 58px;
-  }
   /* the Quick Access title band places the page's layers on the screen as Big Picture does:
      the Deck's screen is 16:10, not 16:9 (they sat up to 95px off the page's art around it) */
   :root .quickaccessmenu_QuickAccessMenu:not(.quickaccessmenu_HeaderAndFooterVisible) :is(.quickaccessmenu_Title, .remoteplay_QuickAccessTitle) {
     --nier-qam-screen-w: calc(var(--nier-qam-screen-h) * 16 / 10);
     --nier-qam-at: calc(400px - var(--nier-qam-screen-h) * 16 / 10) calc(0px - var(--nier-qam-top));
-  }
-
-  /* --- on-screen keyboard --------------------------------------------------------------
-     Backspace is a 99px key on the Deck: its X glyph (to x 26 of the key) covered the first
-     letter of the label, right-aligned in the key (BACKSPACE at 13px / 0.08em is 73px wide,
-     at 12px / 0.02em still 68px on the Deck). At 11px with no tracking it is about 61px and
-     starts 4px after the glyph. */
-  :root .virtualkeyboard_KeyboardBackspace {
-    font-size: 11px !important;
-    letter-spacing: 0 !important;
   }
 }
 
