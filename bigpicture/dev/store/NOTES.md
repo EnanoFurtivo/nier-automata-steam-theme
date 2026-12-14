@@ -115,9 +115,13 @@ inject the built file directly do not show this; mapping it the same way first d
   after it: the player's control layer and the wide home banner were drawn as ink bars over their
   picture; the home calendar's capsules were faded by layer 2's charts rule; trailers played
   unprinted; focused classic buttons (`.btn_*`) are white with black text in Valve's sheet.
-- 2026-12-14, living-room TV (stable, latam), the same build: the same two ink bars over the
-  player and the banner, the calendar faded, and the bundle discounts green: CSS Loader had
-  rewritten the `[class~="..."]` selectors (above). Fixed with them.
+- 2026-12-14, living-room TV (stable, latam), the same build, 0 console errors: the same two ink
+  bars over the player and the banner, the calendar faded, and the bundle discounts green: CSS
+  Loader had rewritten the `[class~="..."]` selectors (above). Fixed with them. Also fixed: a
+  focused calendar day swaps in a trailer or screenshot that played unprinted, and a bundle's
+  purchase card (it holds its items' icons) took the picture frame instead of the ink bar.
+  Left: the ProtonDB Badges plugin's badge over the app page (another plugin); one oversized
+  first frame in the cart, gone on the next press (not the theme: its glitch only shifts).
 
 ## Open
 

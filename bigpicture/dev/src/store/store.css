@@ -1040,8 +1040,27 @@ html body :is([data-featuretarget="personal-calendar-home"], [data-featuretarget
   opacity: 1 !important;
 }
 /* trailers and micro-trailers (capsules on focus, the app page's player) print like the art,
-   with the Carátulas option's filter (none when it is off) */
-html body video { filter: var(--nier-art-filter, none) !important; }
+   with the Carátulas option's filter (none when it is off); so does whatever the calendar swaps
+   in on a focused day (a trailer or a screenshot, from hosts the option's list may not know) */
+html body video,
+html body [data-featuretarget="personal-calendar-home"] :is(img, canvas, [style*="background-image"]) {
+  filter: var(--nier-art-filter, none) !important;
+}
+
+/* purchase options: a bundle's card holds its items' small icons, which would make it a picture
+   (frame only) while the single editions take the ink bar; every option takes the ink bar */
+html.GamepadMode body [data-featuretarget="purchase-options"] .gpfocus:not(button):not(#nier-none) {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  box-shadow: var(--nier-shadow) !important;
+  outline: none !important;
+  border-radius: 0 !important;
+}
+html.GamepadMode body [data-featuretarget="purchase-options"] .gpfocus:not(button):not(#nier-none) :where(*:not(svg, svg *, img)) {
+  color: var(--nier-paper-hi) !important;
+  background-color: transparent !important;
+}
+html.GamepadMode body [data-featuretarget="purchase-options"] .gpfocus:not(button):not(#nier-none) :is(svg, svg path) { fill: var(--nier-paper-hi) !important; }
 
 /* the gamepad app page (React) */
 /* its summary table (developer, publisher, date) is a table of Focusable cells like the charts,
