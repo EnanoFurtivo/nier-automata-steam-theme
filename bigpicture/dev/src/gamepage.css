@@ -440,13 +440,15 @@ div.appdetailsachievementssection_Achieved:not(.Panel),
 }
 /* the «…y N logros más» card beside them: the same ink bar when focused, its texts cream. Not
    the sections' paper-and-ink ring (above): the carousel row clips it to the card's height,
-   leaving two side rules; the ink bar is the mark. Its link line ends in an ellipsis instead
-   of being cut at the card's edge */
+   leaving two side rules; the ink bar is the mark. Its link line ends in an ellipsis if the
+   card is ever narrower than it */
 .appdetailssection_AppDetailsSection .appdetailsachievementssection_RemainderContainer.appdetailsachievementssection_Featured.Panel.Focusable:is(.gpfocus, :focus),
 .appdetailsachievementssection_RemainderContainer.appdetailsachievementssection_Featured:is(.gpfocus, :focus) {
   background: var(--nier-ink) !important;
   box-shadow: none !important;
 }
+/* its text ran flush to the card's right edge, on the ink bar too: room for it */
+.appdetailsachievementssection_RemainderContainer.appdetailsachievementssection_Featured { padding-right: 12px !important; }
 .appdetailsachievementssection_RemainderContainer .appdetailsachievementssection_TextSection { min-width: 0 !important; overflow: hidden; }
 .appdetailsachievementssection_RemainderContainer .appdetailsachievementssection_TextSection .appdetailsachievementssection_Desc {
   /* Steam clamps it as a two-line -webkit-box, which draws no ellipsis on one nowrap line */
