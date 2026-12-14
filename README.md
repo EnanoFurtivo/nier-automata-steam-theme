@@ -52,6 +52,9 @@ The Carátulas (covers) option: Color original, Sepia and Paleta NieR.
 - **The Steam Deck** (see below).
 - **Store pages** (see below).
 
+Steam Community pages opened inside Big Picture (profiles, friends' activity) are not themed in
+this version; they keep Steam's own dark look.
+
 ### On the Steam Deck
 
 The Deck shows Big Picture at 1280×800 (16:10). Its adjustments ship in the same theme, so there
@@ -228,9 +231,14 @@ typefaces and focus bar.
 **Status:**
 
 - It is at **v0.1**.
-- It is not on the DeckThemes store either, and it hasn't had the store audit yet.
-- There are no screenshots of it here.
+- It is not on the DeckThemes store yet.
 - As with the main theme, the Steam beta client isn't supported yet.
+
+| ![Library](screenshots/desktop/01-biblioteca.jpg)<br>Library | ![Game page](screenshots/desktop/02-juego.jpg)<br>Game page |
+|---|---|
+| ![Context menu](screenshots/desktop/03-menu-contextual.jpg)<br>Context menu | ![Settings › In Game](screenshots/desktop/04-configuracion.jpg)<br>Settings › In Game |
+
+![Covers: Original colour, Sepia and NieR palette](screenshots/desktop/05-caratulas.jpg)
 
 **What it dresses:**
 
@@ -293,7 +301,7 @@ Publishing to DeckThemes is covered in [shared/docs/STORE.md](shared/docs/STORE.
 | `desktop/` | NieR-Automata Desktop |
 | `shared/` | Build engine and tools (`dev/`), tests, docs, and the canonical `fonts/` and `art/` |
 | `audio/` | Audio Loader pack templates (never audio files) |
-| `screenshots/` | The gallery above: the only screenshots the repository publishes |
+| `screenshots/` | The galleries above (`desktop/` for the desktop theme): the only screenshots the repository publishes |
 
 Each theme folder has:
 

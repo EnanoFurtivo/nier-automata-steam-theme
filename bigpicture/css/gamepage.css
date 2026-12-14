@@ -320,7 +320,8 @@ div.appdetailsachievementssection_Achieved:not(.Panel),
 .appdetailsachievementssection_AchievementCarouselItem > div > div:has(+ img) { display: none !important; }
 .appdetailsachievementssection_AchievementCarouselItem { overflow: hidden !important; }
 .appdetailsachievementssection_AchievementCarouselItem img,
-.achievementiconbase_Icon { box-shadow: 0 0 0 1px var(--nier-ink) !important; border-radius: 0 !important; }
+.achievementiconbase_Icon,
+._gZW9SP73_Icon:not(._gZW9SP73_IconGlow) { box-shadow: 0 0 0 1px var(--nier-ink) !important; border-radius: 0 !important; }
 .appdetailsachievementssection_TextSection .appdetailsachievementssection_Name {
   color: var(--nier-ink) !important;
   font-weight: 400 !important;
