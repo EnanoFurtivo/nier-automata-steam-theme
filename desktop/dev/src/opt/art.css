@@ -10,13 +10,16 @@
      //avatars., /community_assets/images/items/  avatars and their frames
      /economy/image/                              trading cards
      /ugc/                                        community screenshots, artwork and guides
+     /clientassets/                               the beta client's local copies: avatars,
+                                                  achievement icons, the game page hero blur
    plus the animated profile backgrounds (videos) of the friends search.
    Filters go on the <img> elements themselves (not their large containers), which keeps the
    repaint small when scrolling a 4K library. */
 :is(img[src*="/assets/"], img[src*="/customimages/"],
     img[src*="/store_item_assets/"], img[src*="/steam/apps/"], img[src*="/images/apps/"],
     img[src*="//clan."], img[src*="//avatars."], img[src*="/community_assets/images/items/"],
-    img[src*="/economy/image/"], img[src*="/ugc/"], .appdetailscommunityfeed_VideoPreview,
+    img[src*="/economy/image/"], img[src*="/ugc/"], img[src*="/clientassets/"],
+    .appdetailscommunityfeed_VideoPreview,
     video.miniprofile_miniProfileVideoBackground) {
   filter: var(--nier-art-filter) !important;
   transition: filter 0.18s steps(3, end);
