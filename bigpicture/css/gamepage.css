@@ -569,6 +569,7 @@ div.appdetailsachievementssection_Achieved:not(.Panel),
 .gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [role="combobox"] {
   background: transparent !important;
   color: var(--nier-ink) !important;
+  border: 0 solid transparent !important;
   border-bottom: 1px solid currentColor !important;
   border-radius: 0 !important;
   box-shadow: none !important;
@@ -600,12 +601,20 @@ div.appdetailsachievementssection_Achieved:not(.Panel),
   font-style: normal !important;
   opacity: 1;
 }
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [class~="ZjLfk-YYYg2BeAX0wJt3k"] { border-bottom-color: var(--nier-line) !important; }
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) img[class~="M5YgSyrfvCXXY_XYhYzcl"] { box-shadow: 0 0 0 1px var(--nier-ink) !important; }
 .gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [class~="ZjLfk-YYYg2BeAX0wJt3k"]:is(:focus, :focus-visible, :focus-within, .gpfocus) {
   outline: none !important;
   background: var(--nier-ink) !important;
   box-shadow: var(--nier-shadow) !important;
 }
 .gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [class~="ZjLfk-YYYg2BeAX0wJt3k"]:is(:focus, :focus-visible, :focus-within, .gpfocus) * { color: var(--nier-paper-hi) !important; }
+body:has(._3wZikWklEMl4xapKRF27D_ :is(:focus, .gpfocus)) .focusring_FocusRing {
+  outline: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
 div[class~="_1BnbXfdEvRubouJucJRU7z"] {
   --color-achievements-global-progress-common: var(--nier-ink-mute);
   --color-achievements-global-progress-rare: var(--nier-salmon);
