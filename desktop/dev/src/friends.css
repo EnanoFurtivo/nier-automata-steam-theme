@@ -127,6 +127,11 @@ html.friendsui-container body {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
 }
+/* the requests view is open: the button stays pressed, a quieter bar than hover */
+.friendsTabButtonsContainer .friendRequestButton.friendRequestViewActive:not(:hover) {
+  background: var(--nier-active) !important;
+  color: var(--nier-paper-hi) !important;
+}
 /* Steam paints these icons through `color` on their parts (head, body, plus): all ink */
 .friendsTabButtonsContainer svg,
 .friendsTabButtonsContainer svg * { color: inherit !important; fill: currentColor !important; }
@@ -288,6 +293,8 @@ html.friendsui-container body {
 /* group avatars: an ink tile with cream initials, square */
 .ChatRoomGroupAvatar {
   background: var(--nier-ink) !important;
+  /* Steam's slate-blue frame round the tile */
+  border-color: var(--nier-ink) !important;
   border-radius: 0 !important;
 }
 .ChatRoomGroupAvatar_initials {

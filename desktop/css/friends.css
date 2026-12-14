@@ -104,6 +104,10 @@ html.friendsui-container body {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
 }
+.friendsTabButtonsContainer .friendRequestButton.friendRequestViewActive:not(:hover) {
+  background: var(--nier-active) !important;
+  color: var(--nier-paper-hi) !important;
+}
 .friendsTabButtonsContainer svg,
 .friendsTabButtonsContainer svg * { color: inherit !important; fill: currentColor !important; }
 .friendSearchInput,
@@ -242,6 +246,7 @@ html.friendsui-container body {
 .chatRoomName { color: var(--nier-ink) !important; }
 .ChatRoomGroupAvatar {
   background: var(--nier-ink) !important;
+  border-color: var(--nier-ink) !important;
   border-radius: 0 !important;
 }
 .ChatRoomGroupAvatar_initials {

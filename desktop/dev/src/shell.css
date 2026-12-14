@@ -83,8 +83,11 @@
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
 }
+/* the close X is two white-stroked lines that Steam tints slate; the restore icon's squares are
+   outlines, so they keep no fill (as in the dialogs) */
 .steamdesktop_WindowControls svg,
-.steamdesktop_WindowControls svg * { fill: currentColor !important; stroke: currentColor; }
+.steamdesktop_WindowControls svg * { fill: currentColor !important; stroke: currentColor !important; }
+.steamdesktop_WindowControls svg :is(rect, polyline) { fill: none !important; }
 .steamdesktop_WindowControls .title-area-highlight { background: transparent !important; }
 
 /* --- super-nav: STORE  LIBRARY  COMMUNITY  <PROFILE> ------------------------ */
@@ -117,12 +120,14 @@
 /* Steam's blue underline under the open page */
 .supernav_SuperNavMenu .supernav_MenuButton::after,
 .supernav_Selected::after { display: none !important; }
-/* back / forward arrows */
-.supernav_Arrow svg,
-.supernav_Arrow svg * { fill: var(--nier-ink) !important; }
+/* back / forward arrows (the arrow class sits on the svg itself) */
+.supernav_Arrow,
+.supernav_Arrow * { fill: var(--nier-ink) !important; }
 .supernav_Arrow.supernav_Disabled { opacity: 0.35 !important; }
 
 /* --- URL bar (store and community pages) ------------------------------------ */
+/* with web address bars turned off, a 12px navy strip stands in for the bar under the tabs */
+.steamdesktop_URLBarReplacement { background: transparent !important; box-shadow: none !important; }
 .steamdesktop_URLBar {
   background: transparent !important;
   color: var(--nier-ink-soft) !important;
@@ -138,6 +143,8 @@
   background: var(--nier-strip) !important;
   color: var(--nier-ink) !important;
 }
+/* Steam's slate hairline on top of the bar itself; the container draws the theme's rules */
+.bottombar_BottomBar { box-shadow: none !important; }
 .bottombar_BottomBarContainer {
   box-shadow: 0 -1px 0 var(--nier-line), 0 -4px 0 -1px var(--nier-ink) !important;
 }
@@ -162,3 +169,51 @@
 .bottombar_Text,
 .bottombar_StatusLine,
 .bottombar_Percentage { color: inherit !important; }
+/* the icon boxes carry their own slate grey, and "Manage Downloads" a pale blue-grey */
+.bottombar_Icon { color: inherit !important; }
+.bottombar_Queue { color: var(--nier-ink-soft) !important; }
+.bottombar_DownloadStatus:hover .bottombar_Queue { color: inherit !important; }
+
+/* client update banner ("Restart Steam" / "Dismiss"): it slides up over the bottom bar in
+   solid Steam blue; an ink bar with cream type, like a system message */
+.updatealert_Alert {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  box-shadow: inset 0 1px 0 var(--nier-paper-hi), inset 0 -1px 0 var(--nier-paper-hi) !important;
+}
+.updatealert_Alert :is(.updatealert_PrimaryMessage, .updatealert_SecondaryMessage) { color: var(--nier-paper-hi) !important; }
+.updatealert_PrimaryMessage { letter-spacing: 0.14em; text-transform: uppercase; }
+.updatealert_SecondaryMessage { opacity: 0.8; }
+.updatealert_AlertButton {
+  background: transparent !important;
+  color: var(--nier-paper-hi) !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 0 0 1px var(--nier-paper-hi) !important;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.updatealert_AlertButton:hover {
+  background: var(--nier-paper-hi) !important;
+  color: var(--nier-ink) !important;
+}
+
+/* the notifications bell is dimmed to slate grey when nothing is new: ink-mute instead */
+.titlebarcontrols_Icon { color: inherit !important; }
+.titlebarcontrols_NotificationsButton.titlebarcontrols_NoNew:not(:hover) { color: var(--nier-ink-mute) !important; }
+
+/* "Scroll To Top" pill floating over the foot of long lists: pale blue on a dark fade. It sits on
+   top of covers, so it is a solid ink tag (a translucent strip there can't be read) */
+.smartscrollcontainer_ScrollToTopButton > div {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  border-radius: 0 !important;
+  box-shadow: 0 0 0 1px var(--nier-ink), 0 0 0 3px var(--nier-paper), 0 0 0 4px var(--nier-ink), var(--nier-shadow) !important;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-shadow: none !important;
+  transform: translateY(-8px);   /* Steam lets the pill run 2px past the list's foot; lift it so its rules show */
+}
+.smartscrollcontainer_ScrollToTopButton:hover > div {
+  background: var(--nier-paper-hi) !important;
+  color: var(--nier-ink) !important;
+}
