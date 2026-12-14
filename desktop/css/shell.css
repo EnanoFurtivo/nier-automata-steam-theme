@@ -28,7 +28,8 @@
   letter-spacing: var(--nier-track);
   border-radius: 0 !important;
 }
-.rootmenu_RootMenuButton:hover,
+.rootmenu_RootMenuButton.rootmenu_Disabled { color: var(--nier-ink-mute) !important; }
+.rootmenu_RootMenuButton:not(.rootmenu_Disabled):hover,
 .rootmenu_RootMenuButton.gpfocus {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
@@ -92,22 +93,34 @@
   border-bottom: 0 !important;
   text-shadow: none !important;
 }
-.supernav_SuperNavMenu.supernav_Selected .supernav_MenuButton,
-.supernav_SuperNavMenu:hover .supernav_MenuButton {
+.supernav_SuperNavMenu.supernav_Selected:not(.supernav_Disabled) .supernav_MenuButton,
+.supernav_SuperNavMenu:not(.supernav_Disabled):hover .supernav_MenuButton {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
+  box-shadow: var(--nier-shadow) !important;   
   border-style: solid !important;
   border-width: 0 !important;
   border-image: linear-gradient(var(--nier-ink), var(--nier-ink)) 1 0 / 1px 0 / 3px 0 !important;
 }
-.supernav_SuperNavMenu:is(:hover, .supernav_Selected) .supernav_MenuButton {
+.supernav_SuperNavMenu:not(.supernav_Disabled):is(:hover, .supernav_Selected) .supernav_MenuButton {
   animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1, var(--nier-glitch-text) var(--nier-glitch-time) steps(1, end) 1;
 }
+.supernav_SuperNavMenu.supernav_Disabled .supernav_MenuButton { color: var(--nier-ink-mute) !important; }
 .supernav_SuperNavMenu .supernav_MenuButton::after,
 .supernav_Selected::after { display: none !important; }
 .supernav_Arrow,
 .supernav_Arrow * { fill: var(--nier-ink) !important; }
 .supernav_Arrow.supernav_Disabled { opacity: 0.35 !important; }
+.supernav_Arrow {
+  padding-top: 3px !important;
+  padding-bottom: 3px !important;
+  margin-bottom: 6px !important;
+}
+.supernav_Arrow.supernav_Enabled:hover {
+  background: linear-gradient(var(--nier-ink), var(--nier-ink)) right 0 top 0 / 24px 100% no-repeat !important;
+}
+.supernav_Arrow.supernav_Enabled:hover,
+.supernav_Arrow.supernav_Enabled:hover * { fill: var(--nier-paper-hi) !important; }
 .steamdesktop_URLBarReplacement { background: transparent !important; box-shadow: none !important; }
 .steamdesktop_URLBar {
   background: transparent !important;
@@ -145,11 +158,13 @@
   border-radius: 0 !important;
 }
 .bottombar_AddGameButton:hover,
-.bottombar_FriendsButton:hover,
+.bottombar_FriendsButton:not(.bottombar_Disabled):hover,
 .bottombar_DownloadStatusContent:hover {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
 }
+.bottombar_FriendsButton.bottombar_Disabled { color: var(--nier-ink-mute) !important; }
+.bottombar_FriendsButton.bottombar_Disabled .bottombar_Icon { stroke: none !important; }
 .bottombar_BottomBar svg,
 .bottombar_BottomBar svg * { fill: currentColor !important; }
 .bottombar_IconBevel { background: transparent !important; box-shadow: none !important; }
@@ -179,6 +194,10 @@
 .updatealert_Alert :is(.updatealert_PrimaryMessage, .updatealert_SecondaryMessage, .updatealert_DownloadingLabel,
   .updatealert_Percentage, .updatealert_ByteProgress, .updatealert_BytesDownloaded, .updatealert_TimeRemaining,
   .updatealert_PatchNotesLink, .updatealert_FeedbackLink) { color: var(--nier-paper-hi) !important; }
+.updatealert_Alert.updatealert_Error {
+  background: linear-gradient(var(--nier-red), var(--nier-red)) 0 0 / 8px 100% no-repeat, var(--nier-ink) !important;
+  padding-left: 20px !important;
+}
 .updatealert_PrimaryMessage { letter-spacing: 0.14em; text-transform: uppercase; }
 .updatealert_SecondaryMessage { opacity: 0.8; }
 .updatealert_ProgressTrack {
