@@ -74,6 +74,12 @@
     -webkit-line-clamp: 3;
     overflow-wrap: normal;
   }
+  :root .gamepadcontextmenu_BasicContextMenuModal:has(> .gamepadcontextmenu_BasicContextMenuContainer > .gamepadcontextmenu_contextMenuContents > [tone="destructive"] + [tone="destructive"] + [role="separator"] + [tone="destructive"] + [tone="destructive"]) .gamepadcontextmenu_contextMenuItem {
+    --nier-fh: 32px;
+  }
+  :root .gamepadcontextmenu_BasicContextMenuModal:has(> .gamepadcontextmenu_BasicContextMenuContainer > .gamepadcontextmenu_contextMenuContents > [tone="destructive"] + [tone="destructive"] + [role="separator"] + [tone="destructive"] + [tone="destructive"]) .gamepadcontextmenu_ContextMenuSeparator {
+    margin: 6px 0 !important;
+  }
   :root .contentmanagement_DriveUsageText,
   :root .contentmanagement_DriveUsageNumber { font-size: 12px !important; }
   :root .quickaccesscontrols_QuickAccessNotifications .standardtemplates_Title { font-size: 12px !important; }
