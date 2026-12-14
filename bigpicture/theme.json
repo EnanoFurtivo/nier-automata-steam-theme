@@ -58,6 +58,11 @@
     ],
     "css/toasts.css": [
       "toasts"
+    ],
+    "css/plugins.css": [
+      "bigpicture",
+      "QuickAccess",
+      "toasts"
     ]
   },
   "patches": {
