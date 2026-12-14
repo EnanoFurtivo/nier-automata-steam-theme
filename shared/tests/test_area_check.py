@@ -37,6 +37,15 @@ class OwnerTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             area_check.outside("main", paths)
 
+    def test_beta_branches_own_only_their_theme(self):
+        paths = ["bigpicture/css/a.css", "desktop/css/b.css", "audio/x", "shared/dev/build.py",
+                 "README.md", ".github/workflows/beta.yml"]
+        self.assertEqual(area_check.outside("beta-bigpicture", paths), paths[1:])
+        self.assertEqual(area_check.outside("beta-desktop", paths), [paths[0]] + paths[2:])
+        for area in ("beta-audio", "beta-shared", "beta", "beta-"):
+            with self.assertRaises(ValueError, msg=area):
+                area_check.outside(area, paths)
+
 
 class DiffTests(unittest.TestCase):
     """In a throwaway repo: a move out of another area is caught (both paths are listed)."""
@@ -93,6 +102,46 @@ class DiffTests(unittest.TestCase):
         self.git("checkout", "-q", "bigpicture")
         self.git("merge", "-q", "--no-edit", "main")
         self.assertEqual(self.check("bigpicture"), 0)
+
+    def beta_branch(self, name):
+        """A beta branch cut from main, with a desktop/ file on main to work on."""
+        self.git("checkout", "-q", "main")
+        self.write("desktop/d.css", "d\n")
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "desktop on main")
+        self.git("checkout", "-q", "-b", name)
+
+    def test_beta_own_theme_passes_other_theme_fails(self):
+        self.beta_branch("beta-desktop")
+        self.write("desktop/d.css", "beta client fix\n")
+        self.git("commit", "-q", "-am", "beta fix")
+        self.assertEqual(self.check("beta-desktop"), 0)
+        self.assertEqual(self.check("beta-bigpicture"), 1)
+        self.write("bigpicture/b.css", "not ours\n")
+        self.git("commit", "-q", "-am", "touches the other theme")
+        self.assertEqual(self.check("beta-desktop"), 1)
+
+    def test_beta_shared_change_fails(self):
+        self.beta_branch("beta-bigpicture")
+        self.write("shared/a.txt", "engine tweak\n")
+        self.git("commit", "-q", "-am", "shared change on a beta branch")
+        self.assertEqual(self.check("beta-bigpicture"), 1)
+
+    def test_beta_merges_from_main_are_not_counted(self):
+        """What the sync job brings in (main's shared, other theme and own theme changes)."""
+        self.beta_branch("beta-bigpicture")
+        self.write("bigpicture/b.css", "beta\n")
+        self.git("commit", "-q", "-am", "beta fix")
+        self.git("checkout", "-q", "main")
+        self.write("shared/a.txt", "changed on main\n")
+        self.write("desktop/d.css", "changed on main\n")
+        self.write("bigpicture/new.css", "stable fix\n")
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "main moves on")
+        self.git("checkout", "-q", "beta-bigpicture")
+        self.git("merge", "-q", "--no-ff", "--no-edit", "main")
+        self.assertEqual(area_check.changed_paths("main"), ["bigpicture/b.css"])
+        self.assertEqual(self.check("beta-bigpicture"), 0)
 
 
 if __name__ == "__main__":

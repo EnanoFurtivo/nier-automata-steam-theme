@@ -21,6 +21,8 @@
   filter: var(--nier-art-filter) !important;
   transition: filter 0.18s steps(3, end);
 }
+/* the screenshot in a cover's hover card is a background image, not an <img> */
+.appportraithover_ScreenshotImg { filter: var(--nier-art-filter) !important; }
 /* the game page hero can take a lighter print than the capsules */
 .sharedappdetailsheader_ImgContainer img.sharedappdetailsheader_ImgSrc {
   filter: var(--nier-hero-filter) !important;

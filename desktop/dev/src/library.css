@@ -45,6 +45,9 @@
 .gamelisthome_Icon { background-image: none !important; }
 .gamelistdropdown_Bar,
 .gamelistbar_GameListHomeAndSearch { background: transparent !important; }
+/* Steam's slate hairlines: around Home / search, and over the main panel */
+.gamelistbar_GameListHomeAndSearch { box-shadow: none !important; }
+.library_AppDetailsMain { border-top-color: var(--nier-line) !important; }
 
 .gamelistsearchbar_Container,
 .gamelistsearchbar_Container .DialogInput_Wrapper,
@@ -69,7 +72,7 @@
   letter-spacing: 0.14em;
   font-size: 12px !important;
 }
-.gamelistsectionheader_SectionCount { color: var(--nier-ink-mute) !important; }
+.gamelistsectionheader_SectionCount { color: var(--nier-ink-soft) !important; }
 .gamelistsectionheader_SectionRule { background: var(--nier-line) !important; height: 1px !important; }
 .gamelistsectionheader_Container svg,
 .gamelistsectionheader_Container svg * { stroke: var(--nier-ink-soft) !important; fill: none !important; }
@@ -92,7 +95,13 @@
 .gamelistentry_Container.gamelistentry_Uninstalled { color: var(--nier-ink-soft) !important; }
 .gamelistentry_Container.gamelistentry_Uninstalled .gamelistentry_GameListEntryName { opacity: 0.72; }
 .gamelistentry_Container.gamelistentry_Uninstalled:is(:hover, .gamelistentry_Selected) .gamelistentry_GameListEntryName { opacity: 1; }
-.gamelistentry_DownloadProgress { color: var(--nier-salmon) !important; }
+/* a row with a download status drops to weight 300 and reads paler than its neighbours */
+._WUhuT09I_GameListEntryLabels,
+._WUhuT09I_GameListEntryLabels * { font-weight: 400 !important; }
+/* "Update Queued" / "Update Paused": salmon text on the paper can't be read, so a deep salmon;
+   the light one only on the ink bar */
+.gamelistentry_DownloadProgress { color: var(--nier-salmon-ink) !important; }
+.gamelistentry_Container:is(:hover, .gamelistentry_Selected, .gpfocus, .gamelistentry_HasContextMenuOpen) .gamelistentry_DownloadProgress { color: var(--nier-salmon) !important; }
 .gamelistentry_Running .gamelistentry_GameListEntryName::after {
   content: "";
   display: inline-block;
@@ -200,9 +209,64 @@
 .libraryhomenewupdates_EventTimeSpan { background: var(--nier-salmon) !important; color: var(--nier-ink) !important; }
 .libraryhomenewupdates_EventTimeSpan * { color: inherit !important; }
 
-/* covers: a thin ink frame; hover lifts them with the NieR shadow instead of Steam's glow */
+/* covers: square; on hover / keyboard focus they lie flat (no 3D tilt) in an ink frame with a
+   gap, the NieR shadow under them and the cursor pod on the left. The pod and the frame hang
+   on the draggable wrapper, which holds :hover and never moves; the box itself clips. */
 .appportrait_LibraryItemBox { border-radius: 0 !important; }
 .appportrait_LibraryItemBoxShine { display: none !important; }
+.appportrait_Draggable:is(:hover, .gpfocus, :focus-visible, :has(.gpfocus)) .appportrait_LibraryItemBox {
+  transform: none !important;
+  box-shadow: var(--nier-shadow) !important;
+  outline: 2px solid var(--nier-ink) !important;
+  outline-offset: 3px !important;
+}
+.appportrait_Draggable:is(:hover, .gpfocus, :focus-visible, :has(.gpfocus))::before {
+  content: "";
+  position: absolute;
+  left: -32px;
+  top: 50%;
+  width: 22px;
+  height: 12px;
+  margin-top: -6px;
+  background: var(--nier-cursor) center / 22px 12px no-repeat;
+  pointer-events: none;
+  z-index: 3;
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1;
+}
+/* the tear runs on the picture inside the clipped box, never on the wrapper with :hover */
+.appportrait_Draggable:is(:hover, .gpfocus, :focus-visible, :has(.gpfocus)) .appportrait_LibraryItemBox img {
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1;
+}
+
+/* the card beside a hovered cover (title, a screenshot, play time): an ink panel in a double
+   frame, cream text, instead of the slate card over a blurred copy of the cover */
+.appportraithover_AppPortraitHover {
+  background: var(--nier-ink) !important;
+  box-shadow: 0 0 0 1px var(--nier-ink), 0 0 0 4px var(--nier-paper), 0 0 0 5px var(--nier-ink), var(--nier-shadow) !important;
+  border-radius: 0 !important;
+  color: var(--nier-paper-hi) !important;
+}
+.appportraithover_CapsuleBackgroundContainer { display: none !important; }
+.appportraithover_AppTitleContainer {
+  background: transparent !important;
+  box-shadow: inset 0 -1px 0 rgba(236, 230, 210, 0.35);
+}
+.appportraithover_AppTitle {
+  color: var(--nier-paper-hi) !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.appportraithover_AppStatus,
+.appportraithover_AppStatus * { color: var(--nier-paper-hi) !important; }
+.appportraithover_PlaytimeDetails,
+.appportraithover_PlaytimeDetails * { color: rgba(236, 230, 210, 0.75) !important; }
+.appportraithover_PlaytimeDetails .appportraithover_Header {
+  color: var(--nier-paper-hi) !important;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.appportraithover_ScreenshotCrossfade { background: transparent !important; }
 .libraryhome_LibraryHome { background: transparent !important; }
 /* a shelf's name is a dropdown: drawn as a heading, the bar only on hover */
 .libraryhomeshowcases_ShowcaseHeader .DialogDropDown,
@@ -212,7 +276,92 @@
   box-shadow: none !important;
 }
 .libraryhomeshowcases_ShowcaseHeader .DialogDropDown:hover,
-.libraryhomeshowcases_SortingDropDown .DialogDropDown:hover {
+.libraryhomeshowcases_SortingDropDown .DialogDropDown:hover,
+.appgrid_SortingDropDown .DialogDropDown:hover {
   background: var(--nier-ink) !important;
 }
-.libraryhomeshowcases_ShowcaseHeader .DialogDropDown:hover .DialogDropDown_CurrentDisplay { color: var(--nier-paper-hi) !important; }
+.libraryhomeshowcases_ShowcaseHeader .DialogDropDown:hover .DialogDropDown_CurrentDisplay,
+.appgrid_SortingDropDown .DialogDropDown:hover :is(.DialogDropDown_CurrentDisplay, [class~="DialogDropDown_Arrow"]) { color: var(--nier-paper-hi) !important; }
+/* a collection's own page: Steam's navy backdrop and light-grey type, a coloured glow (a blurred
+   copy of each cover) under the covers, and a sort box tinted white for that navy */
+.collectionview_OuterContainer { background: transparent !important; }
+.collectionview_Container { color: var(--nier-ink) !important; }
+.collectionview_CollectionName {
+  color: var(--nier-ink) !important;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.collectionview_SectionCount { color: var(--nier-ink-soft) !important; }
+.collectionview_Rule,
+.appgrid_Rule { background: var(--nier-line) !important; border-color: var(--nier-line) !important; }
+.appgrid_AppGridSectionLabel { color: var(--nier-ink-soft) !important; letter-spacing: 0.14em; }
+.appgrid_LibraryImageBackgroundGlow { display: none !important; }
+.appgrid_SortingDropDown :is(.DialogDropDown_CurrentDisplay, [class~="DialogDropDown_Arrow"]) {
+  background: transparent !important;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* --- Collections (the grid button beside Home) ----------------------------------------
+   Steam paints the page navy and draws white labels; on paper the tiles are ink cards with
+   cream labels, and take the same focus as the covers: an ink frame with a gap and the cursor
+   pod. The tile clips its art; the clip moves to the art so the pod can sit outside. */
+.allcollections_ScrollContainer { background: transparent !important; }
+.allcollections_Header .allcollections_Label {
+  color: var(--nier-ink) !important;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.allcollections_Rule { background: var(--nier-line) !important; border-color: var(--nier-line) !important; }
+.allcollections_Header .infoicon_MoreInfoIcon {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  border-radius: 0 !important;
+}
+.allcollections_Header .infoicon_MoreInfoIconQuestionMark { color: inherit !important; }
+.allcollections_Collection {
+  background: var(--nier-ink) !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: var(--nier-shadow) !important;
+  overflow: visible !important;
+}
+.allcollections_CollectionImage { overflow: hidden !important; }
+.allcollections_CollectionLabel,
+.allcollections_CollectionLabel * {
+  color: var(--nier-paper-hi) !important;
+  text-shadow: 0 1px 2px rgba(40, 38, 32, 0.85) !important;
+}
+.allcollections_CollectionLabelCount { opacity: 0.8; }
+/* "Create a new collection": an option strip, not a dark card */
+.allcollections_Collection.allcollections_NewCollection {
+  background: var(--nier-strip) !important;
+  box-shadow: inset 0 0 0 1px var(--nier-line) !important;
+}
+.allcollections_NewCollection .allcollections_CollectionLabel { color: var(--nier-ink) !important; text-shadow: none !important; }
+.allcollections_NewCollection .allcollections_BigPlus { color: var(--nier-ink) !important; }
+.allcollections_NewCollection .allcollections_BigPlus svg,
+.allcollections_NewCollection .allcollections_BigPlus svg * { fill: currentColor !important; stroke: currentColor !important; }
+.allcollections_Collection:is(:hover, .gpfocus, :focus-visible) {
+  transform: none !important;
+  outline: 2px solid var(--nier-ink) !important;
+  outline-offset: 3px !important;
+}
+.allcollections_Collection.allcollections_NewCollection:is(:hover, .gpfocus, :focus-visible) { background: var(--nier-ink) !important; }
+.allcollections_NewCollection:is(:hover, .gpfocus, :focus-visible) :is(.allcollections_CollectionLabel, .allcollections_BigPlus) { color: var(--nier-paper-hi) !important; }
+.allcollections_Collection:is(:hover, .gpfocus, :focus-visible)::before {
+  content: "";
+  position: absolute;
+  left: -32px;
+  top: 50%;
+  width: 22px;
+  height: 12px;
+  margin-top: -6px;
+  background: var(--nier-cursor) center / 22px 12px no-repeat;
+  pointer-events: none;
+  z-index: 3;
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1;
+}
+.allcollections_Collection:is(:hover, .gpfocus, :focus-visible) .allcollections_CollectionLabel {
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1, var(--nier-glitch-text) var(--nier-glitch-time) steps(1, end) 1;
+}
