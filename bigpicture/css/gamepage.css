@@ -543,6 +543,8 @@ div.appdetailsachievementssection_Achieved:not(.Panel),
 .gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [class~="_3Gs55Ei71cZRSIZfm38P5r"] svg { box-shadow: none !important; }
 .gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [class~="_3Gs55Ei71cZRSIZfm38P5r"] [class~="_1Uk5tL_x68JUZvD1KbKim0"] { box-shadow: inset 0 0 0 1px var(--nier-ink) !important; }
 .gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [class~="_2PyOu3zwFF5EDrnSlW1Xru"] { color: var(--nier-ink) !important; }
+[class~="_2c-xpzS0W1WUVgT3vTqNDB"] > svg :is(path, rect, circle, ellipse, polygon) { fill: var(--nier-ink) !important; }
+:is([class~="_3k-7tOV7O_0MhjP-JHg-lR"], [class~="_2-RSM47O-vDauDjiXL-VUs"]) { display: none !important; }
 .gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [style*="--color-amber-10"] { color: var(--nier-ink) !important; }
 .gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [class~="_1DLGHwAfYnbFVIwbZjO2cn"]:is(:focus, :focus-visible, :focus-within, .gpfocus) {
   outline: none !important;
