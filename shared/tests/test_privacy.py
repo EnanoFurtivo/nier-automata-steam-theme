@@ -172,6 +172,35 @@ class PrivacyTest(unittest.TestCase):
         self.assertIn("captura que no es JPEG (no lleva el marcador de privacidad)",
                       self.repo.rules())
 
+    def test_library_file_tracked(self):
+        self.repo.commit({"shared/shots/desktop/settings/a.json": "{}"})
+        rule = "archivo de la biblioteca de capturas (shared/shots/) en git"
+        found = [w for w, r, _ in self.repo.check() if r == rule]
+        self.assertTrue(any(w.startswith("árbol") for w in found), found)
+        self.assertTrue(any(w.startswith("historial") for w in found), found)
+
+    def test_library_file_staged_or_addable(self):
+        rule = "archivo de la biblioteca de capturas (shared/shots/) en git"
+        self.repo.write({"shared/shots/notes.txt": "x"})          # git add -A would take it
+        self.assertIn(rule, self.repo.rules())
+        self.repo.git("add", "shared/shots/notes.txt")             # staged
+        self.assertIn(rule, self.repo.rules())
+
+    def test_library_ignored_by_its_own_gitignore_passes(self):
+        self.repo.write({"shared/shots/.gitignore": "*\n",
+                         "shared/shots/desktop/settings/x.png": b"\x89PNG",
+                         "shared/shots/desktop/settings/x.json": "{}"})
+        self.assertEqual(self.repo.check(), [])
+
+    def test_image_outside_screenshots(self):
+        rule = "imagen fuera de screenshots/"
+        for ext in ("png", "jpg", "jpeg", "webp", "gif", "bmp", "avif", "PNG"):
+            self.repo.commit({f"bigpicture/art/x.{ext}": b"img"})
+        found = {w for w, r, _ in self.repo.check() if r == rule and w.startswith("árbol")}
+        self.assertEqual(len(found), 8, found)
+        self.repo.commit({"screenshots/ok.jpg": jpeg(b"nier-privacy")})
+        self.assertNotIn("árbol screenshots/ok.jpg", {w for w, r, _ in self.repo.check() if r == rule})
+
     def test_denylist_never_printed(self):
         self.repo.commit({"notas.txt": f"{FAKE_EMAIL}\n"}, author=f"Fulano <{FAKE_EMAIL}>")
         deny = self.repo.path.parent / (self.repo.path.name + ".deny")

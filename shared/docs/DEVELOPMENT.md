@@ -147,3 +147,55 @@ misses go to the report. Load the translated `css/` on the beta machine in place
 own (never edit CSS Loader's `css_translations.json`), and run tests with
 `NIER_TRANSLATIONS=beta-local.json`. Never commit a translated `css/`: the beta branches must
 still build with DeckThemes' `beta.json`.
+
+## Screenshots
+
+Every session keeps its screenshots in one local library, `<main checkout>/shared/shots/`,
+through `shared/dev/tools/shots.py`. The main checkout is the parent of
+`git rev-parse --git-common-dir`, so every worktree writes into the same folder;
+`NIER_SHOTS=<folder>` overrides it. The library never goes to GitHub: it has mode 700 and its
+own `.gitignore` (`*`), the root `.gitignore` lists it too, and `privacy_check` fails on any
+file under `shared/shots/` that git tracks or would add.
+
+```sh
+python3 -m shared.dev.tools.shots capture --screen library-home --title '^Steam$'      # or --url TEXT; --full-page
+python3 -m shared.dev.tools.shots import shot.png deck:Pictures/x.png --screen settings   # local, living:/path, deck:/path (scp)
+python3 -m shared.dev.tools.shots find --theme desktop --screen store-app --since 2026-12-01 --long
+python3 -m shared.dev.tools.shots latest --machine deck
+python3 -m shared.dev.tools.shots compare store-home --across theme                 # or lane, machine; --grid
+python3 -m shared.dev.tools.shots gallery                                           # <library>/index.html, opens with file://
+python3 -m shared.dev.tools.shots mask FILE --rect 0,0,320,48 --personal no         # a masked copy; the original stays
+python3 -m shared.dev.tools.shots migrate .shots --theme desktop                    # copy a folder of old shots in
+python3 -m shared.dev.tools.shots screens                                           # the screen names
+```
+
+- **Layout:** `<theme>/<screen>/<YYYYmmdd-HHMMSS>_<machine>_<lane>_<rand>.png`, with a `.json`
+  sidecar and a `.thumb.jpg` beside it. Themes: `bigpicture`, `desktop`, `ref` (NieR:Automata
+  references), `other`. Lanes: `stable`, `beta`, `store`.
+- **Screens** come from `shared/dev/tools/shots_screens.json`, so the same screen has the same
+  name in every theme: library, game page, settings and properties pages (`settings-<route>`,
+  `properties-<route>`), Big Picture side menus, desktop windows and menus, `store-<page>` (the
+  page names of `desktop/dev/store/store_shots.py`) and the NieR references. `unsorted` is only
+  for imports. A new screen goes through the `shared` branch; never rename one that has
+  captures.
+- **Machines** are `pc`, `living` and `deck`, never host or user names. `capture` takes
+  `NIER_MACHINE`, or `pc` when `NIER_CDP` is this PC's Steam; otherwise pass `--machine`.
+  Theme and lane default from the branch name (`beta-*` → beta, `storepages-*` → store).
+- **Sidecar:** theme, screen, lane, machine, capture time; Steam channel, build and UI language
+  (read from Steam when it can, or `--channel`, `--build`, `--lang`); repo branch and commit;
+  the theme's options (CSS Loader `get_themes`, read only; `--no-options` skips it); viewport
+  and image size; `personal`, masked regions; tags, notes; source (capture or import), the
+  original path, and a hash that keeps the same image from being imported twice.
+- **Capture** clips the visible viewport at the scroll position at CDP scale 1 (never below
+  1: Steam re-renders the window small) and only the thumbnail is shrunk.
+- **Personal data:** a capture is marked `personal` unless `--no-personal` says no account data
+  is visible; imports and migrated shots are assumed personal (NieR references are not). The
+  gallery badges them. To use one anywhere, mask it into a copy first, and check it.
+- **Concurrency:** names are unique, files are written to a temporary name and then moved into
+  place, the sidecar last. There is no shared index: `find`, `latest`, `compare` and `gallery`
+  read the sidecars.
+- **Inside the main checkout** (another session's working tree) the tool writes only into
+  `shared/shots/` and runs no git command there except `rev-parse`.
+- **Published images:** only `screenshots/` (the README gallery, privacy-mode JPEGs; the store
+  images are picked from it). `privacy_check` fails on any image anywhere else, and tests make
+  their images with PIL at run time instead of committing them.
