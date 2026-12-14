@@ -103,6 +103,35 @@ div[style*="background: orange"][style*="border-radius: 50%"] {
 .deckyErrorBoundary .swipe-prompt span { background: transparent !important; }
 .deckyErrorBoundary .swipe-prompt::before,
 .deckyErrorBoundary .swipe-prompt::after { border-bottom-color: var(--nier-line) !important; }
+._b5GQsn5s_PanelSectionTitle {
+  display: flex !important;
+  align-items: center;
+  gap: 10px;
+  color: var(--nier-ink) !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.22em !important;
+  text-transform: uppercase;
+  padding-bottom: 6px !important;
+}
+._b5GQsn5s_PanelSectionTitle::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  background: var(--nier-ink);
+}
+._b5GQsn5s_PanelSectionTitle::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--nier-line);
+}
+._b5GQsn5s_PanelSectionTitle * { color: inherit !important; }
+._b5GQsn5s_PanelSectionTitle > ._b5GQsn5s_Text {
+  flex: 0 1 auto !important;
+  width: auto !important;
+}
 div[style*="margin-top: 40px"][style*="rgb(14, 20, 27)"] { background: transparent !important; }
 [class~="CSSLoader_ThemeCard_Container"] {
   background: var(--nier-strip) !important;
