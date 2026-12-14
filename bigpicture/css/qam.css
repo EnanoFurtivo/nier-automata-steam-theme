@@ -197,7 +197,7 @@
   text-shadow: var(--nier-title-ghost) !important;
   text-transform: uppercase;
   white-space: normal !important;
-  text-wrap: balance;
+  text-wrap: balance !important;
   overflow: visible !important;
   position: relative;
   padding-left: 30px !important;

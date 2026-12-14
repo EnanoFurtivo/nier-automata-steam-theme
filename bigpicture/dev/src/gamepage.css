@@ -91,6 +91,20 @@
 .appactionbutton_PlayButton::after,
 .appactionbutton_PlayButton.gpfocus::after { content: none !important; display: none !important; }
 
+/* the stop button Steam may draw beside Reanudar while the game runs (an X square; red when
+   it would force the quit): a strip square with an ink glyph, the ink bar when focused, the
+   theme's red for a forced quit (Steam: a translucent slate square, white focus, #de3618) */
+.appactionbutton_ShutdownAppButton {
+  background: var(--nier-strip) !important;
+  border-radius: 0 !important;
+}
+.appactionbutton_ShutdownAppButton svg { fill: var(--nier-ink) !important; color: var(--nier-ink) !important; }
+.appactionbutton_ShutdownAppButton svg :is(circle, polyline) { stroke: var(--nier-ink) !important; }
+.appactionbutton_ShutdownAppButton.gpfocus { background: var(--nier-ink) !important; box-shadow: var(--nier-shadow) !important; }
+.appactionbutton_ShutdownAppButton.gpfocus.appactionbutton_ForceShutdownButton { background: var(--nier-red) !important; }
+.appactionbutton_ShutdownAppButton.gpfocus svg { fill: var(--nier-paper-hi) !important; color: var(--nier-paper-hi) !important; }
+.appactionbutton_ShutdownAppButton.gpfocus svg :is(circle, polyline) { stroke: var(--nier-paper-hi) !important; }
+
 /* stats next to the button */
 .appdetailsplaysection_PlayBarLabel {
   color: var(--nier-ink-soft) !important;
