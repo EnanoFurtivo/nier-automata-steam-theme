@@ -30,10 +30,11 @@
 .gamepadpagedsettings_PagedSettingsDialog_PageListItem {
   position: relative;
   --nier-fh: 36px;
-  height: var(--nier-fh) !important;
+  height: auto !important;
   min-height: var(--nier-fh) !important;
   margin: 0 0 calc(var(--nier-fh) * 0.22) !important;
-  padding: 0 12px !important;
+  padding: 6px 12px !important;
+  box-sizing: border-box;
   background: rgba(128, 119, 106, 0.35) !important;
   color: var(--nier-ink) !important;
   border: none !important;
@@ -48,6 +49,8 @@
   transform: none !important;
   padding: 0 !important;
   width: auto !important;
+  min-width: 0;
+  flex: 1 1 auto;
   display: flex;
   align-items: center;
 }
@@ -66,6 +69,9 @@
   font-weight: 400 !important;
   letter-spacing: 0.04em;
   margin: 0 !important;
+  white-space: normal;
+  min-width: 0;
+  line-height: 1.25;
 }
 .gamepadpagedsettings_PagedSettingsDialog_PageListItem.gamepadpagedsettings_Active {
   background: var(--nier-active) !important;
