@@ -75,6 +75,14 @@
     margin-right: calc(52px - 100%);
     background-clip: content-box !important;
   }
+  :root .quickaccessmenu_TabGroupPanel div[class~="CSSLoader_QAM_CollapseButton_Container"] .gamepaddialog_FieldChildrenInner > .DialogButton:has(> svg:only-child)::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -5px;
+    bottom: -9px;
+  }
   :root [class~="DialogDropDown_CurrentDisplay"] {
     font-size: 15px !important;
     letter-spacing: 0.04em !important;
@@ -98,6 +106,17 @@
   }
   :root .gamepadcontextmenu_BasicContextMenuModal:has(> .gamepadcontextmenu_BasicContextMenuContainer > .gamepadcontextmenu_contextMenuContents > [tone="destructive"] + [tone="destructive"] + [role="separator"] + [tone="destructive"] + [tone="destructive"]) .gamepadcontextmenu_ContextMenuSeparator {
     margin: 6px 0 !important;
+  }
+  :root .gamepadtabbedpage_TabTitle {
+    font-size: 13px !important;
+    letter-spacing: 0.1em !important;
+  }
+  :root .gamepadtabbedpage_Tab {
+    padding-left: 10px !important;
+    padding-right: 8px !important;
+  }
+  :root [class~="CssLoader_ThemeBrowser_ScaleSlider"] .gamepaddialog_FieldChildrenInner {
+    min-width: 0 !important;
   }
   :root .contentmanagement_DriveUsageText,
   :root .contentmanagement_DriveUsageNumber { font-size: 12px !important; }

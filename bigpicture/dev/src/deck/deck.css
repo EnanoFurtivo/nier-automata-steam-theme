@@ -153,6 +153,17 @@
     /* important: the ■'s colours (red for Shutdown…) come in background shorthands */
     background-clip: content-box !important;
   }
+  /* CSS Loader's options handle (qam.css) is a 68x18 chip under its theme's toggle: 3.2 mm,
+     a hard tap. The chip stays as it is; an empty ::after reaches 5px above it (6px short of
+     the toggle) and 9px below (to the row's rule), and a tap there lands on the handle: 32px */
+  :root .quickaccessmenu_TabGroupPanel div[class~="CSSLoader_QAM_CollapseButton_Container"] .gamepaddialog_FieldChildrenInner > .DialogButton:has(> svg:only-child)::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -5px;
+    bottom: -9px;
+  }
 
   /* --- fit ------------------------------------------------------------------------------ */
   /* a drop-down's value (16px at 0.06em) ended in an ellipsis in its 215px box on the Deck:
@@ -194,6 +205,25 @@
   }
   :root .gamepadcontextmenu_BasicContextMenuModal:has(> .gamepadcontextmenu_BasicContextMenuContainer > .gamepadcontextmenu_contextMenuContents > [tone="destructive"] + [tone="destructive"] + [role="separator"] + [tone="destructive"] + [tone="destructive"]) .gamepadcontextmenu_ContextMenuSeparator {
     margin: 6px 0 !important;
+  }
+  /* tab strips: the TV's 14px capitals at 0.18em (library.css) made Animation Changer's
+     three tabs 830px wide in the Deck's 732px strip, the third ("ABOUT ANIMATION CHANGER")
+     cut at the screen's edge until R1 slid the strip; Steam's own mixed case fits. At 13px
+     and 0.1em, with 10 and 8px inside each tab, they fit. The strips that already fit (home,
+     a game's page, search) only draw tighter, and the library's still slides */
+  :root .gamepadtabbedpage_TabTitle {
+    font-size: 13px !important;
+    letter-spacing: 0.1em !important;
+  }
+  :root .gamepadtabbedpage_Tab {
+    padding-left: 10px !important;
+    padding-right: 8px !important;
+  }
+  /* CSS Loader's theme browser keeps its card-size slider in a box a fifth of the row wide
+     (155px on the Deck), and Steam gives a slider's field 250px at least: the slider ran
+     107px past the screen's right edge, with or without the theme. Here it takes its box */
+  :root [class~="CssLoader_ThemeBrowser_ScaleSlider"] .gamepaddialog_FieldChildrenInner {
+    min-width: 0 !important;
   }
 
   /* --- small text -----------------------------------------------------------------------
