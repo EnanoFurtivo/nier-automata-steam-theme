@@ -228,8 +228,7 @@
 }
 .quickaccessmenu_Title *,
 .remoteplay_QuickAccessTitle * { color: inherit !important; }
-.quickaccesscontrols_PanelSectionTitle,
-._b5GQsn5s_PanelSectionTitle {
+.quickaccesscontrols_PanelSectionTitle {
   display: flex !important;
   align-items: center;
   gap: 10px;
@@ -240,24 +239,21 @@
   text-transform: uppercase;
   padding-bottom: 6px !important;
 }
-.quickaccesscontrols_PanelSectionTitle::before,
-._b5GQsn5s_PanelSectionTitle::before {
+.quickaccesscontrols_PanelSectionTitle::before {
   content: "";
   flex: none;
   width: 7px;
   height: 7px;
   background: var(--nier-ink);
 }
-.quickaccesscontrols_PanelSectionTitle::after,
-._b5GQsn5s_PanelSectionTitle::after {
+.quickaccesscontrols_PanelSectionTitle::after {
   content: "";
   flex: 1;
   height: 1px;
   background: var(--nier-line);
 }
 .quickaccesscontrols_Text,
-.quickaccesscontrols_PanelSectionTitle *,
-._b5GQsn5s_PanelSectionTitle * { color: inherit !important; }
+.quickaccesscontrols_PanelSectionTitle * { color: inherit !important; }
 .quickaccesscontrols_PanelSectionTitle > .quickaccesscontrols_Text {
   flex: 0 1 auto !important;
   width: auto !important;

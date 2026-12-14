@@ -161,6 +161,40 @@ div[style*="background: orange"][style*="border-radius: 50%"] {
 .deckyErrorBoundary .swipe-prompt::before,
 .deckyErrorBoundary .swipe-prompt::after { border-bottom-color: var(--nier-line) !important; }
 
+/* --- full-screen plugin pages: section titles ------------------------------------- */
+/* Steam's panel section title from its other module (CSS Loader › Settings › INSTALLED THEMES;
+   white at 70%): the quick access panel's square · LABEL · hairline (qam.css). Here, not in
+   qam.css: these pages render in the Big Picture window, which qam.css never reaches */
+._b5GQsn5s_PanelSectionTitle {
+  display: flex !important;
+  align-items: center;
+  gap: 10px;
+  color: var(--nier-ink) !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.22em !important;
+  text-transform: uppercase;
+  padding-bottom: 6px !important;
+}
+._b5GQsn5s_PanelSectionTitle::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  background: var(--nier-ink);
+}
+._b5GQsn5s_PanelSectionTitle::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--nier-line);
+}
+._b5GQsn5s_PanelSectionTitle * { color: inherit !important; }
+._b5GQsn5s_PanelSectionTitle > ._b5GQsn5s_Text {
+  flex: 0 1 auto !important;
+  width: auto !important;
+}
+
 /* --- CSS Loader · theme browser (/cssloader/theme-manager) ------------------------- */
 /* the page sits in a navy box of its own (inline style): the shared page shows through, so
    its tabs, drop-downs, search field and buttons sit on paper like Steam's own pages */
