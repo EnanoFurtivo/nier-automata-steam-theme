@@ -14,16 +14,24 @@ The store is Valve's web site: plain, unhashed classes. desktop.selector() takes
 classes are written here as attribute selectors (`classes("tab_item")` -> `[class~="tab_item"]`),
 which it leaves alone.
 
-Every test restores what it changed: the store web view goes back to the URL and scroll it
-had, keyboard focus is dropped, the mouse is parked, and DesktopCase.tearDown returns the main
-window to its starting route. Nothing is ever clicked: the pages are opened with
-location.assign, rows are hovered and focused with Tab only. Text is never matched (the store
-may be in any language).
+Steam rate-limits store traffic, so the module loads as few pages as it can, one at a time and
+at least NIER_STORE_GAP seconds apart (15 by default). It shares the store budget with the
+other store sessions: each load is a line in the fetch log
+(~/.cache/nier-store-dev/steam-fetch-log.jsonl, or NIER_STORE_FETCH_LOG), nothing loads once
+that log holds 40 loads in the last hour, and the first error page (429 or any status of 400 and
+above) stops every store test for the run. Each class opens its page once, the
+tests in it only scroll, hover and Tab, and the store web view's URL and the main window's
+route are put back once, when the module ends. Every test drops keyboard focus, parks the mouse
+and puts the scroll back. Nothing is ever clicked: the pages are opened with location.assign,
+rows are hovered and focused with Tab only. Text is never matched (the store may be in any
+language).
 """
 import json
+import os
 import re
 import time
 import unittest
+from pathlib import Path
 
 from shared.tests.live.desktop import driver as desktop
 from shared.tests.live.desktop.contract import DesktopCase, INK, INK_SOFT, PAPER_HI, close_to
@@ -147,16 +155,102 @@ def scroll_to(page, css, top=80):
     return ok
 
 
+NAV_GAP = float(os.environ.get("NIER_STORE_GAP", "15"))   # seconds between store page loads
+HOURLY_BUDGET = 40                                         # loads per hour, every lane together
+RUN_BUDGET = int(os.environ.get("NIER_STORE_MAX_LOADS", "4"))   # loads in one run of this module
+FETCH_LOG = Path(os.environ.get("NIER_STORE_FETCH_LOG") or
+                 Path.home() / ".cache" / "nier-store-dev" / "steam-fetch-log.jsonl")
+_last_load = [0.0]
+_loads = []             # the loads of this run
+_stopped = []           # the reason store loads stopped for this run (an error page)
+# what the module found, put back by tearDownModule: the main window's route, the store's URL
+_initial = {"route": None, "href": None}
+
+
+def _log_times():
+    try:
+        lines = FETCH_LOG.read_text(encoding="utf-8").splitlines()
+    except OSError:
+        return []
+    out = []
+    for line in lines:
+        try:
+            out.append(float(json.loads(line)["t"]))
+        except (ValueError, KeyError, TypeError):
+            pass
+    return out
+
+
+def throttle():
+    """Before a store page load: skip if loads stopped or the shared hourly budget is spent; wait
+    until NAV_GAP seconds have passed since the last load of any lane; log this one."""
+    if _stopped:
+        raise unittest.SkipTest(f"cargas de la tienda detenidas: {_stopped[0]}")
+    if len(_loads) >= RUN_BUDGET:
+        raise unittest.SkipTest(f"esta corrida ya cargó {RUN_BUDGET} páginas de la tienda (NIER_STORE_MAX_LOADS)")
+    now = time.time()
+    times = _log_times()
+    if sum(1 for t in times if now - t < 3600) >= HOURLY_BUDGET:
+        raise unittest.SkipTest(f"presupuesto de la tienda agotado ({HOURLY_BUDGET} cargas en la última hora)")
+    last = max([_last_load[0]] + [t for t in times if t <= now])
+    if last + NAV_GAP > now:
+        time.sleep(last + NAV_GAP - now)
+    _last_load[0] = time.time()
+    _loads.append(_last_load[0])
+    FETCH_LOG.parent.mkdir(parents=True, exist_ok=True)
+    with FETCH_LOG.open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps({"t": round(_last_load[0], 3), "lane": "test-desktop"}) + "\n")
+
+
+def check_status(page):
+    """Stop every later store load at the first error page (429, or any status >= 400)."""
+    status = page.eval("performance.getEntriesByType('navigation')[0]?.responseStatus ?? 0")
+    if status and status >= 400:
+        _stopped.append(f"HTTP {status} en {page.eval('location.pathname')}")
+        raise unittest.SkipTest(f"la tienda respondió {status}: se detienen las cargas (esperar 1 h)")
+
+
+def setUpModule():
+    if os.environ.get("NIER_LIVE") != "1" or not desktop.reachable():
+        return
+    try:
+        _initial["route"] = desktop.route()
+        st = desktop.store()
+        if st.exists():
+            _initial["href"] = st.eval("location.href")
+    except Exception:
+        pass
+
+
+def tearDownModule():
+    st = desktop.store()
+    try:
+        if _initial["href"] and st.exists() and st.eval("location.href") != _initial["href"]:
+            goto(st, _initial["href"])
+    except unittest.SkipTest:
+        pass   # loads stopped or budget spent: the web view stays where it is
+    finally:
+        if _initial["route"] and desktop.route() != _initial["route"]:
+            desktop.navigate(_initial["route"], wait=1.0)
+
+
+# the web view is on `url` (its query too, when `url` has one; any hash)
+AT_JS = """(u => { const a = new URL(u), b = location;
+  return a.origin === b.origin && a.pathname === b.pathname && (!a.search || a.search === b.search); })(%s)"""
+
+
 def goto(page, url, ready="true", timeout=25):
-    """Open `url` in the store web view (location.assign) and wait until the new document is
-    loaded and `ready` (JS) holds. Redirects are fine (app/570/ -> app/570/Dota_2/)."""
+    """Open `url` in the store web view (location.assign), throttled, and wait until the new
+    document is loaded and `ready` (JS) holds. Redirects are fine (app/570/ -> app/570/Dota_2/)."""
+    throttle()
     origin = page.eval("performance.timeOrigin")
     try:
         page.eval(f"location.assign({json.dumps(url)}); 1")
     except cdp.CDPError:                               # the old document went away mid-reply
         pass
-    desktop.wait_for(page, f"performance.timeOrigin !== {origin!r} && document.readyState === 'complete' "
-                           f"&& !!({ready})", timeout)
+    desktop.wait_for(page, f"performance.timeOrigin !== {origin!r} && document.readyState === 'complete'", timeout)
+    check_status(page)
+    desktop.wait_for(page, f"!!({ready})", timeout)
     time.sleep(1.0)                                    # the store's scripts fill the page after load
 
 
@@ -175,8 +269,9 @@ class StoreCase(DesktopCase):
         cls.grid = desktop.get_patch("Cuadrícula") != "No"
 
     def setUp(self):
-        super().setUp()                                # remembers the main window's route
-        self._href, self._scroll = None, 0
+        super().setUp()
+        self._route = None                             # the main window stays on the store until
+        self._href, self._scroll = None, 0             # tearDownModule puts its route back
         try:
             self.show_store()
         except BaseException:                          # skip or failure: unittest runs no tearDown
@@ -194,13 +289,15 @@ class StoreCase(DesktopCase):
         else:
             if self.store.exists():                    # alive but hidden: back to this URL after
                 self._href = self.store.eval("location.href")
+            throttle()
             desktop.open_store()
             desktop.wait_for(self.store, "document.readyState === 'complete' && document.visibilityState === 'visible'", 20)
+            check_status(self.store)
             self._href = self._href or self.store.eval("location.href")
             self._scroll = 0
         if not self.store.eval("getComputedStyle(document.documentElement).getPropertyValue('--nier-paper').trim()"):
             self.fail("el tema no está inyectado en la tienda (pestaña storepages de CSS Loader)")
-        if self.url and self.store.eval("location.href") != self.url:
+        if self.url and not self.store.eval(AT_JS % json.dumps(self.url)):
             goto(self.store, self.url, self.ready)
             if self.store.eval("location.pathname.startsWith('/agecheck')"):
                 self.skipTest(f"la tienda pide verificar la edad en {self.url}")
@@ -226,11 +323,9 @@ class StoreCase(DesktopCase):
             raise RuntimeError("falló la limpieza del tearDown: " + "; ".join(errors))
 
     def restore_store(self):
-        if not self._href or not self.store.exists():
-            return
-        if self.store.eval("location.href") != self._href:
-            goto(self.store, self._href)
-        self.store.eval(f"scrollTo(0, {int(self._scroll or 0)}); 1")
+        """The scroll back (the URL stays this class's page; tearDownModule puts it back)."""
+        if self.store.exists():
+            self.store.eval(f"scrollTo(0, {int(self._scroll or 0)}); 1")
 
     # ---------------------------------------------------------------- helpers
     def surface(self, name, paper=PAPER_MIN, **kw):
@@ -473,6 +568,17 @@ class StoreSearchTest(StoreCase):
         scroll_to(self.store, SEARCH_ROWS)
         i = self.tab_onto(SEARCH_ROW, "resultado (teclado)", start=0)
         self.row_checks(SEARCH_ROW, i, "resultado (teclado)", glitch=self.glitch_on())
+
+
+
+
+def load_tests(loader, tests, pattern):
+    """Home first (the page the store web view opens on), then the app page and the search:
+    one load each, so a run stays within RUN_BUDGET."""
+    suite = unittest.TestSuite()
+    for case in (StoreHomeTest, StoreAppPageTest, StoreSearchTest):
+        suite.addTests(loader.loadTestsFromTestCase(case))
+    return suite
 
 
 if __name__ == "__main__":
