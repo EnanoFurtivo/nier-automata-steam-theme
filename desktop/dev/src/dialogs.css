@@ -863,3 +863,105 @@ html:not(.ModalDialogPopup) .ModalPosition_Content > .DialogContent {
    online blue: it follows the name, as in the friends list */
 .personastatusicons_PersonaStatusIcon svg,
 .personastatusicons_PersonaStatusIcon svg * { fill: currentColor !important; }
+
+/* --- Steam's newer dropdown (a div[role=combobox] whose classes no translations list names), e.g.
+   Settings > Notifications > "Notify me via": the theme's dropdown strip instead of slate with
+   white text and an ink-soft value; the ink bar under the pointer or open */
+:is(.PopupFullWindow, .ModalPosition) div[role="combobox"] {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  font-weight: 400 !important;
+  letter-spacing: var(--nier-track);
+}
+:is(.PopupFullWindow, .ModalPosition) div[role="combobox"]:is(:hover, [aria-expanded="true"]) {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  box-shadow: var(--nier-shadow) !important;
+}
+:is(.PopupFullWindow, .ModalPosition) div[role="combobox"] * { color: inherit !important; }
+:is(.PopupFullWindow, .ModalPosition) div[role="combobox"] svg,
+:is(.PopupFullWindow, .ModalPosition) div[role="combobox"] svg * { fill: currentColor !important; }
+/* its open list (a listbox beside it, not a menu window): the dropdown menus' paper sheet with an
+   ink frame, ink options, the ink bar under the pointer or chosen; a disabled option faded; the
+   option's checkbox the theme's square instead of a navy box */
+:is(.PopupFullWindow, .ModalPosition) [role="listbox"] {
+  background:
+    var(--nier-grid),
+    var(--nier-pattern) 0 0 / var(--nier-pattern-size),
+    var(--nier-paper) !important;
+  color: var(--nier-ink) !important;
+  border: 1px solid var(--nier-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: var(--nier-shadow) !important;
+}
+:is(.PopupFullWindow, .ModalPosition) [role="listbox"] [role="option"] {
+  background: transparent !important;
+  color: var(--nier-ink) !important;
+}
+:is(.PopupFullWindow, .ModalPosition) [role="listbox"] [role="option"] * { color: inherit !important; }
+:is(.PopupFullWindow, .ModalPosition) [role="listbox"] [role="option"] span ~ span { opacity: 0.75; }
+:is(.PopupFullWindow, .ModalPosition) [role="listbox"] [role="option"][aria-disabled="true"] { opacity: 0.55; }
+:is(.PopupFullWindow, .ModalPosition) [role="listbox"] [role="option"]:not([aria-disabled="true"]):is(:hover, [aria-selected="true"]) {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+}
+:is(.PopupFullWindow, .ModalPosition) [role="listbox"] [role="checkbox"] > div {
+  background: var(--nier-paper-lt) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 0 0 1px currentColor !important;
+}
+:is(.PopupFullWindow, .ModalPosition) [role="listbox"] [role="checkbox"][aria-checked="true"] > div { background: currentColor !important; }
+:is(.PopupFullWindow, .ModalPosition) [role="listbox"] [role="checkbox"] svg,
+:is(.PopupFullWindow, .ModalPosition) [role="listbox"] [role="checkbox"] svg * { fill: var(--nier-paper-hi) !important; }
+/* on the ink bar the box turns cream: hollow when off, filled with an ink tick when on */
+:is(.PopupFullWindow, .ModalPosition) [role="listbox"] [role="option"]:not([aria-disabled="true"]):is(:hover, [aria-selected="true"]) [role="checkbox"]:not([aria-checked="true"]) > div { background: transparent !important; }
+:is(.PopupFullWindow, .ModalPosition) [role="listbox"] [role="option"]:not([aria-disabled="true"]):is(:hover, [aria-selected="true"]) [role="checkbox"] svg,
+:is(.PopupFullWindow, .ModalPosition) [role="listbox"] [role="option"]:not([aria-disabled="true"]):is(:hover, [aria-selected="true"]) [role="checkbox"] svg * { fill: var(--nier-ink) !important; }
+
+/* --- Recordings & Screenshots (the desktop's Media window) ---------------------------
+   Steam's dark blurred band with a blue title becomes paper with an ink foot; the title is a
+   page title (■, title ink, the offset copy); its slate and blue buttons the theme's strips,
+   the chosen view ink */
+._mP9RJOCZ_TopList ._mP9RJOCZ_StickyHeader {
+  background: var(--nier-grid), var(--nier-paper) !important;
+  backdrop-filter: none !important;
+  border: 0 !important;
+  border-image: none !important;
+  box-shadow: 0 1px 0 var(--nier-ink) !important;
+}
+._mP9RJOCZ_TopList ._mP9RJOCZ_StickyHeader ._mP9RJOCZ_TopListTitle {
+  color: var(--nier-title) !important;
+  font-family: inherit !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.16em !important;
+  padding-left: 22px !important;
+  background: linear-gradient(var(--nier-ink), var(--nier-ink)) left 0 top calc(23px + 0.36em) / 10px 10px no-repeat !important;
+  text-shadow: var(--nier-title-ghost) !important;
+}
+._mP9RJOCZ_ButtonBox {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  letter-spacing: var(--nier-track);
+}
+._mP9RJOCZ_ButtonBox * { color: inherit !important; }
+._mP9RJOCZ_ButtonBox svg,
+._mP9RJOCZ_ButtonBox svg * { fill: currentColor !important; }
+._mP9RJOCZ_ButtonBox._mP9RJOCZ_Active,
+._mP9RJOCZ_ButtonBox._mP9RJOCZ_Interactable:not(._mP9RJOCZ_Disabled):hover {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  box-shadow: var(--nier-shadow) !important;
+}
+._mP9RJOCZ_ButtonBox._mP9RJOCZ_Disabled { background: var(--nier-strip) !important; opacity: 0.45 !important; }
+/* the dark glass band Steam lays over the foot of the window */
+._mP9RJOCZ_DesktopBottomGlass {
+  background: none !important;
+  backdrop-filter: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}

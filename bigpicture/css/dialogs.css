@@ -165,7 +165,8 @@
 }
 .ModalOverlayContent .gamepaddialog_ModalPosition > .DialogContent,
 .ModalOverlayContent .gamepaddialog_ModalPosition .GenericConfirmDialog,
-.ModalOverlayContent .GenericConfirmDialog {
+.ModalOverlayContent .GenericConfirmDialog,
+.ModalOverlayContent .steamdeckcompatfilter_CompatFilterDialog {
   background: var(--nier-paper) !important;
   background-image: var(--nier-grid), var(--nier-pattern) !important;
   background-size: auto, auto, var(--nier-pattern-size) !important;
@@ -183,6 +184,28 @@
 .ModalOverlayContent .DialogFooter,
 .ModalOverlayContent .DialogTwoColLayout {
   border-color: var(--nier-line) !important;
+}
+.steamdeckcompatfilter_CompatFilterDialogDescription { color: var(--nier-ink) !important; }
+.steamdeckcompatfilter_CompatFilterDescription { color: var(--nier-ink-soft) !important; }
+.steamdeckcompatfilter_CompatFilterDialogRow.gpfocus .steamdeckcompatfilter_CompatFilterDescription {
+  color: var(--nier-paper-hi) !important;
+  opacity: 0.82;
+}
+.steamdeckcompatfilter_CompatFilterDialogTitle {
+  color: inherit !important;
+  font: inherit !important;
+  letter-spacing: inherit !important;
+  text-transform: inherit !important;
+}
+.steamdeckcompatfilter_CompatFilterDialogRow.steamdeckcompatfilter_Center {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+.steamdeckcompatfilter_CompatFilterDialogRow.steamdeckcompatfilter_Center.gpfocus {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  box-shadow: var(--nier-shadow) !important;
 }
 .appproperties_BlueHighlight { color: var(--nier-ink) !important; font-weight: 500 !important; }
 .activateproductdialog_InfoIcon { color: var(--nier-ink) !important; fill: currentColor !important; }

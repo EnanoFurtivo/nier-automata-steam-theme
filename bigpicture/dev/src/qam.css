@@ -92,10 +92,12 @@
 }
 /* the bottom of the window is the guard: a list that runs past it slides out under a short
    fade (--nier-band-inset, as the pages in shell.css and the sheets in dialogs.css) instead of
-   being cut flat on it, and its last row can scroll clear of that fade. The friends list
-   scrolls on its own (Steam: padding 8px, no room), every other tab in the panel. */
+   being cut flat on it, and its last row can scroll clear of that fade. The friends lists
+   scroll on their own (Amigos' list; Favoritos, Grupos and Recientes the panel's only child;
+   Steam: padding 8px, no room), every other tab in the panel. */
 .quickaccessmenu_TabGroupPanel:not(:has(.friendlistListContainer)),
-.FriendsListAndChatsSteamDeck .friendlistListContainer {
+.FriendsListAndChatsSteamDeck .friendlistListContainer,
+.FriendsListAndChatsSteamDeck :is(.FavoritesTabList, .GroupsTabList, .RecentMessagesTabList) > * {
   -webkit-mask-image: linear-gradient(#000 calc(100% - var(--nier-band-inset)), transparent) !important;
   mask-image: linear-gradient(#000 calc(100% - var(--nier-band-inset)), transparent) !important;
 }
@@ -104,7 +106,8 @@
   flex: none;
   height: calc(var(--nier-band-inset) + 8px);
 }
-.FriendsListAndChatsSteamDeck .friendlistListContainer {
+.FriendsListAndChatsSteamDeck .friendlistListContainer,
+.FriendsListAndChatsSteamDeck :is(.FavoritesTabList, .GroupsTabList, .RecentMessagesTabList) > * {
   padding-bottom: calc(var(--nier-band-inset) + 8px) !important;
   scroll-padding-bottom: calc(var(--nier-band-inset) + 12px) !important;
 }
@@ -287,7 +290,8 @@
   text-shadow: var(--nier-title-ghost) !important;
   text-transform: uppercase;
   white-space: normal !important;
-  text-wrap: balance;
+  /* !important: the white-space shorthand above is !important and sets text-wrap too */
+  text-wrap: balance !important;
   overflow: visible !important;
   position: relative;
   padding-left: 30px !important;
@@ -544,6 +548,17 @@
   height: 1px;
   background: var(--nier-line) !important;
 }
+
+/* a focused group header (it collapses its group): the ink bar with cream label, square,
+   count and rule (Steam: a faint white wash over the paper) */
+.FriendsListAndChatsSteamDeck .groupName.gpfocus {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  box-shadow: var(--nier-shadow) !important;
+}
+.FriendsListAndChatsSteamDeck .groupName.gpfocus::before { background: var(--nier-paper-hi); }
+.FriendsListAndChatsSteamDeck .groupName.gpfocus .groupCount { color: var(--nier-paper-hi) !important; }
+.FriendsListAndChatsSteamDeck .groupName.gpfocus hr { background: rgba(236, 230, 210, 0.55) !important; }
 
 /* group chats */
 .ChatRoomGroupAvatar {
@@ -874,10 +889,11 @@
 
 /* CSS Loader: a theme's options chevron sat alone on a row of its own under the theme, a strip
    box beside an empty row that read as an empty drop-down. It becomes a small handle tucked
-   under the theme's toggle, as wide as the toggle, level with the version line; the row is
-   lifted by the space it no longer needs (--nier-cl-lift: chip top 8px under the toggle). */
+   under the theme's toggle, as wide as the toggle, beside the version line; the row is lifted
+   by the space it no longer needs (--nier-cl-lift: handle top 10px under the toggle, room for
+   the focus rule above the focused handle, measured on the TV). */
 .quickaccessmenu_TabGroupPanel div[class~="CSSLoader_QAM_CollapseButton_Container"] {
-  --nier-cl-lift: 34px;
+  --nier-cl-lift: 32px;
   position: relative;
   z-index: 1;
   margin-top: calc(-1 * var(--nier-cl-lift)) !important;
@@ -885,7 +901,7 @@
 }
 .quickaccessmenu_TabGroupPanel div[class~="CSSLoader_QAM_CollapseButton_Container"] .gamepaddialog_FieldChildrenInner > .DialogButton:has(> svg:only-child) {
   width: 68px !important;
-  height: 22px !important;
+  height: 18px !important;
   min-height: 0 !important;
   pointer-events: auto;
 }
@@ -995,8 +1011,8 @@
 .FriendsListAndChatsSteamDeck .friendlist :is(.friend, .favoriteElement, .ChatRoomListGroupItem) { margin-bottom: calc(44px * 0.22) !important; }
 .FriendsListAndChatsSteamDeck :is(.FavoritesTabList, .GroupsTabList, .RecentMessagesTabList) > * {
   padding-top: 8px !important;
-  padding-bottom: 8px !important;
-  scroll-padding-block: 8px;
+  scroll-padding-top: 8px;
+  /* (bottom: room for the window's bottom fade, with the friends list's, near the top) */
 }
 
 /* Remote Play Together (with a game running): "Agregar amigo" and "Agregar invitado" are two

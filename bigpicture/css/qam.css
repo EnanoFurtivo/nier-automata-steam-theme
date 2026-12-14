@@ -50,7 +50,8 @@
     var(--nier-paper) !important;
 }
 .quickaccessmenu_TabGroupPanel:not(:has(.friendlistListContainer)),
-.FriendsListAndChatsSteamDeck .friendlistListContainer {
+.FriendsListAndChatsSteamDeck .friendlistListContainer,
+.FriendsListAndChatsSteamDeck :is(.FavoritesTabList, .GroupsTabList, .RecentMessagesTabList) > * {
   -webkit-mask-image: linear-gradient(#000 calc(100% - var(--nier-band-inset)), transparent) !important;
   mask-image: linear-gradient(#000 calc(100% - var(--nier-band-inset)), transparent) !important;
 }
@@ -59,7 +60,8 @@
   flex: none;
   height: calc(var(--nier-band-inset) + 8px);
 }
-.FriendsListAndChatsSteamDeck .friendlistListContainer {
+.FriendsListAndChatsSteamDeck .friendlistListContainer,
+.FriendsListAndChatsSteamDeck :is(.FavoritesTabList, .GroupsTabList, .RecentMessagesTabList) > * {
   padding-bottom: calc(var(--nier-band-inset) + 8px) !important;
   scroll-padding-bottom: calc(var(--nier-band-inset) + 12px) !important;
 }
@@ -197,7 +199,7 @@
   text-shadow: var(--nier-title-ghost) !important;
   text-transform: uppercase;
   white-space: normal !important;
-  text-wrap: balance;
+  text-wrap: balance !important;
   overflow: visible !important;
   position: relative;
   padding-left: 30px !important;
@@ -407,6 +409,14 @@
   height: 1px;
   background: var(--nier-line) !important;
 }
+.FriendsListAndChatsSteamDeck .groupName.gpfocus {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  box-shadow: var(--nier-shadow) !important;
+}
+.FriendsListAndChatsSteamDeck .groupName.gpfocus::before { background: var(--nier-paper-hi); }
+.FriendsListAndChatsSteamDeck .groupName.gpfocus .groupCount { color: var(--nier-paper-hi) !important; }
+.FriendsListAndChatsSteamDeck .groupName.gpfocus hr { background: rgba(236, 230, 210, 0.55) !important; }
 .ChatRoomGroupAvatar {
   background: var(--nier-ink) !important;
   border-radius: 0 !important;
@@ -666,7 +676,7 @@
 .quickaccessmenu_TabGroupPanel .gamepaddialog_FieldChildrenInner > .DialogButton:has(> svg:only-child) > svg { transform: none !important; }
 .quickaccessmenu_TabGroupPanel .gamepaddialog_FieldChildrenInner:has(> .DialogButton > svg:only-child) { display: flex !important; }
 .quickaccessmenu_TabGroupPanel div[class~="CSSLoader_QAM_CollapseButton_Container"] {
-  --nier-cl-lift: 34px;
+  --nier-cl-lift: 32px;
   position: relative;
   z-index: 1;
   margin-top: calc(-1 * var(--nier-cl-lift)) !important;
@@ -674,7 +684,7 @@
 }
 .quickaccessmenu_TabGroupPanel div[class~="CSSLoader_QAM_CollapseButton_Container"] .gamepaddialog_FieldChildrenInner > .DialogButton:has(> svg:only-child) {
   width: 68px !important;
-  height: 22px !important;
+  height: 18px !important;
   min-height: 0 !important;
   pointer-events: auto;
 }
@@ -764,8 +774,7 @@
 .FriendsListAndChatsSteamDeck .friendlist :is(.friend, .favoriteElement, .ChatRoomListGroupItem) { margin-bottom: calc(44px * 0.22) !important; }
 .FriendsListAndChatsSteamDeck :is(.FavoritesTabList, .GroupsTabList, .RecentMessagesTabList) > * {
   padding-top: 8px !important;
-  padding-bottom: 8px !important;
-  scroll-padding-block: 8px;
+  scroll-padding-top: 8px;
 }
 .remoteplay_InviteFriendGuestButtons { flex-direction: column !important; gap: calc(44px * 0.22) !important; }
 .quickaccessmenu_TabGroupPanel .remoteplay_InviteFriendGuestButtons > .DialogButton {

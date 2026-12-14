@@ -39,7 +39,7 @@
 /* a row's drop-down (a DialogDropDown, or the role=combobox button Settings uses
    instead) may take up to 60% of the row (Steam: 50%), so values such as
    "1280x800 (Recomendado)" or a long export type aren't cut short beside a short label */
-.gamepaddialog_Field:not(.gamepaddialog_ChildrenWidthGrow, .gamepaddialog_WithChildrenBelow) > ._EifR99lo_FieldRightColumn:has(.DialogDropDown, [role="combobox"]) {
+.gamepaddialog_Field:not(.gamepaddialog_ChildrenWidthGrow, .gamepaddialog_WithChildrenBelow) > ._EifR99lo_FieldRightColumn:has(.DialogDropDown, ._eXtyzArd_DropDownControlButton, [role="combobox"]) {
   max-width: 60% !important;
 }
 
