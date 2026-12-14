@@ -205,6 +205,12 @@ body { color: var(--nier-ink) !important; }
 }
 .appdetailsfriendssection_FriendsPlayingNowBadge svg { fill: currentColor !important; }
 .appdetailsfriendssection_Count { color: inherit !important; }
+.gamepadtabbedpage_TabBadge:is(.dMeP6nQOzmGaNM8EMLiSk, ._9A8FDueYSu4-) {
+  background: currentColor !important;
+  border-radius: 0 !important;
+  width: 7px !important;
+  height: 7px !important;
+}
 .gamepadhomewhatsnew_LibraryHomeWhatsNew { color: var(--nier-ink) !important; }
 .gamepadhomewhatsnew_LibraryHomeWhatsNew .ReactVirtualized__Grid__innerScrollContainer > .Panel > div > div:first-child {
   color: var(--nier-ink-soft) !important;
