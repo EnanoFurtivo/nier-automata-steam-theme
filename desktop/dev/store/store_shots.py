@@ -753,9 +753,9 @@ GUARDS = ("html:where(:not(.GamepadMode))", ":root:where(:not(.GamepadMode))",
           ":where(html:not(.GamepadMode))")
 
 
-def unguarded_selectors(css):
-    """Selectors of css's style rules (inside @media / @supports too; comments already removed)
-    that do not start with one of GUARDS."""
+def style_selectors(css):
+    """Every selector of css's style rules (inside @media / @supports too; comments already
+    removed), whitespace collapsed."""
     out, i, n = [], 0, len(css)
     while i < n:
         j = i
@@ -780,7 +780,7 @@ def unguarded_selectors(css):
             k += 1
         if head.startswith("@"):
             if head.split(None, 1)[0].lower() in ("@media", "@supports", "@layer", "@container"):
-                out += unguarded_selectors(css[j + 1:k])
+                out += style_selectors(css[j + 1:k])
         else:
             depth, cur, parts = 0, "", []
             for c in head:
@@ -791,8 +791,26 @@ def unguarded_selectors(css):
                 else:
                     cur += c
             parts.append(cur)
-            out += [" ".join(p.split()) for p in parts if not p.strip().startswith(GUARDS)]
+            out += [" ".join(p.split()) for p in parts if p.strip()]
         i = k + 1
+    return out
+
+
+# after the prefix guard (a descendant of <html>), a selector that could stand for <html> itself
+# (a bare pseudo-element such as the page's ::-webkit-scrollbar, *, an attribute) or that starts
+# with a class the store puts on <html> would lose it: those attach the guard to html instead
+ROOT_REACHING = re.compile(r"(::|\*|\[|\.(responsive|client|DesktopUI|touch|GamepadMode)(?![\w-]))")
+
+
+def guard_problems(css):
+    """Desktop store selectors without the GamepadMode guard, or with the prefix form where it
+    cannot work."""
+    out = []
+    for sel in style_selectors(css):
+        if not sel.startswith(GUARDS):
+            out.append(f"no GamepadMode guard: {sel[:70]}")
+        elif sel.startswith(GUARDS[2]) and ROOT_REACHING.match(sel[len(GUARDS[2]):].lstrip()):
+            out.append(f"may stand for <html>: write html:where(:not(.GamepadMode))...: {sel[:70]}")
     return out
 
 
@@ -833,8 +851,8 @@ def cmd_classes(args):
             if "\\" in line:
                 report(f"{name}: a backslash (CSS Loader doubles it): {line.strip()[:70]}")
         if args.theme == "desktop":
-            for sel in unguarded_selectors(text):
-                report(f"{name}: no GamepadMode guard: {sel[:70]}")
+            for problem in guard_problems(text):
+                report(f"{name}: {problem}")
     print("no clashes" if not bad else f"{bad} problems")
     return 1 if bad else 0
 
