@@ -230,7 +230,7 @@ typefaces and focus bar.
 
 **Status:**
 
-- It is at **v0.1**.
+- It is at **v1.0.0**.
 - It is not on the DeckThemes store yet.
 - As with the main theme, the Steam beta client isn't supported yet.
 

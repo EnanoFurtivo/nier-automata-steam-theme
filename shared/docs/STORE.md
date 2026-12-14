@@ -15,8 +15,9 @@ file exists and is CSS, custom properties prefixed `--nier-` (or Steam's own), t
 styling of the System-Wide theme behind a checkbox, 1-5 JPG/PNG images ≤ 1 MiB each, no game
 assets. Nothing here is submitted automatically: you submit with your own account.
 
-Still open before a first submission: test on the Steam beta channel (COMPLIANCE.md row 4);
-the desktop theme also needs store images and its own audit.
+Both themes have their store images and store texts (below). Still open: the Steam beta
+channel (COMPLIANCE.md row 4). The themes reach Steam's classes through CSS Loader's name
+translations, so they work on a beta build once CSS Loader has translations for it.
 
 ## Known gaps (store pages inside the client)
 
