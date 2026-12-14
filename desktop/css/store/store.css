@@ -561,7 +561,7 @@ html body [data-featuretarget="appreviews"] img[src*="/loyalty/reactions/"] { fi
 html body .game_area_purchase_game { padding-bottom: 60px !important; }
 html body .game_area_purchase_game .game_purchase_action { bottom: 12px !important; }
 html body :is(.btn_green_steamui, .btn_blue_steamui):hover { background: var(--nier-active) !important; }
-html body :is(.btn_green_steamui, .btn_blue_steamui):hover > span {
+html body :is(.btn_green_steamui, .btn_blue_steamui):is(:hover, :focus-visible) > span {
   animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1;
 }
 html body :is(.btn_green_steamui, .btn_blue_steamui, [class*='btn_']):focus-visible {
@@ -660,7 +660,8 @@ html body button[aria-pressed="true"]:has(> svg) { background: var(--nier-ink) !
 html body [class~='TagBox'] [class~='WidgetTag'] { box-shadow: inset 0 0 0 1px var(--nier-line) !important; padding: 0 4px !important; }
 html body .bundle_base_discount { background: transparent !important; color: var(--nier-ink-soft) !important; }
 html body .home_tab_button { opacity: 1 !important; }
-html body .home_tab_button:not(.active):not(:hover) { color: var(--nier-ink-soft) !important; }
+html body .home_tab_button:not(.active):not(:hover),
+html body .home_tab_button:not(.active):not(:hover) * { color: var(--nier-ink-soft) !important; }
 html body :is(.home_title, .home_section_title, #discounts_and_events_title, [class~='SaleSectionHeader']) {
   text-transform: uppercase !important;
   letter-spacing: 0.14em !important;

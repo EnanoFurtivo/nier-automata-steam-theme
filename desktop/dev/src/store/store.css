@@ -812,9 +812,10 @@ html body [data-featuretarget="appreviews"] img[src*="/loyalty/reactions/"] { fi
 html body .game_area_purchase_game { padding-bottom: 60px !important; }
 html body .game_area_purchase_game .game_purchase_action { bottom: 12px !important; }
 
-/* buy buttons: the hover is a lighter ink with the tear; keyboard focus a square ink ring */
+/* buy buttons: the hover is a lighter ink with the tear; keyboard focus a square ink ring and the
+   same tear */
 html body :is(.btn_green_steamui, .btn_blue_steamui):hover { background: var(--nier-active) !important; }
-html body :is(.btn_green_steamui, .btn_blue_steamui):hover > span {
+html body :is(.btn_green_steamui, .btn_blue_steamui):is(:hover, :focus-visible) > span {
   animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1;
 }
 html body :is(.btn_green_steamui, .btn_blue_steamui, [class*='btn_']):focus-visible {
@@ -952,7 +953,8 @@ html body .bundle_base_discount { background: transparent !important; color: var
 
 /* home tab row: inactive tabs in ink-soft, not faded */
 html body .home_tab_button { opacity: 1 !important; }
-html body .home_tab_button:not(.active):not(:hover) { color: var(--nier-ink-soft) !important; }
+html body .home_tab_button:not(.active):not(:hover),
+html body .home_tab_button:not(.active):not(:hover) * { color: var(--nier-ink-soft) !important; }
 
 /* section titles: one style, caps-tracked over a thin rule, as in the library */
 html body :is(.home_title, .home_section_title, #discounts_and_events_title, [class~='SaleSectionHeader']) {
