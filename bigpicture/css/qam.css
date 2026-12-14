@@ -49,6 +49,20 @@
     var(--nier-pattern) 0 0 / var(--nier-pattern-size),
     var(--nier-paper) !important;
 }
+.quickaccessmenu_TabGroupPanel:not(:has(.friendlistListContainer)),
+.FriendsListAndChatsSteamDeck .friendlistListContainer {
+  -webkit-mask-image: linear-gradient(#000 calc(100% - var(--nier-band-inset)), transparent) !important;
+  mask-image: linear-gradient(#000 calc(100% - var(--nier-band-inset)), transparent) !important;
+}
+.quickaccessmenu_TabGroupPanel:not(:has(.friendlistListContainer))::after {
+  content: "";
+  flex: none;
+  height: calc(var(--nier-band-inset) + 8px);
+}
+.FriendsListAndChatsSteamDeck .friendlistListContainer {
+  padding-bottom: calc(var(--nier-band-inset) + 8px) !important;
+  scroll-padding-bottom: calc(var(--nier-band-inset) + 12px) !important;
+}
 .quickaccessmenu_TabsWithFooter::after,
 .quickaccessmenu_Tabs::after { display: none !important; }
 .quickaccessmenu_TabGroupPanel,

@@ -90,6 +90,24 @@
     var(--nier-pattern) 0 0 / var(--nier-pattern-size),
     var(--nier-paper) !important;
 }
+/* the bottom of the window is the guard: a list that runs past it slides out under a short
+   fade (--nier-band-inset, as the pages in shell.css and the sheets in dialogs.css) instead of
+   being cut flat on it, and its last row can scroll clear of that fade. The friends list
+   scrolls on its own (Steam: padding 8px, no room), every other tab in the panel. */
+.quickaccessmenu_TabGroupPanel:not(:has(.friendlistListContainer)),
+.FriendsListAndChatsSteamDeck .friendlistListContainer {
+  -webkit-mask-image: linear-gradient(#000 calc(100% - var(--nier-band-inset)), transparent) !important;
+  mask-image: linear-gradient(#000 calc(100% - var(--nier-band-inset)), transparent) !important;
+}
+.quickaccessmenu_TabGroupPanel:not(:has(.friendlistListContainer))::after {
+  content: "";
+  flex: none;
+  height: calc(var(--nier-band-inset) + 8px);
+}
+.FriendsListAndChatsSteamDeck .friendlistListContainer {
+  padding-bottom: calc(var(--nier-band-inset) + 8px) !important;
+  scroll-padding-bottom: calc(var(--nier-band-inset) + 12px) !important;
+}
 /* Steam's faint white hairline right of the tab icons: off */
 .quickaccessmenu_TabsWithFooter::after,
 .quickaccessmenu_Tabs::after { display: none !important; }
