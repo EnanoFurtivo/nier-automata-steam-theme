@@ -17,7 +17,7 @@
 /* the primary action: a deeper strip, no frame (an outlined button reads as a box, not a NieR
    option). Before the hover/focus rule, so .gpfocus (same weight) still turns it to ink. */
 .DialogButton.Primary { background: var(--nier-strip-hi) !important; }
-.DialogButton:not(:disabled):hover,
+.DialogButton:not(:disabled):not(.Disabled):hover,
 .DialogButton.gpfocus,
 .DialogDropDown:not(.Disabled):hover,
 .DialogDropDown.gpfocus,
@@ -26,7 +26,9 @@
   color: var(--nier-paper-hi) !important;
   box-shadow: var(--nier-shadow) !important;
 }
-.DialogButton:disabled { opacity: 0.45 !important; }
+/* disabled by attribute or by Steam's class: faded, no bar (as Big Picture) */
+.DialogButton:disabled,
+.DialogButton.Disabled { opacity: 0.45 !important; }
 .DialogButton svg,
 .DialogButton svg *,
 .DialogDropDown svg,
