@@ -501,6 +501,16 @@ div.appdetailsachievementssection_Achieved:not(.Panel),
 }
 .gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [class~="_3WOeX9PHv29FSw4EKlG77h"][class~="_2enJwIutXoVwW16Bbu6S6O"] { background: var(--nier-salmon) !important; }
 .gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [class~="_3WOeX9PHv29FSw4EKlG77h"]:is([class~="_2E98Z2axaJzx4rToEJq4nU"], [class~="_3eZH1oNlB2EnSOcHMJqoiL"]) { background: var(--nier-strip-hi) !important; }
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [class~="_1GSxIoYhz0hxXOYI0_NNnl"] {
+  background: var(--nier-strip-hi) !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 0 0 1px var(--nier-ink) !important;
+}
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [class~="_1GSxIoYhz0hxXOYI0_NNnl"] [class~="_2Cap9kDsIiQhd0jROKcZh1"] { background: transparent !important; }
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) :is([class~="nnas6EHBDxM1pKWh2CAoy"], [class~="_7xJPj6-wg_uV1l9q3flQe"]) { display: none !important; }
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [class~="_3Gs55Ei71cZRSIZfm38P5r"] svg { box-shadow: none !important; }
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [class~="_3Gs55Ei71cZRSIZfm38P5r"] [class~="_1Uk5tL_x68JUZvD1KbKim0"] { box-shadow: inset 0 0 0 1px var(--nier-ink) !important; }
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [class~="_2PyOu3zwFF5EDrnSlW1Xru"] { color: var(--nier-ink) !important; }
 .gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [style*="--color-amber-10"] { color: var(--nier-ink) !important; }
 .gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [class~="_1DLGHwAfYnbFVIwbZjO2cn"]:is(:focus, :focus-visible, :focus-within, .gpfocus) {
   outline: none !important;
