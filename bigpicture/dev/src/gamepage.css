@@ -484,8 +484,17 @@ div.appdetailsachievementssection_Achieved:not(.Panel),
 .appactivityday_PrimaryAchievement:is(.gpfocus, :focus) .appdetailsachievementssection_TextSection :is(.appdetailsachievementssection_Name, .appdetailsachievementssection_Desc, .appdetailsachievementssection_Stats) {
   color: var(--nier-paper-hi) !important;
 }
-/* a badge not earned yet: Steam's dashed grey circle becomes a dashed square in muted ink */
-.appactivityday_Badge.appactivityday_EmptyCircle {
+/* the «…y N logros más» card beside them: the same ink bar when focused, its texts cream */
+.appdetailsachievementssection_RemainderContainer.appdetailsachievementssection_Featured:is(.gpfocus, :focus) {
+  background: var(--nier-ink) !important;
+  box-shadow: var(--nier-shadow) !important;
+}
+.appdetailsachievementssection_RemainderContainer.appdetailsachievementssection_Featured:is(.gpfocus, :focus) .appdetailsachievementssection_TextSection :is(.appdetailsachievementssection_Name, .appdetailsachievementssection_Desc) {
+  color: var(--nier-paper-hi) !important;
+}
+/* a badge not earned yet (Tus cosas › Tarjetas, and a badge post in the feed): Steam's dashed
+   grey circle becomes a dashed square in muted ink */
+:is(.appdetailstradingcardssection_Badge.appdetailstradingcardssection_EmptyCircle, .appactivityday_Badge.appactivityday_EmptyCircle) {
   border-radius: 0 !important;
   border-color: var(--nier-ink-mute) !important;
 }
