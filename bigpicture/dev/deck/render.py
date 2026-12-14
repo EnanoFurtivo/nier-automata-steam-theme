@@ -22,6 +22,7 @@ import argparse
 import base64
 import json
 import os
+import re
 import shutil
 import socket
 import subprocess
@@ -33,6 +34,9 @@ import urllib.request
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 sys.path.insert(0, ROOT)
 from shared.dev.tools import beta_map, cdp  # noqa: E402
+
+THEME = os.path.join(ROOT, "bigpicture")
+FONT_URL = re.compile(r'url\("/themes_custom/[^/"]+/fonts/([^"]+)"\)')
 
 # CSS Loader marks every style it injects with this id prefix.
 THEME_STYLE_SELECTOR = 'style[id^="css-loader-"], style.css-loader-style'
@@ -105,6 +109,22 @@ def default_translations():
 _MAPS = {}
 
 
+def theme_fonts_css():
+    """The theme's @font-face rules with the fonts inlined. CSS Loader serves them from its
+    own server, which the snapshot does not hold: without them every label is measured in a
+    fallback face (Backspace's label looked clear of its glyph offline and was not)."""
+    with open(os.path.join(THEME, "css", "base.css"), encoding="utf-8") as fh:
+        rules = re.findall(r"@font-face\s*\{[^}]*\}", fh.read())
+
+    def inline(m):
+        path = os.path.join(THEME, "fonts", m.group(1))
+        if not os.path.exists(path):
+            return m.group(0)
+        with open(path, "rb") as fh:
+            return 'url("data:font/woff2;base64,%s")' % base64.b64encode(fh.read()).decode()
+    return "\n".join(FONT_URL.sub(inline, r) for r in rules)
+
+
 def loader_text(path, translations):
     """The file's CSS with class names rewritten as CSS Loader rewrites them on injection."""
     with open(path, encoding="utf-8") as fh:
@@ -115,8 +135,26 @@ def loader_text(path, translations):
     return beta_map.translate_css(text, _MAPS[translations])
 
 
+def theme_files(window):
+    """The theme's own files CSS Loader injects in `window` (bigpicture, QuickAccess, MainMenu
+    or toasts), in theme.json's order: the first sheets of a snapshot of that window, before
+    the options' files. The snapshot must come from a theme with the same file list."""
+    with open(os.path.join(THEME, "theme.json"), encoding="utf-8") as fh:
+        manifest = json.load(fh)
+    tabs = manifest.get("tabs", {})
+    files = []
+    for path, where in manifest["inject"].items():
+        targets = set()
+        for w in where:
+            targets.update(tabs.get(w, [w]))
+        if window in targets or (window == "toasts" and "notificationtoasts_.*" in targets):
+            files.append(os.path.join(THEME, path))
+    return files
+
+
 def render(snapshot, out, size=(854, 534), dpr=1.5, strip_theme=False, css=(), js=None,
-           width_out=None, settle=0.5, browser=None, replace=(), translations=None):
+           width_out=None, settle=0.5, browser=None, replace=(), translations=None,
+           fonts=True):
     """Render `snapshot` to `out` (PNG); returns the value of `js` if given."""
     translations = translations or default_translations()
     own = browser is None
@@ -130,6 +168,14 @@ def render(snapshot, out, size=(854, 534), dpr=1.5, strip_theme=False, css=(), j
             if b.eval("document.readyState") == "complete":
                 break
             time.sleep(0.05)
+        if fonts:
+            b.eval("(() => { const s = document.createElement('style');"
+                   f" s.textContent = {json.dumps(theme_fonts_css())};"
+                   " document.head.appendChild(s); })()")
+            b.eval("Promise.allSettled(['300 16px', '400 16px', '500 16px'].flatMap(f =>"
+                   " [document.fonts.load(f + ' \"NieR MPlus\"'),"
+                   " document.fonts.load(f + ' \"NieR Zen\"')])).then(() => true)",
+                   await_promise=True)
         if strip_theme:
             b.eval(f"document.querySelectorAll({json.dumps(THEME_STYLE_SELECTOR)})"
                    ".forEach(s => s.remove())")
@@ -174,6 +220,9 @@ def main(argv=None):
     ap.add_argument("--size", default="854x534", help="CSS viewport, WxH")
     ap.add_argument("--dpr", type=float, default=1.5)
     ap.add_argument("--strip-theme", action="store_true", help="drop CSS Loader's styles")
+    ap.add_argument("--rebuild", metavar="WINDOW",
+                    help="put the current build (bigpicture/css) in place of the theme's own "
+                         "sheets of WINDOW (bigpicture, QuickAccess, MainMenu, toasts)")
     ap.add_argument("--css", action="append", default=[], help="extra stylesheet (repeatable)")
     ap.add_argument("--replace", action="append", default=[], metavar="INDEX:FILE",
                     help="put FILE in place of document.styleSheets[INDEX] (repeatable); "
@@ -186,6 +235,8 @@ def main(argv=None):
     a = ap.parse_args(argv)
     w, h = (int(v) for v in a.size.lower().split("x"))
     replace = [(int(i), f) for i, f in (r.split(":", 1) for r in a.replace)]
+    if a.rebuild:
+        replace = list(enumerate(theme_files(a.rebuild))) + replace
     value = render(a.snapshot, a.out, (w, h), a.dpr, a.strip_theme, a.css, a.js, a.width_out,
                    replace=replace, translations=a.translations)
     if a.js:
