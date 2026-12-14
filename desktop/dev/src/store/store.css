@@ -538,11 +538,15 @@ html body [class~="StoreSalePriceWidgetContainer"] [class~="StoreSaleDiscountBox
    app pages (games, DLC, bundles, packages, the age gate)
    ========================================================================== */
 
-/* the purchase boxes: a ruled frame, so the title, price and buttons read as one block */
+/* the purchase boxes: a strip, so the title, price and buttons read as one block */
 html body :is(.game_area_purchase_game, .bundle_contents_preview) {
-  background: transparent !important;
-  box-shadow: inset 0 0 0 1px var(--nier-line) !important;
+  background: var(--nier-strip) !important;
+  box-shadow: none !important;
   border-radius: 0 !important;
+}
+/* list rows rest on a faint strip (the bars colour), the ink bar when focused or hovered */
+html body :is(.tab_item, .tab_row_item, .search_result_row, .game_area_dlc_row):not(:hover, .focus, :focus-visible) {
+  background: rgba(177, 170, 151, 0.35) !important;
 }
 
 /* section rules: every h2 Steam underlines with its blue gradient picture */
