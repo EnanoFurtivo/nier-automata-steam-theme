@@ -496,7 +496,8 @@ input.DialogInput {
    every class change in the window re-check it (about 100 ms of style work per tab switch). */
 body:has(:is(.RadioButton, [role="radiogroup"] > [role="radio"],
   .familysharedcomponents_FamilyMemberRow, .contentmanagement_AppBody, .contentmanagement_InstallFolder,
-  .appproperties_WorkshopItemRow .DialogCheckbox, .appproperties_UnsubscribeButton).gpfocus) .focusring_FocusRing {
+  .appproperties_WorkshopItemRow .DialogCheckbox, .appproperties_UnsubscribeButton,
+  .appdetailsplaysection_SharedLibrary ._cuOVbdpY_ChooseButton, .appfilterpane_FilterStoreTag).gpfocus) .focusring_FocusRing {
   outline: none !important;
   border: none !important;
   box-shadow: none !important;
