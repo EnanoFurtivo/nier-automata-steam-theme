@@ -9,7 +9,7 @@ The chat is only opened (never typed into) and closed again; test toasts are loc
 import json
 import time
 
-from shared.dev.tools import steam
+from shared.dev.tools import names, steam
 from shared.tests.live.contract import ThemeCase
 
 TOASTS = "notificationtoasts_uid2"
@@ -87,7 +87,10 @@ class ToastsTest(ThemeCase):
         if not avail:
             self.skipTest("Steam no expone NotificationStore.Test*")
         toasts = steam.page(TOASTS)
-        plate = "[class*=ShortTemplate], [class*=StandardTemplate], [class*=AchievementNotification]"
+        # the plates toasts.css dresses (Steam's classes are hashed: resolve the names)
+        plate = names.selector(".shorttemplates_ShortTemplate, "
+                               ".standardtemplates_StandardTemplateContainer, "
+                               ".notificationcontent_LowBattery")
         for t in avail:
             with self.subTest(toast=t):
                 shared.eval(f"Promise.resolve(NotificationStore.{t}{tests[t]}).then(() => 1)", await_promise=True)
