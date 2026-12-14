@@ -115,6 +115,13 @@
   border-radius: 0 !important;
   box-shadow: var(--nier-shadow) !important;
 }
+/* its title ("Library Filters") is Steam's white: a page title in ink caps */
+.gamelistsearchbar_AdvancedSearchPane .DialogHeader {
+  color: var(--nier-title) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.14em !important;
+  font-weight: 400 !important;
+}
 .gamelistsearchbar_AdvancedSearchPaneContainer::before { background: transparent !important; }
 /* the filter pane's contents (also on a dynamic collection's page): ink headings instead of
    Steam blue, soft-ink descriptions, checkboxes as in the dialogs, tags as option strips */
