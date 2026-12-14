@@ -1,0 +1,122 @@
+/* NieR-Automata theme for CSS Loader. Generated from bigpicture/dev/src/keyboard.css by bigpicture/dev/build.py: edit the source, not this file. */
+.virtualkeyboard_Keyboard {
+  background: var(--nier-panel) !important;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(74, 71, 64, 0.5) 0 1px, transparent 1px 22px) !important;
+  background-size: 100% 5px !important;
+  background-position: 0 0 !important;
+  background-repeat: no-repeat !important;
+  border-top: 1px solid var(--nier-ink);
+  box-shadow: 0 -1px 0 var(--nier-paper), 0 -3px 0 rgba(74, 71, 64, 0.35) !important;
+  padding-top: 8px !important;
+  padding-bottom: 1.6vh !important;
+}
+.virtualkeyboard_KeyboardKey {
+  background: var(--nier-paper) !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 0 0 1px rgba(74, 71, 64, 0.28) !important;
+  font-size: 18px !important;
+  font-weight: 400 !important;
+  transition: none !important;
+}
+.virtualkeyboard_KeyboardBackspace,
+.virtualkeyboard_KeyboardTabKey,
+.virtualkeyboard_KeyboardCapsKey,
+.virtualkeyboard_KeyboardLeftShift,
+.virtualkeyboard_KeyboardRightShift,
+.virtualkeyboard_KeyboardEnter,
+.virtualkeyboard_KeyboardMetaKey,
+.virtualkeyboard_KeyboardSpacebar {
+  background: var(--nier-strip-hi) !important;
+  font-size: 13px !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.virtualkeyboard_KeyboardMetaKeySize > .virtualkeyboard_KeyboardKey { background: var(--nier-strip-hi) !important; }
+.virtualkeyboard_KeyboardSpacebar {
+  position: relative;
+  background: var(--nier-strip-hi) !important;
+  box-shadow: inset 0 0 0 1px rgba(74, 71, 64, 0.45) !important;
+  letter-spacing: 0.2em !important;
+}
+.virtualkeyboard_KeyboardSpacebar .virtualkeyboard_ActionButtonGlyph {
+  position: absolute !important;
+  left: 10px !important;
+  top: 50% !important;
+  transform: translateY(-50%);
+  height: 20px !important;
+}
+.virtualkeyboard_ShiftedLabel,
+.virtualkeyboard_AltGrLabel,
+.virtualkeyboard_InactiveLabel {
+  color: var(--nier-ink-soft) !important;
+  font-size: 13px !important;
+  opacity: 0.9 !important;
+}
+.virtualkeyboard_KeyboardKey > span.virtualkeyboard_ShiftActive,
+.virtualkeyboard_KeyboardKey > span.virtualkeyboard_InactiveLabel {
+  transform: none !important;
+  transition: none !important;
+  line-height: 1.15 !important;
+}
+.virtualkeyboard_KeyboardKey > span.virtualkeyboard_InactiveLabel { order: 1; }
+.virtualkeyboard_KeyboardKey > span.virtualkeyboard_ShiftActive { order: 2; font-size: 18px !important; margin-top: 0.2em; }
+.virtualkeyboard_KeyboardCapsKey {
+  font-size: 12px !important;
+  letter-spacing: 0.02em !important;
+}
+.virtualkeyboard_KeyboardKey svg,
+.virtualkeyboard_KeyboardKey svg * { fill: currentColor !important; }
+.virtualkeyboard_KeyboardKey img {
+  filter: grayscale(1) brightness(0.42) contrast(1.6) sepia(0.35);
+}
+.virtualkeyboard_KeyboardKey.virtualkeyboard_ToggleOn,
+.virtualkeyboard_KeyboardKey.virtualkeyboard_ToggleOneShot,
+.virtualkeyboard_KeyboardKey.virtualkeyboard_ShiftActive {
+  background: var(--nier-ink-soft) !important;
+  color: var(--nier-paper-hi) !important;
+}
+.virtualkeyboard_KeyboardKey:is(.virtualkeyboard_ToggleOn, .virtualkeyboard_ToggleOneShot, .virtualkeyboard_ShiftActive,
+  .virtualkeyboard_PressedDown, .virtualkeyboard_Touched) img[src*="steaminputglyphs"] {
+  filter: brightness(0) invert(0.83) sepia(0.29) !important;
+}
+.virtualkeyboard_KeyboardKeyHitArea.gpfocus .virtualkeyboard_KeyboardKey,
+.virtualkeyboard_KeyboardKey.virtualkeyboard_Focused {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  box-shadow: var(--nier-shadow) !important; 
+  outline: none !important;
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1 !important;
+  z-index: 2;
+}
+.virtualkeyboard_KeyboardKeyHitArea.gpfocus .virtualkeyboard_ShiftedLabel { color: var(--nier-paper-hi) !important; opacity: 0.7; }
+.virtualkeyboard_KeyboardKeyHitArea.gpfocus .virtualkeyboard_KeyboardKey img { filter: grayscale(1) brightness(2.4) sepia(0.25); }
+.virtualkeyboard_KeyboardKey.virtualkeyboard_PressedDown,
+.virtualkeyboard_KeyboardKey.virtualkeyboard_Touched {
+  background: var(--nier-ink-soft) !important;
+  color: var(--nier-paper-hi) !important;
+}
+.virtualkeyboard_EmojiKeyboard,
+.virtualkeyboard_KeyboardEmojiContainer,
+.virtualkeyboard_KeyboardSteamItems {
+  background: var(--nier-panel) !important;
+  color: var(--nier-ink) !important;
+}
+.virtualkeyboard_KeyboardEmojiHeader,
+.virtualkeyboard_KeyboardEmojiCategory {
+  color: var(--nier-ink) !important;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.virtualkeyboard_KeyboardEmojiCategoryDivider { background: var(--nier-line) !important; }
+.virtualkeyboard_KeyboardKey.virtualkeyboard_KeyboardCategoryKeyHighlight {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important; 
+}
+.virtualkeyboard_KeyboardKey:has(> span:only-child:empty) {
+  background: linear-gradient(var(--nier-line), var(--nier-line)) center / 1px 60% no-repeat !important;
+  box-shadow: none !important;
+}
+.virtualkeyboard_TouchpadPointer :is(circle, path) { fill: var(--nier-ink) !important; stroke: var(--nier-ink) !important; }

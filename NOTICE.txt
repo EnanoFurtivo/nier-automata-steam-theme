@@ -1,0 +1,21 @@
+NieR:Automata theme for CSS Loader
+==================================
+
+Unofficial fan theme. NieR:Automata is a trademark of Square Enix; the game was
+developed by PlatinumGames. This theme is not affiliated with or endorsed by
+them and contains no game assets: every shape, pattern and colour is drawn in
+CSS or in the original SVG in art/.
+
+Theme code: MIT licence (see LICENSE), by EnanoFurtivo.
+Source: https://github.com/EnanoFurtivo/nier-automata-steam-theme
+
+Bundled third-party files, each under its own licence:
+
+- fonts/MPLUS1p-*.woff2: M PLUS 1p, Copyright 2016 The M+ Project Authors.
+  SIL Open Font License 1.1 (fonts/OFL-MPLUS1p.txt).
+- fonts/ZenKakuGothicNew-*.woff2: Zen Kaku Gothic New, Copyright 2022 The Zen
+  Kaku Gothic Project Authors. SIL Open Font License 1.1
+  (fonts/OFL-ZenKakuGothicNew.txt).
+  Both fonts are the unmodified upstream TrueType files repackaged as WOFF2
+  (lossless: every glyph outline and every other table is identical after
+  decompression; only the DSIG signature table is dropped, as WOFF2 requires).

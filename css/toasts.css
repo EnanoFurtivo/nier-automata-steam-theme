@@ -1,0 +1,195 @@
+/* NieR-Automata theme for CSS Loader. Generated from bigpicture/dev/src/toasts.css by bigpicture/dev/build.py: edit the source, not this file. */
+.gamepadtoasts_GamepadToastPopup { align-items: flex-end !important; }
+.gamepadtoasts_GamepadToastPopup.gamepadtoasts_Warning { top: auto !important; bottom: 0 !important; }
+.gamepadtoasts_GamepadToastPopup .shorttemplates_ShortTemplate,
+.gamepadtoasts_GamepadToastPopup .standardtemplates_StandardTemplateContainer,
+.gamepadtoasts_GamepadToastPopup .notificationcontent_LowBattery {
+  position: relative;
+  box-sizing: border-box !important;
+  width: 292px !important;
+  height: auto !important;
+  min-height: 40px !important;
+  max-height: 60px !important;
+  margin: 0 0 4px !important;
+  translate: -14px 0;
+  padding: 4px 18px 4px 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  overflow: hidden;
+  background-color: var(--nier-paper) !important;
+  background-image: var(--nier-grid), var(--nier-pattern) !important;
+  background-size: auto, auto, var(--nier-pattern-size) !important;
+  border: 1px solid var(--nier-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: var(--nier-shadow) !important;
+  color: var(--nier-ink) !important;
+}
+.gamepadtoasts_GamepadToastPopup .standardtemplates_StandardTemplate {
+  display: flex !important;
+  align-self: stretch;
+  align-items: center !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.gamepadtoasts_GamepadToastPopup .shorttemplates_ShortTemplate::after,
+.gamepadtoasts_GamepadToastPopup .standardtemplates_StandardTemplateContainer::after,
+.gamepadtoasts_GamepadToastPopup .notificationcontent_LowBattery::after {
+  content: "";
+  position: absolute;
+  right: 5px;
+  bottom: 5px;
+  width: 7px;
+  height: 7px;
+  background: var(--nier-ink);
+}
+.gamepadtoasts_GamepadToastPopup .shorttemplates_ShortTemplate:has(.DownloadArrow)::after,
+.gamepadtoasts_GamepadToastPopup .notificationcontent_LowBattery::after { background: var(--nier-salmon); }
+.gamepadtoasts_GamepadToastPopup .shorttemplates_ShortTemplate:has(.shorttemplates_AvatarStatus)::after { background: var(--nier-mint); }
+.gamepadtoasts_GamepadToastPopup .shorttemplates_ShortLogoDimensions,
+.gamepadtoasts_GamepadToastPopup .standardtemplates_StandardLogoDimensions {
+  align-self: stretch;
+  box-sizing: border-box;
+  width: 38px !important;
+  min-width: 38px !important;
+  height: auto !important;
+  margin: -4px 0 !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--nier-panel-deep) !important;
+  border-right: 1px solid var(--nier-ink);
+}
+.gamepadtoasts_GamepadToastPopup .notificationcontent_AppLogoBackgroundImage { display: none !important; }
+.gamepadtoasts_GamepadToastPopup .shorttemplates_ShortLogoDimensions > div {
+  position: relative !important;
+  flex: none !important;
+  width: 26px !important;
+  height: 26px !important;
+  margin: 0 !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+}
+.gamepadtoasts_GamepadToastPopup .notificationcontent_AppLogo .libraryassetimage_Container {
+  position: static !important;
+  width: 26px !important;
+  height: 26px !important;
+  background: transparent !important;
+}
+.gamepadtoasts_GamepadToastPopup .notificationcontent_AppLogo .libraryassetimage_Container:not(:has(img))::before {
+  content: "";
+  display: block;
+  width: 10px;
+  height: 10px;
+  margin: 8px;
+  background: var(--nier-ink);
+}
+.gamepadtoasts_GamepadToastPopup .notificationcontent_AppLogo img,
+.gamepadtoasts_GamepadToastPopup .achievementiconbase_Icon {
+  width: 26px !important;
+  height: 26px !important;
+  outline: 1px solid var(--nier-ink);
+}
+.gamepadtoasts_GamepadToastPopup .shorttemplates_ShortLogoDimensions svg,
+.gamepadtoasts_GamepadToastPopup .standardtemplates_StandardLogoDimensions svg {
+  flex: none !important;
+  width: 24px !important;
+  height: 24px !important;
+  margin: 0 !important;
+  position: static !important;
+  color: var(--nier-ink) !important;
+}
+.gamepadtoasts_GamepadToastPopup .shorttemplates_ShortLogoDimensions svg [fill]:not([fill="none"]),
+.gamepadtoasts_GamepadToastPopup .standardtemplates_StandardLogoDimensions svg [fill]:not([fill="none"]) { fill: currentColor !important; }
+.gamepadtoasts_GamepadToastPopup .shorttemplates_AvatarStatus {
+  width: 2px !important;
+  background: var(--nier-ink) !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  -webkit-mask: none !important;
+}
+.gamepadtoasts_GamepadToastPopup .notificationcontent_FriendOnlineColor,
+.gamepadtoasts_GamepadToastPopup .notificationcontent_FriendInGameAppColor { color: var(--nier-ink) !important; }
+.gamepadtoasts_GamepadToastPopup .shorttemplates_Content,
+.gamepadtoasts_GamepadToastPopup .standardtemplates_Content {
+  position: static !important;
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center;
+  margin: 0 0 0 10px !important;
+  padding: 0 !important;
+  transform: none !important;
+}
+.gamepadtoasts_GamepadToastPopup .shorttemplates_Header,
+.gamepadtoasts_GamepadToastPopup .standardtemplates_Header {
+  position: static !important;
+  display: flex !important;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  margin: 0 !important;
+}
+.gamepadtoasts_GamepadToastPopup .shorttemplates_Title,
+.gamepadtoasts_GamepadToastPopup .standardtemplates_Title {
+  min-width: 0;
+  margin: 0 !important;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--nier-ink) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.02em !important;
+  line-height: 16px !important;
+}
+.gamepadtoasts_GamepadToastPopup .shorttemplates_Body,
+.gamepadtoasts_GamepadToastPopup .standardtemplates_StandardNotificationDescription {
+  position: static !important;
+  display: -webkit-box !important;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden !important;
+  white-space: normal !important;
+  max-height: 32px;
+  margin: 0 !important;
+}
+.gamepadtoasts_GamepadToastPopup .shorttemplates_Body,
+.gamepadtoasts_GamepadToastPopup .shorttemplates_Body *,
+.gamepadtoasts_GamepadToastPopup .standardtemplates_StandardNotificationDescription {
+  color: var(--nier-ink-soft) !important;
+  font-size: 12.5px !important;
+  line-height: 16px !important;
+}
+.gamepadtoasts_GamepadToastPopup .notificationcontent_AchievementTextSection { padding-left: 0 !important; }
+.gamepadtoasts_GamepadToastPopup .shorttemplates_Icon,
+.gamepadtoasts_GamepadToastPopup .standardtemplates_Icon { flex: none; margin: 0 !important; color: var(--nier-ink) !important; }
+.gamepadtoasts_GamepadToastPopup .shorttemplates_Icon svg,
+.gamepadtoasts_GamepadToastPopup .shorttemplates_Icon svg *,
+.gamepadtoasts_GamepadToastPopup .standardtemplates_Icon svg,
+.gamepadtoasts_GamepadToastPopup .standardtemplates_Icon svg * { fill: var(--nier-ink) !important; color: var(--nier-ink) !important; }
+.gamepadtoasts_GamepadToastPopup .notificationcontent_LowBattery {
+  width: 172px !important;
+  min-height: 28px !important;
+  margin: 0 !important;
+  translate: -20px 0; 
+  padding: 0 16px 0 8px !important;
+  gap: 5px;
+  font-size: 12px !important;
+  line-height: 16px !important;
+  letter-spacing: 0 !important;
+  white-space: nowrap;
+}
+.gamepadtoasts_GamepadToastPopup .notificationcontent_LowBattery * { color: var(--nier-ink) !important; }
+.gamepadtoasts_GamepadToastPopup .notificationcontent_LowBattery svg { margin-right: 0 !important; }
+.gamepadtoasts_GamepadToastPopup .notificationcontent_LowBattery svg * { fill: var(--nier-ink) !important; }
+html:root:root {
+  --nier-scan-period: round(calc(844px / 170), var(--nier-dpx));
+  --nier-scan-line: round(calc(var(--nier-scan-period) * 0.22), var(--nier-dpx));
+}

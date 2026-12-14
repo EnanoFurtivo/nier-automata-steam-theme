@@ -1,0 +1,240 @@
+{
+  "name": "NieR-Automata",
+  "display_name": "NieR:Automata",
+  "author": "EnanoFurtivo",
+  "version": "v1.0.0",
+  "description": "Paper, ink and squares: makes Steam's game mode feel like the NieR:Automata menus. Unofficial fan theme, not affiliated with Square Enix; no game assets. Bundles the free M PLUS 1p and Zen Kaku Gothic New fonts (SIL OFL).",
+  "target": "System-Wide",
+  "manifest_version": 9,
+  "tabs": {
+    "everywhere": [
+      "bigpicture",
+      "QuickAccess",
+      "MainMenu",
+      "toasts"
+    ],
+    "menus": [
+      "QuickAccess",
+      "MainMenu"
+    ],
+    "toasts": [
+      "notificationtoasts_.*"
+    ],
+    "storepages": [
+      "~https://store.steampowered.com~"
+    ]
+  },
+  "inject": {
+    "css/base.css": [
+      "everywhere"
+    ],
+    "css/controls.css": [
+      "bigpicture",
+      "QuickAccess",
+      "MainMenu"
+    ],
+    "css/deck/deck.css": [
+      "everywhere"
+    ],
+    "css/shell.css": [
+      "bigpicture"
+    ],
+    "css/mainmenu.css": [
+      "MainMenu"
+    ],
+    "css/qam.css": [
+      "QuickAccess"
+    ],
+    "css/library.css": [
+      "bigpicture"
+    ],
+    "css/gamepage.css": [
+      "bigpicture"
+    ],
+    "css/settings.css": [
+      "bigpicture"
+    ],
+    "css/search.css": [
+      "bigpicture"
+    ],
+    "css/dialogs.css": [
+      "bigpicture",
+      "QuickAccess",
+      "MainMenu"
+    ],
+    "css/toasts.css": [
+      "toasts"
+    ],
+    "css/plugins.css": [
+      "bigpicture",
+      "QuickAccess",
+      "toasts"
+    ],
+    "css/store/generated/store-assets.css": [
+      "storepages"
+    ],
+    "css/store/store.css": [
+      "storepages"
+    ]
+  },
+  "patches": {
+    "Trama de fondo": {
+      "default": "No",
+      "type": "checkbox",
+      "values": {
+        "Yes": {
+          "css/opt/pattern.css": [
+            "everywhere",
+            "storepages"
+          ]
+        },
+        "No": {}
+      }
+    },
+    "Glitch al enfocar": {
+      "default": "Yes",
+      "type": "checkbox",
+      "values": {
+        "Yes": {
+          "css/opt/glitch.css": [
+            "everywhere",
+            "storepages"
+          ]
+        },
+        "No": {}
+      }
+    },
+    "Cuadrícula": {
+      "default": "Marcadas",
+      "type": "dropdown",
+      "values": {
+        "No": {},
+        "Suaves": {
+          "css/opt/scanlines-bigpicture.css": [
+            "bigpicture",
+            "storepages"
+          ],
+          "css/opt/scanlines-menus.css": [
+            "menus",
+            "toasts"
+          ]
+        },
+        "Marcadas": {
+          "css/opt/scanlines-bigpicture.css": [
+            "bigpicture",
+            "storepages"
+          ],
+          "css/opt/scanlines-menus.css": [
+            "menus",
+            "toasts"
+          ],
+          "css/opt/scanlines-strong.css": [
+            "bigpicture",
+            "menus",
+            "toasts",
+            "storepages"
+          ]
+        }
+      }
+    },
+    "Carátulas": {
+      "default": "Sepia",
+      "type": "dropdown",
+      "values": {
+        "Color original": {},
+        "Sepia": {
+          "css/opt/art.css": [
+            "everywhere",
+            "storepages"
+          ],
+          "css/opt/art-sepia.css": [
+            "everywhere",
+            "storepages"
+          ]
+        },
+        "Paleta NieR": {
+          "css/opt/art.css": [
+            "everywhere",
+            "storepages"
+          ],
+          "css/opt/art-palette.css": [
+            "everywhere",
+            "storepages"
+          ]
+        }
+      }
+    },
+    "Íconos del menú": {
+      "default": "Cuadrados",
+      "type": "dropdown",
+      "values": {
+        "Cuadrados": {},
+        "Íconos de Steam": {
+          "css/opt/icons-steam.css": [
+            "MainMenu",
+            "bigpicture"
+          ]
+        }
+      }
+    },
+    "Teclado en pantalla": {
+      "default": "Yes",
+      "type": "checkbox",
+      "values": {
+        "Yes": {
+          "css/keyboard.css": [
+            "bigpicture"
+          ],
+          "css/deck/keyboard.css": [
+            "bigpicture"
+          ]
+        },
+        "No": {}
+      }
+    },
+    "Tipografía": {
+      "default": "M PLUS 1p",
+      "type": "dropdown",
+      "values": {
+        "M PLUS 1p": {},
+        "Zen Kaku Gothic": {
+          "css/opt/font-zen.css": [
+            "everywhere",
+            "storepages"
+          ]
+        },
+        "Steam (Motiva Sans)": {
+          "css/opt/font-steam.css": [
+            "everywhere",
+            "storepages"
+          ]
+        }
+      }
+    },
+    "Ajuste para HDR": {
+      "default": "No",
+      "type": "dropdown",
+      "values": {
+        "No": {},
+        "Suave": {
+          "css/opt/hdr-suave.css": [
+            "everywhere",
+            "storepages"
+          ]
+        },
+        "Medio": {
+          "css/opt/hdr-medio.css": [
+            "everywhere",
+            "storepages"
+          ]
+        },
+        "Fuerte": {
+          "css/opt/hdr-fuerte.css": [
+            "everywhere",
+            "storepages"
+          ]
+        }
+      }
+    }
+  }
+}

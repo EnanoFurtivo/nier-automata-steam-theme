@@ -1,0 +1,887 @@
+/* NieR-Automata theme for CSS Loader. Generated from bigpicture/dev/src/library.css by bigpicture/dev/build.py: edit the source, not this file. */
+body { color: var(--nier-ink) !important; }
+.gamepadui_BasicHome:not(.gamepadui_TransparentBackground),
+.gamepadui_BasicHome.gamepadui_OpaqueBackground {
+  background-color: var(--nier-paper) !important;
+  background-image: var(--nier-grid), var(--nier-vignette), var(--nier-deco), var(--nier-pattern) !important;
+  background-size: auto, auto, 100% 100%, 100% 100%, var(--nier-pattern-size) !important;
+  color: var(--nier-ink) !important;
+}
+.gamepadpage_GamepadPage,
+.gamepadpage_DialogBackground,
+.gamepadlibrary_GamepadLibrary,
+.gamepadhome_BackstackRootTest {
+  background: transparent !important;
+  color: var(--nier-ink) !important;
+}
+.gamepadhomerecentgames_RecentGamesHeader,
+.homestorecarousel_Header,
+.gamepadhomerecommended_PlayNextCarouselTitle,
+.appgrid_AppGridSectionHeader {
+  display: flex !important;
+  align-items: center;
+  gap: 12px;
+  color: var(--nier-ink) !important;
+}
+.gamepadhomerecentgames_RecentGamesHeaderLabel,
+.homestorecarousel_Header,
+.gamepadhomerecommended_PlayNextCarouselTitle {
+  color: var(--nier-ink) !important;
+  font-size: 15px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.24em !important;
+  text-transform: uppercase;
+}
+.gamepadhomerecentgames_RecentGamesHeaderLabel {
+  display: flex !important;
+  align-items: center;
+  gap: 12px;
+}
+.gamepadhomerecentgames_RecentGamesHeaderLabel::before,
+.homestorecarousel_Header::before,
+.gamepadhomerecommended_PlayNextCarouselTitle::before {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  background: var(--nier-ink);
+}
+.gamepadhomerecentgames_Spacer {
+  height: 1px !important;
+  align-self: center;
+  background: var(--nier-line);
+  margin: 0 0 0 4px;
+  transition: opacity 500ms ease-in-out;
+}
+.gamepadhomerecentgames_RecentGamesHeader:has(> .gamepadhomerecentgames_HeaderExit) .gamepadhomerecentgames_Spacer {
+  opacity: 0;
+}
+.gamepadhomerecommended_PlayNextCarouselSubHeading {
+  color: var(--nier-ink-soft) !important;
+  letter-spacing: 0.04em;
+  padding-left: 21px;
+}
+.homestorecarousel_Header::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--nier-line);
+}
+.gamepadhomerecentgames_RecentGamesContainer {
+  padding-top: calc(var(--basicui-header-height, 40px) + 6px) !important;
+}
+.gamepadhomerecentgames_RecentGamesBackgroundContainer { display: none !important; }
+.basicgamecarousel_CarouselCapsuleBackgroundGlow { display: none !important; }
+.basicgamecarousel_CarouselGameLabel,
+.basicgamecarousel_CarouselGameLabel * {
+  color: var(--nier-ink) !important;
+  text-shadow: none !important;
+}
+.basicgamecarousel_CarouselGameLabel .appportrait_Message {
+  font-size: 20px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.06em;
+}
+.basicgamecarousel_SubMessage {
+  font-size: 13px !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase;
+  color: var(--nier-ink-soft) !important;
+}
+.basicgamecarousel_ActionIcon svg,
+.basicgamecarousel_ActionIcon svg path { fill: var(--nier-ink) !important; }
+.appportrait_LibraryItemBox,
+.libraryassetimage_Container {
+  border-radius: 0 !important;
+}
+.appportrait_LibraryItemBox {
+  overflow: visible !important;
+  box-shadow: 0 0 0 1px rgba(74, 71, 64, 0.45) !important;
+}
+.libraryassetimage_GreyBackground { background-color: var(--nier-panel) !important; }
+.libraryassetimage_Image { border-radius: 0 !important; }
+.libraryassetimage_Container:has(> .libraryassetimage_Title) {
+  background: var(--nier-panel-deep) !important;
+  box-shadow: inset 0 0 0 1px rgba(74, 71, 64, 0.35);
+}
+.libraryassetimage_Container:has(> .libraryassetimage_Title) > img { opacity: 0 !important; }
+.appportrait_LibraryItemBox .libraryassetimage_Container:has(> .libraryassetimage_Title) { box-shadow: none; }
+.libraryassetimage_Container:has(> .libraryassetimage_Title)::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  width: 7px;
+  height: 7px;
+  background: var(--nier-ink);
+  z-index: 1;
+}
+.libraryassetimage_Container:has(> .libraryassetimage_Title) > .libraryassetimage_Title {
+  color: var(--nier-ink) !important;
+  text-shadow: none !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.08em;
+  line-height: 1.25;
+}
+.libraryassetimage_Container:not([class~="_2Sp4M-a2AepmhsSr80AUq7"]):has(> .libraryassetimage_Title) > .libraryassetimage_Title {
+  top: max(10%, 22px) !important;
+}
+.appportrait_LibraryItemBox:is(.gpfocus, :focus) { outline: none !important; }
+.appportrait_LibraryItemBox.gpfocus {
+  box-shadow: 0 0 0 3px var(--nier-paper), 0 0 0 5px var(--nier-ink) !important;
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1 !important;
+}
+.appportrait_LibraryItemBox.gpfocus::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: -8px -10px !important;
+  width: auto !important;
+  height: auto !important;
+  pointer-events: none;
+  z-index: 5 !important;
+  opacity: 1 !important;
+  animation: none !important;
+  transform: none !important;
+  mix-blend-mode: normal !important;
+  border-radius: 0 !important;
+  background-color: transparent !important;
+  background-image:
+    linear-gradient(var(--nier-ink), var(--nier-ink)), linear-gradient(var(--nier-ink), var(--nier-ink)),
+    linear-gradient(var(--nier-ink), var(--nier-ink)), linear-gradient(var(--nier-ink), var(--nier-ink)),
+    linear-gradient(var(--nier-ink), var(--nier-ink)), linear-gradient(var(--nier-ink), var(--nier-ink)),
+    linear-gradient(var(--nier-ink), var(--nier-ink)), linear-gradient(var(--nier-ink), var(--nier-ink)) !important;
+  background-position:
+    left top, left top, right top, right top,
+    left bottom, left bottom, right bottom, right bottom !important;
+  background-size:
+    14px 2px, 2px 14px, 14px 2px, 2px 14px,
+    14px 2px, 2px 14px, 14px 2px, 2px 14px !important;
+  background-repeat: no-repeat !important;
+}
+.appportrait_LibraryItemBox:not(.gpfocus)::after { opacity: 0 !important; animation: none !important; }
+.appportrait_LibraryItemBox .appportrait_LibraryItemOverlayOuterArea { border-radius: 0 !important; }
+.appportrait_Draggable { border-radius: 0 !important; }
+.appgrid_LibraryImageBackgroundGlow { display: none !important; }
+.appportrait_PortraitMessage,
+.appportrait_Message,
+.appportrait_SubMessage { color: var(--nier-ink) !important; text-shadow: none !important; }
+.gamepadtabbedpage_TabHeaderRowWrapper,
+.gamepadtabbedpage_TabHeaderRowWrapper::before,
+.gamepadtabbedpage_TabHeaderRowWrapper::after {
+  background: transparent !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.gamepadtabbedpage_TabHeaderRowWrapper::before { animation: none !important; }
+.gamepadhome_TabbedContent > .gamepadtabbedpage_GamepadTabbedPage { background: transparent !important; }
+.gamepadtabbedpage_TabHeaderRowWrapper.gamepadtabbedpage_ScrolledDown ~ * .gamepadtabbedpage_TabContentsScroll:not(.gamepadtabbedpage_TabContentsScroll .gamepadtabbedpage_TabContentsScroll) {
+  clip-path: inset(58px 0 0 0);
+}
+.gamepadtabbedpage_IsUnderHeader > .gamepadtabbedpage_TabHeaderRowWrapper.gamepadtabbedpage_ScrolledDown ~ * .gamepadtabbedpage_TabContentsScroll:not(.gamepadtabbedpage_TabContentsScroll .gamepadtabbedpage_TabContentsScroll) {
+  clip-path: inset(calc(var(--basicui-header-height, var(--nier-chrome-top)) + 58px) 0 0 0);
+}
+.libraryhomemajorupdates_TopBarTabs .libraryhomemajorupdates_TopBarTab { background-color: rgba(74, 71, 64, 0.25) !important; border-radius: 0 !important; }
+.libraryhomemajorupdates_TopBarTabs .libraryhomemajorupdates_TopBarTab.libraryhomemajorupdates_Selected { background-color: var(--nier-ink) !important; }
+.gamepadtabbedpage_TabRow {
+  border-bottom: 1px solid var(--nier-ink);
+}
+.gamepadtabbedpage_TabsRowScroll {
+  margin-inline: 10px !important;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 18px, #000 calc(100% - 18px), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 18px, #000 calc(100% - 18px), transparent);
+}
+.gamepadtabbedpage_Tab {
+  background: transparent !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  transition: none !important;
+}
+.gamepadtabbedpage_TabTitle {
+  color: inherit !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.18em !important;
+  text-transform: uppercase;
+}
+.gamepadtabbedpage_TabCount {
+  color: var(--nier-ink-soft) !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.06em !important;
+  margin-left: 2px !important;
+}
+.gamepadtabbedpage_Tab.gamepadtabbedpage_Selected .gamepadtabbedpage_TabCount,
+.gamepadtabbedpage_Tab.gpfocus .gamepadtabbedpage_TabCount { color: var(--nier-paper-hi) !important; opacity: 0.8; }
+.gamepadtabbedpage_Tab.gamepadtabbedpage_Selected {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+}
+.gamepadtabbedpage_Tab.gpfocus {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  outline: none !important;
+  box-shadow: var(--nier-shadow) !important;
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1 !important;
+}
+.appdetailsfriendssection_FriendsPlayingNowBadge {
+  background: transparent !important;
+  color: inherit !important;
+  border: 1px solid currentColor;
+  border-radius: 0 !important;
+}
+.appdetailsfriendssection_FriendsPlayingNowBadge svg { fill: currentColor !important; }
+.appdetailsfriendssection_Count { color: inherit !important; }
+.gamepadtabbedpage_TabBadge:is(.dMeP6nQOzmGaNM8EMLiSk, ._9A8FDueYSu4-) {
+  background: currentColor !important;
+  border-radius: 0 !important;
+  width: 7px !important;
+  height: 7px !important;
+}
+.gamepadhomewhatsnew_LibraryHomeWhatsNew { color: var(--nier-ink) !important; }
+.gamepadhomewhatsnew_LibraryHomeWhatsNew .ReactVirtualized__Grid__innerScrollContainer > .Panel > div > div:first-child {
+  color: var(--nier-ink-soft) !important;
+  font-size: 13px !important;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.gamepadhomewhatsnew_LibraryHomeWhatsNew .ReactVirtualized__Grid__innerScrollContainer > .Panel > div > .Panel.Focusable {
+  background: var(--nier-panel) !important;
+  border-radius: 0 !important;
+  box-shadow: 0 0 0 1px rgba(74, 71, 64, 0.35) !important;
+  overflow: visible !important;
+}
+.gamepadhomewhatsnew_LibraryHomeWhatsNew .ReactVirtualized__Grid__innerScrollContainer > .Panel > div > .Panel.Focusable * {
+  border-radius: 0 !important;
+}
+.gamepadhomewhatsnew_LibraryHomeWhatsNew .ReactVirtualized__Grid__innerScrollContainer > .Panel > div > .Panel.Focusable > div:last-child,
+.gamepadhomewhatsnew_LibraryHomeWhatsNew .ReactVirtualized__Grid__innerScrollContainer > .Panel > div > .Panel.Focusable > div:last-child * {
+  color: var(--nier-ink) !important;
+  background-color: transparent !important;
+}
+._LLGUZIsx_GameCapsule { background: var(--nier-strip) !important; border-radius: 0 !important; box-shadow: none !important; }
+._LLGUZIsx_GameCapsule :where(div, span) { color: var(--nier-ink) !important; }
+._LLGUZIsx_GameCapsule svg { fill: currentColor !important; }
+._LLGUZIsx_GameCapsule.gpfocus { background: var(--nier-ink) !important; }
+._LLGUZIsx_GameCapsule.gpfocus :where(div, span) { color: var(--nier-paper-hi) !important; }
+.recentlycompleted_RecentlyCompleted .recentlycompleted_Header {
+  color: var(--nier-ink) !important;
+  font-size: 15px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.16em !important;
+  text-transform: uppercase;
+}
+.recentlycompleted_RecentlyCompletedItem {
+  background: var(--nier-strip) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.recentlycompleted_RecentlyCompletedItem.recentlycompleted_MajorUpdate { background: var(--nier-strip-hi) !important; }
+.recentlycompleted_RecentlyCompletedItem .recentlycompleted_GameName { color: var(--nier-ink) !important; }
+.recentlycompleted_RecentlyCompletedItem .recentlycompleted_BottomSection {
+  background-color: transparent !important;
+  border-top: 1px solid var(--nier-line);
+}
+.recentlycompleted_RecentlyCompletedItem :is(.recentlycompleted_PatchNotes, .recentlycompleted_DownloadInfo) { color: var(--nier-ink-soft) !important; }
+.recentlycompleted_RecentlyCompletedItem :is(.recentlycompleted_EventType, .recentlycompleted_Bytes) { color: var(--nier-ink) !important; }
+.recentlycompleted_RecentlyCompletedItem.gpfocus {
+  background: var(--nier-ink) !important;
+  box-shadow: var(--nier-shadow) !important;
+  transform: none !important;
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1 !important;
+}
+.recentlycompleted_RecentlyCompletedItem.gpfocus :is(.recentlycompleted_GameName, .recentlycompleted_PatchNotes,
+  .recentlycompleted_DownloadInfo, .recentlycompleted_EventType, .recentlycompleted_Bytes) { color: var(--nier-paper-hi) !important; }
+.recentlycompleted_RecentlyCompletedItem.gpfocus .recentlycompleted_BottomSection { border-top-color: rgba(236, 230, 210, 0.35); }
+.gamepadhomefriends_LibraryHomeFriends,
+.gamepadhomefriends_LibraryHomeFriends :is(.gamepadhomefriends_Title, .appactivityday_AppActivityDay, .appactivityday_EventBody, .appactivityday_EventHeadline) {
+  color: var(--nier-ink) !important;
+}
+.gamepadhomefriends_FriendsHeader {
+  color: var(--nier-ink) !important;
+  font-size: 15px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.16em !important;
+  text-transform: uppercase;
+}
+.gamepadhomefriends_FriendsPlaying,
+.gamepadhomefriends_InLibrary,
+.gamepadhomefriends_Remainder { color: var(--nier-ink-soft) !important; }
+.gamepadhomefriends_LibraryHomeFriends :is(.gamepadhomefriends_FavoriteFriend, .gamepadhomefriends_InGameGame, .appactivityday_EventHeadline, .appactivityday_EventBody) {
+  background: var(--nier-strip) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.gamepadhomefriends_LibraryHomeFriends :is(.gamepadhomefriends_FavoriteFriend, .gamepadhomefriends_InGameGame, .appactivityday_EventHeadline).gpfocus {
+  background: var(--nier-ink) !important;
+  box-shadow: var(--nier-shadow) !important;
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1 !important;
+}
+.gamepadhomefriends_LibraryHomeFriends .gpfocus,
+.gamepadhomefriends_LibraryHomeFriends .gpfocus * { color: var(--nier-paper-hi) !important; }
+.gamepadhomefriends_LibraryHomeFriends .steamavatar_avatar { box-shadow: none !important; }
+.gamepadhomefriends_LibraryHomeFriends .appactivityday_Rule { background: var(--nier-line) !important; }
+.gamepadhomefriends_LibraryHomeFriends .appactivityday_CarouselThumb { background: var(--nier-ink) !important; }
+.gamepadhomefriends_FavoriteFriend .appdetailsfriendssection_AvatarAndLabel {
+  height: auto !important;
+  margin-inline-end: 0 !important;
+  padding-block: 2px !important;
+}
+.gamepadhomefriends_FavoriteFriend .personanameandstatus_richPresenceLabel { padding-inline-end: 0 !important; }
+.gamepadhomefriends_FavoriteFriend .personanameandstatus_richPresenceContainer > .personanameandstatus_richPresenceLabel:only-child {
+  display: -webkit-box !important;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  white-space: normal !important;
+  line-height: 15px !important;
+}
+._V4hIzfTZ_AppCarouselPosition { background: transparent !important; }
+:where(.gamepadhomerecommended_Recommended) :where(:not(svg, svg *)) {
+  color: var(--nier-ink) !important;
+  text-shadow: none !important;
+}
+:where(.gamepadhomerecommended_Recommended) .carousel__inner-slide > .Panel {
+  background: var(--nier-strip) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+:where(.gamepadhomerecommended_Recommended) .carousel__inner-slide > .Panel :where(div, span) {
+  background-color: transparent !important;
+  background-image: none !important;
+  border-radius: 0 !important;
+}
+:where(.gamepadhomerecommended_Recommended) .carousel__inner-slide > .Panel.gpfocus {
+  background: var(--nier-ink) !important;
+  box-shadow: var(--nier-shadow) !important;
+}
+.gamepadhomerecommended_Recommended .gpfocus,
+.gamepadhomerecommended_Recommended .gpfocus :where(:not(svg, svg *)) { color: var(--nier-paper-hi) !important; }
+.gamepadhomewhatsnew_LibraryHomeWhatsNew h6 {
+  display: inline-block !important;
+  width: auto !important;
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  padding: 2px 8px !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase;
+}
+.gamepadhomewhatsnew_LibraryHomeWhatsNew .ReactVirtualized__Grid__innerScrollContainer > .Panel > div > .Panel.Focusable.gpfocus {
+  box-shadow: 0 0 0 3px var(--nier-paper), 0 0 0 5px var(--nier-ink) !important;
+  transform: none !important;
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1 !important;
+}
+.gamepadhomewhatsnew_Empty { color: var(--nier-ink-soft) !important; }
+.homestorecarousel_ItemsCarousel .Panel.Focusable,
+.homestorecarousel_ItemsCarousel .Panel.Focusable * { border-radius: 0 !important; }
+.homestorecarousel_ItemsCarousel .Panel.Focusable.gpfocus {
+  box-shadow: 0 0 0 3px var(--nier-paper), 0 0 0 5px var(--nier-ink) !important;
+}
+.homestorecarousel_StoreCarouselCtn,
+.homestorecarousel_StoreCarouselCtn * { color: var(--nier-ink); }
+.appgrid_AppGridSectionHeader {
+  color: var(--nier-ink) !important;
+  font-weight: 300 !important;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.appgrid_CompatFooterDescription { color: inherit !important; }
+.fastscrolloverlay_FastScrollOverlay * { color: var(--nier-ink) !important; }
+.protondb-grid-dot {
+  background: var(--nier-grid-h), var(--nier-grid-v), var(--nier-paper) !important;
+  border: 1px solid var(--nier-ink) !important;
+  border-radius: 0 !important;
+  box-sizing: border-box !important;
+  width: 22px !important;
+  height: 22px !important;
+}
+.protondb-grid-dot circle { fill: var(--nier-ink) !important; }
+.protondb-grid-dot ellipse { fill: none !important; stroke: var(--nier-ink) !important; }
+.protondb-grid-dot[data-status="not_working"] circle { fill: var(--nier-red) !important; }
+.protondb-grid-dot[data-status="not_working"] ellipse { stroke: var(--nier-red) !important; }
+.protondb-grid-dot[data-status="unknown"] circle { fill: var(--nier-ink-mute) !important; }
+.protondb-grid-dot[data-status="unknown"] ellipse { stroke: var(--nier-ink-mute) !important; }
+.appportrait_SteamDeckCompatIcon {
+  backdrop-filter: none !important;
+  background: var(--nier-grid-h), var(--nier-grid-v), var(--nier-paper) !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 0 0 1px var(--nier-ink) !important;
+  color: var(--nier-ink) !important;
+}
+.appportrait_ControllerSupportIcon svg,
+.appportrait_ControllerSupportIcon svg *,
+._LnXLZIZz_SteamDeckCompatIcon,
+._LnXLZIZz_SteamDeckCompatIcon * { fill: var(--nier-ink) !important; color: var(--nier-ink) !important; }
+._E9TkPRCA_NumberOfCopies {
+  background: var(--nier-grid-h), var(--nier-grid-v), var(--nier-paper) !important;
+  border: 1px solid var(--nier-ink) !important;
+  border-radius: 0 !important;
+  box-sizing: border-box !important;
+  color: var(--nier-ink) !important;
+  width: auto !important;
+  min-width: 22px !important;
+  height: 22px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 4px !important;
+  margin-left: 30px !important;
+}
+.gamecapsule_BottomBar { background: var(--nier-panel-deep) !important; }
+.gamecapsule_InLibrary {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  border-radius: 0 !important;
+}
+.gamecapsule_InLibrary svg { fill: currentColor !important; }
+[class*="StoreSalePriceWidgetContain"],
+[class*="StoreSalePriceWidgetContain"] > *,
+[class*="StoreSalePriceWidgetContain"] > * > * { color: var(--nier-ink) !important; }
+[class*="StoreSalePriceWidgetContain"][class*="Discounte"] > div:last-child > div:first-child { color: var(--nier-ink-soft) !important; }
+[class*="StoreSalePriceWidgetContain"] > div:first-child:not([class*="StoreSaleDiscountBo"]):not(:last-child) {
+  background: var(--nier-ink) !important;
+  color: var(--nier-yellow) !important;
+  border-radius: 0 !important;
+}
+[class*="StoreSalePriceWidgetContain"] [class*="StoreSaleDiscountBo"] {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  border-radius: 0 !important;
+}
+img[src*="steamstatic.com/"] + div:empty {
+  background-color: color-mix(in srgb, var(--nier-panel) 90%, transparent) !important;
+  mix-blend-mode: normal !important;
+}
+.downloads_DownloadsPage {
+  background: transparent !important;
+  color: var(--nier-ink) !important;
+}
+._o3QomEE0_TopSection,
+.downloads_DownloadsPage .downloads_Section {
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--nier-ink) !important;
+}
+._o3QomEE0_TopSection {
+  border-bottom: none !important;
+  background: linear-gradient(var(--nier-line), var(--nier-line)) 24px 100% / calc(100% - 40px) 1px no-repeat !important;
+}
+._o3QomEE0_RemoteClientManagementRow { margin-left: 24px !important; }
+._o3QomEE0_RemoteClientManagementBackground {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+._o3QomEE0_RemoteClientManagementBackground * { color: var(--nier-paper-hi) !important; }
+._o3QomEE0_ManagingRemoteClientName { text-decoration: underline; text-underline-offset: 3px; }
+.downloads_SectionTitle {
+  display: flex !important;
+  align-items: center;
+  gap: 12px;
+}
+.downloads_SectionTitle::before {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  background: var(--nier-ink);
+}
+.downloads_Title {
+  color: var(--nier-ink) !important;
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.24em !important;
+  text-transform: uppercase;
+}
+.downloads_Count,
+.downloads_AutoUpdateHours,
+.downloads_Text,
+.downloads_ContentTypes,
+.downloads_Value.downloads_Denominator { color: var(--nier-ink-soft) !important; }
+.downloads_Rule { background: var(--nier-line) !important; }
+.downloads_SectionItem {
+  background: var(--nier-strip) !important;
+  border-radius: 0 !important;
+  color: var(--nier-ink) !important;
+}
+.downloads_SectionItem *:not(.appportrait_LibraryItemBox, .appportrait_LibraryItemBox *),
+.downloads_SectionItem .downloads_SectionItemCenter :is(.downloads_Value.downloads_Denominator, .downloads_ContentTypes, .downloads_Text) {
+  color: inherit !important;
+}
+.downloads_SectionItem :is(.downloads_Value.downloads_Denominator, .downloads_ContentTypes, .downloads_Text) { opacity: 0.85; }
+.downloads_SectionList { padding-left: 44px !important; }
+.downloads_SectionItemWrapper { position: relative; }
+.downloads_SectionItemWrapper.gpfocus::before {
+  content: "";
+  position: absolute;
+  left: -44px;
+  top: 50%;
+  width: 34px;
+  height: 18px;
+  margin-top: -9px;
+  background: var(--nier-cursor) center / 34px 18px no-repeat;
+}
+.downloads_SectionItemWrapper.gpfocus .downloads_SectionItem {
+  --nier-fh: 44px;
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  box-shadow: var(--nier-shadow) !important;
+  border-style: solid !important;
+  border-width: 0 !important;
+  border-image: linear-gradient(var(--nier-ink), var(--nier-ink)) 1 0 / calc(var(--nier-fh) / 23) 0 / calc(var(--nier-fh) * 3 / 23) 0 !important;
+}
+.downloads_SectionItemWrapper + .downloads_SectionItemWrapper { margin-top: calc(44px * 0.22); }
+.downloads_ContentType svg,
+.downloads_ContentType svg path {
+  color: currentColor !important;
+  fill: currentColor !important;
+}
+.downloads_SectionItem .downloads_ContentType.downloads_Highlight::after {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-left: 8px;
+  vertical-align: middle;
+  background: var(--nier-salmon);
+}
+._mP9RJOCZ_ExplainerBox {
+  background: transparent !important;
+  color: var(--nier-ink) !important;
+}
+._mP9RJOCZ_ExplainerBox * { color: var(--nier-ink-soft) !important; }
+._mP9RJOCZ_Header,
+._mP9RJOCZ_HeaderSmall,
+._mP9RJOCZ_HeaderSmall * { color: var(--nier-ink) !important; }
+._mP9RJOCZ_Header { letter-spacing: var(--nier-track) !important; }
+._mP9RJOCZ_Divider { background: var(--nier-line) !important; }
+._mP9RJOCZ_NewCallout {
+  color: var(--nier-ink) !important;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+._mP9RJOCZ_NewCallout::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 8px;
+  vertical-align: middle;
+  background: var(--nier-yellow);
+  box-shadow: 0 0 0 1px var(--nier-ink);
+}
+._mP9RJOCZ_ButtonBox {
+  background: var(--nier-panel) !important;
+  color: var(--nier-ink) !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 0 0 1px var(--nier-ink) !important;
+  letter-spacing: 0.06em;
+}
+._mP9RJOCZ_ButtonBox.gpfocus {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  box-shadow: var(--nier-shadow) !important;
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1 !important;
+}
+._mP9RJOCZ_ButtonBox * { color: inherit !important; }
+.gamepadpage_GamepadPage.gamepadpage_PadForHeader:has(._wEPhzApt_FullHeight) { padding-top: var(--basicui-header-height, var(--nier-chrome-top)) !important; }
+.gamepadpage_GamepadPage.gamepadpage_PadForFooter:has(._wEPhzApt_FullHeight) { padding-bottom: var(--gamepadui-current-footer-height, var(--nier-chrome-bottom)) !important; }
+.BasicUI ._wEPhzApt_OpenedItemContainer {
+  top: var(--basicui-header-height, var(--nier-chrome-top)) !important;
+  bottom: var(--gamepadui-current-footer-height, var(--nier-chrome-bottom)) !important;
+}
+._wEPhzApt_BackgroundImageGlow { display: none !important; }
+._wEPhzApt_ListItem { border-radius: 0 !important; }
+._wEPhzApt_ListItem.gpfocus {
+  border-color: transparent !important;
+  box-shadow: 0 0 0 1px var(--nier-paper), 0 0 0 3px var(--nier-ink) !important;
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1 !important;
+}
+._wEPhzApt_ListItem._wEPhzApt_Selected {
+  border-color: var(--nier-ink) !important;
+  filter: none !important;
+  box-shadow: none !important;
+}
+._wEPhzApt_ListItem._wEPhzApt_Selected.gpfocus { box-shadow: 0 0 0 1px var(--nier-paper), 0 0 0 3px var(--nier-ink) !important; }
+._wEPhzApt_ListItem ._wEPhzApt_CheckboxContainer {
+  background: var(--nier-paper-hi) !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 0 0 2px var(--nier-ink), var(--nier-shadow) !important;
+}
+._wEPhzApt_ListItem ._wEPhzApt_CheckboxContainer:hover { background: var(--nier-paper) !important; }
+._wEPhzApt_ListItem ._wEPhzApt_CheckboxContainer:has(._wEPhzApt_Check) { background: var(--nier-ink) !important; }
+._wEPhzApt_ListItem ._wEPhzApt_CheckboxContainer :is(._wEPhzApt_Check, ._wEPhzApt_Check *) { stroke: var(--nier-paper-hi) !important; }
+.allcollections_Collection,
+.allcollections_Collection.gpfocus {
+  background: var(--nier-panel-deep) !important;
+  border-radius: 0 !important;
+  box-shadow: 0 0 0 1px rgba(74, 71, 64, 0.45) !important;
+  animation: none !important;
+}
+.allcollections_CapsuleImage {
+  border-color: var(--nier-line) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.allcollections_Collection.gpfocus {
+  box-shadow: 0 0 0 3px var(--nier-paper), 0 0 0 5px var(--nier-ink) !important;
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1 !important;
+}
+.allcollections_Collection::after {
+  opacity: 0 !important;
+  animation: none !important;
+}
+.allcollections_Collection.gpfocus::after {
+  content: "" !important;
+  inset: 6px !important;
+  width: auto !important;
+  height: auto !important;
+  opacity: 1 !important;
+  transform: none !important;
+  background-color: transparent !important;
+  background-image:
+    linear-gradient(var(--nier-paper-hi), var(--nier-paper-hi)), linear-gradient(var(--nier-paper-hi), var(--nier-paper-hi)),
+    linear-gradient(var(--nier-paper-hi), var(--nier-paper-hi)), linear-gradient(var(--nier-paper-hi), var(--nier-paper-hi)),
+    linear-gradient(var(--nier-paper-hi), var(--nier-paper-hi)), linear-gradient(var(--nier-paper-hi), var(--nier-paper-hi)),
+    linear-gradient(var(--nier-paper-hi), var(--nier-paper-hi)), linear-gradient(var(--nier-paper-hi), var(--nier-paper-hi)) !important;
+  background-position:
+    left top, left top, right top, right top,
+    left bottom, left bottom, right bottom, right bottom !important;
+  background-size:
+    14px 2px, 2px 14px, 14px 2px, 2px 14px,
+    14px 2px, 2px 14px, 14px 2px, 2px 14px !important;
+  background-repeat: no-repeat !important;
+}
+.allcollections_CollectionLabel {
+  background: rgba(74, 71, 64, 0.82) !important;
+  color: var(--nier-paper-hi) !important;
+  text-shadow: none !important;
+  padding: 4px 6px !important;
+}
+.allcollections_CollectionLabel * { color: inherit !important; text-shadow: none !important; }
+.allcollections_CollectionLabelCount { color: var(--nier-paper-hi) !important; opacity: 0.8; }
+.gamepadlibrary_CollectionHeader {
+  display: flex !important;
+  align-items: center;
+  gap: 12px;
+  color: var(--nier-ink) !important;
+  font-size: 18px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.24em !important;
+  text-transform: uppercase;
+  text-shadow: none !important;
+}
+.gamepadlibrary_CollectionHeader::before {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  background: var(--nier-ink);
+}
+.gamepadlibrary_CollectionHeader::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--nier-line);
+}
+body:has(:is(.gamepadhomewhatsnew_LibraryHomeWhatsNew, .homestorecarousel_ItemsCarousel) .gpfocus,
+  .appportrait_LibraryItemBox.gpfocus, .allcollections_Collection.gpfocus, .gamepadtabbedpage_Tab.gpfocus,
+  ._mP9RJOCZ_ButtonBox.gpfocus, .downloads_SectionItemWrapper.gpfocus,
+  .appdetailssection_AppDetailsSection .gpfocus, .appdetailssection_AppDetailsSection.gpfocus) .focusring_FocusRing {
+  outline: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+.gamepadsearch_ProfileBackground .miniprofile_miniProfileBackground {
+  background: var(--nier-panel-deep) !important;
+}
+.gamepadsearch_LibraryImageWithName { position: relative; }
+.gamepadsearch_LibraryImageWithName img[src^="data:image/svg+xml"] { opacity: 0 !important; }
+.gamepadsearch_LibraryImageWithName:has(img[src^="data:image/svg+xml"]) .libraryassetimage_Container {
+  background: var(--nier-panel-deep) !important;
+}
+.gamepadsearch_LibraryImageWithName:has(img[src^="data:image/svg+xml"])::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  width: 7px;
+  height: 7px;
+  background: var(--nier-ink);
+  z-index: 1;
+}
+.gamepadsearch_LibraryImageWithName:has(img[src^="data:image/svg+xml"]) > .gamepadsearch_Title {
+  inset: 18px 14px !important;
+  align-items: safe center !important;
+}
+.gamepadsearch_LibraryImageWithName:has(img[src^="data:image/svg+xml"]) > .gamepadsearch_Title span {
+  line-height: 1.25 !important;
+  letter-spacing: 0.05em !important;
+}
+.gamepadsearch_Title {
+  color: var(--nier-ink) !important;
+  opacity: 1 !important;
+  mix-blend-mode: normal !important;
+  text-shadow: none !important;
+  letter-spacing: 0.08em !important;
+}
+.gamepadsearch_Title * { color: inherit !important; }
+._mP9RJOCZ_FloatingItemControls {
+  background: var(--nier-panel) !important;
+  background-image: none !important;
+  border-top: 2px solid var(--nier-ink) !important;
+  box-shadow: none !important;
+}
+._mP9RJOCZ_Metadata,
+._mP9RJOCZ_Metadata * {
+  color: var(--nier-ink-soft) !important;
+  text-shadow: none !important;
+  letter-spacing: 0.03em;
+}
+._wEPhzApt_BackgroundRecordingListItem,
+._wEPhzApt_BackgroundRecordingListItem ._wEPhzApt_BackgroundRecordingListScaler {
+  background: var(--nier-panel) !important;
+}
+._wEPhzApt_BackgroundRecordingListItem { box-shadow: inset 0 0 0 1px var(--nier-ink); }
+._wEPhzApt_BackgroundRecordingListItem ._wEPhzApt_BackgroundRecordingListItemHeaderContainer { background: var(--nier-panel-deep) !important; }
+._wEPhzApt_BackgroundRecordingListItem ._wEPhzApt_BackgroundRecordingLabel {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+  letter-spacing: var(--nier-track);
+}
+._wEPhzApt_ClipThumbnail { background: var(--nier-ink) !important; }
+._wEPhzApt_DurationText {
+  color: var(--nier-paper-hi) !important;
+  background: var(--nier-ink);
+  padding: 0 6px 0 4px;
+  text-shadow: none !important;
+}
+._wEPhzApt_DurationText svg { filter: none !important; }
+._wEPhzApt_ListItemTooltipBase {
+  background-color: var(--nier-paper) !important;
+  color: var(--nier-ink) !important;
+  border: 1px solid var(--nier-ink);
+  border-radius: 0 !important;
+  box-shadow: var(--nier-shadow) !important;
+}
+._wEPhzApt_ListItemTooltipBase ._wEPhzApt_Title {
+  color: var(--nier-ink) !important;
+  font-weight: 400 !important;
+  letter-spacing: var(--nier-track);
+}
+._wEPhzApt_ListItemTooltipBase ._wEPhzApt_ListItemTooltipDetail { color: var(--nier-ink-soft) !important; }
+._wEPhzApt_ListItemTooltipBase ._wEPhzApt_ListItemTooltipDetail._wEPhzApt_Weak { color: var(--nier-ink-mute) !important; }
+._KkXBfEWQ_VideoPlayerContainer {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.BasicUI ._pVwBTQZa_GameRecordingPlayer { background: transparent !important; }
+._pVwBTQZa_GameRecordingPlayer { box-shadow: none !important; }
+._pVwBTQZa_GameRecordingPlayer._pVwBTQZa_PlayingClippedRegion video { outline-color: var(--nier-ink) !important; }
+._pVwBTQZa_PlayerError { background: transparent !important; }
+._pVwBTQZa_PlayerError :is(._pVwBTQZa_Title, ._pVwBTQZa_Description, a) {
+  text-shadow: none !important;
+  backdrop-filter: none !important;
+  opacity: 1 !important;
+}
+._pVwBTQZa_PlayerError ._pVwBTQZa_Title {
+  color: var(--nier-ink) !important;
+  font-weight: var(--nier-title-weight) !important;
+  letter-spacing: var(--nier-title-track);
+}
+._pVwBTQZa_PlayerError :is(._pVwBTQZa_Description, a) { color: var(--nier-ink-soft) !important; }
+._pVwBTQZa_PlayerError a.gpfocus {
+  background: var(--nier-ink);
+  color: var(--nier-paper-hi) !important;
+  box-shadow: 0 0 0 3px var(--nier-ink), 3px 4px 0 3px rgba(74, 71, 64, 0.25);
+  outline: none !important;
+}
+._pVwBTQZa_PlayerError ._pVwBTQZa_Button {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+._pVwBTQZa_PlayerError ._pVwBTQZa_Button.gpfocus {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  box-shadow: var(--nier-shadow) !important;
+}
+._KkXBfEWQ_GamepadTimelineContainer {
+  background: var(--nier-panel) !important;
+  border-top: 2px solid var(--nier-ink);
+  backdrop-filter: none !important;
+  color: var(--nier-ink);
+}
+._r78J7kOl_TimelineRelativeDate { color: rgba(74, 71, 64, 0.3) !important; } 
+._VNe2T9E3_TimelineBacking { background-color: var(--nier-panel-deep) !important; }
+._VNe2T9E3_TickLine { background-color: var(--nier-ink-mute) !important; }
+._VNe2T9E3_TickLine._VNe2T9E3_Major { background-color: var(--nier-ink-soft) !important; }
+._loXwQVs8_RecordingDecorator { background: var(--nier-ink-mute) !important; }
+._loXwQVs8_RecordingDecorator._loXwQVs8_Clip { background: var(--nier-ink-soft) !important; }
+._TVROOsBL_GameModeMarker { box-shadow: none !important; }
+._TVROOsBL_GameModeMarker:is(._TVROOsBL_Playing, ._TVROOsBL_Unspecified) { background: var(--nier-ink-mute) !important; }
+._TVROOsBL_GameModeMarker._TVROOsBL_Staging { background: repeating-linear-gradient(120deg, var(--nier-ink) 0 2px, var(--nier-paper-hi) 2px 4px) !important; }
+._TVROOsBL_GameModeMarker._TVROOsBL_Menus { background: repeating-linear-gradient(120deg, var(--nier-ink) 0 2px, transparent 2px 4px) !important; }
+._WurBDgBB_PlayHeadContainer,
+._WurBDgBB_PlayHeadContainer ._WurBDgBB_PlayHeadContent {
+  color: var(--nier-ink) !important;
+  filter: none !important;
+}
+._WurBDgBB_PlayHeadContainer ._WurBDgBB_PlayHeadCurrentTimeContainer {
+  background-color: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+}
+._JCpz8k8V_GhostPlayhead {
+  color: var(--nier-ink-soft) !important;
+  filter: none !important;
+}
+._2grcJa5A_RangeControl,
+._2grcJa5A_RangeIcon {
+  color: var(--nier-ink) !important;
+  filter: none !important;
+}
+._2grcJa5A_RangeMask {
+  background-color: var(--nier-salmon) !important;
+  backdrop-filter: none !important;
+  opacity: 0.7 !important;
+}
+._ceXRa7sj_PlaybackButton {
+  color: var(--nier-ink-mute) !important;
+  border-radius: 0 !important;
+}
+._ceXRa7sj_PlaybackButton:is(._ceXRa7sj_Enabled, ._ceXRa7sj_ClipMode) { color: var(--nier-ink) !important; }
+._ceXRa7sj_AddMarkerCtn svg { color: var(--nier-ink) !important; }
+:is(._ceXRa7sj_PlaybackButton, ._ceXRa7sj_AddMarkerCtn).gpfocus {
+  background-color: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  border-radius: 0 !important;
+  box-shadow: var(--nier-shadow) !important;
+}
+._ceXRa7sj_AddMarkerCtn.gpfocus svg { color: var(--nier-paper-hi) !important; }
+:is(._ceXRa7sj_CreateClipButton, ._ceXRa7sj_ShareButton, ._Omj09IbP_ShareSaveButton):not(.gpfocus) {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+._Omj09IbP_ShareSaveButton { font-weight: 400 !important; }
+._ceXRa7sj_TimeBar {
+  color: var(--nier-ink-soft) !important;
+  text-shadow: none !important;
+}
+._ceXRa7sj_TimeBar ._ceXRa7sj_TimeDash { color: var(--nier-ink-mute) !important; }
+._ceXRa7sj_TimeRecordingButton ._ceXRa7sj_TimeTotal { color: var(--nier-ink-soft) !important; }
+._qleIFXfk_SkipperCtn ._qleIFXfk_ArrowButton > svg { color: var(--nier-ink) !important; }
+._qleIFXfk_SkipperCtn ._qleIFXfk_ArrowButton.gpfocus {
+  background-color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: var(--nier-shadow) !important;
+}
+._qleIFXfk_SkipperCtn ._qleIFXfk_ArrowButton.gpfocus svg { color: var(--nier-paper-hi) !important; }
+._ceXRa7sj_TimeBar._ceXRa7sj_RangeSelection { color: var(--nier-ink) !important; }

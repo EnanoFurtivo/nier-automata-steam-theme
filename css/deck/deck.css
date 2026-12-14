@@ -1,0 +1,142 @@
+/* NieR-Automata theme for CSS Loader. Generated from bigpicture/dev/src/deck/deck.css by bigpicture/dev/build.py: edit the source, not this file. */
+@media (min-height: 300px) and (min-device-height: 471px) and (max-device-height: 600px) {
+  :root {
+    --nier-chrome-top: 58px;      
+    --nier-chrome-bottom: 66px;   
+    --nier-band-inset: 20px;
+    --nier-title-top: 70px;
+    --nier-list-top: 132px;
+    --nier-guard:
+      linear-gradient(var(--nier-ink), var(--nier-ink)) 0 0 / 100% 2px no-repeat,
+      repeating-linear-gradient(90deg, transparent 0 20px, var(--nier-ink) 20px 31px, transparent 31px 52px) 0 1px / 100% 4px no-repeat,
+      radial-gradient(circle at 43px 7.5px, var(--nier-ink) 1.6px, transparent 2.1px) 0 0 / 52px 16px repeat-x,
+      radial-gradient(circle at 49.5px 7.5px, var(--nier-ink) 1.6px, transparent 2.1px) 0 0 / 52px 16px repeat-x,
+      radial-gradient(circle at 46.25px 12.75px, var(--nier-ink) 1.6px, transparent 2.1px) 0 0 / 52px 16px repeat-x;
+  }
+  :root .header_Header::after,
+  :root .footer_BasicFooter::before { height: 16px; }
+  :root .footer_BasicFooter {
+    left: 14px !important;
+    right: 14px !important;
+    bottom: 4px !important;
+  }
+  :root .footer_BasicFooter.footer_Relative { margin: 0 14px !important; }
+  :root .footer_BasicFooter::before {
+    bottom: calc(100% + 2px);
+    left: -14px;
+    right: -14px;
+  }
+  :root .actionbuttonlegenditem_ActionButtonLabel {
+    font-size: 13px !important;
+    letter-spacing: 0.1em !important;
+  }
+  :root .mainbrowser_MainBrowserContainer { bottom: 25px !important; }
+  :root .gamepadtoasts_GamepadToastPlaceholder:not(.gamepadtoasts_PositionTop) { bottom: 62px !important; }
+  :root .mainmenu_Menu::before {
+    padding-bottom: 8px;
+    font-size: 24px;
+    background:
+      linear-gradient(var(--nier-ink), var(--nier-ink)) left 10px / 12px 12px no-repeat,
+      repeating-linear-gradient(90deg, rgba(74, 71, 64, 0.55) 0 1px, transparent 1px 22px) left bottom / 100% 6px no-repeat;
+  }
+  :root :is(.mainmenu_ItemOuter,[class~='_1BbM8Qq8OL5N8gL4PYH397']) { --nier-fh: 32px; }
+  :root .mainmenu_Menu:has(.mainmenu_RunnningAppSeparator) {
+    padding-top: calc(var(--nier-list-top) - 10px - var(--nier-mm-top)) !important;
+  }
+  :root .mainmenu_Menu:has(.mainmenu_RunnningAppSeparator) > :is(.mainmenu_ItemOuter,[class~='_1BbM8Qq8OL5N8gL4PYH397']) { --nier-fh: 30px; }
+  :root ._xfZ18oWU_NavigationMenuItem { --nier-fh: 30px; font-size: 15px !important; }
+  :root img._xfZ18oWU_CurrentGameLogo { height: 56px !important; margin: 6px 20px !important; }
+  :root ._xfZ18oWU_AppColumnContent > .gamepadpage_GamepadPage {
+    padding-top: calc(var(--nier-chrome-top) - 40px) !important;
+    padding-bottom: calc(var(--nier-chrome-bottom) - 40px) !important;
+  }
+  :root ._xfZ18oWU_AppRunningControls._xfZ18oWU_Collapsed > ._xfZ18oWU_NavigationColumn {
+    background-position: 12px calc(var(--nier-band-top) - 40px) !important;
+  }
+  :root .quickaccessmenu_Tabs > ._2zh9IsDz_TabList {
+    min-height: 0 !important;
+  }
+  :root .quickaccessmenu_HeaderAndFooterVisible .quickaccessmenu_KeyboardButton {
+    flex-shrink: 0 !important;
+    margin-bottom: 26px !important;
+  }
+  :root .footer_QuickAccessFooter.footer_BasicFooter { left: 0 !important; }
+  :root .footer_QuickAccessFooter.footer_BasicFooter::before {
+    height: 16px;
+    bottom: calc(100% + 2px);
+  }
+  :root :is(.mainmenu_Item,[class~='_2w9TpQwxU7vcwaAbf3KGv_'])::before,
+  :root .gamepadpagedsettings_PagedSettingsDialog_PageListItem::before,
+  :root .gamepadcontextmenu_contextMenuItem::before {
+    --nier-tap: calc(var(--nier-fh) * 0.61 - 5px);
+    padding: var(--nier-tap) calc(100% - 40px) var(--nier-tap) 0;
+    margin-top: calc(0px - var(--nier-tap));
+    margin-bottom: calc(0px - var(--nier-tap));
+    margin-right: calc(52px - 100%);
+    background-clip: content-box !important;
+  }
+  :root .quickaccessmenu_TabGroupPanel div[class~="CSSLoader_QAM_CollapseButton_Container"] .gamepaddialog_FieldChildrenInner > .DialogButton:has(> svg:only-child)::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -5px;
+    bottom: -9px;
+  }
+  :root [class~="DialogDropDown_CurrentDisplay"] {
+    font-size: 15px !important;
+    letter-spacing: 0.04em !important;
+  }
+  :root .appproperties_AppProperties .gamepadpagedsettings_PageListItem_Title {
+    white-space: normal;
+    overflow: visible;
+  }
+  :root .gamepadpagedsettings_PagedSettingsDialog_Title {
+    font-size: 16px !important;
+    letter-spacing: 0.1em !important;
+    height: auto !important;
+    flex: none !important;
+    display: -webkit-box !important;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow-wrap: normal;
+  }
+  :root .gamepadcontextmenu_BasicContextMenuModal:has(> .gamepadcontextmenu_BasicContextMenuContainer > .gamepadcontextmenu_contextMenuContents > [tone="destructive"] + [tone="destructive"] + [role="separator"] + [tone="destructive"] + [tone="destructive"]) .gamepadcontextmenu_contextMenuItem {
+    --nier-fh: 32px;
+  }
+  :root .gamepadcontextmenu_BasicContextMenuModal:has(> .gamepadcontextmenu_BasicContextMenuContainer > .gamepadcontextmenu_contextMenuContents > [tone="destructive"] + [tone="destructive"] + [role="separator"] + [tone="destructive"] + [tone="destructive"]) .gamepadcontextmenu_ContextMenuSeparator {
+    margin: 6px 0 !important;
+  }
+  :root .gamepadtabbedpage_TabTitle {
+    font-size: 13px !important;
+    letter-spacing: 0.1em !important;
+  }
+  :root .gamepadtabbedpage_Tab {
+    padding-left: 10px !important;
+    padding-right: 8px !important;
+  }
+  :root [class~="CssLoader_ThemeBrowser_ScaleSlider"] .gamepaddialog_FieldChildrenInner {
+    min-width: 0 !important;
+  }
+  :root .contentmanagement_DriveUsageText,
+  :root .contentmanagement_DriveUsageNumber { font-size: 12px !important; }
+  :root .quickaccesscontrols_QuickAccessNotifications .standardtemplates_Title { font-size: 12px !important; }
+}
+@media (min-height: 300px) and (min-device-height: 471px) and (max-device-height: 600px)
+  and (min-device-aspect-ratio: 3/2) and (max-device-aspect-ratio: 17/10) {
+  :root .quickaccessmenu_QuickAccessMenu:not(.quickaccessmenu_HeaderAndFooterVisible) {
+    --nier-qam-screen-w: 100vw;
+  }
+  :root .mainmenu_Menu {
+    --nier-screen: calc(var(--nier-vh100, 100vh) * 16 / 10) var(--nier-vh100, 100vh);
+  }
+  :root .quickaccessmenu_QuickAccessMenu.quickaccessmenu_HeaderAndFooterVisible {
+    --nier-qam-screen-w: calc(100vh * 16 / 10);
+    background-size: auto, auto, calc(100vh * 16 / 10) 100vh, calc(100vh * 16 / 10) 100vh, var(--nier-pattern-size) !important;
+  }
+  :root .quickaccessmenu_QuickAccessMenu.quickaccessmenu_HeaderAndFooterVisible:not(.QAMFriendExpanded *) {
+    background-position:
+      calc(400px - 100vh * 16 / 10) 0, calc(400px - 100vh * 16 / 10) 0,
+      calc(400px - 100vh * 16 / 10) 0, calc(400px - 100vh * 16 / 10) 0, 0 0 !important;
+  }
+}

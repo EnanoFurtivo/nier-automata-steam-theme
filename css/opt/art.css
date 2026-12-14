@@ -1,0 +1,16 @@
+/* NieR-Automata theme for CSS Loader. Generated from bigpicture/dev/src/opt/art.css by bigpicture/dev/build.py: edit the source, not this file. */
+:is(img[src*="/assets/"], img[src*="/customimages/"],
+    img[src*="/store_item_assets/"], img[src*="/steam/apps/"], img[src*="/images/apps/"],
+    img[src*="//clan."], img[src*="//avatars."], img[src*="/community_assets/images/items/"],
+    img[src*="/economy/image/"], img[src*="/ugc/"], img[src*="/clientassets/"],
+    .appdetailscommunityfeed_VideoPreview,
+    video.miniprofile_miniProfileVideoBackground) {
+  filter: var(--nier-art-filter) !important;
+  transition: filter 0.18s steps(3, end);
+}
+.sharedappdetailsheader_ImgContainer img.sharedappdetailsheader_ImgSrc {
+  filter: var(--nier-hero-filter) !important;
+}
+.friend.offline .avatarHolder img.avatar {
+  filter: var(--nier-art-filter) opacity(0.55) !important;
+}

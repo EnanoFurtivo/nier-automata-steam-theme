@@ -1,0 +1,686 @@
+/* NieR-Automata theme for CSS Loader. Generated from bigpicture/dev/src/gamepage.css by bigpicture/dev/build.py: edit the source, not this file. */
+.appdetails_Container,
+.appdetails_ScrollContainer,
+.appdetails_ScrollContainer.appdetails_Glassy,
+.appdetails_InnerContainer,
+.appdetailsoverview_Container,
+.appdetailsoverview_Container.appdetailsoverview_Glassy,
+.basicappdetailssectionstyler_AppDetailsRoot {
+  background: transparent !important;
+  color: var(--nier-ink) !important;
+}
+.appdetailsoverview_Backdrop,
+.appdetailsoverview_BackdropGlass {
+  background: var(--nier-paper) !important;
+  background-image: var(--nier-grid), var(--nier-vignette), var(--nier-deco), var(--nier-pattern) !important;
+  background-size: auto, auto, 100vw 100vh, 100vw 100vh, var(--nier-pattern-size) !important;
+  background-attachment: fixed !important;
+  backdrop-filter: none !important;
+}
+.sharedappdetailsheader_ImgBlurBackdrop,
+.sharedappdetailsheader_ImgBlur { display: none !important; }
+.sharedappdetailsheader_TopCapsule {
+  border-bottom: 1px solid var(--nier-ink);
+}
+.sharedappdetailsheader_TopGradient { opacity: 0 !important; }
+.basicappdetailssectionstyler_PlaySection {
+  background: repeating-linear-gradient(90deg, rgba(74, 71, 64, 0.5) 0 1px, transparent 1px 22px) 0 100% / 100% 5px no-repeat !important;
+  border-bottom: 1px solid var(--nier-ink);
+  box-shadow: none !important;
+}
+.appactionbutton_PlayButtonContainer,
+.appactionbutton_PlayButtonContainer.appactionbutton_Green,
+.basicappdetailssectionstyler_AppActionButton {
+  background: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+.appactionbutton_PlayButton {
+  position: relative;
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 0 0 1px var(--nier-ink) !important;
+  transition: none !important;
+  overflow: visible !important;
+}
+.appactionbutton_PlayButton::before {
+  content: "";
+  flex: none;
+  width: 11px;
+  height: 11px;
+  margin: 0 16px 0 8px;
+  background: currentColor;
+}
+.appactionbutton_PlayButton > svg { display: none !important; }
+.appactionbutton_ButtonText,
+.appactionbutton_ButtonText * {
+  color: inherit !important;
+  font-size: 17px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.3em !important;
+  text-transform: uppercase !important;
+}
+.appactionbutton_PlayButton.gpfocus,
+.appactionbutton_PlayButtonContainer .appactionbutton_PlayButton.gpfocus {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  box-shadow: none !important;
+  transform: none !important;
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1 !important;
+}
+.appactionbutton_PlayButton::after,
+.appactionbutton_PlayButton.gpfocus::after { content: none !important; display: none !important; }
+.appactionbutton_ShutdownAppButton {
+  background: var(--nier-strip) !important;
+  border-radius: 0 !important;
+}
+.appactionbutton_ShutdownAppButton svg { fill: var(--nier-ink) !important; color: var(--nier-ink) !important; }
+.appactionbutton_ShutdownAppButton svg :is(circle, polyline) { stroke: var(--nier-ink) !important; }
+.appactionbutton_ShutdownAppButton.gpfocus { background: var(--nier-ink) !important; box-shadow: var(--nier-shadow) !important; }
+.appactionbutton_ShutdownAppButton.gpfocus.appactionbutton_ForceShutdownButton { background: var(--nier-red) !important; }
+.appactionbutton_ShutdownAppButton.gpfocus svg { fill: var(--nier-paper-hi) !important; color: var(--nier-paper-hi) !important; }
+.appactionbutton_ShutdownAppButton.gpfocus svg :is(circle, polyline) { stroke: var(--nier-paper-hi) !important; }
+.appdetailsplaysection_SharedLibrary { color: var(--nier-ink-soft) !important; }
+.appdetailsplaysection_SharedLibrary ._cuOVbdpY_ChooseButton {
+  color: var(--nier-ink) !important;
+  text-decoration: underline 1px !important;
+  text-underline-offset: 3px;
+  padding: 2px 6px;
+}
+.appdetailsplaysection_SharedLibrary ._cuOVbdpY_ChooseButton.gpfocus {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  text-decoration: none !important;
+  box-shadow: var(--nier-shadow) !important;
+  outline: none !important;
+}
+._el87YGja_EventDetailTimeInfo,
+._tUxgBulx_ShortDateAndTime { color: var(--nier-ink-soft) !important; }
+._el87YGja_EventDetailTimeInfo ._tUxgBulx_RightSideTitles { color: inherit !important; }
+.appdetailsplaysection_PlayBarLabel {
+  color: var(--nier-ink-soft) !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.2em !important;
+  text-transform: uppercase;
+}
+.appdetailsplaysection_PlayBarDetailLabel {
+  color: var(--nier-ink) !important;
+  font-size: 17px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.06em;
+}
+.appdetailsplaysection_GameStat svg,
+.appdetailsplaysection_GameStatIcon svg { fill: var(--nier-ink) !important; }
+.appdetailsplaysection_PlayBarGameName { color: var(--nier-ink) !important; }
+.appdetailsplaysection_MenuButton {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.appdetailsplaysection_MenuButton svg,
+.appdetailsplaysection_MenuButton svg path { color: inherit !important; fill: currentColor !important; }
+.appdetailsplaysection_MenuButton.gpfocus {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  transform: none !important;
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1 !important;
+}
+.appdetailsplaysection_CloudStatusRow { color: var(--nier-ink-soft) !important; }
+.appdetailsplaysection_CloudStatusRow::before,
+.appdetailsplaysection_CloudStatusRow::after { background: transparent !important; }
+.appdetailsplaysection_CloudStatusLabel,
+.appdetailsplaysection_CloudStatusLabel * {
+  color: var(--nier-ink-soft) !important;
+  letter-spacing: 0.18em;
+}
+.appdetailsplaysection_CloudStatusIcon svg,
+.appdetailsplaysection_CloudIconSVG { fill: var(--nier-ink-soft) !important; }
+.appdetailssectionheader_SectionHeader {
+  display: flex !important;
+  align-items: center;
+  gap: 12px;
+  color: var(--nier-ink) !important;
+}
+.appdetailssectionheader_SectionHeader::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--nier-line);
+}
+.appdetailssectionheader_Label {
+  display: flex !important;
+  align-items: center;
+  gap: 12px;
+  color: var(--nier-ink) !important;
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.24em !important;
+  text-transform: uppercase;
+}
+.appdetailssectionheader_Label * {
+  color: inherit !important;
+  font: inherit !important;
+  letter-spacing: inherit !important;
+  text-transform: inherit !important;
+}
+.appdetailssectionheader_Label::before {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  background: var(--nier-ink);
+}
+.appdetailssectionheader_SectionHeader:has(.appdetailsfriendssection_FriendsSectionSubHeading)::after { content: none; }
+.basicappdetailssectionstyler_AppDetailsContainer .gamepadtabbedpage_TabHeaderRowWrapper:not(.gamepadtabbedpage_ScrolledDown) .gamepadtabbedpage_TabRow {
+  border-bottom-color: transparent !important;
+}
+.basicappdetailssectionstyler_AppDetailsContent,
+.basicappdetailssectionstyler_AppDetailsContent * {
+  text-shadow: none !important;
+}
+.basicappdetailssectionstyler_AppDetailsContent {
+  color: var(--nier-ink) !important;
+}
+.appdetailssection_AppDetailsSectionContainer,
+.appdetailsfriendssection_FriendsPlayingHalfSection > div:last-child,
+.appdetailssection_Body {
+  border-radius: 0 !important;
+}
+.appdetailsfriendssection_FriendsPlayingHalfSection > div:last-child,
+.appdetailsfriendssection_FriendsPlayingHalfSection [class*="Avatars"] {
+  background: var(--nier-panel) !important;
+  box-shadow: inset 0 0 0 1px rgba(74, 71, 64, 0.3) !important;
+}
+.appdetailsfriendssection_FriendsPlayingHalfSection,
+.appdetailsfriendssection_FriendsPlayingHalfSection * { color: var(--nier-ink-soft) !important; }
+.appdetailsfriendssection_FriendsContainer .appdetailsfriendssection_AvatarAndLabel .appdetailsfriendssection_PlaytimeStatus,
+.appdetailsfriendssection_FriendsContainer .appdetailsfriendssection_AvatarAndLabel .personanameandstatus_richPresenceContainer,
+.appdetailsfriendssection_FriendsContainer .appdetailsfriendssection_AvatarAndLabel .personanameandstatus_richPresenceContainer * {
+  color: var(--nier-ink) !important;
+  font-weight: 300 !important;
+}
+.appdetailssection_AppDetailsSection.gpfocus,
+.appdetailssection_AppDetailsSection .Panel.Focusable.gpfocus:not(.DialogButton):not(input) {
+  box-shadow: 0 0 0 2px var(--nier-paper), 0 0 0 4px var(--nier-ink) !important;
+  background-color: transparent;
+}
+.basicappdetailssectionstyler_AppDetailsContent img { border-radius: 0 !important; }
+.basicappdetailssectionstyler_AppDetailsContent textarea,
+.basicappdetailssectionstyler_AppDetailsContent input {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border: none !important;
+  border-bottom: 1px solid var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+.basicappdetailssectionstyler_AppDetailsContent textarea::placeholder,
+.basicappdetailssectionstyler_AppDetailsContent input::placeholder { color: var(--nier-ink-soft) !important; font-style: normal !important; }
+.smartscrollcontainer_ScrollToTopButton,
+.smartscrollcontainer_ScrollToTopButton * {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  border-radius: 0 !important;
+  letter-spacing: 0.12em;
+}
+.protondb-decky-indicator,
+.protondb-decky-info-button,
+.protondb-decky-submit-button {
+  background:
+    var(--nier-grid-h) 0 0 fixed,
+    var(--nier-grid-v) 0 0 fixed,
+    var(--nier-vignette) 0 0 / 100vw 100vh no-repeat fixed,
+    var(--nier-deco) 0 0 / 100vw 100vh no-repeat fixed,
+    var(--nier-pattern) 0 0 / var(--nier-pattern-size) fixed,
+    var(--nier-paper) !important;
+}
+.protondb-decky-indicator,
+.protondb-decky-info-button,
+.protondb-decky-submit-button {
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 0 0 1px var(--nier-ink) !important;
+  font-family: var(--nier-font) !important;
+  letter-spacing: 0.16em !important;
+}
+.protondb-decky-indicator svg,
+.protondb-decky-info-button svg,
+.protondb-decky-submit-button svg { fill: currentColor !important; color: inherit !important; }
+.protondb-decky-indicator svg *,
+.protondb-decky-info-button svg *,
+.protondb-decky-submit-button svg * { fill: currentColor !important; }
+.protondb-decky-indicator.gpfocus,
+.protondb-decky-info-button.gpfocus,
+.protondb-decky-submit-button.gpfocus {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1 !important;
+}
+.protondb-decky-indicator-container {
+  top: var(--basicui-header-height, 40px) !important;
+  margin-top: 8px !important;
+}
+._gFV3re5o_Remainder {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  border-radius: 0 !important;
+}
+.appdetailsachievementssection_AchievementProgressContainer,
+.appdetailsachievementssection_SingleAchievementProgressContainer,
+.achievementspage_ProgressBar,
+.achievementslist_ProgressBar {
+  background: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 0 0 1px var(--nier-ink) !important;
+}
+.appdetailsachievementssection_AchievementProgress,
+.appdetailsachievementssection_SingleAchievementProgressBar,
+.achievementspage_ProgressFill,
+.achievementslist_ProgressFill {
+  background: var(--nier-yellow) !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 0 0 1px var(--nier-ink) !important;
+}
+.appdetailsplaysection_DownloadProgressBar,
+.downloads_ProgressBar {
+  border-radius: 0 !important;
+}
+.appdetailsplaysection_DownloadProgressBar > *,
+.downloads_ProgressBar > * { background: var(--nier-salmon) !important; border-radius: 0 !important; }
+:where(.basicappdetailssectionstyler_AppDetailsContent) :where(div, span, a, p, li, h1, h2, h3, h4, b, strong, em, i, u, label) {
+  color: inherit !important;
+}
+.appdetailsachievementssection_Description,
+.appdetailsachievementssection_Desc,
+div.appdetailsachievementssection_Achieved:not(.Panel),
+.appdetailsachievementssection_UnlockedLabelPercent,
+.appdetailscommunityfeed_DescriptionRow,
+.appactivityday_SpanEvent,
+.appdetailsactivitysection_ViewLastNews,
+.appdetailsgameinfopanel_FeaturesList,
+.appdetailsgameinfopanel_CompatToolContainer { color: var(--nier-ink-soft) !important; }
+.appactivityday_AppActivityDate {
+  color: var(--nier-ink-soft) !important;
+  letter-spacing: 0.18em !important;
+  text-transform: uppercase;
+}
+.appdetailssection_Highlight,
+.appdetailsachievementssection_AchievementCarouselItem.appdetailsachievementssection_Detailed,
+.appactivityday_PartnerEvent,
+._b5AGtz9j_PartnerEventMediumImage_Container,
+.appdetailsgameinfopanel_DeckVerifiedInfo {
+  background: var(--nier-strip) !important;
+  background-image: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.appdetailsgameinfocontainer_GameInfoShadow,
+._7fWhymK6_BackgroundEffects,
+.appdetailsdlcsection_Gloss { display: none !important; }
+.appdetailsachievementssection_AchievementCarouselItem > div > div:has(+ img) { display: none !important; }
+.appdetailsachievementssection_AchievementCarouselItem { overflow: hidden !important; }
+.appdetailsachievementssection_AchievementCarouselItem img,
+.achievementiconbase_Icon,
+._gZW9SP73_Icon:not(._gZW9SP73_IconGlow) { box-shadow: 0 0 0 1px var(--nier-ink) !important; border-radius: 0 !important; }
+.appdetailsachievementssection_TextSection .appdetailsachievementssection_Name {
+  color: var(--nier-ink) !important;
+  font-weight: 400 !important;
+}
+.appdetailsachievementssection_TextSection :is(.appdetailsachievementssection_Desc, .appdetailsachievementssection_Stats) {
+  color: var(--nier-ink-soft) !important;
+  font-weight: 400 !important;
+}
+.appdetailsachievementssection_HighlightDiv > div:last-child > div:last-child > div {
+  background: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 0 0 1px var(--nier-ink) !important;
+}
+.appdetailsachievementssection_HighlightDiv > div:last-child > div:last-child > div > div:first-child {
+  background: var(--nier-yellow) !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 0 0 1px var(--nier-ink) !important;
+}
+.appdetailsachievementssection_HighlightDiv svg stop { stop-color: var(--nier-ink) !important; }
+.appdetailsachievementssection_HighlightDiv svg path:not([fill^="url"]) { fill: var(--nier-ink) !important; }
+.appdetailstradingcardssection_Badge {
+  width: 60px !important;
+  height: 60px !important;
+  margin: 0 12px 0 6px !important;
+}
+.appdetailstradingcardssection_CardContainer {
+  background: var(--nier-panel-deep) !important;
+  border: 1px solid var(--nier-line) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.appdetailstradingcardssection_BadgeMaxed {
+  color: var(--nier-ink) !important;
+  letter-spacing: 0.14em !important;
+}
+.appdetailstradingcardssection_BadgeInfo :is(.appdetailstradingcardssection_BadgeName, .appdetailstradingcardssection_BadgeLevel) {
+  color: var(--nier-ink) !important;
+  font-weight: 400 !important;
+}
+.appdetailstradingcardssection_BadgeInfo .appdetailstradingcardssection_BadgeLevel { letter-spacing: var(--nier-track); }
+.posttextentry_PostButton {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+.posttextentry_PostButton.gpfocus { background: var(--nier-ink) !important; color: var(--nier-paper-hi) !important; }
+.appactivityday_PartnerEvent svg,
+.appactivityday_PartnerEvent svg path { fill: var(--nier-ink) !important; }
+.appactivityday_EventHeadline,
+.appactivityday_EventBody {
+  background: var(--nier-strip) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.appactivityday_EventBodyDivider { background: var(--nier-line) !important; }
+:is(.appactivityday_EventHeadline, .appactivityday_PrimaryAchievement):is(.gpfocus, :focus) {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  box-shadow: var(--nier-shadow) !important;
+}
+.appactivityday_PrimaryAchievement:is(.gpfocus, :focus) .appdetailsachievementssection_TextSection :is(.appdetailsachievementssection_Name, .appdetailsachievementssection_Desc, .appdetailsachievementssection_Stats) {
+  color: var(--nier-paper-hi) !important;
+}
+.appdetailssection_AppDetailsSection .appdetailsachievementssection_RemainderContainer.appdetailsachievementssection_Featured.Panel.Focusable:is(.gpfocus, :focus),
+.appdetailsachievementssection_RemainderContainer.appdetailsachievementssection_Featured:is(.gpfocus, :focus) {
+  background: var(--nier-ink) !important;
+  box-shadow: none !important;
+}
+.appdetailsachievementssection_RemainderContainer.appdetailsachievementssection_Featured { padding-right: 12px !important; }
+.appdetailsachievementssection_RemainderContainer .appdetailsachievementssection_TextSection { min-width: 0 !important; overflow: hidden; }
+.appdetailsachievementssection_RemainderContainer .appdetailsachievementssection_TextSection .appdetailsachievementssection_Desc {
+  display: block !important;
+  -webkit-line-clamp: unset !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.appdetailsachievementssection_RemainderContainer.appdetailsachievementssection_Featured:is(.gpfocus, :focus) .appdetailsachievementssection_TextSection :is(.appdetailsachievementssection_Name, .appdetailsachievementssection_Desc) {
+  color: var(--nier-paper-hi) !important;
+}
+.appdetailsachievementssection_Remainder {
+  border-radius: 0 !important;
+  box-shadow: 0 0 0 1px var(--nier-ink) !important;
+}
+.appdetailsachievementssection_Remainder .appdetailsachievementssection_RemainderText {
+  color: var(--nier-paper-hi) !important;
+  text-shadow: 1px 1px 0 var(--nier-ink) !important;
+}
+:is(.appdetailstradingcardssection_Badge.appdetailstradingcardssection_EmptyCircle, .appactivityday_Badge.appactivityday_EmptyCircle) {
+  border-radius: 0 !important;
+  border-color: var(--nier-ink-mute) !important;
+}
+.appdetailscommunityfeed_CommunityItem {
+  background: var(--nier-panel) !important;
+  box-shadow: inset 0 0 0 1px var(--nier-line) !important;
+  border-radius: 0 !important;
+}
+.appdetailscommunityfeed_BottomSection {
+  background: color-mix(in srgb, var(--nier-panel) 90%, transparent) !important;
+}
+.appdetailscommunityfeed_MenuButton {
+  background: var(--nier-panel) !important;
+  border-radius: 0 !important;
+}
+.appdetailscommunityfeed_MenuButton svg,
+.appdetailscommunityfeed_MenuButton svg path { fill: var(--nier-ink) !important; }
+.appdetailscommunityfeed_GuideTitle {
+  display: inline-block !important;
+  padding: 1px 6px !important;
+  font-size: 12px !important;
+  text-transform: uppercase;
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  letter-spacing: 0.14em !important;
+  border-radius: 0 !important;
+}
+.appdetailsgameinfopanel_FeaturesList img { filter: brightness(0) opacity(0.62) !important; }
+.appdetailsgameinfopanel_FeaturesList svg { color: var(--nier-ink-soft) !important; }
+.appdetailsgameinfopanel_FeaturesList svg *:not([fill="none"]) { fill: currentColor !important; }
+.appdetailsgameinfopanel_DeckVerifiedInfo svg path:not([fill="none"]) { fill: currentColor !important; }
+.appdetailsgameinfopanel_Details,
+.appdetailsprimarylinkssection_Anchor {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.appdetailsgameinfopanel_Details.gpfocus,
+.appdetailsprimarylinkssection_Anchor.gpfocus {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  box-shadow: var(--nier-shadow) !important;
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1 !important;
+}
+.basicappdetailssectionstyler_CollectionsHeader {
+  display: flex !important;
+  align-items: center;
+  gap: 12px;
+  color: var(--nier-ink) !important;
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.24em !important;
+  text-transform: uppercase;
+}
+.basicappdetailssectionstyler_CollectionsHeader::before {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  background: var(--nier-ink);
+}
+.basicappdetailssectionstyler_CollectionsHeader::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--nier-line);
+}
+.applaunchingdetails_Container { color: var(--nier-ink) !important; }
+.applaunchingdetails_Container .applaunchingdetails_Divider { visibility: hidden !important; }
+.applaunchingdetails_ConfigurationHeader {
+  color: var(--nier-ink) !important;
+  font-weight: 400 !important;
+  letter-spacing: var(--nier-track) !important;
+}
+.applaunchingdetails_ConfigurationHeaderBold { font-weight: 500 !important; }
+.applaunchingdetails_ConfigurationName {
+  color: var(--nier-ink-soft) !important;
+  letter-spacing: 0.18em !important;
+  text-transform: uppercase;
+}
+.applaunchingdetails_TitleText {
+  color: var(--nier-title) !important;
+  -webkit-text-fill-color: currentColor !important;
+  background: none !important;
+  letter-spacing: 0.18em !important;
+}
+.applaunchingdetails_LaunchStatus {
+  color: var(--nier-ink) !important;
+  font-weight: 400 !important;
+  letter-spacing: var(--nier-track) !important;
+  margin-bottom: 20px;
+  padding: 6px 18px 8px !important;
+  background: var(--nier-paper);
+  border: 1px solid var(--nier-line);
+  box-shadow: var(--nier-shadow);
+}
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [class~="ODpLjkbgMnhnQTcm8ZCMO"] { display: none !important; }
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) :is([class~="_2Cap9kDsIiQhd0jROKcZh1"], [class~="_3yQg8ImDrqj78xIoWem3m5"]) {
+  background: var(--nier-strip) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [class~="_2Cap9kDsIiQhd0jROKcZh1"] [class~="_1i6AhxSEgz1FAUyiEt1Xsk"] {
+  background: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 0 0 1px var(--nier-ink) !important;
+}
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [class~="_3WOeX9PHv29FSw4EKlG77h"] {
+  background: var(--nier-yellow) !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 0 0 1px var(--nier-ink) !important;
+}
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [class~="_3WOeX9PHv29FSw4EKlG77h"][class~="_2enJwIutXoVwW16Bbu6S6O"] { background: var(--nier-salmon) !important; }
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [class~="_3WOeX9PHv29FSw4EKlG77h"]:is([class~="_2E98Z2axaJzx4rToEJq4nU"], [class~="_3eZH1oNlB2EnSOcHMJqoiL"]) { background: var(--nier-strip-hi) !important; }
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [class~="_1GSxIoYhz0hxXOYI0_NNnl"] {
+  background: var(--nier-strip-hi) !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 0 0 1px var(--nier-ink) !important;
+}
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [class~="_1GSxIoYhz0hxXOYI0_NNnl"] [class~="_2Cap9kDsIiQhd0jROKcZh1"] { background: transparent !important; }
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) :is([class~="nnas6EHBDxM1pKWh2CAoy"], [class~="_7xJPj6-wg_uV1l9q3flQe"]) { display: none !important; }
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [class~="_3Gs55Ei71cZRSIZfm38P5r"] svg { box-shadow: none !important; }
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [class~="_3Gs55Ei71cZRSIZfm38P5r"] [class~="_1Uk5tL_x68JUZvD1KbKim0"] { box-shadow: inset 0 0 0 1px var(--nier-ink) !important; }
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [class~="_2PyOu3zwFF5EDrnSlW1Xru"] { color: var(--nier-ink) !important; }
+[class~="_2c-xpzS0W1WUVgT3vTqNDB"] > svg :is(path, rect, circle, ellipse, polygon) { fill: var(--nier-ink) !important; }
+:is([class~="_3k-7tOV7O_0MhjP-JHg-lR"], [class~="_2-RSM47O-vDauDjiXL-VUs"]) { display: none !important; }
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) h1:not([class~="ZjLfk-YYYg2BeAX0wJt3k"] h1) {
+  color: var(--nier-title) !important;
+  font-weight: var(--nier-title-weight) !important;
+  letter-spacing: var(--nier-title-track) !important;
+  text-transform: uppercase;
+  text-shadow: var(--nier-title-ghost) !important;
+}
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) span[style*="--font-weight-heavy"][style*="--color-text-body-description"] {
+  display: flex !important;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  color: var(--nier-ink) !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.24em !important;
+  text-transform: uppercase;
+}
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) span[style*="--font-weight-heavy"][style*="--color-text-body-description"]::before {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  background: var(--nier-ink);
+}
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) span[style*="--font-weight-heavy"][style*="--color-text-body-description"]::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--nier-line);
+}
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [style*="--color-amber-10"] { color: var(--nier-ink) !important; }
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [class~="_1DLGHwAfYnbFVIwbZjO2cn"]:is(:focus, :focus-visible, :focus-within, .gpfocus) {
+  outline: none !important;
+  background: var(--nier-ink) !important;
+  box-shadow: 0 0 0 4px var(--nier-ink), 3px 4px 0 4px rgba(74, 71, 64, 0.25) !important;
+}
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [class~="_1DLGHwAfYnbFVIwbZjO2cn"]:is(:focus, :focus-visible, :focus-within, .gpfocus),
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [class~="_1DLGHwAfYnbFVIwbZjO2cn"]:is(:focus, :focus-visible, :focus-within, .gpfocus) * { color: var(--nier-paper-hi) !important; }
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [class~="_3i_h6xYLxqWT-wquwrB4P8"] {
+  --nier-tg-c: var(--nier-ink);
+  --nier-tg-b: var(--nier-paper);
+  flex: none;
+  width: 68px !important;
+  height: 30px !important;
+  border-radius: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [class~="_3i_h6xYLxqWT-wquwrB4P8"]:is(.gpfocus, :focus) {
+  --nier-tg-c: var(--nier-paper-hi);
+  --nier-tg-b: var(--nier-ink);
+}
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [class~="wCPKWvwCOuo-4mHzhEcBW"] {
+  box-sizing: border-box;
+  inset: 0;
+  width: auto !important;
+  height: auto !important;
+  border: 2px solid var(--nier-tg-c) !important;
+  border-radius: 0 !important;
+  background: var(--nier-tg-b) !important;
+}
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [class~="wCPKWvwCOuo-4mHzhEcBW"]::before { content: none !important; display: none !important; }
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [aria-checked="true"] > [class~="wCPKWvwCOuo-4mHzhEcBW"] { background: var(--nier-tg-c) !important; }
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [class~="_14qr0P2xMoRiEbcekixcZh"] {
+  position: absolute !important;
+  top: 6px !important;
+  left: 6px !important;
+  right: auto !important;
+  width: 18px !important;
+  height: 18px !important;
+  transform: none !important;
+  transition: none !important;
+  border-radius: 0 !important;
+  background: var(--nier-tg-c) !important;
+}
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [aria-checked="true"] > [class~="_14qr0P2xMoRiEbcekixcZh"] {
+  left: auto !important;
+  right: 6px !important;
+  background: var(--nier-tg-b) !important;
+}
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) :has(> [class~="_3i_h6xYLxqWT-wquwrB4P8"]:is(.gpfocus, :focus)) {
+  background: var(--nier-ink) !important;
+  box-shadow: 0 0 0 6px var(--nier-ink), 3px 4px 0 6px rgba(74, 71, 64, 0.25) !important;
+}
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) :has(> [class~="_3i_h6xYLxqWT-wquwrB4P8"]:is(.gpfocus, :focus)) * { color: var(--nier-paper-hi) !important; }
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [role="combobox"] {
+  background: transparent !important;
+  color: var(--nier-ink) !important;
+  border: 0 solid transparent !important;
+  border-bottom: 1px solid currentColor !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [role="combobox"] * { color: inherit !important; }
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [role="combobox"] svg,
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [role="combobox"] svg * { fill: currentColor !important; }
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [role="combobox"]:is(:focus, :focus-visible, :focus-within, .gpfocus) {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  box-shadow: var(--nier-shadow) !important;
+}
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [class~="_2Z-Zr4UW8-jHrU5olM_rpn"] {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border-bottom: 2px solid var(--nier-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [class~="_2Z-Zr4UW8-jHrU5olM_rpn"]:is(:focus, :focus-visible, :focus-within, .gpfocus) {
+  background: var(--nier-strip-hi) !important;
+  box-shadow: inset 0 0 0 2px var(--nier-ink) !important;
+}
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [class~="_2Z-Zr4UW8-jHrU5olM_rpn"] :is(input, svg) { color: var(--nier-ink) !important; caret-color: var(--nier-ink); }
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [class~="_2Z-Zr4UW8-jHrU5olM_rpn"] input::placeholder {
+  color: var(--nier-ink-soft) !important;
+  font-style: normal !important;
+  opacity: 1;
+}
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [class~="ZjLfk-YYYg2BeAX0wJt3k"] { border-bottom-color: var(--nier-line) !important; }
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) img[class~="M5YgSyrfvCXXY_XYhYzcl"] { box-shadow: 0 0 0 1px var(--nier-ink) !important; }
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [class~="ZjLfk-YYYg2BeAX0wJt3k"]:is(:focus, :focus-visible, :focus-within, .gpfocus) {
+  outline: none !important;
+  background: var(--nier-ink) !important;
+  box-shadow: var(--nier-shadow) !important;
+}
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [class~="ZjLfk-YYYg2BeAX0wJt3k"]:is(:focus, :focus-visible, :focus-within, .gpfocus) * { color: var(--nier-paper-hi) !important; }
+body:has(._3wZikWklEMl4xapKRF27D_ :is(:focus, .gpfocus)) .focusring_FocusRing {
+  outline: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+div[class~="_1BnbXfdEvRubouJucJRU7z"] {
+  --color-achievements-global-progress-common: var(--nier-ink-mute);
+  --color-achievements-global-progress-rare: var(--nier-salmon);
+  --color-rare: var(--nier-ink-soft);
+}
+.applaunchingdetails_ControllerInterstitialAnimationContainer :is(video, img, svg) {
+  filter: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='c' color-interpolation-filters='sRGB'%3E%3CfeColorMatrix type='matrix' values='-0.443 0 0.443 0 0.290 -0.326 0 0.326 0 0.278 -0.243 0 0.243 0 0.251 0 0 0 1 0'/%3E%3C/filter%3E%3C/svg%3E#c") !important;
+}
+img[class~="M5YgSyrfvCXXY_XYhYzcl"]::after { background: var(--nier-strip) !important; }

@@ -1,0 +1,5 @@
+/* NieR-Automata theme for CSS Loader. Generated from bigpicture/dev/src/opt/art-sepia.css by bigpicture/dev/build.py: edit the source, not this file. */
+html:root {
+  --nier-art-filter: grayscale(0.6) sepia(0.45) contrast(0.92) brightness(1.03);
+  --nier-hero-filter: grayscale(0.45) sepia(0.35) contrast(0.95);
+}
