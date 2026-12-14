@@ -31,8 +31,16 @@
 
 /* a row's bar height for the focus rules (base.css): Steam's one-line row */
 .gamepaddialog_Field { --nier-fh: 54px; }
-/* bars far enough apart for the focus rules to sit between them */
-.gamepaddialog_Field + .gamepaddialog_Field { margin-top: calc(var(--nier-fh) * 0.22) !important; }
+/* bars far enough apart for the focus rules to sit between them; also across the empty
+   placeholder Steam leaves between two rows (Display: auto resolution → Resolución was 6px) */
+.gamepaddialog_Field + .gamepaddialog_Field,
+.gamepaddialog_Field + div:not([class]):empty + .gamepaddialog_Field { margin-top: calc(var(--nier-fh) * 0.22) !important; }
+
+/* a row's drop-down may take up to 60% of the row (Steam: 50%), so values such as
+   "1280x800 (Recomendado)" or a long export type aren't cut short beside a short label */
+.gamepaddialog_Field:not(.gamepaddialog_ChildrenWidthGrow, .gamepaddialog_WithChildrenBelow) > ._EifR99lo_FieldRightColumn:has(.DialogDropDown) {
+  max-width: 60% !important;
+}
 
 /* separators: hairline ink rules */
 .gamepaddialog_Field.gamepaddialog_WithBottomSeparatorStandard::after,
@@ -122,6 +130,8 @@
   width: 68px !important;
   height: 30px !important;
   flex: none;
+  /* flush with the row's right edge, like drop-downs and buttons (Steam: 4px short) */
+  margin-inline-end: 0 !important;
 }
 .gamepaddialog_ToggleRail {
   box-sizing: border-box;

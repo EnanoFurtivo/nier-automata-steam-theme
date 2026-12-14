@@ -655,3 +655,4 @@ div[class~="_1BnbXfdEvRubouJucJRU7z"] {
 .applaunchingdetails_ControllerInterstitialAnimationContainer :is(video, img, svg) {
   filter: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='c' color-interpolation-filters='sRGB'%3E%3CfeColorMatrix type='matrix' values='-0.443 0 0.443 0 0.290 -0.326 0 0.326 0 0.278 -0.243 0 0.243 0 0.251 0 0 0 1 0'/%3E%3C/filter%3E%3C/svg%3E#c") !important;
 }
+img[class~="M5YgSyrfvCXXY_XYhYzcl"]::after { background: var(--nier-strip) !important; }
