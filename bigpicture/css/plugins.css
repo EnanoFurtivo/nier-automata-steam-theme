@@ -132,6 +132,7 @@ div[style*="background: orange"][style*="border-radius: 50%"] {
   flex: 0 1 auto !important;
   width: auto !important;
 }
+._b5GQsn5s_PanelSectionRow span.DialogLabel { color: var(--nier-ink-soft) !important; }
 div[style*="margin-top: 40px"][style*="rgb(14, 20, 27)"] { background: transparent !important; }
 [class~="CSSLoader_ThemeCard_Container"] {
   background: var(--nier-strip) !important;
