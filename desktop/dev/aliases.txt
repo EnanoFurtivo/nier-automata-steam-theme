@@ -1,0 +1,14 @@
+# Raw class names a friendly name also matches (shared/dev/build.py load_aliases):
+#   friendly raw [raw ...]
+# Steam beta client (Vite build 1797035034, Dec 2026). The beta writes these single-use classes
+# inline in its components (className:`hash`), not in a module's export object, so class mappers
+# miss them or pair the name with another class. Read from the beta's own components; on stable
+# these classes do not exist, so the stable output only gains selectors that match nothing there.
+# What's New: an event's hover state (the summary veil over its art)
+libraryhomenewupdates_HoversEnabled kf0RX4OzpYw-
+# game page play bar: the playtime icon when Steam forces it
+appdetailsplaysection_PlaytimeIconForced dVJ6UkNGIqg-
+# game list filter toggles: the active one (the theme's ink square)
+gamelistdropdown_Active RQcpt2-HN6o-
+# Settings > Broadcast: the "configure microphone" link
+broadcastsettings_ConfigureMic _3MI0qa8-3Jk-
