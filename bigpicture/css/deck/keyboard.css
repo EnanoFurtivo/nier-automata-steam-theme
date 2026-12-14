@@ -1,2 +1,7 @@
 /* NieR-Automata theme for CSS Loader. Generated from bigpicture/dev/src/deck/keyboard.css by bigpicture/dev/build.py: edit the source, not this file. */
-
+@media (max-height: 600px) {
+  :root .virtualkeyboard_KeyboardBackspace {
+    font-size: 11px !important;
+    letter-spacing: 0 !important;
+  }
+}
