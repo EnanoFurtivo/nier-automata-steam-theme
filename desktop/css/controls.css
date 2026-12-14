@@ -10,7 +10,7 @@
   text-shadow: none !important;
 }
 .DialogButton.Primary { background: var(--nier-strip-hi) !important; }
-.DialogButton:not(:disabled):hover,
+.DialogButton:not(:disabled):not(.Disabled):hover,
 .DialogButton.gpfocus,
 .DialogDropDown:not(.Disabled):hover,
 .DialogDropDown.gpfocus,
@@ -19,7 +19,8 @@
   color: var(--nier-paper-hi) !important;
   box-shadow: var(--nier-shadow) !important;
 }
-.DialogButton:disabled { opacity: 0.45 !important; }
+.DialogButton:disabled,
+.DialogButton.Disabled { opacity: 0.45 !important; }
 .DialogButton svg,
 .DialogButton svg *,
 .DialogDropDown svg,

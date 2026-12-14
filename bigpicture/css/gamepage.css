@@ -345,6 +345,25 @@ div.appdetailsachievementssection_Achieved:not(.Panel),
 .posttextentry_PostButton.gpfocus { background: var(--nier-ink) !important; color: var(--nier-paper-hi) !important; }
 .appactivityday_PartnerEvent svg,
 .appactivityday_PartnerEvent svg path { fill: var(--nier-ink) !important; }
+.appactivityday_EventHeadline,
+.appactivityday_EventBody {
+  background: var(--nier-strip) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.appactivityday_EventBodyDivider { background: var(--nier-line) !important; }
+:is(.appactivityday_EventHeadline, .appactivityday_PrimaryAchievement):is(.gpfocus, :focus) {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  box-shadow: var(--nier-shadow) !important;
+}
+.appactivityday_PrimaryAchievement:is(.gpfocus, :focus) .appdetailsachievementssection_TextSection :is(.appdetailsachievementssection_Name, .appdetailsachievementssection_Desc, .appdetailsachievementssection_Stats) {
+  color: var(--nier-paper-hi) !important;
+}
+.appactivityday_Badge.appactivityday_EmptyCircle {
+  border-radius: 0 !important;
+  border-color: var(--nier-ink-mute) !important;
+}
 .appdetailscommunityfeed_CommunityItem {
   background: var(--nier-panel) !important;
   box-shadow: inset 0 0 0 1px var(--nier-line) !important;

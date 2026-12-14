@@ -105,6 +105,7 @@ body { color: var(--nier-ink) !important; }
   box-shadow: inset 0 0 0 1px rgba(74, 71, 64, 0.35);
 }
 .libraryassetimage_Container:has(> .libraryassetimage_Title) > img { opacity: 0 !important; }
+.appportrait_LibraryItemBox .libraryassetimage_Container:has(> .libraryassetimage_Title) { box-shadow: none; }
 .libraryassetimage_Container:has(> .libraryassetimage_Title)::before {
   content: "";
   position: absolute;
@@ -570,6 +571,14 @@ img[src*="steamstatic.com/"] + div:empty {
   box-shadow: none !important;
 }
 ._wEPhzApt_ListItem._wEPhzApt_Selected.gpfocus { box-shadow: 0 0 0 1px var(--nier-paper), 0 0 0 3px var(--nier-ink) !important; }
+._wEPhzApt_ListItem ._wEPhzApt_CheckboxContainer {
+  background: var(--nier-paper-hi) !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 0 0 2px var(--nier-ink), var(--nier-shadow) !important;
+}
+._wEPhzApt_ListItem ._wEPhzApt_CheckboxContainer:hover { background: var(--nier-paper) !important; }
+._wEPhzApt_ListItem ._wEPhzApt_CheckboxContainer:has(._wEPhzApt_Check) { background: var(--nier-ink) !important; }
+._wEPhzApt_ListItem ._wEPhzApt_CheckboxContainer :is(._wEPhzApt_Check, ._wEPhzApt_Check *) { stroke: var(--nier-paper-hi) !important; }
 .allcollections_Collection,
 .allcollections_Collection.gpfocus {
   background: var(--nier-panel-deep) !important;
