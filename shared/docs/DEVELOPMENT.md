@@ -95,6 +95,26 @@ the fixes it needs live apart from `main`, on two more long-lived branches:
   committed `css/`. The bot's merges are pushed with the workflow token, which starts no
   checks: the next session push checks the merged branch.
 
+### Trying a theme on the beta before DeckThemes maps it
+
+Until DeckThemes' `beta.json` lists the beta's class names (on 2026-12-13 it was identical to
+`stable.json`), CSS Loader translates nothing on the beta client and a theme matches almost
+nothing there. `shared/dev/tools/beta_map.py` makes a local mapping to test with:
+
+    # steamui/ of the stable build the translations describe, and of the beta build
+    python3 -m shared.dev.tools.beta_map map --stable STABLE/steamui --beta BETA/steamui \
+        --translations stable.json --out beta-local.json --report report.json
+    # rewrite a built css/ the way CSS Loader would with that file
+    python3 -m shared.dev.tools.beta_map translate --translations beta-local.json \
+        --src bigpicture/css --out /tmp/css-beta
+
+Copy only `*.js` and `css/*.css` of each `~/.local/share/Steam/steamui`. A hash is mapped only
+when the export objects and the stylesheets agree (or one of them settles it alone); ties and
+misses go to the report. Load the translated `css/` on the beta machine in place of the theme's
+own (never edit CSS Loader's `css_translations.json`), and run tests with
+`NIER_TRANSLATIONS=beta-local.json`. Never commit a translated `css/`: the beta branches must
+still build with DeckThemes' `beta.json`.
+
 Promotion into `main` is manual, by the coordinator only (merge the beta branch into `main` and
 push). A fix that is known to be safe on the stable client too doesn't have to wait for that:
 push it to the normal area branch (`bigpicture` or `desktop`) and it reaches `main` now, and
