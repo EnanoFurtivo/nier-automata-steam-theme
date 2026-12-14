@@ -1118,3 +1118,6 @@ html:where(:not(.GamepadMode)) body .friend_block_holder .friend_block_avatar im
 html:where(:not(.GamepadMode)) body .friend_block_holder:is(.friend_status_online, .friend_status_in-game) .friend_block_avatar img {
   background: var(--nier-mint) !important;
 }
+/* native form controls (the review form's "Allow comments", "Attach PC specs", "received for
+   free" boxes; any radio, range or progress bar): Chromium's blue accent in ink, as the dialogs' */
+html:where(:not(.GamepadMode)) body :is(input, progress, meter) { accent-color: var(--nier-ink); }
