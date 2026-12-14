@@ -20,7 +20,10 @@ base.css's tokens change, then bigpicture/dev/build.py. Needs fontTools and brot
 (pip install fonttools brotli).
 
 Usage: python3 bigpicture/dev/store/store_assets.py [--check]
-  --check: exit 1 if the generated file is out of date (writes nothing)
+  --check: exit 1 if the generated file is out of date (writes nothing), or if
+           src/store/store.css holds text CSS Loader would change when it injects it:
+           a double-quoted class attribute selector ([class~="Name"] becomes the client's
+           hash when Name is an old client class) or a backslash (it doubles them)
 """
 import base64
 import io
@@ -36,6 +39,7 @@ FONTS = os.path.join(THEME, "fonts")
 ART = os.path.join(THEME, "art", "backdrop.svg")
 BASE = os.path.join(DEV, "src", "base.css")
 OUT = os.path.join(DEV, "src", "store", "generated", "store-assets.css")
+STORE_CSS = os.path.join(DEV, "src", "store", "store.css")
 
 # Basic Latin to Latin Extended-A/B, general punctuation, currency, letterlike symbols,
 # arrows and the geometric shapes (the theme's squares and triangles)
@@ -121,9 +125,30 @@ def render():
     return "".join(parts)
 
 
+def loader_unsafe(path=STORE_CSS):
+    """Lines of the store source that CSS Loader's injection would alter (css_inject.py:
+    it maps `.name` and `[class<op>="name"]` through css_translations.json, and doubles
+    backslashes). Store pages use the web site's names, so neither may apply to them; `.name`
+    can't be told apart without that file, the other two can. Comments are left out, as the
+    build drops them."""
+    with open(path, encoding="utf-8") as fh:
+        css = re.sub(r"/\*.*?\*/", lambda m: re.sub(r"[^\n]", " ", m.group(0)), fh.read(), flags=re.S)
+    out = []
+    for no, line in enumerate(css.split("\n"), 1):
+        if re.search(r'\[class[*^|~$]?="', line) or "\\" in line:
+            out.append(f"{os.path.relpath(path, THEME)}:{no}: {line.strip()[:100]}")
+    return out
+
+
 def main():
     text = render()
     if "--check" in sys.argv[1:]:
+        unsafe = loader_unsafe()
+        if unsafe:
+            print("CSS Loader would rewrite these store lines (use [class~='Name'] and literal "
+                  "characters, no backslash escapes):")
+            print("\n".join("  " + u for u in unsafe))
+            return 1
         try:
             with open(OUT, encoding="utf-8") as fh:
                 current = fh.read()

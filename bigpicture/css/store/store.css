@@ -47,7 +47,7 @@ body :is(div, span, a, p, h1, h2, h3, h4, h5, li, td, th, label, b, strong) {
   text-shadow: none !important;
 }
 body :is(.desc, .date, .release_date, .tab_item_details, .search_released, .responsive_secondrow,
-  .game_review_summary.not_enough_reviews, .user_reviews_count, .grid_label, [class~="subtitle"]) {
+  .game_review_summary.not_enough_reviews, .user_reviews_count, .grid_label, [class~='subtitle']) {
   color: var(--nier-ink-soft) !important;
 }
 body :is(i, em) { color: var(--nier-ink-soft) !important; }
@@ -65,8 +65,8 @@ html body :is(.game_page_autocollapse, .game_area_description, .block_header) h2
 .game_review_summary.positive,
 .game_review_summary.mixed,
 .game_review_summary.negative { color: var(--nier-ink) !important; }
-body :is(a, button, div, span)[class*="btn_"],
-body :is(a, button, div, span)[class*="btnv6_"],
+body :is(a, button, div, span)[class*='btn_'],
+body :is(a, button, div, span)[class*='btnv6_'],
 body button {
   background: var(--nier-strip) !important;
   color: var(--nier-ink) !important;
@@ -75,20 +75,20 @@ body button {
   box-shadow: none !important;
   text-shadow: none !important;
 }
-body :is(a, button, div, span)[class*="btn_"] > span:not([class*="btn"]),
-body :is(a, button, div, span)[class*="btnv6_"] > span:not([class*="btn"]) {
+body :is(a, button, div, span)[class*='btn_'] > span:not([class*='btn']),
+body :is(a, button, div, span)[class*='btnv6_'] > span:not([class*='btn']) {
   background: transparent !important;
   color: inherit !important;
   border-radius: 0 !important;
 }
-body :is(a, button, div, span)[class*="btn_"]:is(:hover, .gpfocus),
-body :is(a, button, div, span)[class*="btnv6_"]:is(:hover, .gpfocus),
+body :is(a, button, div, span)[class*='btn_']:is(:hover, .gpfocus),
+body :is(a, button, div, span)[class*='btnv6_']:is(:hover, .gpfocus),
 body button:is(:hover, .gpfocus) {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
 }
-body :is(a, button, div, span)[class*="btn_"]:is(:hover, .gpfocus) *,
-body :is(a, button, div, span)[class*="btnv6_"]:is(:hover, .gpfocus) *,
+body :is(a, button, div, span)[class*='btn_']:is(:hover, .gpfocus) *,
+body :is(a, button, div, span)[class*='btnv6_']:is(:hover, .gpfocus) *,
 body button:is(:hover, .gpfocus) * { color: var(--nier-paper-hi) !important; }
 html body a[href*="/checkout/"] {
   background: var(--nier-ink) !important;
@@ -104,8 +104,8 @@ body button span:not([style*="background"]) {
   background-color: transparent !important;
   background-image: none !important;
 }
-body button svg:not([class*="Spinner"]),
-body button svg:not([class*="Spinner"]) :is(g, path) { fill: currentColor !important; }
+body button svg:not([class*='Spinner']),
+body button svg:not([class*='Spinner']) :is(g, path) { fill: currentColor !important; }
 body img[src^="data:image/png"] { filter: grayscale(1) brightness(0.45) sepia(0.3); }
 html body :is(.btn_green_steamui, .btn_green_white_innerfade, .btn_blue_steamui) {
   background: var(--nier-ink) !important;
@@ -118,7 +118,7 @@ html body :is(.btn_green_steamui, .btn_green_white_innerfade, .btn_blue_steamui)
   color: var(--nier-paper-hi) !important;
   letter-spacing: 0.1em;
 }
-html body :is(.discount_pct, .bundle_base_discount, [class*="discount_pct"]) {
+html body :is(.discount_pct, .bundle_base_discount, [class*='discount_pct']) {
   background: var(--nier-salmon) !important;
   color: var(--nier-ink) !important;
 }
@@ -142,7 +142,7 @@ body :is(.app_tag, .top_tag) {
   color: var(--nier-ink-soft) !important;
 }
 body :is(.tab_item_top_tags, .tab_item_tags) span { background: transparent !important; box-shadow: none !important; }
-body svg:not([class*="Spinner"]) { fill: currentColor; }
+body svg:not([class*='Spinner']) { fill: currentColor; }
 body [style*="background-image"][style*="store_item_assets"] {
   filter: var(--nier-art-filter, none);
 }
@@ -173,7 +173,7 @@ html body :is(.tab_item, .tab_row_item, .search_result_row, .game_area_dlc_row):
   background: var(--nier-cursor) center / 22px 12px no-repeat !important;
   pointer-events: none;
 }
-html body :is(.tab_item, .tab_row_item, .search_result_row, .game_area_dlc_row):is(:is(:hover, .gpfocus), .focus, :focus-visible) :is(.tab_item_name, .tab_item_title, .game_area_dlc_name, .title, [class*="name"]) {
+html body :is(.tab_item, .tab_row_item, .search_result_row, .game_area_dlc_row):is(:is(:hover, .gpfocus), .focus, :focus-visible) :is(.tab_item_name, .tab_item_title, .game_area_dlc_name, .title, [class*='name']) {
   animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1, var(--nier-glitch-text) var(--nier-glitch-time) steps(1, end) 1;
 }
 html body .home_tab_button,
@@ -199,19 +199,19 @@ html body .home_gift_card_link {
   border-radius: 0 !important;
 }
 html body .home_gift_card_link img { filter: grayscale(1) brightness(0.45); }
-html body a:not([class*="btn"]):not([style*="background"]):not(:is(.tab_item, .tab_row_item, .search_result_row, .wishlist_row, .home_tab_button, [href*="/checkout/"], .home_page_takeunder)) {
+html body a:not([class*='btn']):not([style*="background"]):not(:is(.tab_item, .tab_row_item, .search_result_row, .wishlist_row, .home_tab_button, [href*="/checkout/"], .home_page_takeunder)) {
   background-color: transparent !important;
   background-image: none !important;
 }
-html body a[class*="EventCtn"] {
+html body a[class*='EventCtn'] {
   background: var(--nier-strip) !important;
   border-radius: 0 !important;
 }
-html body a[class*="EventCtn"]:is(:hover, .gpfocus) { background: var(--nier-strip-hi) !important; }
-html body :is([class*="btn_"], [class*="btnv6_"]) :is(i, img, [class*="ico_"]) {
+html body a[class*='EventCtn']:is(:hover, .gpfocus) { background: var(--nier-strip-hi) !important; }
+html body :is([class*='btn_'], [class*='btnv6_']) :is(i, img, [class*='ico_']) {
   filter: grayscale(1) brightness(0.42) sepia(0.3);
 }
-html body :is([class*="btn_"], [class*="btnv6_"]):is(:hover, .gpfocus) :is(i, img, [class*="ico_"]) {
+html body :is([class*='btn_'], [class*='btnv6_']):is(:hover, .gpfocus) :is(i, img, [class*='ico_']) {
   filter: grayscale(1) brightness(2.2) sepia(0.25);
 }
 html body :is(.search_review_summary, .tab_filter_control_exclude) {
@@ -265,10 +265,10 @@ html body #global_hover .rule { border-color: rgba(236, 230, 210, 0.35) !importa
 html body #global_hover .hover_arrow_left,
 html body #global_hover .hover_arrow_right { display: none !important; }
 html body #global_hover img:not([src*="avatar"]) { filter: grayscale(1) brightness(2) sepia(0.25); }
-html body :is(.game_area_details_specs_ctn .icon img, [class*="ResultIcon"], [class*="CheckIcon"]) {
+html body :is(.game_area_details_specs_ctn .icon img, [class*='ResultIcon'], [class*='CheckIcon']) {
   filter: grayscale(1) brightness(0.5) sepia(0.3);
 }
-html body :is(.tab_item, .tab_row_item, .search_result_row, .game_area_dlc_row):is(:is(:hover, .gpfocus), .focus, :focus-visible) :is(.discount_pct, [class*="discount_pct"]) {
+html body :is(.tab_item, .tab_row_item, .search_result_row, .game_area_dlc_row):is(:is(:hover, .gpfocus), .focus, :focus-visible) :is(.discount_pct, [class*='discount_pct']) {
   color: var(--nier-ink) !important;
 }
 html body .carousel_thumbs > * {
@@ -324,10 +324,10 @@ html body .content_hub_capsule_ctn .label {
   border-radius: 0 !important;
   letter-spacing: 0.14em;
 }
-html body [data-featuretarget="discovery-queue-home"] [class~="WidgetHeaderCtn"] {
+html body [data-featuretarget="discovery-queue-home"] [class~='WidgetHeaderCtn'] {
   background: linear-gradient(90deg, var(--nier-paper) 0 40%, transparent 62%) !important;
 }
-html body [data-featuretarget="discovery-queue-home"] [class~="WidgetHeaderCtn"] > div:last-child {
+html body [data-featuretarget="discovery-queue-home"] [class~='WidgetHeaderCtn'] > div:last-child {
   display: inline-block;
   cursor: pointer;
   background: var(--nier-ink) !important;
@@ -351,7 +351,7 @@ html body .search_collapse_block .block_header:is(:hover, .gpfocus) {
   color: var(--nier-paper-hi) !important;
 }
 html body .search_collapse_block .block_header:is(:hover, .gpfocus) * { color: var(--nier-paper-hi) !important; }
-html body .search_collapse_block.collapsed .block_header::after { content: "\25B8"; float: right; }
+html body .search_collapse_block.collapsed .block_header::after { content: "▸"; float: right; }
 html body .search_results_filtered_warning .settings_tab {
   background:
     linear-gradient(var(--nier-ink), var(--nier-ink)) center 36% / 16px 2px no-repeat,
@@ -367,30 +367,30 @@ html body .search_results_filtered_warning .settings_tab:is(:hover, .gpfocus) {
     var(--nier-ink) !important;
 }
 html body .tab_filter_control_not img { filter: grayscale(1) brightness(0.42) sepia(0.3); }
-html body :is(.react_landing_background, [class~="SaleBackground"]) { background-color: transparent !important; }
-html body [class~="SaleSectionCtn"] div[style*="linear-gradient"] {
+html body :is(.react_landing_background, [class~='SaleBackground']) { background-color: transparent !important; }
+html body [class~='SaleSectionCtn'] div[style*="linear-gradient"] {
   background-image: none !important;
   background-color: transparent !important;
   box-shadow: inset 0 0 0 1px var(--nier-line) !important;
 }
-html body [class~="SaleSectionTabListContainer"] > div:has(> [class~="SaleSectionTabContainer"]) {
+html body [class~='SaleSectionTabListContainer'] > div:has(> [class~='SaleSectionTabContainer']) {
   background: var(--nier-grid), var(--nier-paper) !important;
   backdrop-filter: none !important;
   box-shadow: 0 1px 0 var(--nier-line) !important;
 }
-html body [class~="CapsuleDecorators"] > span {
+html body [class~='CapsuleDecorators'] > span {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
   border-color: var(--nier-salmon) !important;
   box-shadow: none !important;
   border-radius: 0 !important;
 }
-html body [class~="CapsuleDecorators"] > span * { color: var(--nier-paper-hi) !important; }
-html body [class~="StoreSaleDiscountBox"] {
+html body [class~='CapsuleDecorators'] > span * { color: var(--nier-paper-hi) !important; }
+html body [class~='StoreSaleDiscountBox'] {
   background: var(--nier-salmon) !important;
   color: var(--nier-ink) !important;
 }
-html body [class~="StoreSalePriceWidgetContainer"] [class~="StoreSaleDiscountBox"] + div > div:first-child {
+html body [class~='StoreSalePriceWidgetContainer'] [class~='StoreSaleDiscountBox'] + div > div:first-child {
   color: var(--nier-ink-soft) !important;
 }
 html body :is(.game_area_purchase_game, .bundle_contents_preview) {
@@ -419,12 +419,12 @@ html body .glance_tags .app_tag:is(:hover, .gpfocus) {
   text-decoration: none !important;
 }
 html body .app_tag.add_button { box-shadow: inset 0 0 0 1px var(--nier-line) !important; }
-html body :is(.game_area_features_list_ctn, [class~="StoreSalePrepurchaseLabel"]) span:not([style*="background"]) {
+html body :is(.game_area_features_list_ctn, [class~='StoreSalePrepurchaseLabel']) span:not([style*="background"]) {
   background-color: transparent !important;
   box-shadow: none !important;
 }
 html body .queue_overflow_ctn { background: var(--nier-strip) !important; padding: 6px 10px; }
-html body a[class*="EventCtn"] > div[style*="background-image"] { display: none !important; }
+html body a[class*='EventCtn'] > div[style*="background-image"] { display: none !important; }
 html body .franchise_notice { box-shadow: none !important; background: var(--nier-strip) !important; }
 html body .franchise_notice .background_image {
   filter: var(--nier-art-filter, none);
@@ -435,7 +435,7 @@ html body :is(.steamawards2022_app_banner_winner, .steamawards2021_app_banner_wi
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
 }
-html body a[class*="_app_square_ctn"] { border-color: var(--nier-line) !important; }
+html body a[class*='_app_square_ctn'] { border-color: var(--nier-line) !important; }
 html body :is(.steamawards_app_banner_right img, #AwardsDefault img, .communitylink_points_shop_item img) {
   filter: var(--nier-art-filter, none);
 }
@@ -466,7 +466,7 @@ html body [role="combobox"] {
 }
 html body [role="combobox"]:is(:hover, .gpfocus) { background: var(--nier-ink) !important; }
 html body [role="combobox"]:is(:hover, .gpfocus) * { color: var(--nier-paper-hi) !important; }
-html body button ~ a:not([class*="btn"]) { background: var(--nier-strip) !important; }
+html body button ~ a:not([class*='btn']) { background: var(--nier-strip) !important; }
 html body div:has(> div [role="combobox"]) h2 { letter-spacing: 0.06em !important; }
 html body a[href*="/login/"] > span:only-child {
   background: var(--nier-ink) !important;
@@ -484,11 +484,11 @@ html body a[data-accent-color]:is(:hover, .gpfocus) {
 }
 html body a > button { opacity: 1 !important; background: transparent !important; box-shadow: inset 0 0 0 1px var(--nier-line) !important; }
 html body a > button:is(:hover, .gpfocus) { background: var(--nier-ink) !important; color: var(--nier-paper-hi) !important; }
-html body [class~="StoreSalePriceWidgetContainer"] > span:first-child {
+html body [class~='StoreSalePriceWidgetContainer'] > span:first-child {
   background: var(--nier-salmon) !important;
   color: var(--nier-ink) !important;
 }
-html body [class~="StoreSalePriceWidgetContainer"] div::before { border-color: var(--nier-ink-soft) !important; box-shadow: none !important; }
+html body [class~='StoreSalePriceWidgetContainer'] div::before { border-color: var(--nier-ink-soft) !important; box-shadow: none !important; }
 html body div[style*="/community_assets/images/items/"] { display: none !important; }
 html body img[src*="/images/applications/store/"] { filter: var(--nier-art-filter, none); }
 html body div[style*="/images/applications/store/"] { background-image: none !important; }
@@ -496,20 +496,20 @@ html body div.Panel > img[src*="/store_item_assets/"][alt=""] { opacity: 0.22 !i
 html body tbody tr:has(a[href*="/app/"]) { background: rgba(210, 204, 181, 0.78) !important; }
 html body tbody tr:has(a[href*="/app/"]):is(:is(:hover, .gpfocus), :focus-within) { background: var(--nier-ink) !important; }
 html body tbody tr:has(a[href*="/app/"]):is(:is(:hover, .gpfocus), :focus-within) :is(td, div, span, a) { color: var(--nier-paper-hi) !important; }
-html body tbody td > div[class*="Focusable"] > span {
+html body tbody td > div[class*='Focusable'] > span {
   background: transparent !important;
   box-shadow: inset 0 0 0 1px currentColor !important;
 }
 html body a:is(.newonsteam_headercap, .store_capsule) { box-shadow: none !important; }
 html body .home_tabs_row .home_tab.active { background: var(--nier-ink) !important; }
 html body .home_tabs_row .home_tab.active * { color: var(--nier-paper-hi) !important; }
-html body .store_capsule [class*="broadcast_live_stream"] {
+html body .store_capsule [class*='broadcast_live_stream'] {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
   padding: 0 4px;
 }
 html body :is(.slider_left, .slider_right) > span { filter: grayscale(1) brightness(0.42) sepia(0.3); }
-html body [class~="SaleBackground"] [style*="background-image"][style*="/images/"] {
+html body [class~='SaleBackground'] [style*="background-image"][style*="/images/"] {
   filter: var(--nier-art-filter) !important;
   opacity: 0.5;
 }
@@ -522,9 +522,9 @@ html body div.SaleCustomCSS .jumplinkbuttons a.LinkButton:is(:hover, .gpfocus) {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
 }
-html body :is(svg[class*="SVGIcon_"], svg.SocialShareIcon, th svg, button svg) { color: inherit !important; }
-html body :is(svg[class*="SVGIcon_"], svg.SocialShareIcon, th svg),
-html body :is(svg[class*="SVGIcon_"], svg.SocialShareIcon, th svg) :is(path, g, rect, circle),
+html body :is(svg[class*='SVGIcon_'], svg.SocialShareIcon, th svg, button svg) { color: inherit !important; }
+html body :is(svg[class*='SVGIcon_'], svg.SocialShareIcon, th svg),
+html body :is(svg[class*='SVGIcon_'], svg.SocialShareIcon, th svg) :is(path, g, rect, circle),
 html body button svg :is(path, g, rect, circle, polygon) {
   fill: currentColor !important;
 }
@@ -545,7 +545,7 @@ html body #dlc_show_all_link .pulldown::after {
   background: currentColor !important;
   clip-path: polygon(0 0, 100% 0, 50% 100%);
 }
-html body [data-featuretarget="points-shop"] svg:not([class*="SVGIcon_"]) {
+html body [data-featuretarget="points-shop"] svg:not([class*='SVGIcon_']) {
   filter: grayscale(1) brightness(0.5) sepia(0.3);
 }
 html body [data-featuretarget="appreviews"] svg { color: inherit !important; fill: currentColor !important; }
@@ -658,7 +658,7 @@ html:root {
   --color-text-red-description: var(--nier-red);
   --color-text-red-note: var(--nier-red);
 }
-html.GamepadMode body .gpfocus:not(:has(img, video, picture, [style*="background-image"])):not([style*="background-image"]):not(:is(.tab_item, .tab_row_item, .search_result_row, .wishlist_row)) {
+html.GamepadMode body .gpfocus:not(:has(img, video, picture, [style*="background-image"])):not([style*="background-image"]):not(:is(.tab_item, .tab_row_item, .search_result_row, .wishlist_row, .home_page_takeunder, [data-featuretarget="gamehighlight-gamepadcarousel"] *)) {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
   outline: none !important;
@@ -667,13 +667,13 @@ html.GamepadMode body .gpfocus:not(:has(img, video, picture, [style*="background
   text-shadow: none !important;
   animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1 !important;
 }
-html.GamepadMode body .gpfocus:not(:has(img, video, picture, [style*="background-image"])):not([style*="background-image"]):not(:is(.tab_item, .tab_row_item, .search_result_row, .wishlist_row)) :where(*:not(svg, svg *)) {
+html.GamepadMode body .gpfocus:not(:has(img, video, picture, [style*="background-image"])):not([style*="background-image"]):not(:is(.tab_item, .tab_row_item, .search_result_row, .wishlist_row, .home_page_takeunder, [data-featuretarget="gamehighlight-gamepadcarousel"] *)) :where(*:not(svg, svg *)) {
   color: var(--nier-paper-hi) !important;
   background-color: transparent !important;
 }
-html.GamepadMode body .gpfocus:not(:has(img, video, picture, [style*="background-image"])) :is(svg, svg path) { fill: var(--nier-paper-hi) !important; }
+html.GamepadMode body .gpfocus:not(:has(img, video, picture, [style*="background-image"])):not(:is(.home_page_takeunder, [data-featuretarget="gamehighlight-gamepadcarousel"] *)) :is(svg, svg path) { fill: var(--nier-paper-hi) !important; }
 html.GamepadMode body .gpfocus::placeholder { color: var(--nier-paper-hi) !important; opacity: 0.7; }
-html.GamepadMode body .gpfocus:is(:has(img, video, picture, [style*="background-image"]), [style*="background-image"]):not(:is(.tab_item, .tab_row_item, .search_result_row, .wishlist_row)) {
+html.GamepadMode body .gpfocus:is(:has(img, video, picture, [style*="background-image"]), [style*="background-image"], .home_page_takeunder, [data-featuretarget="gamehighlight-gamepadcarousel"] *):not(:is(.tab_item, .tab_row_item, .search_result_row, .wishlist_row)) {
   outline: none !important;
   border-color: transparent !important;
   border-radius: 0 !important;
@@ -683,6 +683,7 @@ html.GamepadMode body .gpfocus:is(:has(img, video, picture, [style*="background-
 html.GamepadMode body :is(.tab_item, .tab_row_item, .search_result_row).gpfocus::before {
   left: -24px;
 }
+html.GamepadMode body :is(.tab_item, .tab_row_item, .search_result_row, .wishlist_row).gpfocus { color: var(--nier-paper-hi) !important; }
 html.GamepadMode body .gpfocus.gpfocus:is(:disabled, [aria-disabled="true"], .btn_disabled, .Disabled) {
   opacity: 1 !important;
   color: color-mix(in srgb, var(--nier-paper-hi) 60%, transparent) !important;
@@ -699,15 +700,15 @@ html.GamepadMode body .gpfocus :is(.steam_deck_compat, .ds_steam_deck_compat) {
 }
 html body svg:has(> path[d^="M10 19C14.9706 19 19 14.9706 19 10C19"]) { color: var(--nier-ink) !important; }
 html.GamepadMode body .gpfocus svg:has(> path[d^="M10 19C14.9706 19 19 14.9706 19 10C19"]) { color: var(--nier-paper-hi) !important; }
-html.GamepadMode body :is([class*="btn_"], [class*="btnv6_"], .recommendation_btn).gpfocus:not(#nier-none) {
+html.GamepadMode body :is([class*='btn_'], [class*='btnv6_'], .recommendation_btn).gpfocus:not(#nier-none) {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
 }
-html.GamepadMode body :is([class*="btn_"], [class*="btnv6_"], .recommendation_btn).gpfocus:not(#nier-none) * {
+html.GamepadMode body :is([class*='btn_'], [class*='btnv6_'], .recommendation_btn).gpfocus:not(#nier-none) * {
   background: transparent !important;
   color: var(--nier-paper-hi) !important;
 }
-html.GamepadMode body :is([class*="btn_"], [class*="btnv6_"], .recommendation_btn).gpfocus:not(#nier-none) img {
+html.GamepadMode body :is([class*='btn_'], [class*='btnv6_'], .recommendation_btn).gpfocus:not(#nier-none) img {
   filter: brightness(0) invert(0.9) sepia(0.2) !important;
 }
 html.GamepadMode body :is(.responsive_block_header, .block_title.vrsupport, .details_block.vrsupport, #LanguagesHeader, .responsive_apppage_details_right.heading, .early_access_announcements h2, #franchise_block h2, #recommended_block h2, #app_reviews_hash h2, .package_group, #gameAreaDLCSection h2, .referring_curator_ctn h2, .game_area_purchase h2, .block_header h4, .game_area_description h2, #aboutThisGame h2, .game_area_purchase h1, .purchase_options_banners, .DRM_notice a):not(.gpfocus) {
@@ -720,7 +721,11 @@ html body :is([style*="--background: var(--color-blue-8)"], [style*="--backgroun
 html body .tab_filter_control_label { filter: grayscale(1) brightness(0.6) sepia(0.3); }
 html.GamepadMode body :is(.gpfocus, .gpfocuswithin) .tab_filter_control_label,
 html.GamepadMode body .tab_filter_control_label.gpfocus { filter: grayscale(1) brightness(1.6) sepia(0.2); }
-html body [data-featuretarget="summary-bar-top"] tbody td > div[class*="Focusable"] > span { box-shadow: none !important; }
+html body :is([data-featuretarget="personal-calendar-home"], [data-featuretarget="discounts-and-events"], [data-featuretarget="discovery-queue-home"]) div.Panel > img[src*="/store_item_assets/"][alt=""] {
+  opacity: 1 !important;
+}
+html body video { filter: var(--nier-art-filter, none) !important; }
+html body [data-featuretarget="summary-bar-top"] tbody td > div[class*='Focusable'] > span { box-shadow: none !important; }
 html body [data-featuretarget="purchase-options-dlc"] a > div > span:first-child:not(:only-child) {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;

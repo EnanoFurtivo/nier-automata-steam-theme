@@ -18,6 +18,11 @@
       dropped so the paper shows, ink text, buttons and rows as option strips.
       Written by structure: the store's classes are global names and React hashes
       that change with every deploy, never CSS Loader names.
+      Two differences from that file, both for CSS Loader, which edits the text it
+      injects: class attribute selectors take single quotes ([class~='Name']),
+      since it rewrites [class~="Name"] to the client's hash when Name is an old
+      client class (StoreSaleDiscountBox, SaleSectionCtn, ...), and characters are
+      written as they are ("▸"), since it doubles every backslash.
    3. gamepad: Valve's --gp* palette remapped to the NieR tokens and the focus
       (.gpfocus) drawn the Big Picture way: the ink bar with its rules and the pod
       cursor for rows, buttons and menus; paper gap + ink frame for pictures.
@@ -90,7 +95,7 @@ body :is(div, span, a, p, h1, h2, h3, h4, h5, li, td, th, label, b, strong) {
   text-shadow: none !important;
 }
 body :is(.desc, .date, .release_date, .tab_item_details, .search_released, .responsive_secondrow,
-  .game_review_summary.not_enough_reviews, .user_reviews_count, .grid_label, [class~="subtitle"]) {
+  .game_review_summary.not_enough_reviews, .user_reviews_count, .grid_label, [class~='subtitle']) {
   color: var(--nier-ink-soft) !important;
 }
 body :is(i, em) { color: var(--nier-ink-soft) !important; }
@@ -118,8 +123,8 @@ html body :is(.game_page_autocollapse, .game_area_description, .block_header) h2
 .game_review_summary.negative { color: var(--nier-ink) !important; }
 
 /* --- buttons -------------------------------------------------------------- */
-body :is(a, button, div, span)[class*="btn_"],
-body :is(a, button, div, span)[class*="btnv6_"],
+body :is(a, button, div, span)[class*='btn_'],
+body :is(a, button, div, span)[class*='btnv6_'],
 body button {
   background: var(--nier-strip) !important;
   color: var(--nier-ink) !important;
@@ -128,20 +133,20 @@ body button {
   box-shadow: none !important;
   text-shadow: none !important;
 }
-body :is(a, button, div, span)[class*="btn_"] > span:not([class*="btn"]),
-body :is(a, button, div, span)[class*="btnv6_"] > span:not([class*="btn"]) {
+body :is(a, button, div, span)[class*='btn_'] > span:not([class*='btn']),
+body :is(a, button, div, span)[class*='btnv6_'] > span:not([class*='btn']) {
   background: transparent !important;
   color: inherit !important;
   border-radius: 0 !important;
 }
-body :is(a, button, div, span)[class*="btn_"]:is(:hover, .gpfocus),
-body :is(a, button, div, span)[class*="btnv6_"]:is(:hover, .gpfocus),
+body :is(a, button, div, span)[class*='btn_']:is(:hover, .gpfocus),
+body :is(a, button, div, span)[class*='btnv6_']:is(:hover, .gpfocus),
 body button:is(:hover, .gpfocus) {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
 }
-body :is(a, button, div, span)[class*="btn_"]:is(:hover, .gpfocus) *,
-body :is(a, button, div, span)[class*="btnv6_"]:is(:hover, .gpfocus) *,
+body :is(a, button, div, span)[class*='btn_']:is(:hover, .gpfocus) *,
+body :is(a, button, div, span)[class*='btnv6_']:is(:hover, .gpfocus) *,
 body button:is(:hover, .gpfocus) * { color: var(--nier-paper-hi) !important; }
 /* the cart's "Continue to payment" (a link to checkout, whatever its hashed classes): the ink bar;
    Steam dims it while the cart is empty */
@@ -164,12 +169,12 @@ body button span:not([style*="background"]) {
   background-image: none !important;
 }
 /* icons inside buttons take the button's ink (the wishlist's red "remove" X) */
-body button svg:not([class*="Spinner"]),
-body button svg:not([class*="Spinner"]) :is(g, path) { fill: currentColor !important; }
+body button svg:not([class*='Spinner']),
+body button svg:not([class*='Spinner']) :is(g, path) { fill: currentColor !important; }
 /* drag handles and other small icons sent as inline PNGs, in blue-grey */
 body img[src^="data:image/png"] { filter: grayscale(1) brightness(0.45) sepia(0.3); }
 /* buy / add to cart / play: the ink bar at rest, with the NieR rules (html raises it above the
-   generic [class*="btn_"] strip; .btn_addtocart is only the wrapper, so it stays clear) */
+   generic [class*='btn_'] strip; .btn_addtocart is only the wrapper, so it stays clear) */
 html body :is(.btn_green_steamui, .btn_green_white_innerfade, .btn_blue_steamui) {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
@@ -183,7 +188,7 @@ html body :is(.btn_green_steamui, .btn_green_white_innerfade, .btn_blue_steamui)
 }
 
 /* --- prices and discounts ------------------------------------------------- */
-html body :is(.discount_pct, .bundle_base_discount, [class*="discount_pct"]) {
+html body :is(.discount_pct, .bundle_base_discount, [class*='discount_pct']) {
   background: var(--nier-salmon) !important;
   color: var(--nier-ink) !important;
 }
@@ -215,7 +220,7 @@ body :is(.app_tag, .top_tag) {
 body :is(.tab_item_top_tags, .tab_item_tags) span { background: transparent !important; box-shadow: none !important; }
 
 /* svg icons in ink */
-body svg:not([class*="Spinner"]) { fill: currentColor; }
+body svg:not([class*='Spinner']) { fill: currentColor; }
 
 /* game art keeps the Carátulas filter (opt/art.css); inline-background capsules too */
 body [style*="background-image"][style*="store_item_assets"] {
@@ -254,7 +259,7 @@ html body :is(.tab_item, .tab_row_item, .search_result_row, .game_area_dlc_row):
 }
 /* the tear runs on the row's text, never on the row that holds :is(:hover, .gpfocus); the tab preview's
    .focus (arrow keys) and keyboard focus tear it too */
-html body :is(.tab_item, .tab_row_item, .search_result_row, .game_area_dlc_row):is(:is(:hover, .gpfocus), .focus, :focus-visible) :is(.tab_item_name, .tab_item_title, .game_area_dlc_name, .title, [class*="name"]) {
+html body :is(.tab_item, .tab_row_item, .search_result_row, .game_area_dlc_row):is(:is(:hover, .gpfocus), .focus, :focus-visible) :is(.tab_item_name, .tab_item_title, .game_area_dlc_name, .title, [class*='name']) {
   animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1, var(--nier-glitch-text) var(--nier-glitch-time) steps(1, end) 1;
 }
 
@@ -291,22 +296,22 @@ html body .home_gift_card_link img { filter: grayscale(1) brightness(0.45); }
 
 /* links that Steam paints as cards or pills (event cards, the Steam Deck "Learn more"):
    no dark gradient, no blue; cards become option strips */
-html body a:not([class*="btn"]):not([style*="background"]):not(:is(.tab_item, .tab_row_item, .search_result_row, .wishlist_row, .home_tab_button, [href*="/checkout/"], .home_page_takeunder)) {
+html body a:not([class*='btn']):not([style*="background"]):not(:is(.tab_item, .tab_row_item, .search_result_row, .wishlist_row, .home_tab_button, [href*="/checkout/"], .home_page_takeunder)) {
   background-color: transparent !important;
   background-image: none !important;
 }
-html body a[class*="EventCtn"] {
+html body a[class*='EventCtn'] {
   background: var(--nier-strip) !important;
   border-radius: 0 !important;
 }
-html body a[class*="EventCtn"]:is(:hover, .gpfocus) { background: var(--nier-strip-hi) !important; }
+html body a[class*='EventCtn']:is(:hover, .gpfocus) { background: var(--nier-strip-hi) !important; }
 
 /* Steam's sprite icons inside buttons (thumbs up / down, wishlist heart ...): printed in ink,
    cream on the hovered bar */
-html body :is([class*="btn_"], [class*="btnv6_"]) :is(i, img, [class*="ico_"]) {
+html body :is([class*='btn_'], [class*='btnv6_']) :is(i, img, [class*='ico_']) {
   filter: grayscale(1) brightness(0.42) sepia(0.3);
 }
-html body :is([class*="btn_"], [class*="btnv6_"]):is(:hover, .gpfocus) :is(i, img, [class*="ico_"]) {
+html body :is([class*='btn_'], [class*='btnv6_']):is(:hover, .gpfocus) :is(i, img, [class*='ico_']) {
   filter: grayscale(1) brightness(2.2) sepia(0.25);
 }
 /* search results: the review thumb (a blue sprite) and the platform marks (white svgs) in ink,
@@ -371,12 +376,12 @@ html body #global_hover .hover_arrow_right { display: none !important; }
 html body #global_hover img:not([src*="avatar"]) { filter: grayscale(1) brightness(2) sepia(0.25); }
 
 /* small status icons (green ticks, the yellow Steam Deck badge) in the palette */
-html body :is(.game_area_details_specs_ctn .icon img, [class*="ResultIcon"], [class*="CheckIcon"]) {
+html body :is(.game_area_details_specs_ctn .icon img, [class*='ResultIcon'], [class*='CheckIcon']) {
   filter: grayscale(1) brightness(0.5) sepia(0.3);
 }
 
 /* a discount on the hovered row: the salmon chip keeps its ink figure (cream on salmon is 2:1) */
-html body :is(.tab_item, .tab_row_item, .search_result_row, .game_area_dlc_row):is(:is(:hover, .gpfocus), .focus, :focus-visible) :is(.discount_pct, [class*="discount_pct"]) {
+html body :is(.tab_item, .tab_row_item, .search_result_row, .game_area_dlc_row):is(:is(:hover, .gpfocus), .focus, :focus-visible) :is(.discount_pct, [class*='discount_pct']) {
   color: var(--nier-ink) !important;
 }
 
@@ -458,10 +463,10 @@ html body .content_hub_capsule_ctn .label {
 
 /* the discovery queue banner: a paper fade keeps its text off the screenshots, and its
    button (a div that took Steam blue from a class) is the ink bar */
-html body [data-featuretarget="discovery-queue-home"] [class~="WidgetHeaderCtn"] {
+html body [data-featuretarget="discovery-queue-home"] [class~='WidgetHeaderCtn'] {
   background: linear-gradient(90deg, var(--nier-paper) 0 40%, transparent 62%) !important;
 }
-html body [data-featuretarget="discovery-queue-home"] [class~="WidgetHeaderCtn"] > div:last-child {
+html body [data-featuretarget="discovery-queue-home"] [class~='WidgetHeaderCtn'] > div:last-child {
   display: inline-block;
   cursor: pointer;
   background: var(--nier-ink) !important;
@@ -496,7 +501,7 @@ html body .search_collapse_block .block_header:is(:hover, .gpfocus) {
   color: var(--nier-paper-hi) !important;
 }
 html body .search_collapse_block .block_header:is(:hover, .gpfocus) * { color: var(--nier-paper-hi) !important; }
-html body .search_collapse_block.collapsed .block_header::after { content: "\25B8"; float: right; }
+html body .search_collapse_block.collapsed .block_header::after { content: "▸"; float: right; }
 
 /* the results-settings tab (Steam's gear picture is gone with the backgrounds): a strip with
    three ink rules */
@@ -521,20 +526,20 @@ html body .tab_filter_control_not img { filter: grayscale(1) brightness(0.42) se
 /* ==========================================================================
    React content hubs and sales (/category, /genre, /specials, /sale, tag pages)
    Their readable class names (SaleBackground, StoreSaleDiscountBox...) also exist in the Steam
-   client, so CSS Loader would rewrite .Name to a client hash: they are written [class~="Name"]
+   client, so CSS Loader would rewrite .Name to a client hash: they are written [class~='Name']
    (`store_shots.py classes` checks).
    Steam paints these with inline styles, which the blanket rule above leaves alone on
    purpose (inline images are art): the navy fills and section gradients go here. Only
    gradient styles are matched, so capsule art set with url() keeps its picture.
    ========================================================================== */
-html body :is(.react_landing_background, [class~="SaleBackground"]) { background-color: transparent !important; }
-html body [class~="SaleSectionCtn"] div[style*="linear-gradient"] {
+html body :is(.react_landing_background, [class~='SaleBackground']) { background-color: transparent !important; }
+html body [class~='SaleSectionCtn'] div[style*="linear-gradient"] {
   background-image: none !important;
   background-color: transparent !important;
   box-shadow: inset 0 0 0 1px var(--nier-line) !important;
 }
 /* the sticky section tab row: paper under it (Steam blurs the page through it) */
-html body [class~="SaleSectionTabListContainer"] > div:has(> [class~="SaleSectionTabContainer"]) {
+html body [class~='SaleSectionTabListContainer'] > div:has(> [class~='SaleSectionTabContainer']) {
   background: var(--nier-grid), var(--nier-paper) !important;
   backdrop-filter: none !important;
   box-shadow: 0 1px 0 var(--nier-line) !important;
@@ -542,21 +547,21 @@ html body [class~="SaleSectionTabListContainer"] > div:has(> [class~="SaleSectio
 
 /* a capsule's reason banner (Última oportunidad, Más popular...): the ink label, salmon rule
    instead of Steam's pink / green / orange */
-html body [class~="CapsuleDecorators"] > span {
+html body [class~='CapsuleDecorators'] > span {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
   border-color: var(--nier-salmon) !important;
   box-shadow: none !important;
   border-radius: 0 !important;
 }
-html body [class~="CapsuleDecorators"] > span * { color: var(--nier-paper-hi) !important; }
+html body [class~='CapsuleDecorators'] > span * { color: var(--nier-paper-hi) !important; }
 
 /* the React price widget: the discount is the salmon chip, as on the old pages */
-html body [class~="StoreSaleDiscountBox"] {
+html body [class~='StoreSaleDiscountBox'] {
   background: var(--nier-salmon) !important;
   color: var(--nier-ink) !important;
 }
-html body [class~="StoreSalePriceWidgetContainer"] [class~="StoreSaleDiscountBox"] + div > div:first-child {
+html body [class~='StoreSalePriceWidgetContainer'] [class~='StoreSaleDiscountBox'] + div > div:first-child {
   color: var(--nier-ink-soft) !important;
 }
 
@@ -602,7 +607,7 @@ html body .glance_tags .app_tag:is(:hover, .gpfocus) {
 html body .app_tag.add_button { box-shadow: inset 0 0 0 1px var(--nier-line) !important; }
 
 /* features list and pre-purchase label: their spans keep Steam's blue tint */
-html body :is(.game_area_features_list_ctn, [class~="StoreSalePrepurchaseLabel"]) span:not([style*="background"]) {
+html body :is(.game_area_features_list_ctn, [class~='StoreSalePrepurchaseLabel']) span:not([style*="background"]) {
   background-color: transparent !important;
   box-shadow: none !important;
 }
@@ -611,7 +616,7 @@ html body :is(.game_area_features_list_ctn, [class~="StoreSalePrepurchaseLabel"]
 html body .queue_overflow_ctn { background: var(--nier-strip) !important; padding: 6px 10px; }
 
 /* event cards: Steam lays a blurred, darkened copy of the event art under the title */
-html body a[class*="EventCtn"] > div[style*="background-image"] { display: none !important; }
+html body a[class*='EventCtn'] > div[style*="background-image"] { display: none !important; }
 
 /* a franchise's banner (Dota): its art fades in from the right, the text sits on the strip */
 html body .franchise_notice { box-shadow: none !important; background: var(--nier-strip) !important; }
@@ -626,7 +631,7 @@ html body :is(.steamawards2022_app_banner_winner, .steamawards2021_app_banner_wi
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
 }
-html body a[class*="_app_square_ctn"] { border-color: var(--nier-line) !important; }
+html body a[class*='_app_square_ctn'] { border-color: var(--nier-line) !important; }
 html body :is(.steamawards_app_banner_right img, #AwardsDefault img, .communitylink_points_shop_item img) {
   filter: var(--nier-art-filter, none);
 }
@@ -666,7 +671,7 @@ html body [role="combobox"] {
 }
 html body [role="combobox"]:is(:hover, .gpfocus) { background: var(--nier-ink) !important; }
 html body [role="combobox"]:is(:hover, .gpfocus) * { color: var(--nier-paper-hi) !important; }
-html body button ~ a:not([class*="btn"]) { background: var(--nier-strip) !important; }
+html body button ~ a:not([class*='btn']) { background: var(--nier-strip) !important; }
 html body div:has(> div [role="combobox"]) h2 { letter-spacing: 0.06em !important; }
 
 /* ==========================================================================
@@ -696,11 +701,11 @@ html body a > button { opacity: 1 !important; background: transparent !important
 html body a > button:is(:hover, .gpfocus) { background: var(--nier-ink) !important; color: var(--nier-paper-hi) !important; }
 
 /* the React price widget: the two-figure discount (a span) and the struck price's rule */
-html body [class~="StoreSalePriceWidgetContainer"] > span:first-child {
+html body [class~='StoreSalePriceWidgetContainer'] > span:first-child {
   background: var(--nier-salmon) !important;
   color: var(--nier-ink) !important;
 }
-html body [class~="StoreSalePriceWidgetContainer"] div::before { border-color: var(--nier-ink-soft) !important; box-shadow: none !important; }
+html body [class~='StoreSalePriceWidgetContainer'] div::before { border-color: var(--nier-ink-soft) !important; box-shadow: none !important; }
 
 /* Points Shop: featured sections lay the item's art, darkened and blurred, under their text and
    cards: gone (the cards show the item);
@@ -716,7 +721,7 @@ html body div.Panel > img[src*="/store_item_assets/"][alt=""] { opacity: 0.22 !i
 html body tbody tr:has(a[href*="/app/"]) { background: rgba(210, 204, 181, 0.78) !important; }
 html body tbody tr:has(a[href*="/app/"]):is(:is(:hover, .gpfocus), :focus-within) { background: var(--nier-ink) !important; }
 html body tbody tr:has(a[href*="/app/"]):is(:is(:hover, .gpfocus), :focus-within) :is(td, div, span, a) { color: var(--nier-paper-hi) !important; }
-html body tbody td > div[class*="Focusable"] > span {
+html body tbody td > div[class*='Focusable'] > span {
   background: transparent !important;
   box-shadow: inset 0 0 0 1px currentColor !important;
 }
@@ -726,7 +731,7 @@ html body tbody td > div[class*="Focusable"] > span {
 html body a:is(.newonsteam_headercap, .store_capsule) { box-shadow: none !important; }
 html body .home_tabs_row .home_tab.active { background: var(--nier-ink) !important; }
 html body .home_tabs_row .home_tab.active * { color: var(--nier-paper-hi) !important; }
-html body .store_capsule [class*="broadcast_live_stream"] {
+html body .store_capsule [class*='broadcast_live_stream'] {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
   padding: 0 4px;
@@ -735,7 +740,7 @@ html body :is(.slider_left, .slider_right) > span { filter: grayscale(1) brightn
 
 /* sale and event pages: the event's page-wide art printed in the palette and half faded; jump
    links as strips (the event's own CSS forces a navy colour on them) */
-html body [class~="SaleBackground"] [style*="background-image"][style*="/images/"] {
+html body [class~='SaleBackground'] [style*="background-image"][style*="/images/"] {
   filter: var(--nier-art-filter) !important;
   opacity: 0.5;
 }
@@ -752,9 +757,9 @@ html body div.SaleCustomCSS .jumplinkbuttons a.LinkButton:is(:hover, .gpfocus) {
 /* Steam's named SVG icons (platforms, calendar, help, share) and the icons in buttons (review
    votes: blue thumbs, yellow awards) set their own colour and fill: they follow the text, ink,
    cream on an ink bar */
-html body :is(svg[class*="SVGIcon_"], svg.SocialShareIcon, th svg, button svg) { color: inherit !important; }
-html body :is(svg[class*="SVGIcon_"], svg.SocialShareIcon, th svg),
-html body :is(svg[class*="SVGIcon_"], svg.SocialShareIcon, th svg) :is(path, g, rect, circle),
+html body :is(svg[class*='SVGIcon_'], svg.SocialShareIcon, th svg, button svg) { color: inherit !important; }
+html body :is(svg[class*='SVGIcon_'], svg.SocialShareIcon, th svg),
+html body :is(svg[class*='SVGIcon_'], svg.SocialShareIcon, th svg) :is(path, g, rect, circle),
 html body button svg :is(path, g, rect, circle, polygon) {
   fill: currentColor !important;
 }
@@ -793,7 +798,7 @@ html body #dlc_show_all_link .pulldown::after {
 
 /* Points Shop: the points coin by every price is a blue-grey SVG with its own fills: printed in
    the palette, keeping its shape */
-html body [data-featuretarget="points-shop"] svg:not([class*="SVGIcon_"]) {
+html body [data-featuretarget="points-shop"] svg:not([class*='SVGIcon_']) {
   filter: grayscale(1) brightness(0.5) sepia(0.3);
 }
 
@@ -927,8 +932,10 @@ html:root {
    light frame (capsules); here: list rows are the ink bar with the pod cursor (layer 2 already
    gives rows, buttons and tabs their :hover look on .gpfocus too), any other focused control is
    the ink bar with cream text, and anything that holds a picture (capsules, banners, screenshots)
-   keeps it whole inside a paper gap and an ink frame, as the library's covers. */
-html.GamepadMode body .gpfocus:not(:has(img, video, picture, [style*="background-image"])):not([style*="background-image"]):not(:is(.tab_item, .tab_row_item, .search_result_row, .wishlist_row)) {
+   keeps it whole inside a paper gap and an ink frame, as the library's covers. So does what
+   shows a picture without holding one: the wide banner under the carousel (its art is a class
+   background) and the app page's player, whose focused control layer lies over the <video>. */
+html.GamepadMode body .gpfocus:not(:has(img, video, picture, [style*="background-image"])):not([style*="background-image"]):not(:is(.tab_item, .tab_row_item, .search_result_row, .wishlist_row, .home_page_takeunder, [data-featuretarget="gamehighlight-gamepadcarousel"] *)) {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
   outline: none !important;
@@ -937,14 +944,14 @@ html.GamepadMode body .gpfocus:not(:has(img, video, picture, [style*="background
   text-shadow: none !important;
   animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1 !important;
 }
-html.GamepadMode body .gpfocus:not(:has(img, video, picture, [style*="background-image"])):not([style*="background-image"]):not(:is(.tab_item, .tab_row_item, .search_result_row, .wishlist_row)) :where(*:not(svg, svg *)) {
+html.GamepadMode body .gpfocus:not(:has(img, video, picture, [style*="background-image"])):not([style*="background-image"]):not(:is(.tab_item, .tab_row_item, .search_result_row, .wishlist_row, .home_page_takeunder, [data-featuretarget="gamehighlight-gamepadcarousel"] *)) :where(*:not(svg, svg *)) {
   color: var(--nier-paper-hi) !important;
   background-color: transparent !important;
 }
-html.GamepadMode body .gpfocus:not(:has(img, video, picture, [style*="background-image"])) :is(svg, svg path) { fill: var(--nier-paper-hi) !important; }
+html.GamepadMode body .gpfocus:not(:has(img, video, picture, [style*="background-image"])):not(:is(.home_page_takeunder, [data-featuretarget="gamehighlight-gamepadcarousel"] *)) :is(svg, svg path) { fill: var(--nier-paper-hi) !important; }
 html.GamepadMode body .gpfocus::placeholder { color: var(--nier-paper-hi) !important; opacity: 0.7; }
 
-html.GamepadMode body .gpfocus:is(:has(img, video, picture, [style*="background-image"]), [style*="background-image"]):not(:is(.tab_item, .tab_row_item, .search_result_row, .wishlist_row)) {
+html.GamepadMode body .gpfocus:is(:has(img, video, picture, [style*="background-image"]), [style*="background-image"], .home_page_takeunder, [data-featuretarget="gamehighlight-gamepadcarousel"] *):not(:is(.tab_item, .tab_row_item, .search_result_row, .wishlist_row)) {
   outline: none !important;
   border-color: transparent !important;
   border-radius: 0 !important;
@@ -957,6 +964,8 @@ html.GamepadMode body .gpfocus:is(:has(img, video, picture, [style*="background-
 html.GamepadMode body :is(.tab_item, .tab_row_item, .search_result_row).gpfocus::before {
   left: -24px;
 }
+/* the focused row's own text colour is cream too, for anything inside that inherits it */
+html.GamepadMode body :is(.tab_item, .tab_row_item, .search_result_row, .wishlist_row).gpfocus { color: var(--nier-paper-hi) !important; }
 /* a disabled control can still take the focus (the age gate's "View Page" before a date is
    picked): the whole ink bar shows where it is, the faded text that it does nothing, as in
    controls.css */
@@ -991,15 +1000,15 @@ html.GamepadMode body .gpfocus svg:has(> path[d^="M10 19C14.9706 19 19 14.9706 1
    theme they are the ink bar with cream text like every other focused control. :not(#nier-none)
    matches every element and adds an id's weight, so these win. (Saved pages hide this: every
    button there matches :disabled, which Valve's rules exclude.) */
-html.GamepadMode body :is([class*="btn_"], [class*="btnv6_"], .recommendation_btn).gpfocus:not(#nier-none) {
+html.GamepadMode body :is([class*='btn_'], [class*='btnv6_'], .recommendation_btn).gpfocus:not(#nier-none) {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
 }
-html.GamepadMode body :is([class*="btn_"], [class*="btnv6_"], .recommendation_btn).gpfocus:not(#nier-none) * {
+html.GamepadMode body :is([class*='btn_'], [class*='btnv6_'], .recommendation_btn).gpfocus:not(#nier-none) * {
   background: transparent !important;
   color: var(--nier-paper-hi) !important;
 }
-html.GamepadMode body :is([class*="btn_"], [class*="btnv6_"], .recommendation_btn).gpfocus:not(#nier-none) img {
+html.GamepadMode body :is([class*='btn_'], [class*='btnv6_'], .recommendation_btn).gpfocus:not(#nier-none) img {
   filter: brightness(0) invert(0.9) sepia(0.2) !important;
 }
 
@@ -1025,10 +1034,19 @@ html body .tab_filter_control_label { filter: grayscale(1) brightness(0.6) sepia
 html.GamepadMode body :is(.gpfocus, .gpfocuswithin) .tab_filter_control_label,
 html.GamepadMode body .tab_filter_control_label.gpfocus { filter: grayscale(1) brightness(1.6) sepia(0.2); }
 
+/* layer 2 fades the charts' hero art (div.Panel > img, empty alt) under the title; the home
+   page's React sections draw their capsules the same way: there they stay whole */
+html body :is([data-featuretarget="personal-calendar-home"], [data-featuretarget="discounts-and-events"], [data-featuretarget="discovery-queue-home"]) div.Panel > img[src*="/store_item_assets/"][alt=""] {
+  opacity: 1 !important;
+}
+/* trailers and micro-trailers (capsules on focus, the app page's player) print like the art,
+   with the Carátulas option's filter (none when it is off) */
+html body video { filter: var(--nier-art-filter, none) !important; }
+
 /* the gamepad app page (React) */
 /* its summary table (developer, publisher, date) is a table of Focusable cells like the charts,
    whose rank cells layer 2 frames: no frame here */
-html body [data-featuretarget="summary-bar-top"] tbody td > div[class*="Focusable"] > span { box-shadow: none !important; }
+html body [data-featuretarget="summary-bar-top"] tbody td > div[class*='Focusable'] > span { box-shadow: none !important; }
 /* the "RECOMENDADOS" label of a DLC row (a fixed blue fill from a hashed class, the first of the
    row's two texts): a small ink label */
 html body [data-featuretarget="purchase-options-dlc"] a > div > span:first-child:not(:only-child) {
