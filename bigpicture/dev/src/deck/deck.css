@@ -97,6 +97,43 @@
      type) and the logo is 56px tall with 6px margins: centred, they run from y 87 to 441 */
   :root ._xfZ18oWU_NavigationMenuItem { --nier-fh: 30px; font-size: 15px !important; }
   :root img._xfZ18oWU_CurrentGameLogo { height: 56px !important; margin: 6px 20px !important; }
+  /* the right panel's paper and the game column's rail are placed for the TV's chrome: the
+     paper from 28px under the column's top to 40px over its foot (the TV's guards, 68 and
+     80px from the screen's edges), the rail 50px down (its band, 90px). Here the paper ran
+     y 68 to 454 beside a rail from 90 to 460 (test-deck, in game): the Deck's guards (58
+     and 66px) and band (78) put the paper between the guards (58 to 468) like the first
+     column's, and the rail 20px inside it at both ends (78 to 448), like the first column's
+     rails */
+  :root ._xfZ18oWU_AppColumnContent > .gamepadpage_GamepadPage {
+    padding-top: calc(var(--nier-chrome-top) - 40px) !important;
+    padding-bottom: calc(var(--nier-chrome-bottom) - 40px) !important;
+  }
+  :root ._xfZ18oWU_AppRunningControls._xfZ18oWU_Collapsed > ._xfZ18oWU_NavigationColumn {
+    background-position: 12px calc(var(--nier-band-top) - 40px) !important;
+  }
+
+  /* --- Quick Access over a game ---------------------------------------------------------
+     The rail holds seven 64px tabs (the game's first) from y 40 to 488 and the keyboard
+     button under them: it hung from y 494 to 530, under the help strip, with only a sliver
+     of its keys showing left of the strip's double bar (test-deck, in game). Here the tabs
+     share what is left above the button, which stops 2px over the bottom guard (y 470):
+     55px each (48 with an eighth tab), the button from y 432 to 468 */
+  :root .quickaccessmenu_HeaderAndFooterVisible .quickaccessmenu_Tabs > ._2zh9IsDz_TabList {
+    min-height: 0 !important;
+  }
+  :root .quickaccessmenu_HeaderAndFooterVisible .quickaccessmenu_KeyboardButton {
+    flex-shrink: 0 !important;
+    margin-bottom: 26px !important;
+  }
+  /* its help strip is 400px wide (qam.css), the panel's width, running to the screen's right
+     edge as on the TV: Big Picture's strip insets (14px, above) moved it to x 14 to 414,
+     its end square past the screen's edge and a gap at its left. Its dot band takes the
+     Deck's guard (16px, 2px over the strip) as the shell's does */
+  :root .footer_QuickAccessFooter.footer_BasicFooter { left: 0 !important; }
+  :root .footer_QuickAccessFooter.footer_BasicFooter::before {
+    height: 16px;
+    bottom: calc(100% + 2px);
+  }
 
   /* --- touch ----------------------------------------------------------------------------
      The Deck's screen takes taps, where a CSS px is 0.18 mm. The theme's bars stand fh*0.22

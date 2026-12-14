@@ -105,6 +105,24 @@
 .appactionbutton_ShutdownAppButton.gpfocus svg { fill: var(--nier-paper-hi) !important; color: var(--nier-paper-hi) !important; }
 .appactionbutton_ShutdownAppButton.gpfocus svg :is(circle, polyline) { stroke: var(--nier-paper-hi) !important; }
 
+/* a game owned in several copies (Install page): "Desde tu biblioteca de Steam." in soft ink and
+   "Cambiar copia preferida" as an ink link, the ink bar when focused (Steam: blue-grey text
+   and a light-blue link, ~1.7:1 and 1:1 on the paper) */
+.appdetailsplaysection_SharedLibrary { color: var(--nier-ink-soft) !important; }
+.appdetailsplaysection_SharedLibrary ._cuOVbdpY_ChooseButton {
+  color: var(--nier-ink) !important;
+  text-decoration: underline 1px !important;
+  text-underline-offset: 3px;
+  padding: 2px 6px;
+}
+.appdetailsplaysection_SharedLibrary ._cuOVbdpY_ChooseButton.gpfocus {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  text-decoration: none !important;
+  box-shadow: var(--nier-shadow) !important;
+  outline: none !important;
+}
+
 /* stats next to the button */
 .appdetailsplaysection_PlayBarLabel {
   color: var(--nier-ink-soft) !important;

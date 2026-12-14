@@ -736,6 +736,9 @@ html:not(.ModalDialogPopup) .ModalPosition_Content > .DialogContent {
 :is(.PopupFullWindow, .ModalPosition) [role="listbox"] [role="checkbox"][aria-checked="true"] > div { background: currentColor !important; }
 :is(.PopupFullWindow, .ModalPosition) [role="listbox"] [role="checkbox"] svg,
 :is(.PopupFullWindow, .ModalPosition) [role="listbox"] [role="checkbox"] svg * { fill: var(--nier-paper-hi) !important; }
+:is(.PopupFullWindow, .ModalPosition) [role="listbox"] [role="option"]:not([aria-disabled="true"]):is(:hover, [aria-selected="true"]) [role="checkbox"]:not([aria-checked="true"]) > div { background: transparent !important; }
+:is(.PopupFullWindow, .ModalPosition) [role="listbox"] [role="option"]:not([aria-disabled="true"]):is(:hover, [aria-selected="true"]) [role="checkbox"] svg,
+:is(.PopupFullWindow, .ModalPosition) [role="listbox"] [role="option"]:not([aria-disabled="true"]):is(:hover, [aria-selected="true"]) [role="checkbox"] svg * { fill: var(--nier-ink) !important; }
 ._mP9RJOCZ_TopList ._mP9RJOCZ_StickyHeader {
   background: var(--nier-grid), var(--nier-paper) !important;
   backdrop-filter: none !important;
@@ -771,6 +774,7 @@ html:not(.ModalDialogPopup) .ModalPosition_Content > .DialogContent {
 ._mP9RJOCZ_ButtonBox._mP9RJOCZ_Disabled { background: var(--nier-strip) !important; opacity: 0.45 !important; }
 ._mP9RJOCZ_DesktopBottomGlass {
   background: none !important;
+  backdrop-filter: none !important;
   border: 0 !important;
   box-shadow: none !important;
 }
