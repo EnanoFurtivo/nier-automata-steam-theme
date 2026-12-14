@@ -344,12 +344,13 @@ body { color: var(--nier-ink) !important; }
   border-radius: 0 !important;
   box-sizing: border-box !important;
   color: var(--nier-ink) !important;
-  width: 22px !important;
+  width: auto !important;
+  min-width: 22px !important;
   height: 22px !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  padding: 0 !important;
+  padding: 0 4px !important;
   margin-left: 30px !important;
 }
 .gamecapsule_BottomBar { background: var(--nier-panel-deep) !important; }
