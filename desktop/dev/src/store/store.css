@@ -782,6 +782,9 @@ html body #dlc_show_all_link .pulldown::after {
   clip-path: polygon(0 0, 100% 0, 50% 100%);
 }
 
+/* Points Shop: startup movies and animated items play as videos: the art filter, as on images */
+html body [data-featuretarget="points-shop"] video { filter: var(--nier-art-filter, none) !important; }
+
 /* Points Shop: the points coin by every price is a blue-grey SVG with its own fills: printed in
    the palette, keeping its shape */
 html body [data-featuretarget="points-shop"] svg:not([class*='SVGIcon_']) {

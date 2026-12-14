@@ -548,6 +548,7 @@ html body #dlc_show_all_link .pulldown::after {
   background: currentColor !important;
   clip-path: polygon(0 0, 100% 0, 50% 100%);
 }
+html body [data-featuretarget="points-shop"] video { filter: var(--nier-art-filter, none) !important; }
 html body [data-featuretarget="points-shop"] svg:not([class*='SVGIcon_']) {
   filter: grayscale(1) brightness(0.5) sepia(0.3);
 }
