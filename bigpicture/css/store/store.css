@@ -965,6 +965,15 @@ html.GamepadMode body .online_stat_label:is(.gamers_online, .gamers_in_game)::be
   background: var(--nier-mint) !important;
   border-radius: 0 !important;
 }
+html.GamepadMode body .two_column .nav_item:is(.active, :hover)::after { background: var(--nier-ink) !important; }
+html.GamepadMode body #FeatureTarget_family-management div:has(> div > [class~='avatarHolder']) > span:last-child {
+  background: var(--nier-paper-lt) !important;
+  color: var(--nier-ink) !important;
+  border: 1px solid var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+html.GamepadMode body #FeatureTarget_family-management div:has(> div > [class~='avatarHolder']) > div > div > svg :is(path, circle, rect) { fill: currentColor !important; }
+html.GamepadMode body #FeatureTarget_family-management [class~='avatarHolder'] > img { box-shadow: none !important; }
 html.GamepadMode body :focus { outline: none !important; }
 html.GamepadMode body div:empty[style*="left:"][style*="top:"][style*="width:"][style*="height:"] {
   outline: none !important;

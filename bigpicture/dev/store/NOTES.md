@@ -347,6 +347,13 @@ A third set (6 loads): `digitalgiftcards`, `labs`, `recommended`, `vr`, `about`,
   illustrations printed as the store's other art.
 - vr: fine (a genre-like hub; the trailer's poster did not load offline).
 
+The family management page (`/account/familymanagement/`, opened from Settings › Family),
+from the TV's coverage capture (signed in, kept local; no fetch): its classes are hashed, so
+the members' tiles go by place under `#FeatureTarget_family-management` (the row holding an
+avatar). The "Me" badge (Steam green) is the client's paper-light chip, the role icon's white
+paths the row's ink, the avatars lose Steam's black shadow. The account pages' side menu
+marked the active item with a 2px Steam-blue bar (a pseudo-element, missed by the scan): ink.
+
 Not seen in Big Picture: the login page (it needs a signed-out session, and the session
 profile stays signed in), the discovery queue's landing (signed in only).
 
