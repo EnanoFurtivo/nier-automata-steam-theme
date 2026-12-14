@@ -134,6 +134,14 @@ the same way first does.
   cards the ink bar, every discount salmon, calendar media printed, 0 console errors. Fixed after
   it: a focused calendar day had no frame on screen (computed, but covered): Valve zooms its
   picture 5% on focus, past the day's edge; the zoom is now clipped to the day.
+- 2026-12-14, Steam Deck (stable), main 40b2d41 (0b3ce62, the second coverage set), 0
+  off-palette, one mark per step: New Releases' and the curators' titles and headings, the
+  Steam Deck hub's tables (the line). Changed after it: the curators' More button sat against
+  the heading with the hairline after it: the button goes to the row's end. Its focus (ink bar
+  and frame at once) was the report flag's case, fixed in 93ee0df. Kept: the Steam Deck hub's
+  "Top Played Games" has no hairline: its row is as wide as its carousel and the title fills
+  it. Not seen: the search filters' side panel: on the Deck the filters are inline and the ☰
+  beside the count opens the content preferences, so the local menu rule is for other widths.
 - 2026-12-14, TV (4K, scale 2.56, Spanish), main 8695492 (61bed62, before the coverage
   passes): home, the app page, the RPG category and the specials hub, 0 off-palette. Passed:
   the menu's guard, one heading style with its hairline, the tabs, the list rows, the calendar,
