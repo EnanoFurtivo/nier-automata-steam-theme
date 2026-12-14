@@ -1,0 +1,69 @@
+# NieR:Automata for the Steam desktop client
+
+A [CSS Loader](https://docs.deckthemes.com/) theme that dresses the **desktop** Steam client
+(library, game pages, friends and chat, menus, Settings) like the NieR:Automata menus: beige
+paper with a fine square grid, the backdrop's long diagonals and arcs, ink text, translucent
+option bars, and the game's focus bar (a solid ink bar with cream text, thin rules above and
+below, and the NieR cursor outside it) on hover and on the selected item, with an optional
+short glitch.
+
+It is the desktop sister of the Big Picture / game mode theme in this repository and uses the
+same palette and tokens.
+
+This is an unofficial fan theme. It is not affiliated with Square Enix or PlatinumGames and
+uses no game assets: the typefaces are M PLUS 1p and Zen Kaku Gothic New, both free under the
+SIL Open Font License.
+
+## Options
+
+Change them in CSS Loader (Big Picture quick access menu → CSS Loader → NieR:Automata Desktop,
+or the CSS Loader desktop app). The option labels are in Spanish, like the Big Picture theme.
+
+| Option | Values | Default |
+|---|---|---|
+| Glitch al enfocar (glitch on focus) | Yes / No | Yes |
+| Cuadrícula (grid) | No / Suaves (soft) / Marcadas (strong) | Marcadas |
+| Carátulas (game art) | Color original / Sepia / Paleta NieR (gradient map to the menu palette) | Sepia |
+| Tipografía (typeface) | M PLUS 1p / Zen Kaku Gothic / Steam (Motiva Sans) | M PLUS 1p |
+
+## Install
+
+1. Install Decky Loader and, from its store, CSS Loader. On a desktop Linux distro, open Big
+   Picture once to reach the Decky store; CSS Loader then also styles the desktop client.
+2. Install the theme from the DeckThemes store, or copy this folder to
+   `~/homebrew/themes/NieR-Automata Desktop` (with the `fonts/` and `art/` folders inside it).
+3. Turn on **NieR:Automata Desktop** in CSS Loader.
+
+## Turn it off
+
+The theme only injects CSS; it does not touch Steam's or other plugins' files. Turn it off in
+CSS Loader and Steam looks exactly as before.
+
+## How it is built
+
+- `theme.json`: the CSS Loader manifest (version 9): which CSS goes to which desktop window
+  (`desktop` main window, `desktopchat` friends and chat, `desktopcontextmenu` menus,
+  `desktoppopup` dialogs and overlays) and the options.
+- `css/`: what CSS Loader injects. **Generated**: do not edit it by hand.
+- `dev/src/`: the CSS sources, one per area (`base`, `controls`, `shell`, `library`,
+  `gamepage`, `friends`, `menus`, `dialogs`, and `opt/` for the options), written with CSS
+  Loader's readable class names (`steamdesktop_TitleBar`, `gamelistentry_Selected`, ...).
+- `dev/build.py`: checks every class name against CSS Loader's `css_translations.json` and
+  writes `css/`. Uses the repository's shared build (`dev/build.py`, later `shared/dev/`).
+
+```sh
+sh desktop/dev/link_assets.sh     # once: link fonts/, art/ and the CSS Loader themes folder
+python3 desktop/dev/build.py      # after every change in desktop/dev/src/
+```
+
+Then reload the themes in CSS Loader.
+
+## License and credits
+
+MIT (see `LICENSE` at the repository root).
+
+- Typefaces: [M PLUS 1p](https://fonts.google.com/specimen/M+PLUS+1p) and
+  [Zen Kaku Gothic New](https://fonts.google.com/specimen/Zen+Kaku+Gothic+New), SIL OFL 1.1
+  (license files in `fonts/`).
+- NieR:Automata belongs to Square Enix / PlatinumGames. This theme is not affiliated with them
+  and uses none of the game's assets.

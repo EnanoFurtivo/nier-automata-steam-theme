@@ -1,0 +1,14 @@
+/* Option "Cuadrícula" (desktop windows): a fine grid (horizontal and vertical lines) on the
+   paper, like the screen of NieR's menus. 170 cells per screen height, so it keeps the same
+   look at 800p and on a 4K TV. "Suaves" uses the base alpha; "Marcadas" also loads
+   scanlines-strong.css, which raises it. The grid is a background layer (--nier-grid, painted
+   by every paper surface above the paper and below the content), so covers, avatars and
+   screenshots are never ruled over; translucent bars let it show through. */
+html:root {
+  --nier-scan-period: round(calc(var(--nier-screen-h, 100vh) / 170), var(--nier-dpx));
+  --nier-scan-line: round(calc(var(--nier-scan-period) * 0.22), var(--nier-dpx));
+  --nier-scan-ink: rgba(40, 38, 32, calc(var(--nier-scan-alpha, 0.05) * var(--nier-scan-k, 1)));
+  --nier-grid-h: repeating-linear-gradient(180deg, var(--nier-scan-ink) 0 var(--nier-scan-line), transparent var(--nier-scan-line) var(--nier-scan-period));
+  --nier-grid-v: repeating-linear-gradient(90deg, var(--nier-scan-ink) 0 var(--nier-scan-line), transparent var(--nier-scan-line) var(--nier-scan-period));
+  --nier-grid: var(--nier-grid-h), var(--nier-grid-v);
+}

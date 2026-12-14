@@ -1,0 +1,186 @@
+/* ==========================================================================
+   NieR-Automata Desktop · base            tabs: every desktop window
+   Typefaces, palette tokens (the same --nier-* tokens as the Big Picture theme),
+   Steam variable overrides, glitch keyframes, scrollbars, links.
+   ========================================================================== */
+
+/* --- Typefaces (SIL Open Font License, bundled in fonts/) ----------------- */
+@font-face { font-family: "NieR MPlus"; font-weight: 100 349; font-display: block;
+  src: url("/themes_custom/NieR-Automata%20Desktop/fonts/MPLUS1p-Light.woff2") format("woff2"); }
+@font-face { font-family: "NieR MPlus"; font-weight: 350 449; font-display: block;
+  src: url("/themes_custom/NieR-Automata%20Desktop/fonts/MPLUS1p-Regular.woff2") format("woff2"); }
+@font-face { font-family: "NieR MPlus"; font-weight: 450 1000; font-display: block;
+  src: url("/themes_custom/NieR-Automata%20Desktop/fonts/MPLUS1p-Medium.woff2") format("woff2"); }
+
+/* Zen Kaku Gothic New: its ascender (1160) is much taller than its capitals need, so the
+   text sat ~0.09em low next to every ■. These overrides keep the same line height and
+   centre the capitals the way M PLUS 1p does. */
+@font-face { font-family: "NieR Zen"; ascent-override: 107.4%; descent-override: 37.4%; line-gap-override: 0%; font-weight: 100 349; font-display: block;
+  src: url("/themes_custom/NieR-Automata%20Desktop/fonts/ZenKakuGothicNew-Light.woff2") format("woff2"); }
+@font-face { font-family: "NieR Zen"; ascent-override: 107.4%; descent-override: 37.4%; line-gap-override: 0%; font-weight: 350 449; font-display: block;
+  src: url("/themes_custom/NieR-Automata%20Desktop/fonts/ZenKakuGothicNew-Regular.woff2") format("woff2"); }
+@font-face { font-family: "NieR Zen"; ascent-override: 107.4%; descent-override: 37.4%; line-gap-override: 0%; font-weight: 450 1000; font-display: block;
+  src: url("/themes_custom/NieR-Automata%20Desktop/fonts/ZenKakuGothicNew-Medium.woff2") format("woff2"); }
+
+/* --- Tokens ---------------------------------------------------------------- */
+:root {
+  /* NieR's yellowish paper (hue ~47), measured on the game's menus; on screen the Cuadrícula
+     grid darkens it ~6%, landing on the game's #c7c1ab */
+  --nier-paper: #d2ccb5;        /* background paper                         */
+  --nier-paper-hi: #ece6d2;     /* cream: text and squares on ink           */
+  --nier-paper-lt: #e0dac1;     /* the one lighter surface: help strip (chips, inputs) */
+  --nier-panel: #cec8b0;        /* panel: never lighter than the paper      */
+  --nier-panel-deep: #bcb59e;   /* deeper recess, tracks                    */
+  --nier-ink: #4a4740;          /* ink: text, rules, focus bar              */
+  --nier-ink-soft: #55524a;     /* secondary text                           */
+  --nier-ink-mute: #858170;     /* disabled, decoration only                */
+  --nier-title: #5d5b4e;        /* big page titles (with their ghost copy)  */
+  --nier-strip: rgba(128, 119, 106, 0.4);   /* resting option bar, darker and a touch redder than the paper (on screen ~#b1aa97, NieR's) */
+  --nier-strip-hi: rgba(110, 105, 88, 0.55); /* hovered / current page                */
+  --nier-active: #6e6a5c;       /* selected item of a column that lost focus */
+  --nier-line: rgba(74, 71, 64, 0.55);
+  --nier-shadow: 3px 4px 0 rgba(74, 71, 64, 0.25); /* focused bar, help strip  */
+  --nier-red: #b0483a;          /* destructive (reads better on a TV than salmon) */
+  /* accents, only on small indicators (a square, a number, a dot) */
+  --nier-salmon: #bb9a7e;       /* downloads, warnings     */
+  --nier-yellow: #e5dba8;       /* achievements, new items */
+  --nier-mint: #6fb39a;         /* friends online          */
+
+  /* NieR cursor pod: arrow head with a hole + ":" between it and the bar. Drawn left of,
+     outside, the focused option of every vertical list (34 x 18 px). */
+  --nier-cursor: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='18' viewBox='0 0 34 18'%3E%3Cpath fill='%234a4740' fill-rule='evenodd' d='M1 9L8 3L24 9L8 15Z M6.2 9a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0Z'/%3E%3Crect x='28' y='2' width='3.5' height='3.5' fill='%234a4740'/%3E%3Crect x='28' y='12.5' width='3.5' height='3.5' fill='%234a4740'/%3E%3C/svg%3E");
+
+
+  /* NieR's backdrop: long 45 degree segments and huge arcs (art/backdrop.svg, scaled to the
+     screen: give it background-size 100% 100%). Steam's browser caches it by URL: bump ?v=
+     every time the file changes, or the old drawing stays on screen */
+  --nier-deco: url("/themes_custom/NieR-Automata%20Desktop/art/backdrop.svg?v=2");
+  /* darker screen edges, strong like the game's: ~#a8a18e at the left and right borders,
+     milder at the top and bottom, darkest in the corners */
+  --nier-vignette: radial-gradient(50% 75% at 50% 50%, transparent 50%, rgba(74, 71, 64, 0.12) 80%, rgba(74, 71, 64, 0.3) 100%, rgba(74, 71, 64, 0.48) 125%);
+
+  /* NieR guard (top bar, help strip, power menu): 2px rule, blocks hanging from it and a
+     three-dot triangle between them; 24px tall, drawn flipped over the help strip */
+  --nier-guard:
+    linear-gradient(var(--nier-ink), var(--nier-ink)) 0 0 / 100% 2px no-repeat,
+    repeating-linear-gradient(90deg, transparent 0 30px, var(--nier-ink) 30px 46px, transparent 46px 78px) 0 1px / 100% 6px no-repeat,
+    radial-gradient(circle at 64px 11px, var(--nier-ink) 2.3px, transparent 2.9px) 0 0 / 78px 24px repeat-x,
+    radial-gradient(circle at 74px 11px, var(--nier-ink) 2.3px, transparent 2.9px) 0 0 / 78px 24px repeat-x,
+    radial-gradient(circle at 69px 19px, var(--nier-ink) 2.3px, transparent 2.9px) 0 0 / 78px 24px repeat-x;
+
+  --nier-font: "NieR MPlus";
+  --nier-track: 0.06em;         /* default letter spacing      */
+
+  /* rulers: tick marks under titles */
+  --nier-ticks: repeating-linear-gradient(90deg, var(--nier-ink) 0 1px, transparent 1px 22px);
+
+  /* one device pixel, for patterns that must land on whole pixels (the Cuadrícula grid);
+     known ratios only: elsewhere it is tiny, i.e. no rounding */
+  --nier-dpx: 0.01px;
+
+  /* switched on by options (opt/*.css redefine them with higher specificity) */
+  --nier-pattern: none;
+  /* Cuadrícula grid: two background layers (rows, columns), see opt/scanlines-*.css */
+  --nier-grid-h: none;
+  --nier-grid-v: none;
+  --nier-grid: none, none;
+  --nier-pattern-size: auto;
+  --nier-glitch: none;
+  --nier-glitch-text: none;
+  --nier-glitch-time: 160ms;   /* whole tear: 8 cuts of one frame each, then clean */
+
+  /* focus of a vertical list, as NieR's "Graphics Presets" row (1080p: a 46px ink bar, a
+     4px gap, then 2px rules above and below as wide as the bar). Each list sets --nier-fh
+     to its bar height and the rest is scaled from it where it is used: gap fh*4/46, rule
+     fh*2/46, bars fh*0.22 apart so the rules sit in the gutter. */
+  --nier-fh: 36px;
+
+  /* Steam's own variables */
+  --font-family: var(--nier-font), Twemoji, "Motiva Sans", sans-serif;
+  --color-text-light-title: var(--nier-ink);
+  --color-text-light-subtitle: var(--nier-ink);
+  --color-text-light-body: var(--nier-ink-soft);
+  --color-text-light-description: var(--nier-ink-soft);
+  --color-text-light-note: var(--nier-ink-mute);
+  --color-accent-contrast: var(--nier-paper-hi);
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --box-shadow-elevation-1: none;
+  --box-shadow-elevation-2: none;
+  --box-shadow-elevation--1: none;
+  /* Steam's design-system blue (primary buttons, meters, links): NieR ink */
+  --color-blue-7: var(--nier-ink-soft);
+  --color-blue-8: var(--nier-ink);
+  --color-blue-9: var(--nier-ink);
+  --color-blue-10: var(--nier-ink-soft);
+  --color-blue-11: var(--nier-ink-soft);
+}
+@media (resolution: 1dppx) { :root { --nier-dpx: 1px; } }
+@media (resolution: 1.5dppx) { :root { --nier-dpx: calc(1px / 1.5); } }
+@media (resolution: 2dppx) { :root { --nier-dpx: 0.5px; } }
+@media (min-resolution: 2.55dppx) and (max-resolution: 2.57dppx) { :root { --nier-dpx: calc(1px / 2.56); } }
+@media (resolution: 3dppx) { :root { --nier-dpx: calc(1px / 3); } }
+
+
+/* One light gothic face everywhere (Steam's icons are SVG, nothing breaks). */
+html body,
+html body *:not(svg):not(path) {
+  font-family: var(--nier-font), Twemoji, "Motiva Sans", "Noto Sans", sans-serif !important;
+}
+
+/* desktop scrollbars: a thin ink rail, a little wider than Big Picture's for the mouse */
+::-webkit-scrollbar { width: 8px !important; height: 8px !important; background: transparent !important; }
+::-webkit-scrollbar-thumb {
+  background: var(--nier-ink-mute) !important;
+  border: 2px solid transparent !important;
+  background-clip: content-box !important;
+  border-radius: 0 !important;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--nier-ink) !important; background-clip: content-box !important; }
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner { background: transparent !important; }
+
+::selection { background: var(--nier-ink); color: var(--nier-paper-hi); }
+
+/* plain text links: ink with a soft rule, never Steam blue */
+a:not([class]) {
+  color: var(--nier-ink) !important;
+  text-decoration: underline 1px var(--nier-line) !important;
+  text-underline-offset: 0.18em;
+}
+
+/* desktop has a mouse: the focus bar answers hover as well as keyboard/controller focus.
+   Every row that takes it sets --nier-fh to its bar height and gets these declarations
+   (see shell.css, library.css): ink bar, cream text, the two thin rules above and below
+   with a gap (border-image outset), the NieR cursor outside on the left (::before). */
+
+/* --- Glitch: a short tear when something takes focus ---------------------- */
+/* horizontal bands that jump sideways for one frame each (clip-path + 2-6px shift),
+   then a clean close; nothing changes layout. Each band polygon also keeps a 64px strip
+   left of the box (seam at -1px so no sliver of the bar shows), so the pod cursor drawn outside the bar shifts with it, never vanishes. */
+/* uses the standalone `translate` property so it still runs on elements whose
+   `transform` the theme pins with !important (Steam zooms focused items). */
+@keyframes nier-glitch {
+  0%   { clip-path: polygon(-64px 0, -1px 0, -1px 6%, 100% 6%, 100% 42%, -1px 42%, -1px 100%, -64px 100%); translate: -5px 0; }
+  11%  { clip-path: polygon(-64px 0, -1px 0, -1px 52%, 100% 52%, 100% 88%, -1px 88%, -1px 100%, -64px 100%); translate: 4px 0; }
+  22%  { clip-path: none; translate: -2px 0; }
+  33%  { clip-path: polygon(-64px 0, -1px 0, -1px 28%, 100% 28%, 100% 54%, -1px 54%, -1px 100%, -64px 100%); translate: 6px 0; }
+  44%  { clip-path: polygon(-64px 0, -1px 0, -1px 0, 100% 0, 100% 30%, -1px 30%, -1px 100%, -64px 100%); translate: -3px 0; }
+  55%  { clip-path: polygon(-64px 0, -1px 0, -1px 66%, 100% 66%, 100% 96%, -1px 96%, -1px 100%, -64px 100%); translate: 3px 0; }
+  66%  { clip-path: polygon(-64px 0, -1px 0, -1px 38%, 100% 38%, 100% 70%, -1px 70%, -1px 100%, -64px 100%); translate: -6px 0; }
+  77%  { clip-path: polygon(-64px 0, -1px 0, -1px 12%, 100% 12%, 100% 100%, -1px 100%, -1px 100%, -64px 100%); translate: 2px 0; }
+  88%  { clip-path: none; translate: 0 0; }
+  100% { clip-path: none; translate: 0 0; }
+}
+/* colour split on the label while it tears: thin salmon / mint offsets that blink and are
+   gone before the tear ends */
+@keyframes nier-glitch-text {
+  0%   { text-shadow: 1.5px 0 0 rgba(187, 154, 126, 0.9), -1.5px 0 0 rgba(111, 179, 154, 0.75); }
+  22%  { text-shadow: none; }
+  33%  { text-shadow: -2px 0 0 rgba(187, 154, 126, 0.9), 2px 0 0 rgba(111, 179, 154, 0.75); }
+  55%  { text-shadow: 1px 0 0 rgba(187, 154, 126, 0.8), -1px 0 0 rgba(111, 179, 154, 0.6); }
+  77%  { text-shadow: none; }
+  100% { text-shadow: none; }
+}
+@keyframes nier-blink { 50% { opacity: 0.25; } }

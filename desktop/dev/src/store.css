@@ -1,0 +1,222 @@
+/* ==========================================================================
+   NieR-Automata Desktop · store         tab: storepages (store.steampowered.com)
+   The store is Valve's web site, not the client UI: its classes are a mix of
+   old global names (.btnv6_*, .game_area_*) and React hashes that change with
+   every deploy and are not in CSS Loader's translations. So it is themed by
+   structure: every Steam background colour and gradient is dropped (the page's
+   paper shows through), while images survive because the store sets them
+   inline (style="background-image: url(...)") or as <img>. Text is ink,
+   buttons are translucent option strips that turn into the ink bar on hover.
+   Fonts and the backdrop come inlined from generated/store-assets.css.
+   ========================================================================== */
+
+/* the paper is laid on the canvas once (html), not on every section */
+html,
+body {
+  background:
+    var(--nier-grid),
+    var(--nier-vignette) 0 0 / 100vw 100vh no-repeat fixed,
+    var(--nier-deco) 0 0 / 100vw 100vh no-repeat fixed,
+    var(--nier-paper) !important;
+  color: var(--nier-ink) !important;
+}
+body { background: transparent !important; }
+
+/* Steam's panels, bands and gradients: gone; inline image backgrounds are kept */
+body div:not([style*="background"]),
+body section:not([style*="background"]),
+body header,
+body footer,
+body nav {
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border-color: var(--nier-line) !important;
+}
+/* decorative shapes drawn in pseudo-elements (the dark band behind the specials carousel) */
+body div:not([style*="background"])::before,
+body div:not([style*="background"])::after {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+.responsive_page_content_overlay { display: none !important; }
+
+/* text: ink, secondary text soft */
+body :is(div, span, a, p, h1, h2, h3, h4, h5, li, td, th, label, b, strong) {
+  color: var(--nier-ink) !important;
+  text-shadow: none !important;
+}
+body :is(.desc, .date, .release_date, .tab_item_details, .search_released, .responsive_secondrow,
+  .game_review_summary.not_enough_reviews, .user_reviews_count, .grid_label, .subtitle) {
+  color: var(--nier-ink-soft) !important;
+}
+a:hover { color: var(--nier-ink) !important; text-decoration: underline 1px var(--nier-ink) !important; }
+
+/* headings: NieR caps */
+body :is(h2, .home_section_title, .home_page_content > h2, .page_content > h2) {
+  text-transform: uppercase;
+  letter-spacing: 0.14em !important;
+  font-weight: 400 !important;
+}
+
+/* review scores: no Steam blue / orange / red, a small ink square for positive */
+.game_review_summary.positive,
+.game_review_summary.mixed,
+.game_review_summary.negative { color: var(--nier-ink) !important; }
+
+/* --- buttons -------------------------------------------------------------- */
+body :is(a, button, div, span)[class*="btn_"],
+body :is(a, button, div, span)[class*="btnv6_"],
+body button {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+body :is(a, button, div)[class*="btn_"] > span,
+body :is(a, button, div)[class*="btnv6_"] > span {
+  background: transparent !important;
+  color: inherit !important;
+  border-radius: 0 !important;
+}
+body :is(a, button, div, span)[class*="btn_"]:hover,
+body :is(a, button, div, span)[class*="btnv6_"]:hover,
+body button:hover {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+}
+body :is(a, button, div)[class*="btn_"]:hover *,
+body :is(a, button, div)[class*="btnv6_"]:hover *,
+body button:hover * { color: var(--nier-paper-hi) !important; }
+/* buy / add to cart / play: the ink bar at rest, with the NieR rules */
+body :is(.btn_green_steamui, .btn_green_white_innerfade, .btn_addtocart, .btn_blue_steamui) {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  border-style: solid !important;
+  border-width: 0 !important;
+  border-image: linear-gradient(var(--nier-ink), var(--nier-ink)) 1 0 / 1px 0 / 3px 0 !important;
+}
+body :is(.btn_green_steamui, .btn_green_white_innerfade, .btn_addtocart, .btn_blue_steamui) * {
+  color: var(--nier-paper-hi) !important;
+  letter-spacing: 0.1em;
+}
+
+/* --- prices and discounts ------------------------------------------------- */
+html body :is(.discount_pct, .bundle_base_discount, [class*="discount_pct"]) {
+  background: var(--nier-salmon) !important;
+  color: var(--nier-ink) !important;
+}
+body :is(.discount_prices, .discount_final_price, .game_purchase_price, .price) {
+  background: transparent !important;
+  color: var(--nier-ink) !important;
+}
+body .discount_original_price { color: var(--nier-ink-mute) !important; }
+
+/* --- inputs ---------------------------------------------------------------- */
+body :is(input[type="text"], input[type="search"], input:not([type]), textarea, select) {
+  background: var(--nier-paper-lt) !important;
+  color: var(--nier-ink) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 0 0 1px var(--nier-line) !important;
+}
+body :is(input, textarea)::placeholder { color: var(--nier-ink-mute) !important; }
+
+/* tags, pills and tabs: thin ink frames */
+body :is(.app_tag, .tab_item_top_tags span, .top_tag) {
+  background: transparent !important;
+  box-shadow: inset 0 0 0 1px var(--nier-line) !important;
+  border-radius: 0 !important;
+  color: var(--nier-ink-soft) !important;
+}
+
+/* svg icons in ink */
+body svg:not([class*="Spinner"]) { fill: currentColor; }
+
+/* game art keeps the Carátulas filter (opt/art.css); inline-background capsules too */
+body [style*="background-image"][style*="store_item_assets"] {
+  filter: var(--nier-art-filter, none);
+}
+
+/* --- lists: the NieR focus bar on the hovered / previewed row --------------- */
+html body :is(.tab_item, .tab_row_item, .search_result_row, .wishlist_row, .home_tabs_row a) {
+  background: transparent !important;
+  border-radius: 0 !important;
+  position: relative;
+}
+html body :is(.tab_item, .tab_row_item, .search_result_row):is(:hover, .focus) {
+  background: var(--nier-ink) !important;
+  border-style: solid !important;
+  border-width: 0 !important;
+  border-image: linear-gradient(var(--nier-ink), var(--nier-ink)) 1 0 / 1px 0 / 3px 0 !important;
+}
+html body :is(.tab_item, .tab_row_item, .search_result_row):is(:hover, .focus) :is(div, span, a, p, b, strong) {
+  color: var(--nier-paper-hi) !important;
+}
+/* the cursor, in the page margin left of the row */
+html body :is(.tab_item, .tab_row_item, .search_result_row):is(:hover, .focus)::before {
+  content: "" !important;
+  position: absolute;
+  left: -30px;
+  top: 50%;
+  width: 22px;
+  height: 12px;
+  margin-top: -6px;
+  background: var(--nier-cursor) center / 22px 12px no-repeat !important;
+  pointer-events: none;
+}
+/* the tear runs on the row's text, never on the row that holds :hover */
+html body :is(.tab_item, .tab_row_item, .search_result_row):hover :is(.tab_item_name, .title, [class*="name"]) {
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1, var(--nier-glitch-text) var(--nier-glitch-time) steps(1, end) 1;
+}
+
+/* section tabs (Popular New Releases / Top Sellers ...): the open one is the ink bar */
+html body .home_tab_button,
+html body .home_tabs_row .tab {
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 2px 10px !important;
+}
+html body .home_tab_button.active,
+html body .home_tab_button:hover {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+}
+html body .home_tab_button.active *,
+html body .home_tab_button:hover * { color: var(--nier-paper-hi) !important; }
+html body .home_tab_button::after,
+html body .home_tab_button.active::after { display: none !important; }
+
+/* the gift card link (a blue gradient picture) */
+html body .home_gift_card_link {
+  background: var(--nier-strip) !important;
+  border-radius: 0 !important;
+}
+html body .home_gift_card_link img { filter: grayscale(1) brightness(0.45); }
+
+/* links that Steam paints as cards or pills (event cards, the Steam Deck "Learn more"):
+   no dark gradient, no blue; cards become option strips */
+html body a:not([class*="btn"]):not([style*="background"]) {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+html body a[class*="EventCtn"] {
+  background: var(--nier-strip) !important;
+  border-radius: 0 !important;
+}
+html body a[class*="EventCtn"]:hover { background: var(--nier-strip-hi) !important; }
+
+/* Steam's sprite icons inside buttons (thumbs up / down, wishlist heart ...): printed in ink,
+   cream on the hovered bar */
+html body :is([class*="btn_"], [class*="btnv6_"]) :is(i, img, [class*="ico_"]) {
+  filter: grayscale(1) brightness(0.42) sepia(0.3);
+}
+html body :is([class*="btn_"], [class*="btnv6_"]):hover :is(i, img, [class*="ico_"]) {
+  filter: grayscale(1) brightness(2.2) sepia(0.25);
+}
+/* small status icons (green ticks, the yellow Steam Deck badge) in the palette */
+html body :is(.game_area_details_specs_ctn .icon img, [class*="ResultIcon"], [class*="CheckIcon"]) {
+  filter: grayscale(1) brightness(0.5) sepia(0.3);
+}

@@ -1,0 +1,246 @@
+/* ==========================================================================
+   NieR-Automata Desktop · menus        tab: desktopcontextmenu (+ desktop)
+   Steam's popup menus as NieR system menus: the root menus (Steam, View,
+   Friends, Games, Help), the super-nav dropdowns, the account and the
+   notifications menus, and the right-click menu of a library game (that one
+   is drawn inside the main window, not in a popup of its own).
+   A sheet of paper with the grid, a thin ink frame and the NieR shadow;
+   options are translucent bars with their square, the hovered / keyboard
+   option is the ink focus bar with the cursor pod in a gutter on the left.
+   ========================================================================== */
+
+/* --- the popup window ------------------------------------------------------ */
+/* A popup menu window is exactly as big as the menu, so 100vh (what the Cuadrícula grid
+   divides by 170) is the menu's height and the grid came out three times finer than in
+   the main window: measure it against a 1080px window instead. */
+html.contextmenu_ContextMenuPopup { --nier-screen-h: 1080px; }
+/* the window is opaque: the two small corners the offset shadow leaves free show this
+   paper, which matches the page under the menu */
+html.contextmenu_ContextMenuPopup,
+html.contextmenu_ContextMenuPopup body {
+  background: var(--nier-paper) !important;
+}
+
+/* --- the sheet ----------------------------------------------------------------- */
+/* the outer box only makes room for the shadow (the window is sized to it when it opens,
+   so the shadow has to be inside it). Border-box: Steam gives it an inline min-width (the
+   window's last width); with the padding outside that, every opening grew the window. */
+.contextmenu_contextMenu,
+html.contextmenu_ContextMenuPopup .contextmenu_contextMenu {
+  box-sizing: border-box !important;
+  background: transparent !important;
+  padding: 0 3px 4px 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  color: var(--nier-ink) !important;
+}
+.contextmenu_contextMenuContents {
+  position: relative;
+  background:
+    var(--nier-grid),
+    var(--nier-pattern) 0 0 / var(--nier-pattern-size),
+    var(--nier-paper) !important;
+  border: 1px solid var(--nier-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: var(--nier-shadow) !important;
+  /* NieR's panels carry a second, fainter frame just inside the ink one */
+  outline: 1px solid var(--nier-line) !important;
+  outline-offset: -5px !important;
+  /* left: the gutter the cursor pod travels in; the bars stop short of the inner frame */
+  padding: 9px 9px 4px 0 !important;
+  filter: none !important;
+  color: var(--nier-ink) !important;
+}
+
+/* --- options -------------------------------------------------------------------- */
+/* a translucent NieR option bar with its square; 5px apart so the focus rules (3px out)
+   never touch the next bar */
+.contextmenu_contextMenuItem,
+.menu_MenuItem.menu_Item {
+  --nier-fh: 25px;
+  position: relative !important;
+  overflow: visible !important;
+  box-sizing: border-box !important;
+  min-height: var(--nier-fh) !important;
+  margin: 0 0 5px 32px !important;
+  padding: 4px 16px 4px 22px !important;
+  background:
+    linear-gradient(currentColor, currentColor) 9px 50% / 5px 5px no-repeat,
+    var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  line-height: 17px !important;
+  letter-spacing: var(--nier-track) !important;
+  text-shadow: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  transition: none !important;
+}
+.contextmenu_contextMenuItem *,
+.menu_MenuItem.menu_Item * { color: inherit !important; }
+/* labels and wrappers Steam puts inside some options (sub menus, account menu, the
+   online status entries of the Friends menu) */
+.contextmenu_Label,
+.titlebarcontrols_LogoutButton,
+.rootmenu_StatusEntry { position: relative; color: inherit !important; }
+
+/* hover, keyboard focus and the parent of an open sub menu: the NieR focus bar */
+.contextmenu_contextMenuItem:not(.disabled):not(.menu_Disabled):not(.contextmenu_MenuSectionHeader):is(:hover, .contextmenu_active, .gpfocus),
+.menu_MenuItem.menu_Item:not(.disabled):not(.menu_Disabled):is(:hover, .gpfocus) {
+  background-color: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  border-style: solid !important;
+  border-width: 0 !important;
+  border-image: linear-gradient(var(--nier-ink), var(--nier-ink)) 1 0 / 1px 0 / 3px 0 !important;
+  /* only the colour split here: a tear (clip-path / translate) on the hovered element
+     itself moves its hit box, it loses :hover and the animation replays forever */
+  animation: var(--nier-glitch-text) var(--nier-glitch-time) steps(1, end) 1;
+}
+/* the cursor pod, in the gutter; it carries the tear (it takes no pointer events, so the
+   hover box never moves). A label inside the option tears too. */
+.contextmenu_contextMenuItem:not(.disabled):not(.menu_Disabled):not(.contextmenu_MenuSectionHeader):is(:hover, .contextmenu_active, .gpfocus)::before,
+.menu_MenuItem.menu_Item:not(.disabled):not(.menu_Disabled):is(:hover, .gpfocus)::before {
+  content: "";
+  position: absolute;
+  left: -27px;
+  top: 50%;
+  width: 22px;
+  height: 12px;
+  margin-top: -6px;
+  background: var(--nier-cursor) center / 22px 12px no-repeat;
+  pointer-events: none;
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1;
+}
+.contextmenu_contextMenuItem:not(.disabled):not(.menu_Disabled):is(:hover, .contextmenu_active, .gpfocus) > :is(.contextmenu_Label, .titlebarcontrols_LogoutButton, .rootmenu_StatusEntry) {
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1, var(--nier-glitch-text) var(--nier-glitch-time) steps(1, end) 1;
+}
+
+/* unavailable options: muted ink on the same bar, no focus */
+.contextmenu_contextMenuItem:is(.disabled, .menu_Disabled),
+.menu_MenuItem:is(.disabled, .menu_Disabled) {
+  color: var(--nier-ink-mute) !important;
+  cursor: default !important;
+}
+/* ticked options (Steam paints them blue): ink, with a filled square ringed in ink */
+.contextmenu_contextMenuItem.menuChecked { color: var(--nier-ink) !important; }
+.contextmenu_contextMenuItem.menuChecked:not(:hover):not(.contextmenu_active) {
+  background:
+    linear-gradient(currentColor, currentColor) 9px 50% / 5px 5px no-repeat,
+    linear-gradient(var(--nier-paper), var(--nier-paper)) 8px 50% / 7px 7px no-repeat,
+    linear-gradient(currentColor, currentColor) 7px 50% / 9px 9px no-repeat,
+    var(--nier-strip) !important;
+}
+
+/* group titles inside a menu: a heading, not an option */
+.contextmenu_contextMenuItem.contextmenu_MenuSectionHeader {
+  background: transparent !important;
+  color: var(--nier-ink) !important;
+  padding-left: 2px !important;
+  font-size: 11px !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase;
+  box-shadow: 0 1px 0 var(--nier-line) !important;
+  cursor: default !important;
+}
+
+/* sub menu arrows and option icons follow the text colour (ink, cream on the bar) */
+.contextmenu_Arrow { color: inherit !important; }
+.contextmenu_contextMenuItem svg,
+.contextmenu_contextMenuItem svg :is(path, polygon, rect, circle):not([fill="none"]) {
+  fill: currentColor !important;
+}
+.contextmenu_contextMenuItem .SVGIcon_DownArrowContextMenu { fill: currentColor !important; }
+.contextmenu_contextMenuItem .SVGIcon_PlusCircle line { stroke: currentColor !important; }
+
+/* --- separators: a hairline across the bars --------------------------------------- */
+.menu_MenuItem.menu_Separator,
+.contextmenu_ContextMenuSeparator,
+.contextmenu_ContextMenuHRSeparator,
+.contextMenuItemHR {
+  box-sizing: content-box !important;
+  height: 0 !important;
+  width: auto !important;
+  margin: 2px 0 7px 32px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-top: 1px solid var(--nier-line) !important;
+  background: transparent !important;
+}
+.contextmenu_ContextMenuSeparator + .contextmenu_contextMenuItem { border-top: 0 !important; }
+
+/* --- account menu ---------------------------------------------------------------- */
+/* the account name and the wallet balance are Steam blue: ink like their label */
+.titlebarcontrols_AccountMenuPopup .titlebarcontrols_AccountName,
+.titlebarcontrols_AccountMenuPopup .titlebarcontrols_WalletBalance {
+  color: inherit !important;
+  font-weight: 500 !important;
+}
+
+/* --- notifications menu ---------------------------------------------------------- */
+.contextmenu_contextMenuContents.titlebarcontrols_NotificationsMenu {
+  padding: 4px 6px 6px !important;
+  color: var(--nier-ink) !important;
+}
+.titlebarcontrols_NotificationsMenu > div { background: transparent !important; }
+/* the title on a ruled bar, as NieR's panel headings */
+.titlebarcontrols_NotificationHeader {
+  background: transparent !important;
+  box-shadow: 0 1px 0 var(--nier-line), 0 4px 0 -1px var(--nier-ink) !important;
+  margin-bottom: 6px !important;
+}
+.titlebarcontrols_AllNotificationsTitle {
+  color: var(--nier-ink) !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase;
+}
+.titlebarcontrols_AllNotificationsButton {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  letter-spacing: var(--nier-track) !important;
+}
+.titlebarcontrols_AllNotificationsButton:hover {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  box-shadow: var(--nier-shadow) !important;
+}
+.titlebarcontrols_EmptyNotificationsTitle { color: var(--nier-ink) !important; }
+.titlebarcontrols_EmptyNotificationsBody { color: var(--nier-ink-soft) !important; }
+.titlebarcontrols_NotificationsMenuScrollable,
+.titlebarcontrols_NotificationsMenuEntriesContainer { background: transparent !important; }
+/* every notification is a row ruled off from the next; hover inverts it like an option */
+.titlebarcontrols_NotificationMenuItem {
+  position: relative;
+  background: transparent !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: 0 1px 0 var(--nier-line) !important;
+}
+.titlebarcontrols_NotificationMenuItem * {
+  color: inherit !important;
+  background-color: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.titlebarcontrols_NotificationMenuItem :is(.notificationcontent_Timestamp, .notificationcontent_TimestampDesktop, .notificationcontent_StandardNotificationSubText, .notificationcontent_Description) {
+  color: var(--nier-ink-soft) !important;
+}
+.titlebarcontrols_NotificationMenuItem:hover {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+}
+.titlebarcontrols_NotificationMenuItem:hover * { color: var(--nier-paper-hi) !important; }
+.titlebarcontrols_NotificationMenuItem svg,
+.titlebarcontrols_NotificationMenuItem svg * { fill: currentColor !important; }
+/* unread: a salmon square instead of Steam's blue dot / tint */
+.titlebarcontrols_NotificationMenuItem .notificationcontent_NewIndicator,
+.titlebarcontrols_NotificationMenuItem .notificationcontent_Unread::before {
+  background: var(--nier-salmon) !important;
+  border-radius: 0 !important;
+}

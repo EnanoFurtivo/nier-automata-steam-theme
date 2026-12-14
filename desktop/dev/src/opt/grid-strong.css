@@ -1,0 +1,5 @@
+/* Option "Cuadrícula" = Marcadas: same grid as Suaves, darker. Loaded on top of
+   grid.css, which read this variable. */
+:root {
+  --nier-scan-alpha: 0.09;
+}

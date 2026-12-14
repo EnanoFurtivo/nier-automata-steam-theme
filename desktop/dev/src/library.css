@@ -1,0 +1,218 @@
+/* ==========================================================================
+   NieR-Automata Desktop · library               tab: desktop (main window)
+   The left game list (home button, view dropdown, search, collections and
+   games) and the library home. Rows answer hover and the selected game with
+   the NieR focus bar; the cursor sits in a gutter left of the list.
+   ========================================================================== */
+
+/* --- containers: the page's paper shows through ----------------------------- */
+.library_Container,
+.library_LeftListSizableContainer,
+.library_MainPanel,
+.library_AppDetailsMain,
+.gamelistbar_Container,
+.gamelist_Container,
+.libraryhome_Container,
+.libraryhome_InnerContainer {
+  background: transparent !important;
+}
+/* the list is a column of its own: a double rail between it and the main panel */
+.library_LeftListSizableContainer {
+  box-shadow: 1px 0 0 var(--nier-line), 4px 0 0 -1px var(--nier-ink) !important;
+}
+
+/* --- home, view dropdown, search -------------------------------------------- */
+.gamelisthome_Bar,
+.gamelistdropdown_MenuHeader {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+  letter-spacing: 0.12em;
+}
+.gamelisthome_Bar:hover,
+.gamelisthome_Bar.gamelisthome_Selected,
+.gamelistdropdown_MenuHeader:hover {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+}
+.gamelisthome_Bar svg,
+.gamelisthome_Bar svg *,
+.gamelistdropdown_Bar svg,
+.gamelistdropdown_Bar svg * { fill: currentColor !important; }
+.gamelistdropdown_ViewName,
+.gamelisthome_Label { color: inherit !important; }
+/* Steam's logo watermark behind Home */
+.gamelisthome_Icon { background-image: none !important; }
+.gamelistdropdown_Bar,
+.gamelistbar_GameListHomeAndSearch { background: transparent !important; }
+
+.gamelistsearchbar_Container,
+.gamelistsearchbar_Container .DialogInput_Wrapper,
+.gamelistsearchbar_Container input.DialogInput {
+  background: var(--nier-paper-lt) !important;
+  color: var(--nier-ink) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 0 0 1px var(--nier-line) !important;
+}
+.gamelistsearchbar_Container input.DialogInput::placeholder { color: var(--nier-ink-mute) !important; }
+.gamelistsearchbar_Container input.DialogInput:focus { box-shadow: inset 0 0 0 1px var(--nier-ink) !important; }
+
+/* --- the list: section headers and games ------------------------------------- */
+.gamelistsectionheader_Container {
+  color: var(--nier-ink-soft) !important;
+  background: transparent !important;
+}
+.gamelistsectionheader_SectionName {
+  color: var(--nier-ink) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 12px !important;
+}
+.gamelistsectionheader_SectionCount { color: var(--nier-ink-mute) !important; }
+.gamelistsectionheader_SectionRule { background: var(--nier-line) !important; height: 1px !important; }
+.gamelistsectionheader_Container svg,
+.gamelistsectionheader_Container svg * { stroke: var(--nier-ink-soft) !important; fill: none !important; }
+
+/* every game row moves right to leave a gutter for the NieR cursor */
+.gamelistentry_Container {
+  --nier-fh: 22px;
+  margin-left: 26px !important;
+  width: calc(100% - 30px) !important;
+  color: var(--nier-ink) !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+  position: relative;
+  overflow: visible !important;
+}
+.gamelistentry_GameListEntryContainer { overflow: visible !important; }
+.gamelistentry_GameListEntryName,
+.gamelistentry_GameListEntryName span { color: inherit !important; }
+/* not installed: soft ink, like NieR's unavailable options */
+.gamelistentry_Container.gamelistentry_Uninstalled { color: var(--nier-ink-soft) !important; }
+.gamelistentry_Container.gamelistentry_Uninstalled .gamelistentry_GameListEntryName { opacity: 0.72; }
+.gamelistentry_Container.gamelistentry_Uninstalled:is(:hover, .gamelistentry_Selected) .gamelistentry_GameListEntryName { opacity: 1; }
+.gamelistentry_DownloadProgress { color: var(--nier-salmon) !important; }
+.gamelistentry_Running .gamelistentry_GameListEntryName::after {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin: 0 0 0.12em 8px;
+  vertical-align: middle;
+  background: var(--nier-salmon);
+  animation: nier-blink 1.2s steps(1, end) infinite;
+}
+.gamelistentry_HoverOverlay { display: none !important; }
+
+/* hover and the open game: the focus bar */
+.gamelistentry_Container:hover,
+.gamelistentry_Container.gamelistentry_Selected,
+.gamelistentry_Container.gpfocus,
+.gamelistentry_Container.gamelistentry_HasContextMenuOpen {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  border-style: solid !important;
+  border-width: 0 !important;
+  border-image: linear-gradient(var(--nier-ink), var(--nier-ink)) 1 0 / 1px 0 / 3px 0 !important;
+}
+/* the glitch tears the row's content, never the row itself: the row is what holds :hover, and
+   the tear's clip-path / translate would move it out from under the mouse, drop the hover and
+   restart the animation in a loop. It runs once each time a row gains hover or becomes the
+   selected game (arrow keys included). */
+.gamelistentry_Container:is(:hover, .gamelistentry_Selected, .gpfocus) .gamelistentry_GameListEntryContainer {
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1;
+}
+.gamelistentry_Container:is(:hover, .gamelistentry_Selected, .gpfocus) .gamelistentry_GameListEntryName {
+  animation: var(--nier-glitch-text) var(--nier-glitch-time) steps(1, end) 1;
+}
+/* the cursor: on the open game always, and following the mouse */
+.gamelistentry_Container.gamelistentry_Selected::before,
+.gamelistentry_Container:hover::before,
+.gamelistentry_Container.gpfocus::before {
+  content: "";
+  position: absolute;
+  left: -26px;
+  top: 50%;
+  width: 22px;
+  height: 12px;
+  margin-top: -6px;
+  background: var(--nier-cursor) center / 22px 12px no-repeat;
+  pointer-events: none;
+}
+/* while the mouse is elsewhere in the list, the open game keeps a quieter bar */
+.gamelist_Container:hover .gamelistentry_Container.gamelistentry_Selected:not(:hover) {
+  background: var(--nier-active) !important;
+  border-image: none !important;
+}
+.gamelist_Container:hover .gamelistentry_Container.gamelistentry_Selected:not(:hover)::before { opacity: 0.45; }
+.gamelistentry_FriendIsPlaying svg,
+.gamelistentry_FriendIsPlaying svg * { fill: currentColor !important; }
+
+/* --- library home ------------------------------------------------------------ */
+.libraryhome_LibraryHome { color: var(--nier-ink) !important; }
+.library_AppDetailsTransitionGroup,
+.library_AppDetailsOverlayTransitionGroup { background: transparent !important; }
+
+/* section titles (What's New, shelf names): NieR headings, ink caps with a tick ruler */
+.pageablecontainer_Name,
+.libraryhomeshowcases_ShowcaseHeader .DialogDropDown_CurrentDisplay {
+  color: var(--nier-ink) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-weight: 400 !important;
+}
+.libraryhomeshowcases_CountDisplay,
+.appgrid_SortingDropDownLabel { color: var(--nier-ink-soft) !important; letter-spacing: 0.1em; }
+.libraryhomeshowcases_Rule,
+.libraryhomeshowcases_RuleLeft,
+.libraryhomeshowcases_RuleRight,
+.libraryhome_Rule { background: var(--nier-line) !important; }
+.libraryhomeshowcases_AddShowcase { color: var(--nier-ink-soft) !important; }
+.libraryhomeshowcases_AddShowcase svg,
+.libraryhomeshowcases_AddShowcase svg * { fill: currentColor !important; stroke: currentColor !important; }
+.libraryhomeshowcases_ShowcaseArrow svg,
+.libraryhomeshowcases_ShowcaseArrow svg *,
+.pageablecontainer_HeaderPageControls svg,
+.pageablecontainer_HeaderPageControls svg * { fill: var(--nier-ink) !important; }
+
+/* What's New: a translucent band instead of Steam's dark gradient */
+.libraryhome_UpdatesContainer {
+  background: var(--nier-strip) !important;
+  box-shadow: 0 1px 0 var(--nier-line), 0 -1px 0 var(--nier-line) !important;
+}
+.libraryhomenewupdates_EventTime { color: var(--nier-ink-soft) !important; letter-spacing: 0.08em; }
+.libraryhomenewupdates_PartnerEventRowCapsule > div:not(.libraryhomenewupdates_HoversEnabled):not(.libraryhomenewupdates_GameIconAndName),
+.libraryhomenewupdates_PartnerEventRowCapsule > div:not(.libraryhomenewupdates_HoversEnabled):not(.libraryhomenewupdates_GameIconAndName) * {
+  color: var(--nier-ink) !important;
+}
+.libraryhomenewupdates_GameIconAndName {
+  background: transparent !important;
+  box-shadow: inset 0 0 0 1px var(--nier-line) !important;
+  border-radius: 0 !important;
+}
+.libraryhomenewupdates_GameName,
+.libraryhomenewupdates_GameName span { color: var(--nier-ink-soft) !important; }
+.libraryhomenewupdates_GameIconAndName:hover { background: var(--nier-ink) !important; }
+.libraryhomenewupdates_GameIconAndName:hover .libraryhomenewupdates_GameName,
+.libraryhomenewupdates_GameIconAndName:hover .libraryhomenewupdates_GameName span { color: var(--nier-paper-hi) !important; }
+/* the dates of an upcoming event: Steam's blue tag becomes salmon */
+.libraryhomenewupdates_EventTimeSpan { background: var(--nier-salmon) !important; color: var(--nier-ink) !important; }
+.libraryhomenewupdates_EventTimeSpan * { color: inherit !important; }
+
+/* covers: a thin ink frame; hover lifts them with the NieR shadow instead of Steam's glow */
+.appportrait_LibraryItemBox { border-radius: 0 !important; }
+.appportrait_LibraryItemBoxShine { display: none !important; }
+.libraryhome_LibraryHome { background: transparent !important; }
+/* a shelf's name is a dropdown: drawn as a heading, the bar only on hover */
+.libraryhomeshowcases_ShowcaseHeader .DialogDropDown,
+.appgrid_SortingDropDownLabel + .DialogDropDown,
+.libraryhomeshowcases_SortingDropDown .DialogDropDown {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.libraryhomeshowcases_ShowcaseHeader .DialogDropDown:hover,
+.libraryhomeshowcases_SortingDropDown .DialogDropDown:hover {
+  background: var(--nier-ink) !important;
+}
+.libraryhomeshowcases_ShowcaseHeader .DialogDropDown:hover .DialogDropDown_CurrentDisplay { color: var(--nier-paper-hi) !important; }
