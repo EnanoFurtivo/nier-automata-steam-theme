@@ -874,10 +874,11 @@
 
 /* CSS Loader: a theme's options chevron sat alone on a row of its own under the theme, a strip
    box beside an empty row that read as an empty drop-down. It becomes a small handle tucked
-   under the theme's toggle, as wide as the toggle, level with the version line; the row is
-   lifted by the space it no longer needs (--nier-cl-lift: chip top 8px under the toggle). */
+   under the theme's toggle, as wide as the toggle, beside the version line; the row is lifted
+   by the space it no longer needs (--nier-cl-lift: handle top 10px under the toggle, room for
+   the focus rule above the focused handle, measured on the TV). */
 .quickaccessmenu_TabGroupPanel div[class~="CSSLoader_QAM_CollapseButton_Container"] {
-  --nier-cl-lift: 34px;
+  --nier-cl-lift: 32px;
   position: relative;
   z-index: 1;
   margin-top: calc(-1 * var(--nier-cl-lift)) !important;
@@ -885,7 +886,7 @@
 }
 .quickaccessmenu_TabGroupPanel div[class~="CSSLoader_QAM_CollapseButton_Container"] .gamepaddialog_FieldChildrenInner > .DialogButton:has(> svg:only-child) {
   width: 68px !important;
-  height: 22px !important;
+  height: 18px !important;
   min-height: 0 !important;
   pointer-events: auto;
 }
