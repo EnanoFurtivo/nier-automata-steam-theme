@@ -68,7 +68,8 @@ previous commit of that store branch.
    - **Subfolder:** empty
 4. Metadata: **Theme Target** `Use JSON Value`; **Images**: the ones in
    `dist/<theme>/imagenes/`, in order (the first is the cover); **Description**: always paste
-   the one below (left empty, the store replaces the long one with `theme.json`'s short one).
+   that theme's text from the sections below (left empty, the store replaces the long one with
+   `theme.json`'s short one).
 5. Read the terms, wait the 10 seconds, tick the box and submit. The submission waits for
    manual review (updates too); up to 2 can be pending, and resubmitting the same name
    replaces the pending one.
@@ -96,3 +97,24 @@ Unofficial fan theme. NieR:Automata belongs to Square Enix; this theme is not af
 
 **Images** (in this order): main menu, home, library, quick access and the Carátulas option
 comparison.
+
+## Store texts (desktop theme)
+
+**Display name:** NieR:Automata Desktop (`display_name`; the folder stays `NieR-Automata Desktop`).
+
+**Target:** Desktop.
+
+**Description** (the store accepts up to 1000 characters; this one has 878):
+
+```
+Paper, ink and squares: the Steam desktop client dressed as the NieR:Automata menus.
+
+Beige paper with a fine grid and the backdrop's long diagonals and arcs, dark ink, translucent option bars, the hovered or selected item as a solid ink bar with the NieR cursor, headings that run on as a hairline and a short glitch as you move. Covers the library, game pages, friends and chat, menus, dialogs, Settings and the store pages the client shows.
+
+Options: focus glitch, grid (off / soft / strong), artwork (original / sepia / NieR palette) and typeface (M PLUS 1p / Zen Kaku Gothic / Motiva Sans).
+
+Unofficial fan theme. NieR:Automata belongs to Square Enix; this theme is not affiliated with or endorsed by Square Enix, PlatinumGames or Valve; no game assets. Fonts: M PLUS 1p and Zen Kaku Gothic New (SIL OFL 1.1). Source (MIT): github.com/EnanoFurtivo/nier-automata-steam-theme
+```
+
+**Images** (in this order): library home, a game page, a context menu, Settings and the
+Carátulas option comparison. They are made locally and not committed yet.
