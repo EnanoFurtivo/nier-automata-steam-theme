@@ -134,6 +134,9 @@ the same way first does.
   cards the ink bar, every discount salmon, calendar media printed, 0 console errors. Fixed after
   it: a focused calendar day had no frame on screen (computed, but covered): Valve zooms its
   picture 5% on focus, past the day's edge; the zoom is now clipped to the day.
+- 2026-12-14, Steam Deck (stable), main ec9d594: Portal 2's DLC (app 104600) shows the
+  features' icons printed in ink and one mark per step, but no "Downloadable Content" notice
+  (it names no base game); the creator hub's Follow focused is the ink bar with cream text.
 - 2026-12-14, Steam Deck (stable), main ed7b823 (a8289bf, the coverage pages), 0 off-palette
   and one mark per step on /specials/, /developer/valve and /points/shop: the specials title
   with the ghost copy, its headings and opaque subtitles; the creator header on paper with ink
@@ -268,7 +271,8 @@ about, login.
 - The ProtonDB plugin's badge floats over the app page: another plugin's, left alone.
 - The d-pad traces on the TV moved only partly (the probe opened a new virtual pad for each
   press); a trace with one pad held open would confirm every focus state live.
-- Not seen live yet: a DLC page's notice and features' icons, the bundle and sub pages (NieR's
-  are behind the age check: Portal 2's DLC, app 104600, is not), the charts and sale pages,
+- Not seen live yet: a DLC page's "Downloadable Content" notice (NieR's DLC is behind the age
+  check and Portal 2's names no base game: a DLC that names one, such as a soundtrack), the
+  bundle and sub pages' Add to Cart (the same rule as Follow, seen), the charts and sale pages,
   the tag page's subtitle (the RPG category has none), Steam's 5% zoom on a focused
   day (not seen to fire), the app page's recommendation and creator links framed.
