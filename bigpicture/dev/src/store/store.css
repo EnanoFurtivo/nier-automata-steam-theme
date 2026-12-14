@@ -1287,9 +1287,11 @@ html.GamepadMode body [class~='WidgetHeaderCtn'] {
 
 /* --- pages first seen in Big Picture on 2026-12-14 (specials, sub, bundle, DLC, sale, creator
    hub, charts, points shop; NOTES "Coverage") -------------------------------------------------
-   A notice filled with step 7 of a hue (a DLC page's "Downloadable Content", purple-7): step 7
-   is the hue's rule colour, the ink line here, too dark under its ink text: a strip */
-html body :is([style*="--background: var(--color-purple-7)"], [style*="--background: var(--color-blue-7)"]) { --background: var(--nier-strip) !important; }
+   A notice filled with step 7 of a hue: a DLC page's "Downloadable Content" (purple-7), a
+   soundtrack's "Downloadable Soundtrack" (crimson-7), one hue per kind of item, most of them
+   hues the palette above leaves alone. Step 7 is a hue's rule colour (the ink line here), too
+   dark under the ink text: whatever the hue, a strip */
+html body [style*="--background: var(--color-"][style*="-7)"] { --background: var(--nier-strip) !important; }
 /* a creator or publisher hub's background group: Steam fills it black under a picture it never
    set (url("undefined")), a black band behind the header and the first sections: the paper */
 html body [style*='url("undefined")'] { background-color: transparent !important; background-image: none !important; }
