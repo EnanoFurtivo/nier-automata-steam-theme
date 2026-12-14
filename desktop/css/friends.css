@@ -23,6 +23,7 @@ html.friendsui-container body {
   background: transparent !important;
 }
 .friendListHeaderContainer { box-shadow: none !important; }
+.currentUserContainer { border-bottom-color: var(--nier-line) !important; }
 .insetshadow_FriendListInsetShadowTop,
 .insetshadow_FriendListInsetShadowBottom,
 .currentUserContainer .statusHeaderGlow { display: none !important; }
@@ -121,6 +122,7 @@ html.friendsui-container body {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
 }
+.friendsTabButtonsContainer .searchIconButton svg path { stroke: currentColor !important; }
 .friendsTabButtonsContainer .friendRequestButton.friendRequestViewActive:not(:hover) {
   background: var(--nier-active) !important;
   color: var(--nier-paper-hi) !important;
@@ -412,6 +414,8 @@ svg[class~="SVGIcon_DoubleArrow"] :is(polyline, line, path) {
 .chattabs_CloseButton svg * { fill: currentColor !important; stroke: currentColor !important; }
 .chattabs_ChatTab .chattabs_CloseButton { color: var(--nier-ink) !important; }
 .chattabs_ChatTab.chattabs_Active .chattabs_CloseButton { color: var(--nier-paper-hi) !important; }
+.chattabs_ChatTab .chattabs_CloseButton svg :is(line, path) { stroke: var(--nier-ink) !important; }
+.chattabs_ChatTab.chattabs_Active .chattabs_CloseButton svg :is(line, path) { stroke: var(--nier-paper-hi) !important; }
 .chattabs_UnreadGlow { background: none !important; box-shadow: none !important; }
 .chattabs_UnreadCircle {
   background: var(--nier-salmon) !important;
@@ -632,6 +636,13 @@ svg[class~="SVGIcon_DoubleArrow"] :is(polyline, line, path) {
 .chatEntry svg:is([class~="SVGIcon_Emoticon"], [class~="SVGIcon_Paperclip"]) :is(circle, path, line) {
   fill: none !important;
   stroke: currentColor !important;
+}
+.emoticon_NewEmoticonIndicator { background: none !important; }
+.emoticon_NewEmoticonIndicator .emoticon_NewEmoticonCircle {
+  width: 6px !important;
+  height: 6px !important;
+  background: var(--nier-salmon) !important;
+  border-radius: 0 !important;
 }
 .friendListHeaderContainer .activeVoiceControls,
 .chatRoomVoiceChannel.ActiveVoiceChannel .activeVoiceControls,

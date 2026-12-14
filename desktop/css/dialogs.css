@@ -124,6 +124,7 @@ html:not(.ModalDialogPopup) .ModalPosition_Content > .DialogContent {
 .pagedsettings_PagedSettingsDialog_PageListItem:focus-visible,
 .pagedsettings_PagedSettingsDialog_PageListItem.pagedsettings_Active {
   background: var(--nier-ink) !important;
+  box-shadow: var(--nier-shadow) !important;
   color: var(--nier-paper-hi) !important;
   border-style: solid !important;
   border-width: 0 !important;
@@ -245,7 +246,7 @@ html:not(.ModalDialogPopup) .ModalPosition_Content > .DialogContent {
   background: var(--nier-strip) !important;
   border-radius: 0 !important;
 }
-:is(.PopupFullWindow, .ModalPosition) .gamepaddialog_Field + .gamepaddialog_Field { margin-top: 6px !important; }
+:is(.PopupFullWindow, .ModalPosition) .gamepaddialog_Field + .gamepaddialog_Field { margin-top: 10px !important; }
 :is(.PopupFullWindow, .ModalPosition) .gamepaddialog_Field:is(.gamepaddialog_WithBottomSeparatorStandard, .gamepaddialog_WithBottomSeparatorThick)::after {
   background: transparent !important;
   height: 0 !important;
@@ -281,6 +282,7 @@ html:not(.ModalDialogPopup) .ModalPosition_Content > .DialogContent {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
   outline: none !important;
+  box-shadow: var(--nier-shadow) !important;   
   border-style: solid !important;
   border-width: 0 !important;
   border-image: linear-gradient(var(--nier-ink), var(--nier-ink)) 1 0 / 1px 0 / 3px 0 !important;
@@ -315,7 +317,7 @@ html:not(.ModalDialogPopup) .ModalPosition_Content > .DialogContent {
   color: var(--nier-paper-hi) !important;
   box-shadow: none !important;
 }
-:is(.PopupFullWindow, .ModalPosition) .gamepaddialog_Field.gamepaddialog_HighlightOnFocus:is(:hover, .gpfocus, .gpfocuswithin, :has(:focus-visible)) :is(.DialogButton:not(:disabled):hover, .DialogButton.gpfocus, .DialogButton:focus-visible, .DialogDropDown:not(.Disabled):hover, .DialogDropDown.gpfocus, .DialogDropDown:focus-visible, .DialogDropDown.Active) {
+:is(.PopupFullWindow, .ModalPosition) .gamepaddialog_Field.gamepaddialog_HighlightOnFocus:is(:hover, .gpfocus, .gpfocuswithin, :has(:focus-visible)) :is(.DialogButton:not(:disabled):not(.Disabled):hover, .DialogButton.gpfocus, .DialogButton:focus-visible, .DialogDropDown:not(.Disabled):hover, .DialogDropDown.gpfocus, .DialogDropDown:focus-visible, .DialogDropDown.Active) {
   background: var(--nier-paper-hi) !important;
   color: var(--nier-ink) !important;
   box-shadow: none !important;
@@ -634,6 +636,8 @@ html:not(.ModalDialogPopup) .ModalPosition_Content > .DialogContent {
 }
 :is(.PopupFullWindow, .ModalPosition) .appproperties_WorkshopItemRow :is(.appproperties_Details, .appproperties_NameText, a) { color: inherit !important; }
 :is(.PopupFullWindow, .ModalPosition) .appproperties_WorkshopItemRow .appproperties_WorkshopItemTagsContainer { color: var(--nier-ink-soft) !important; }
+:is(.PopupFullWindow, .ModalPosition) .appproperties_WorkshopItemRow a { text-decoration: none !important; }
+:is(.PopupFullWindow, .ModalPosition) .appproperties_WorkshopItemRow a:hover { text-decoration: underline !important; }
 :is(.PopupFullWindow, .ModalPosition) .appproperties_WorkshopItemRow .appproperties_WorkshopHeader {
   background: transparent !important;
   box-shadow: inset 0 -1px 0 var(--nier-line) !important;
@@ -654,3 +658,5 @@ html:not(.ModalDialogPopup) .ModalPosition_Content > .DialogContent {
 [class~="ModalPosition_Dismiss"] .closeButton svg line { stroke: var(--nier-ink) !important; }
 [class~="ModalPosition_Dismiss"] .closeButton:hover { background: var(--nier-ink) !important; }
 [class~="ModalPosition_Dismiss"] .closeButton:hover svg line { stroke: var(--nier-paper-hi) !important; }
+.personastatusicons_PersonaStatusIcon svg,
+.personastatusicons_PersonaStatusIcon svg * { fill: currentColor !important; }

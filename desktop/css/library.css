@@ -29,6 +29,9 @@
 .gamelistdropdown_MenuHeader:hover {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
+  border-style: solid !important;
+  border-width: 0 !important;
+  border-image: linear-gradient(var(--nier-ink), var(--nier-ink)) 1 0 / 1px 0 / 3px 0 !important;
 }
 .gamelisthome_Bar svg,
 .gamelisthome_Bar svg *,
@@ -49,6 +52,14 @@
   color: var(--nier-paper-hi) !important;
 }
 .gamelistdropdown_CheckboxWithImage.gamelistdropdown_Disabled { color: var(--nier-ink-mute) !important; }
+.gamelistdropdown_ScrollToTop svg {
+  background: var(--nier-strip) !important;
+  border-color: transparent !important;
+  border-radius: 0 !important;
+}
+.gamelistdropdown_ScrollToTop:hover svg { background: var(--nier-ink) !important; }
+.gamelistdropdown_ScrollToTop svg polyline { fill: none !important; stroke: var(--nier-ink) !important; }
+.gamelistdropdown_ScrollToTop:hover svg polyline { stroke: var(--nier-paper-hi) !important; }
 .gamelistdropdown_Bar,
 .gamelistbar_GameListHomeAndSearch { background: transparent !important; }
 .gamelistbar_GameListHomeAndSearch { box-shadow: none !important; }
@@ -550,6 +561,10 @@
 .allcollections_NewCollection .allcollections_BigPlus { color: var(--nier-ink) !important; }
 .allcollections_NewCollection .allcollections_BigPlus svg,
 .allcollections_NewCollection .allcollections_BigPlus svg * { fill: currentColor !important; stroke: currentColor !important; }
+.allcollections_NavTimer .allcollections_Message { color: var(--nier-ink) !important; }
+.allcollections_NavTimer svg circle { stroke: var(--nier-ink) !important; }
+.allcollections_NewCollection:is(:hover, .gpfocus, :focus-visible) .allcollections_NavTimer .allcollections_Message { color: var(--nier-paper-hi) !important; }
+.allcollections_NewCollection:is(:hover, .gpfocus, :focus-visible) .allcollections_NavTimer svg circle { stroke: var(--nier-paper-hi) !important; }
 .allcollections_Collection:is(:hover, .gpfocus, :focus-visible) {
   transform: none !important;
   outline: 2px solid var(--nier-ink) !important;

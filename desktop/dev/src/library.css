@@ -43,6 +43,10 @@
 .gamelistdropdown_MenuHeader:hover {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
+  /* the two rules every NieR focus bar has */
+  border-style: solid !important;
+  border-width: 0 !important;
+  border-image: linear-gradient(var(--nier-ink), var(--nier-ink)) 1 0 / 1px 0 / 3px 0 !important;
 }
 .gamelisthome_Bar svg,
 .gamelisthome_Bar svg *,
@@ -72,6 +76,17 @@
   color: var(--nier-paper-hi) !important;
 }
 .gamelistdropdown_CheckboxWithImage.gamelistdropdown_Disabled { color: var(--nier-ink-mute) !important; }
+/* "Scroll to top" beside the view name, once the list scrolls: Steam's grey rounded box with
+   a dark frame and grey arrow. A strip like the view header, the ink bar with a cream arrow on
+   hover. The arrow is two open polylines: stroked, never filled (the fill above made wedges). */
+.gamelistdropdown_ScrollToTop svg {
+  background: var(--nier-strip) !important;
+  border-color: transparent !important;
+  border-radius: 0 !important;
+}
+.gamelistdropdown_ScrollToTop:hover svg { background: var(--nier-ink) !important; }
+.gamelistdropdown_ScrollToTop svg polyline { fill: none !important; stroke: var(--nier-ink) !important; }
+.gamelistdropdown_ScrollToTop:hover svg polyline { stroke: var(--nier-paper-hi) !important; }
 .gamelistdropdown_Bar,
 .gamelistbar_GameListHomeAndSearch { background: transparent !important; }
 /* Steam's slate hairlines: around Home / search, and over the main panel */
@@ -676,6 +691,13 @@
 .allcollections_NewCollection .allcollections_BigPlus { color: var(--nier-ink) !important; }
 .allcollections_NewCollection .allcollections_BigPlus svg,
 .allcollections_NewCollection .allcollections_BigPlus svg * { fill: currentColor !important; stroke: currentColor !important; }
+/* the tile that takes you to all collections when a dragged game is held on it: its hint is
+   Steam's white type (lost on the strip) and its countdown ring Steam blue; both ink, cream
+   when the tile is the ink bar */
+.allcollections_NavTimer .allcollections_Message { color: var(--nier-ink) !important; }
+.allcollections_NavTimer svg circle { stroke: var(--nier-ink) !important; }
+.allcollections_NewCollection:is(:hover, .gpfocus, :focus-visible) .allcollections_NavTimer .allcollections_Message { color: var(--nier-paper-hi) !important; }
+.allcollections_NewCollection:is(:hover, .gpfocus, :focus-visible) .allcollections_NavTimer svg circle { stroke: var(--nier-paper-hi) !important; }
 .allcollections_Collection:is(:hover, .gpfocus, :focus-visible) {
   transform: none !important;
   outline: 2px solid var(--nier-ink) !important;
