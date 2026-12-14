@@ -1,0 +1,68 @@
+#!/usr/bin/env python3
+"""Check that an area branch only changes its own folder (run by .github/workflows/combine.yml).
+
+    python3 shared/dev/area_check.py AREA [BASE]     # BASE defaults to origin/main
+
+Each long-lived branch owns one area of the repo (shared/docs/DEVELOPMENT.md):
+
+    bigpicture  bigpicture/**
+    desktop     desktop/**
+    audio       audio/**
+    shared      shared/** and everything outside the three folders above
+                (README.md, LICENSE, .gitignore, .github/**, screenshots/, ...)
+
+It lists `git diff --name-only --no-renames BASE...HEAD` (what HEAD changed since it last met
+BASE; --no-renames so a move lists both its old and its new path) and exits 1 naming every
+path outside AREA, 0 when there is none.
+"""
+import subprocess
+import sys
+
+FOLDERS = {"bigpicture": "bigpicture", "desktop": "desktop", "audio": "audio"}
+AREAS = tuple(FOLDERS) + ("shared",)
+
+
+def owner(path):
+    """The area that owns `path` (repo-relative, with "/")."""
+    for area, folder in FOLDERS.items():
+        if path == folder or path.startswith(folder + "/"):
+            return area
+    return "shared"
+
+
+def outside(area, paths):
+    """The paths among `paths` that `area` does not own."""
+    if area not in AREAS:
+        raise ValueError(f"unknown area {area!r} (expected one of {', '.join(AREAS)})")
+    return [p for p in paths if owner(p) != area]
+
+
+def changed_paths(base, head="HEAD"):
+    out = subprocess.run(["git", "-c", "core.quotepath=off", "diff", "--name-only", "--no-renames",
+                          f"{base}...{head}"], capture_output=True, text=True, check=True).stdout
+    return [p for p in out.splitlines() if p]
+
+
+def main(argv=None):
+    args = sys.argv[1:] if argv is None else argv
+    if not 1 <= len(args) <= 2:
+        print(__doc__.split("\n\n")[1], file=sys.stderr)
+        return 2
+    area, base = args[0], (args[1] if len(args) > 1 else "origin/main")
+    try:
+        paths = changed_paths(base)
+        bad = outside(area, paths)
+    except (ValueError, subprocess.CalledProcessError) as e:
+        print(f"area_check: {e}", file=sys.stderr)
+        return 2
+    if bad:
+        print(f"area_check: the {area} branch changes {len(bad)} path(s) outside its area:")
+        for p in bad:
+            print(f"  {p}  (owned by {owner(p)})")
+        return 1
+    print(f"area_check: {len(paths)} changed path(s), all inside the {area} area")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

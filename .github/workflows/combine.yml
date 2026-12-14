@@ -1,0 +1,118 @@
+# Combine the area branches into main (shared/docs/DEVELOPMENT.md).
+#
+# Each long-lived branch owns one area: bigpicture -> bigpicture/**, desktop -> desktop/**,
+# audio -> audio/**, shared -> shared/** and everything outside those three folders. A push to
+# one of them merges it into main here, after checking it stayed inside its area and that the
+# merged tree passes the privacy check, the offline tests and both store packages. Only the
+# last step writes to GitHub: if anything fails before it, main is left as it was and the run
+# fails.
+name: Combine areas into main
+
+on:
+  push:
+    branches: [bigpicture, desktop, shared, audio]
+  workflow_dispatch:
+    inputs:
+      area:
+        description: Area branch to merge into main
+        required: true
+        type: choice
+        options: [bigpicture, desktop, shared, audio]
+
+permissions:
+  contents: write
+
+# Every run merges into main, so runs go one at a time across the repo. An in-progress run is
+# never cancelled (cancel-in-progress defaults to false), and `queue: max` keeps up to 100
+# runs waiting in order instead of replacing the pending one.
+concurrency:
+  group: combine-main
+  queue: max
+
+jobs:
+  combine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      AREA: ${{ inputs.area || github.ref_name }}
+    steps:
+      - name: Check out the area branch (full history)
+        uses: actions/checkout@v7
+        with:
+          # a push merges exactly the pushed commit; a manual run, the branch tip
+          ref: ${{ github.event_name == 'push' && github.sha || inputs.area }}
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Install Pillow (gallery tests)
+        run: python -m pip install --quiet pillow
+
+      - name: "1. The branch only changes its own area"
+        run: python shared/dev/area_check.py "$AREA" origin/main
+
+      - name: "2. Merge into main (--no-ff)"
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          area_sha=$(git rev-parse HEAD)
+          git checkout -q -B main origin/main
+          if git merge-base --is-ancestor "$area_sha" HEAD; then
+            echo "::notice::$AREA ($area_sha) is already in main: nothing to merge"
+          else
+            git merge --no-ff --no-edit -m "Merge area branch '$AREA' into main" "$area_sha"
+          fi
+          git log --oneline -1
+
+      - name: "3a. Privacy check (generic patterns only: CI has no local denylist)"
+        run: python -m shared.dev.tools.privacy_check
+
+      - name: "3b. Offline tests (no Steam, no local css_translations.json)"
+        env:
+          # the tests that need the translations skip themselves without the file
+          NIER_TRANSLATIONS: /nonexistent/css_translations.json
+        run: python -m unittest $(ls shared/tests/test_*.py | sed 's#/#.#g; s#\.py$##')
+
+      - name: "3c. Package both themes (store checks, 10 MiB limits)"
+        run: |
+          python shared/dev/package.py --theme bigpicture --check
+          python shared/dev/package.py --theme desktop --check
+
+      - name: "3d. Builds reproduce the committed CSS (DeckThemes stable.json)"
+        # A fresh build with the store's current class translations must match each theme's
+        # committed css/. The translations can move ahead of the copy CSS Loader keeps locally,
+        # so only the branch that owns the theme is held to it (it is the only one that can
+        # rebuild that css/); for the other areas a mismatch is a warning. No translations
+        # (network error): warning, not checked.
+        run: |
+          stable="$RUNNER_TEMP/stable.json"
+          if ! curl -fsSL --retry 3 --max-time 60 -o "$stable" https://api.deckthemes.com/stable.json; then
+            echo "::warning::could not download DeckThemes stable.json: build reproducibility not checked"
+            exit 0
+          fi
+          export NIER_TRANSLATIONS="$stable"
+          status=0
+          for theme in bigpicture desktop; do
+            if python "$theme/dev/build.py" && [ -z "$(git status --porcelain -- "$theme/css")" ]; then
+              echo "$theme: css/ matches a fresh build"
+            else
+              git status --short -- "$theme/css"
+              msg="$theme/css does not match a fresh build with DeckThemes stable.json (or it has unknown class names)"
+              if [ "$theme" = "$AREA" ]; then
+                echo "::error::$msg: rebuild with python3 $theme/dev/build.py (NIER_TRANSLATIONS=<stable.json> if CSS Loader's copy is older) and push again"
+                status=1
+              else
+                echo "::warning::$msg: the $theme branch has to rebuild"
+              fi
+            fi
+            git checkout -q -- "$theme/css"
+            git clean -fdq -- "$theme/css"
+          done
+          exit $status
+
+      - name: "4. Push main"
+        # not forced: if main moved while this ran, the push is refused and the run fails
+        run: git push origin HEAD:refs/heads/main

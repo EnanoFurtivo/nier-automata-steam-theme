@@ -4,8 +4,13 @@ import tempfile
 import unittest
 from unittest import mock
 
-import shared.tests.helpers  # noqa: F401
-from shared.dev.tools import crawl
+from shared.tests.helpers import TRANSLATIONS
+
+# crawl.py resolves its selectors at import, through css_translations.json (absent in CI)
+if not TRANSLATIONS.is_file():
+    raise unittest.SkipTest("css_translations.json de CSS Loader no está instalado")
+
+from shared.dev.tools import crawl  # noqa: E402
 
 
 class BlocklistTest(unittest.TestCase):
