@@ -7,6 +7,9 @@ __pycache__/
 # Screenshots: only privacy-mode JPEG captures are published (see shared/dev/tools/privacy_check.py)
 screenshots/*
 !screenshots/*.jpg
+!screenshots/desktop/
+screenshots/desktop/*
+!screenshots/desktop/*.jpg
 .shots/
 # The local screenshot library (shared/dev/tools/shots.py): never on GitHub. It also carries
 # its own .gitignore with `*`, for checkouts whose .gitignore is older than this line.
