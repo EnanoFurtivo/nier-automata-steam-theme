@@ -360,12 +360,30 @@ div.appdetailsachievementssection_Achieved:not(.Panel),
 .appactivityday_PrimaryAchievement:is(.gpfocus, :focus) .appdetailsachievementssection_TextSection :is(.appdetailsachievementssection_Name, .appdetailsachievementssection_Desc, .appdetailsachievementssection_Stats) {
   color: var(--nier-paper-hi) !important;
 }
+.appdetailssection_AppDetailsSection .appdetailsachievementssection_RemainderContainer.appdetailsachievementssection_Featured.Panel.Focusable:is(.gpfocus, :focus),
 .appdetailsachievementssection_RemainderContainer.appdetailsachievementssection_Featured:is(.gpfocus, :focus) {
   background: var(--nier-ink) !important;
-  box-shadow: var(--nier-shadow) !important;
+  box-shadow: none !important;
+}
+.appdetailsachievementssection_RemainderContainer.appdetailsachievementssection_Featured { padding-right: 12px !important; }
+.appdetailsachievementssection_RemainderContainer .appdetailsachievementssection_TextSection { min-width: 0 !important; overflow: hidden; }
+.appdetailsachievementssection_RemainderContainer .appdetailsachievementssection_TextSection .appdetailsachievementssection_Desc {
+  display: block !important;
+  -webkit-line-clamp: unset !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .appdetailsachievementssection_RemainderContainer.appdetailsachievementssection_Featured:is(.gpfocus, :focus) .appdetailsachievementssection_TextSection :is(.appdetailsachievementssection_Name, .appdetailsachievementssection_Desc) {
   color: var(--nier-paper-hi) !important;
+}
+.appdetailsachievementssection_Remainder {
+  border-radius: 0 !important;
+  box-shadow: 0 0 0 1px var(--nier-ink) !important;
+}
+.appdetailsachievementssection_Remainder .appdetailsachievementssection_RemainderText {
+  color: var(--nier-paper-hi) !important;
+  text-shadow: 1px 1px 0 var(--nier-ink) !important;
 }
 :is(.appdetailstradingcardssection_Badge.appdetailstradingcardssection_EmptyCircle, .appactivityday_Badge.appactivityday_EmptyCircle) {
   border-radius: 0 !important;
