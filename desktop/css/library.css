@@ -57,7 +57,7 @@
   letter-spacing: 0.14em;
   font-size: 12px !important;
 }
-.gamelistsectionheader_SectionCount { color: var(--nier-ink-mute) !important; }
+.gamelistsectionheader_SectionCount { color: var(--nier-ink-soft) !important; }
 .gamelistsectionheader_SectionRule { background: var(--nier-line) !important; height: 1px !important; }
 .gamelistsectionheader_Container svg,
 .gamelistsectionheader_Container svg * { stroke: var(--nier-ink-soft) !important; fill: none !important; }
@@ -77,7 +77,8 @@
 .gamelistentry_Container.gamelistentry_Uninstalled { color: var(--nier-ink-soft) !important; }
 .gamelistentry_Container.gamelistentry_Uninstalled .gamelistentry_GameListEntryName { opacity: 0.72; }
 .gamelistentry_Container.gamelistentry_Uninstalled:is(:hover, .gamelistentry_Selected) .gamelistentry_GameListEntryName { opacity: 1; }
-.gamelistentry_DownloadProgress { color: var(--nier-salmon) !important; }
+.gamelistentry_DownloadProgress { color: var(--nier-salmon-ink) !important; }
+.gamelistentry_Container:is(:hover, .gamelistentry_Selected, .gpfocus, .gamelistentry_HasContextMenuOpen) .gamelistentry_DownloadProgress { color: var(--nier-salmon) !important; }
 .gamelistentry_Running .gamelistentry_GameListEntryName::after {
   content: "";
   display: inline-block;
@@ -241,7 +242,7 @@
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
-.collectionview_SectionCount { color: var(--nier-ink-mute) !important; }
+.collectionview_SectionCount { color: var(--nier-ink-soft) !important; }
 .collectionview_Rule,
 .appgrid_Rule { background: var(--nier-line) !important; border-color: var(--nier-line) !important; }
 .appgrid_AppGridSectionLabel { color: var(--nier-ink-soft) !important; letter-spacing: 0.14em; }

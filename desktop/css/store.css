@@ -110,16 +110,17 @@ html body :is(.tab_item, .tab_row_item, .search_result_row, .wishlist_row, .home
   border-radius: 0 !important;
   position: relative;
 }
-html body :is(.tab_item, .tab_row_item, .search_result_row):is(:hover, .focus) {
+html body :is(.tab_item, .tab_row_item, .search_result_row):is(:hover, .focus, :focus-visible) {
   background: var(--nier-ink) !important;
   border-style: solid !important;
   border-width: 0 !important;
   border-image: linear-gradient(var(--nier-ink), var(--nier-ink)) 1 0 / 1px 0 / 3px 0 !important;
 }
-html body :is(.tab_item, .tab_row_item, .search_result_row):is(:hover, .focus) :is(div, span, a, p, b, strong) {
+html body :is(.tab_item, .tab_row_item, .search_result_row):focus-visible { outline: none !important; }
+html body :is(.tab_item, .tab_row_item, .search_result_row):is(:hover, .focus, :focus-visible) :is(div, span, a, p, b, strong) {
   color: var(--nier-paper-hi) !important;
 }
-html body :is(.tab_item, .tab_row_item, .search_result_row):is(:hover, .focus)::before {
+html body :is(.tab_item, .tab_row_item, .search_result_row):is(:hover, .focus, :focus-visible)::before {
   content: "" !important;
   position: absolute;
   left: -30px;
@@ -130,7 +131,7 @@ html body :is(.tab_item, .tab_row_item, .search_result_row):is(:hover, .focus)::
   background: var(--nier-cursor) center / 22px 12px no-repeat !important;
   pointer-events: none;
 }
-html body :is(.tab_item, .tab_row_item, .search_result_row):hover :is(.tab_item_name, .title, [class*="name"]) {
+html body :is(.tab_item, .tab_row_item, .search_result_row):is(:hover, .focus, :focus-visible) :is(.tab_item_name, .title, [class*="name"]) {
   animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1, var(--nier-glitch-text) var(--nier-glitch-time) steps(1, end) 1;
 }
 html body .home_tab_button,
