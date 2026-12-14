@@ -31,6 +31,27 @@ class TransformTests(unittest.TestCase):
         out = build.transform(".mainmenu_Item{}", self.by_name, used, unknown, frozenset({"mainmenu_Item"}))
         self.assertIn(":is(.mainmenu_Item,[class~='_2w9TpQwxU7vcwaAbf3KGv_'])", out)
 
+    def test_aliases_emitted_next_to_name(self):
+        used, unknown = set(), set()
+        aliases = {"mainmenu_Item": ("K8qCeOKfwRI-",), "solo_Thing": ("a1-", "b2-")}
+        out = build.transform(".mainmenu_Item{}.solo_Thing{}", self.by_name, used, unknown,
+                              frozenset({"mainmenu_Item"}), aliases)
+        self.assertIn(":is(.mainmenu_Item,[class~='_2w9TpQwxU7vcwaAbf3KGv_'],.K8qCeOKfwRI-)", out)
+        self.assertIn(":is(.solo_Thing,.a1-,.b2-)", out)
+        out = build.transform(".mainmenu_Item{}", self.by_name, used, unknown, frozenset(),
+                              aliases)
+        self.assertIn(":is(.mainmenu_Item,.K8qCeOKfwRI-){}", out)
+
+    def test_load_aliases(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "aliases.txt")
+            with open(path, "w", encoding="utf-8") as fh:
+                fh.write("# comment\nmainmenu_Item K8qCeOKfwRI-  # beta\n\nlonely\n"
+                         "a_B x- y-\na_B z-\n")
+            self.assertEqual(build.load_aliases(path),
+                             {"mainmenu_Item": ("K8qCeOKfwRI-",), "a_B": ("x-", "y-", "z-")})
+            self.assertEqual(build.load_aliases(os.path.join(tmp, "missing.txt")), {})
+
     def test_no_fallback_when_single_value(self):
         out, used, _ = self.run_transform(".solo_Thing{}")
         self.assertIn(".solo_Thing{}", out)
