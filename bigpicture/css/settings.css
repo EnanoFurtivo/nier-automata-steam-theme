@@ -20,8 +20,8 @@
 }
 .gamepadui_Content {
   --nier-rail: linear-gradient(90deg, rgba(74, 71, 64, 0.24) 0 10px, transparent 10px 13px, rgba(74, 71, 64, 0.32) 13px 15px);
-  --nier-rail-top: calc(var(--basicui-header-height, 40px) + 22px);
-  --nier-rail-h: calc(100% - var(--basicui-header-height, 40px) - var(--gamepadui-current-footer-height, 40px) - 44px);
+  --nier-rail-top: calc(var(--basicui-header-height, 40px) + var(--nier-band-inset));
+  --nier-rail-h: calc(100% - var(--basicui-header-height, 40px) - var(--gamepadui-current-footer-height, 40px) - 2 * var(--nier-band-inset));
 }
 .gamepadpagedsettings_PagedSettingsDialog_PageList {
   padding: calc(var(--basicui-header-height, 40px) + 24px) 16px 30px 52px !important;
@@ -190,9 +190,9 @@
 .gamepadpagedsettings_PagedSettingsDialog_PageList,
 .gamepadui_Content .gamepadpagedsettings_PagedSettingsDialog_PageContent {
   -webkit-mask-image: linear-gradient(to bottom, transparent var(--basicui-header-height, 40px),
-    #000 calc(var(--basicui-header-height, 40px) + 22px)) !important;
+    #000 calc(var(--basicui-header-height, 40px) + var(--nier-band-inset))) !important;
   mask-image: linear-gradient(to bottom, transparent var(--basicui-header-height, 40px),
-    #000 calc(var(--basicui-header-height, 40px) + 22px)) !important;
+    #000 calc(var(--basicui-header-height, 40px) + var(--nier-band-inset))) !important;
 }
 .gamepadui_Content .gamepadpagedsettings_PagedSettingsDialog_PageContent {
   scroll-padding-bottom: calc(var(--gamepadui-current-footer-height, 40px) + 28px) !important;
@@ -241,13 +241,19 @@
   background: var(--nier-panel-deep) !important;
   border-radius: 0 !important;
 }
+.customizationsettings_StartupMovieOption > img.customizationsettings_PreviewImage { vertical-align: top; }
 .gamepaddialog_Field.gpfocus .customizationsettings_StartupMovieOption,
 .gamepaddialog_Field.gpfocuswithin .customizationsettings_StartupMovieOption,
 .customizationsettings_StartupMovieOption.gpfocus {
   box-shadow: 0 0 0 2px var(--nier-paper-hi) !important;
 }
+.customizationsettings_StartupMovieOption:has(> img.customizationsettings_PreviewImage[src^="/images/"]) {
+  background: var(--nier-paper) !important;
+  outline: 1px solid var(--nier-ink);
+  outline-offset: -1px;
+}
 img.customizationsettings_PreviewImage[src^="/images/"] {
-  filter: invert(1) var(--nier-art-filter, sepia(0.4)) !important;
+  filter: var(--nier-ctl-thin) !important;
 }
 .homesettings_GameCount {
   color: inherit !important;
@@ -448,7 +454,10 @@ div:has(> [role="radiogroup"]) > .settings_SettingsDialogBodyText::after {
 .contentmanagement_InstallFolder .contentmanagement_DriveSize { opacity: 0.8; }
 .contentmanagement_InstallFolder svg,
 .contentmanagement_InstallFolder svg * { fill: currentColor !important; color: inherit !important; }
-.contentmanagement_DriveUsage .contentmanagement_DriveName { color: var(--nier-ink-soft) !important; }
+.contentmanagement_DriveUsage .contentmanagement_DriveName {
+  color: var(--nier-ink-soft) !important;
+  text-transform: none !important;
+}
 .contentmanagement_DriveUsageIndicator {
   background: var(--nier-panel-deep) !important;
   border-radius: 0 !important;
@@ -458,6 +467,16 @@ div:has(> [role="radiogroup"]) > .settings_SettingsDialogBodyText::after {
 .contentmanagement_DriveUsageDLC { background: var(--nier-ink-soft) !important; }
 .contentmanagement_DriveUsageBar.contentmanagement_DriveUsageDLC { box-shadow: inset 2px 0 0 var(--nier-panel-deep); }
 .contentmanagement_DriveUsageShader { background: var(--nier-ink-mute) !important; }
+.contentmanagement_DriveUsageWorkshop {
+  background: repeating-linear-gradient(135deg, var(--nier-ink) 0 2px, var(--nier-ink-mute) 2px 4px) !important;
+}
+.contentmanagement_DriveUsageBar.contentmanagement_DriveUsageWorkshop { box-shadow: inset 2px 0 0 var(--nier-panel-deep); }
+._tTQwnZZA_DriveUsageMedia {
+  background: repeating-linear-gradient(135deg, var(--nier-ink-mute) 0 2px, var(--nier-panel-deep) 2px 4px) !important;
+}
+.contentmanagement_DriveUsageUpdates {
+  background: repeating-linear-gradient(135deg, var(--nier-salmon) 0 2px, var(--nier-panel-deep) 2px 4px) !important;
+}
 .contentmanagement_DriveUsageOther,
 .contentmanagement_AppUsageItem:has(> :nth-child(4)) > .contentmanagement_DriveUsageDot { background: var(--nier-salmon) !important; }
 .contentmanagement_DriveUsageFreeSpace { background: var(--nier-panel-deep) !important; box-shadow: inset 0 0 0 1px var(--nier-ink-mute); }
@@ -700,7 +719,7 @@ div:has(> [role="radiogroup"]) > .settings_SettingsDialogBodyText::after {
   border-bottom: 1px solid var(--nier-ink);
   margin-bottom: 8px;
 }
-.gamepadpage_GamepadPage.gamepadpage_PadForHeader:has(._tSXd7x61_PageContainer) { padding-top: var(--basicui-header-height, 68px) !important; }
+.gamepadpage_GamepadPage.gamepadpage_PadForHeader:has(._tSXd7x61_PageContainer) { padding-top: var(--basicui-header-height, var(--nier-chrome-top)) !important; }
 ._tSXd7x61_ConfigurationListPage :is(h1, h2) { color: var(--nier-ink) !important; letter-spacing: 0.12em; font-weight: 400 !important; }
 ._tSXd7x61_ConfigurationListPage p { color: var(--nier-ink-soft) !important; }
 ._tSXd7x61_ConfigurationButton {
@@ -718,7 +737,7 @@ div:has(> [role="radiogroup"]) > .settings_SettingsDialogBodyText::after {
   color: var(--nier-paper-hi) !important;
   box-shadow: var(--nier-shadow) !important;
 }
-.gamepadpage_GamepadPage.gamepadpage_PadForHeader:has(._C0tg64pn_ChooseBindingContainer) { padding-top: var(--basicui-header-height, 68px) !important; }
+.gamepadpage_GamepadPage.gamepadpage_PadForHeader:has(._C0tg64pn_ChooseBindingContainer) { padding-top: var(--basicui-header-height, var(--nier-chrome-top)) !important; }
 ._C0tg64pn_ChooseBindingLabel,
 ._C0tg64pn_ChooseBindingLabel * { color: var(--nier-ink) !important; }
 ._C0tg64pn_ChooseBindingLabel { letter-spacing: 0.08em; }

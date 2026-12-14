@@ -91,7 +91,8 @@ def tokens(base_css):
     device-pixel media queries and the keyframes the store rules use, comments dropped."""
     css = re.sub(r"/\*.*?\*/", "", base_css, flags=re.S)
     root = block(css, css.index(":root {"))
-    root = re.sub(r"\n\s*--nier-(deco|ctl-[a-z]+):[^;]*;", "", root)   # ctl: controller art only
+    # whole lines: the data URLs hold ";" themselves (svg+xml;utf8)
+    root = re.sub(r"\n[ \t]*--nier-(deco|ctl-[a-z]+):[^\n]*", "", root)   # ctl: controller art only
     root = re.sub(r"[ \t]+\n", "\n", root)
     root = re.sub(r"\n\s*\n+", "\n", root)
     media = re.findall(r"@media \([^)]*resolution[^{]*\{[^{}]*\{[^{}]*\}\s*\}", css)

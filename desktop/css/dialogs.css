@@ -633,6 +633,7 @@ html:not(.ModalDialogPopup) .ModalPosition_Content > .DialogContent {
   border-radius: 0 !important;
 }
 :is(.PopupFullWindow, .ModalPosition) .appproperties_WorkshopItemRow :is(.appproperties_Details, .appproperties_NameText, a) { color: inherit !important; }
+:is(.PopupFullWindow, .ModalPosition) .appproperties_WorkshopItemRow .appproperties_WorkshopItemTagsContainer { color: var(--nier-ink-soft) !important; }
 :is(.PopupFullWindow, .ModalPosition) .appproperties_WorkshopItemRow .appproperties_WorkshopHeader {
   background: transparent !important;
   box-shadow: inset 0 -1px 0 var(--nier-line) !important;
