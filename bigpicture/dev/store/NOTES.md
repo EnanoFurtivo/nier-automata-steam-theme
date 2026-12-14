@@ -134,6 +134,31 @@ the same way first does.
   cards the ink bar, every discount salmon, calendar media printed, 0 console errors. Fixed after
   it: a focused calendar day had no frame on screen (computed, but covered): Valve zooms its
   picture 5% on focus, past the day's edge; the zoom is now clipped to the day.
+- 2026-12-14, Steam Deck (stable), main 9dd077c (5a39d5f): the signed-in recommendations'
+  title is the client's title, the offline frames muted ink, the section headings unchanged;
+  0 off-palette (the checks now count the mint and the salmon as the palette's).
+- 2026-12-14, Steam Deck (stable), main e7cb739 (fa20006): the recommendations' pointer gone,
+  the friends' online and in-game frames mint, about's dots mint squares. Changed after it:
+  the signed-in title "Recommended for ..." (an h2.pageheader straight in the page_content,
+  no page header) takes the client's title; the offline frames (Steam's dark grey) are the
+  muted ink.
+- 2026-12-14, Steam Deck (stable), main 742cef2 (17071d9, the third coverage set), 0
+  off-palette, one mark per step: the labs' logo, headings and buttons at rest; the gift
+  cards' title and mark; the recommendations' section headings (18px, not the title); about's
+  marks, icons and illustrations. Changed after it: the recommendations' pointer touched the
+  smaller heading's letters: none; the friends' avatars kept Steam's blue and green status
+  frames: mint, as the client's friends list; about's "Online" and "Playing now" dots had
+  been cleared: mint squares. Not seen: a labs experiment button focused (the pad walks the
+  cards' column; offline it is the ink bar).
+- 2026-12-14, TV (4K), main 8c25364 (9a7883c): the curators' heading reads "MENTORES
+  RECOMENDADOS" (the bold word bold), hairline and More as before.
+- 2026-12-14, TV (4K), main a1ef9ce (01aa3fb): the category's DLC section at full ink (its
+  art does not show there: the gradient-and-picture rule clears it), its heading link focused
+  cream on the ink bar (the pad still skips that link: given the class by script); the
+  curators' heading with its hairline to More, More's label ink at rest, the ink bar focused.
+  Changed after it: in Spanish the curators' bold word is the second ("MENTORES
+  RECOMENDADOS") and the space before it was lost as well: the bold word has no box of its
+  own now, so the heading's text is one flex item in every language.
 - 2026-12-14, TV (4K), main 2e1f356 (93ee0df), recheck of the TV look: the report flag is the
   ink bar only; the right column's panels framed on all four sides; "DLC para tus juegos"
   with its hairline to "Ver todo"; the specials headings beside a subtitle with theirs, and
@@ -309,8 +334,21 @@ names its base game and is not behind the age check:
 - `news`: fine, but for the "See all upcoming" count badge, a slate box Steam paints by hashed
   classes only (left as is). Sign In there is dimmed because it is disabled when signed out.
 
-Not seen in Big Picture yet: recommended, the discovery queue page, labs, gift cards, vr,
-about, login.
+A third set (6 loads): `digitalgiftcards`, `labs`, `recommended`, `vr`, `about`, and
+`explore` (signed out it lands on the login page, left alone):
+
+- `h2.pageheader` is a page title only in a page header (`.page_header_ctn`): the
+  recommendations page sets it on its sections, which take the group heading (18px).
+- gift cards: the title takes the client's title, the white Steam mark above it is ink.
+- labs: the headings (h1s) take the group heading; the experiments' buttons, floating on a
+  black shadow, are strips at rest; the blue Steam Labs logo is ink.
+- recommendations: the highlight's blue pointer up to its heading is the line.
+- about: the white Steam and Steamworks marks and the platform icons are ink, the navy
+  illustrations printed as the store's other art.
+- vr: fine (a genre-like hub; the trailer's poster did not load offline).
+
+Not seen in Big Picture: the login page (it needs a signed-out session, and the session
+profile stays signed in), the discovery queue's landing (signed in only).
 
 ## Open
 
