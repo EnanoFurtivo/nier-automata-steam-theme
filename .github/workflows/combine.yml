@@ -57,7 +57,7 @@ jobs:
       - name: "2. Merge into main (--no-ff)"
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           area_sha=$(git rev-parse HEAD)
           git checkout -q -B main origin/main
           if git merge-base --is-ancestor "$area_sha" HEAD; then

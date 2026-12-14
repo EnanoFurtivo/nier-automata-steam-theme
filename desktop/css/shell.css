@@ -67,7 +67,8 @@
   color: var(--nier-paper-hi) !important;
 }
 .steamdesktop_WindowControls svg,
-.steamdesktop_WindowControls svg * { fill: currentColor !important; stroke: currentColor; }
+.steamdesktop_WindowControls svg * { fill: currentColor !important; stroke: currentColor !important; }
+.steamdesktop_WindowControls svg :is(rect, polyline) { fill: none !important; }
 .steamdesktop_WindowControls .title-area-highlight { background: transparent !important; }
 .supernav_SuperNavMenu {
   --nier-fh: 26px;
@@ -95,9 +96,10 @@
 }
 .supernav_SuperNavMenu .supernav_MenuButton::after,
 .supernav_Selected::after { display: none !important; }
-.supernav_Arrow svg,
-.supernav_Arrow svg * { fill: var(--nier-ink) !important; }
+.supernav_Arrow,
+.supernav_Arrow * { fill: var(--nier-ink) !important; }
 .supernav_Arrow.supernav_Disabled { opacity: 0.35 !important; }
+.steamdesktop_URLBarReplacement { background: transparent !important; box-shadow: none !important; }
 .steamdesktop_URLBar {
   background: transparent !important;
   color: var(--nier-ink-soft) !important;
@@ -111,6 +113,7 @@
   background: var(--nier-strip) !important;
   color: var(--nier-ink) !important;
 }
+.bottombar_BottomBar { box-shadow: none !important; }
 .bottombar_BottomBarContainer {
   box-shadow: 0 -1px 0 var(--nier-line), 0 -4px 0 -1px var(--nier-ink) !important;
 }
@@ -135,3 +138,42 @@
 .bottombar_Text,
 .bottombar_StatusLine,
 .bottombar_Percentage { color: inherit !important; }
+.bottombar_Icon { color: inherit !important; }
+.bottombar_Queue { color: var(--nier-ink-soft) !important; }
+.bottombar_DownloadStatus:hover .bottombar_Queue { color: inherit !important; }
+.updatealert_Alert {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  box-shadow: inset 0 1px 0 var(--nier-paper-hi), inset 0 -1px 0 var(--nier-paper-hi) !important;
+}
+.updatealert_Alert :is(.updatealert_PrimaryMessage, .updatealert_SecondaryMessage) { color: var(--nier-paper-hi) !important; }
+.updatealert_PrimaryMessage { letter-spacing: 0.14em; text-transform: uppercase; }
+.updatealert_SecondaryMessage { opacity: 0.8; }
+.updatealert_AlertButton {
+  background: transparent !important;
+  color: var(--nier-paper-hi) !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 0 0 1px var(--nier-paper-hi) !important;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.updatealert_AlertButton:hover {
+  background: var(--nier-paper-hi) !important;
+  color: var(--nier-ink) !important;
+}
+.titlebarcontrols_Icon { color: inherit !important; }
+.titlebarcontrols_NotificationsButton.titlebarcontrols_NoNew:not(:hover) { color: var(--nier-ink-mute) !important; }
+.smartscrollcontainer_ScrollToTopButton > div {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  border-radius: 0 !important;
+  box-shadow: 0 0 0 1px var(--nier-ink), 0 0 0 3px var(--nier-paper), 0 0 0 4px var(--nier-ink), var(--nier-shadow) !important;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-shadow: none !important;
+  transform: translateY(-8px);   
+}
+.smartscrollcontainer_ScrollToTopButton:hover > div {
+  background: var(--nier-paper-hi) !important;
+  color: var(--nier-ink) !important;
+}

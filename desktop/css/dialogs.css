@@ -17,6 +17,7 @@ html:not(.ModalDialogPopup) .ModalPosition_Content > .DialogContent {
     var(--nier-paper) !important;
   box-shadow: 0 0 0 1px var(--nier-ink), var(--nier-shadow) !important;
 }
+.ModalOverlayBackground { background: rgba(74, 71, 64, 0.6) !important; }
 :is(.PopupFullWindow, .ModalPosition) :is(
   .ModalPosition_Content,
   .DialogContent,
@@ -598,3 +599,7 @@ html:not(.ModalDialogPopup) .ModalPosition_Content > .DialogContent {
 :is(.PopupFullWindow, .ModalPosition) ._zzZzSSlx_DlcHeader * { color: inherit !important; }
 :is(.PopupFullWindow, .ModalPosition) ._zzZzSSlx_DlcHeader :is(svg, svg *) { fill: currentColor !important; }
 :is(.PopupFullWindow, .ModalPosition) ._XZbDzoMh_Gloss { display: none !important; }
+:is(.PopupFullWindow, .ModalPosition) .savecollectiondialog_Description { color: var(--nier-ink-soft) !important; }
+[class~="ModalPosition_Dismiss"] .closeButton svg line { stroke: var(--nier-ink) !important; }
+[class~="ModalPosition_Dismiss"] .closeButton:hover { background: var(--nier-ink) !important; }
+[class~="ModalPosition_Dismiss"] .closeButton:hover svg line { stroke: var(--nier-paper-hi) !important; }

@@ -86,9 +86,10 @@ html.contextmenu_ContextMenuPopup .contextmenu_contextMenu {
 .titlebarcontrols_LogoutButton,
 .rootmenu_StatusEntry { position: relative; color: inherit !important; }
 
-/* hover, keyboard focus and the parent of an open sub menu: the NieR focus bar */
-.contextmenu_contextMenuItem:not(.disabled):not(.menu_Disabled):not(.contextmenu_MenuSectionHeader):is(:hover, .contextmenu_active, .gpfocus),
-.menu_MenuItem.menu_Item:not(.disabled):not(.menu_Disabled):is(:hover, .gpfocus) {
+/* hover, keyboard focus and the parent of an open sub menu: the NieR focus bar. Arrow keys
+   move Steam's focus class (.gpfocus); :focus-visible covers native focus as well */
+.contextmenu_contextMenuItem:not(.disabled):not(.menu_Disabled):not(.contextmenu_MenuSectionHeader):is(:hover, .contextmenu_active, .gpfocus, :focus-visible),
+.menu_MenuItem.menu_Item:not(.disabled):not(.menu_Disabled):is(:hover, .gpfocus, :focus-visible) {
   background-color: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
   border-style: solid !important;
@@ -100,8 +101,8 @@ html.contextmenu_ContextMenuPopup .contextmenu_contextMenu {
 }
 /* the cursor pod, in the gutter; it carries the tear (it takes no pointer events, so the
    hover box never moves). A label inside the option tears too. */
-.contextmenu_contextMenuItem:not(.disabled):not(.menu_Disabled):not(.contextmenu_MenuSectionHeader):is(:hover, .contextmenu_active, .gpfocus)::before,
-.menu_MenuItem.menu_Item:not(.disabled):not(.menu_Disabled):is(:hover, .gpfocus)::before {
+.contextmenu_contextMenuItem:not(.disabled):not(.menu_Disabled):not(.contextmenu_MenuSectionHeader):is(:hover, .contextmenu_active, .gpfocus, :focus-visible)::before,
+.menu_MenuItem.menu_Item:not(.disabled):not(.menu_Disabled):is(:hover, .gpfocus, :focus-visible)::before {
   content: "";
   position: absolute;
   left: -27px;
@@ -113,9 +114,12 @@ html.contextmenu_ContextMenuPopup .contextmenu_contextMenu {
   pointer-events: none;
   animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1;
 }
-.contextmenu_contextMenuItem:not(.disabled):not(.menu_Disabled):is(:hover, .contextmenu_active, .gpfocus) > :is(.contextmenu_Label, .titlebarcontrols_LogoutButton, .rootmenu_StatusEntry) {
+.contextmenu_contextMenuItem:not(.disabled):not(.menu_Disabled):is(:hover, .contextmenu_active, .gpfocus, :focus-visible) > :is(.contextmenu_Label, .titlebarcontrols_LogoutButton, .rootmenu_StatusEntry) {
   animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1, var(--nier-glitch-text) var(--nier-glitch-time) steps(1, end) 1;
 }
+
+/* the bar already marks the focused option: no browser focus ring on top of it */
+:is(.contextmenu_contextMenuItem, .menu_MenuItem):focus-visible { outline: none !important; }
 
 /* unavailable options: muted ink on the same bar, no focus */
 .contextmenu_contextMenuItem:is(.disabled, .menu_Disabled),

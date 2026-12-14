@@ -29,6 +29,9 @@ html:not(.ModalDialogPopup) .ModalPosition_Content > .DialogContent {
     var(--nier-paper) !important;
   box-shadow: 0 0 0 1px var(--nier-ink), var(--nier-shadow) !important;
 }
+/* the veil behind those modals: warm ink instead of Steam's 80% black, so the page behind
+   reads as dimmed paper rather than a hole */
+.ModalOverlayBackground { background: rgba(74, 71, 64, 0.6) !important; }
 /* Steam's dark slabs: the columns and the page body are see-through, one sheet of paper */
 :is(.PopupFullWindow, .ModalPosition) :is(
   .ModalPosition_Content,
@@ -724,3 +727,11 @@ html:not(.ModalDialogPopup) .ModalPosition_Content > .DialogContent {
 :is(.PopupFullWindow, .ModalPosition) ._zzZzSSlx_DlcHeader * { color: inherit !important; }
 :is(.PopupFullWindow, .ModalPosition) ._zzZzSSlx_DlcHeader :is(svg, svg *) { fill: currentColor !important; }
 :is(.PopupFullWindow, .ModalPosition) ._XZbDzoMh_Gloss { display: none !important; }
+
+/* --- New collection (main window modal): the type cards' copy is light grey-blue ---------- */
+:is(.PopupFullWindow, .ModalPosition) .savecollectiondialog_Description { color: var(--nier-ink-soft) !important; }
+/* the modal's close X: grey-blue strokes, almost lost on paper (ModalPosition_Dismiss is a
+   plain class the build does not know, hence the attribute selector) */
+[class~="ModalPosition_Dismiss"] .closeButton svg line { stroke: var(--nier-ink) !important; }
+[class~="ModalPosition_Dismiss"] .closeButton:hover { background: var(--nier-ink) !important; }
+[class~="ModalPosition_Dismiss"] .closeButton:hover svg line { stroke: var(--nier-paper-hi) !important; }
