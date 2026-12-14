@@ -1449,6 +1449,11 @@ html.GamepadMode body #FeatureTarget_family-management div:has(> div > [class~='
 }
 html.GamepadMode body #FeatureTarget_family-management div:has(> div > [class~='avatarHolder']) > div > div > svg :is(path, circle, rect) { fill: currentColor !important; }
 html.GamepadMode body #FeatureTarget_family-management [class~='avatarHolder'] > img { box-shadow: none !important; }
+/* its tabs (Manage, Library, Requests, ...) all wore the same line, so once focus left the strip
+   nothing showed the open one: as the store's section tabs, a faint rule under the others and
+   the ink rule under the open one; the focused tab stays the ink bar */
+html.GamepadMode body #FeatureTarget_family-management div:has(> [class~='ActiveTab']) > div:not(.gpfocus) { border-bottom-color: rgba(74, 71, 64, 0.19) !important; }
+html.GamepadMode body #FeatureTarget_family-management div:has(> [class~='ActiveTab']) > [class~='ActiveTab']:not(.gpfocus) { border-bottom-color: var(--nier-ink) !important; }
 
 /* Valve's own focus marks that would show through: outline rings and the white :focus face.
    On the React pages the ring is an empty div the nav script moves over the focused element

@@ -974,6 +974,8 @@ html.GamepadMode body #FeatureTarget_family-management div:has(> div > [class~='
 }
 html.GamepadMode body #FeatureTarget_family-management div:has(> div > [class~='avatarHolder']) > div > div > svg :is(path, circle, rect) { fill: currentColor !important; }
 html.GamepadMode body #FeatureTarget_family-management [class~='avatarHolder'] > img { box-shadow: none !important; }
+html.GamepadMode body #FeatureTarget_family-management div:has(> [class~='ActiveTab']) > div:not(.gpfocus) { border-bottom-color: rgba(74, 71, 64, 0.19) !important; }
+html.GamepadMode body #FeatureTarget_family-management div:has(> [class~='ActiveTab']) > [class~='ActiveTab']:not(.gpfocus) { border-bottom-color: var(--nier-ink) !important; }
 html.GamepadMode body :focus { outline: none !important; }
 html.GamepadMode body div:empty[style*="left:"][style*="top:"][style*="width:"][style*="height:"] {
   outline: none !important;
