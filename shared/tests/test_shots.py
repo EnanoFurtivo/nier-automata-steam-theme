@@ -221,6 +221,7 @@ class CaptureTest(LibraryCase):
         self.assertEqual(shots.default_theme("storepages-bigpicture"), "bigpicture")
         self.assertEqual(shots.default_theme("desktop-tests"), "desktop")
         self.assertIsNone(shots.default_theme("shared"))
+        self.assertEqual(shots.default_theme("deck"), "bigpicture")
         self.assertEqual(shots.default_machine({}), "pc")
         self.assertEqual(shots.default_machine({"NIER_CDP": "127.0.0.1:18080"}), None)
         self.assertEqual(shots.default_machine({"NIER_CDP": "127.0.0.1:18080",

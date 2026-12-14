@@ -1,0 +1,10 @@
+/* ==========================================================================
+   NieR-Automata · Steam Deck              tabs: everywhere (as base.css)
+   Placeholder: no Deck rules yet. This folder, its output (css/deck/) and
+   bigpicture/dev/deck/ belong to the deck branch (shared/docs/DEVELOPMENT.md,
+   "Deck lane"). Injected right after base.css and controls.css, so its rules
+   can override them.
+   Every rule goes inside an @media block that matches the Deck's viewport
+   (1280x800, 16:10), never a device check: a docked Deck on a TV must get the
+   TV look. shared/tests/test_deck_scope.py fails on any rule outside @media.
+   ========================================================================== */

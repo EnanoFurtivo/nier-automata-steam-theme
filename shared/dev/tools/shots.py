@@ -261,8 +261,12 @@ def default_lane(branch):
 
 
 def default_theme(branch):
-    """bigpicture or desktop when the branch name names exactly one of them."""
-    found = [t for t in ("bigpicture", "desktop") if t in (branch or "")]
+    """bigpicture or desktop when the branch name names exactly one of them (the deck lane's
+    branches are Big Picture's)."""
+    branch = branch or ""
+    if branch == "deck" or branch.startswith("deck-"):
+        return "bigpicture"
+    found = [t for t in ("bigpicture", "desktop") if t in branch]
     return found[0] if len(found) == 1 else None
 
 
