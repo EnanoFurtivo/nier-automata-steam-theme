@@ -1,2 +1,42 @@
 /* NieR-Automata theme for CSS Loader. Generated from bigpicture/dev/src/deck/deck.css by bigpicture/dev/build.py: edit the source, not this file. */
-
+@media (max-height: 600px) {
+  :root {
+    --nier-guard:
+      linear-gradient(var(--nier-ink), var(--nier-ink)) 0 0 / 100% 2px no-repeat,
+      repeating-linear-gradient(90deg, transparent 0 20px, var(--nier-ink) 20px 31px, transparent 31px 52px) 0 1px / 100% 4px no-repeat,
+      radial-gradient(circle at 43px 7.5px, var(--nier-ink) 1.6px, transparent 2.1px) 0 0 / 52px 16px repeat-x,
+      radial-gradient(circle at 49.5px 7.5px, var(--nier-ink) 1.6px, transparent 2.1px) 0 0 / 52px 16px repeat-x,
+      radial-gradient(circle at 46.25px 12.75px, var(--nier-ink) 1.6px, transparent 2.1px) 0 0 / 52px 16px repeat-x;
+  }
+  :root .header_Header::after,
+  :root .footer_BasicFooter::before { height: 16px; }
+  :root .BasicUI:not([style*="--basicui-header-height: 0px"]) {
+    --basicui-header-height: 58px !important;
+  }
+  :root .BasicUI:not([style*="--gamepadui-current-footer-height: 0px"]) {
+    --gamepadui-current-footer-height: 66px !important;
+  }
+  :root .footer_BasicFooter {
+    left: 14px !important;
+    right: 14px !important;
+    bottom: 4px !important;
+  }
+  :root .footer_BasicFooter.footer_Relative { margin: 0 14px !important; }
+  :root .footer_BasicFooter::before {
+    bottom: calc(100% + 2px);
+    left: -14px;
+    right: -14px;
+  }
+  :root .actionbuttonlegenditem_ActionButtonLabel {
+    font-size: 13px !important;
+    letter-spacing: 0.1em !important;
+  }
+  :root .mainbrowser_MainBrowserContainer { bottom: 25px !important; }
+  :root .BasicUI:not([style*="--gamepadui-current-footer-height: 0px"]) .quickaccessmenu_ViewPlaceholder { bottom: 66px !important; }
+  :root .gamepadtoasts_GamepadToastPlaceholder:not(.gamepadtoasts_PositionTop) { bottom: 62px !important; }
+  :root .quickaccessmenu_QuickAccessMenu:not(.quickaccessmenu_HeaderAndFooterVisible) {
+    --nier-qam-screen-h: calc(100vh + 124px);
+    --nier-qam-top: 58px;
+  }
+  :root .mainmenu_Menu { clip-path: inset(calc(58px - var(--nier-mm-top)) 0 66px 0); }
+}

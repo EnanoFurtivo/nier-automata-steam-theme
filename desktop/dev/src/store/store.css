@@ -399,7 +399,8 @@ html body :is([data-featuretarget="store-menu-v7"] > div > div > div > .Panel,
   backdrop-filter: none !important;
   box-shadow: 0 1px 0 var(--nier-line) !important;
 }
-html body [data-featuretarget="store-menu-v7"] form { background: transparent !important; }
+html body :is([data-featuretarget="store-menu-v7"], [role="navigation"]) form,
+html body form[role="search"] { background: transparent !important; }
 
 /* the wide banner under the main carousel is art the page sets on the link's class */
 html body a.home_page_takeunder { filter: var(--nier-art-filter, none); }
@@ -738,3 +739,43 @@ html body button svg :is(path, g, rect, circle, polygon) {
 html body :is(img[src*="/economy/"], img[src*="/items/"], iframe[src*="youtube"]) {
   filter: var(--nier-art-filter, none) !important;
 }
+
+/* ==========================================================================
+   third pass: leftovers from the audits and the client captures
+   ========================================================================== */
+
+/* class-less links that wrap a capsule (art, price blocks): base.css underlines plain text
+   links, and the underline would run under every price inside */
+html body a:not([class]):has(img, div),
+html body a:not([class]):has(img, div):hover { text-decoration: none !important; }
+
+/* "Is this game relevant to you?" (signed in): Steam's green tick, red cross and yellow mark
+   in front of each reason, in ink */
+html body p.reason::before { filter: grayscale(1) brightness(0.35); }
+
+/* "already in your library" (signed in): the band Steam paints green, as a strip */
+html body .game_area_already_owned { background: var(--nier-strip) !important; }
+
+/* the DLC list's "see all" arrow (a picture, gone with the blanket rule): a small ink triangle */
+html body #dlc_show_all_link .pulldown::after {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 5px;
+  margin-left: 6px;
+  vertical-align: middle;
+  background: currentColor !important;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+/* Points Shop: the points coin by every price is a blue-grey SVG with its own fills: printed in
+   the palette, keeping its shape */
+html body [data-featuretarget="points-shop"] svg:not([class*="SVGIcon_"]) {
+  filter: grayscale(1) brightness(0.5) sepia(0.3);
+}
+
+/* reviews (React, its feature target is stable): the blue and red thumbs, award marks and the
+   rules under its links follow the ink */
+html body [data-featuretarget="appreviews"] svg { color: inherit !important; fill: currentColor !important; }
+html body [data-featuretarget="appreviews"] svg :is(path, g, polygon, circle, rect) { fill: currentColor !important; }
+html body [data-featuretarget="appreviews"] a { border-color: var(--nier-line) !important; }

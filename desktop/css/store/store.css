@@ -293,7 +293,8 @@ html body :is([data-featuretarget="store-menu-v7"] > div > div > div > .Panel,
   backdrop-filter: none !important;
   box-shadow: 0 1px 0 var(--nier-line) !important;
 }
-html body [data-featuretarget="store-menu-v7"] form { background: transparent !important; }
+html body :is([data-featuretarget="store-menu-v7"], [role="navigation"]) form,
+html body form[role="search"] { background: transparent !important; }
 html body a.home_page_takeunder { filter: var(--nier-art-filter, none); }
 html body a.store_main_capsule { box-shadow: none !important; }
 html body .main_reason_topseller img { filter: brightness(0) opacity(0.7); }
@@ -522,3 +523,23 @@ html body button svg :is(path, g, rect, circle, polygon) {
 html body :is(img[src*="/economy/"], img[src*="/items/"], iframe[src*="youtube"]) {
   filter: var(--nier-art-filter, none) !important;
 }
+html body a:not([class]):has(img, div),
+html body a:not([class]):has(img, div):hover { text-decoration: none !important; }
+html body p.reason::before { filter: grayscale(1) brightness(0.35); }
+html body .game_area_already_owned { background: var(--nier-strip) !important; }
+html body #dlc_show_all_link .pulldown::after {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 5px;
+  margin-left: 6px;
+  vertical-align: middle;
+  background: currentColor !important;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+html body [data-featuretarget="points-shop"] svg:not([class*="SVGIcon_"]) {
+  filter: grayscale(1) brightness(0.5) sepia(0.3);
+}
+html body [data-featuretarget="appreviews"] svg { color: inherit !important; fill: currentColor !important; }
+html body [data-featuretarget="appreviews"] svg :is(path, g, polygon, circle, rect) { fill: currentColor !important; }
+html body [data-featuretarget="appreviews"] a { border-color: var(--nier-line) !important; }
