@@ -162,14 +162,21 @@ nothing there. `shared/dev/tools/beta_map.py` makes a local mapping to test with
 
     # steamui/ of the stable build the translations describe, and of the beta build
     python3 -m shared.dev.tools.beta_map map --stable STABLE/steamui --beta BETA/steamui \
-        --translations stable.json --out beta-local.json --report report.json
-    # rewrite a built css/ the way CSS Loader would with that file
+        --translations stable.json --out beta-local.json --hash-map hash-map.json \
+        --report report.json
+    # rewrite a built css/ the way CSS Loader would with that file, plus the
+    # previous-hash fallbacks ([class~='hash']) from the hash map
     python3 -m shared.dev.tools.beta_map translate --translations beta-local.json \
-        --src bigpicture/css --out /tmp/css-beta
+        --hash-map hash-map.json --src bigpicture/css --out /tmp/css-beta
 
 Copy only `*.js` and `css/*.css` of each `~/.local/share/Steam/steamui`. A hash is mapped only
-when the export objects and the stylesheets agree (or one of them settles it alone); ties and
-misses go to the report. Load the translated `css/` on the beta machine in place of the theme's
+when the export objects and the stylesheets agree (or one of them settles it alone); what they
+leave unmapped or tied gets a second look where the beta JS uses the class (Rolldown inlines
+class strings) and in compound selectors next to classes already mapped. Ties and misses go to
+the report, never a guess. `beta-local.json` gets the latest hash of each list; the hash map
+(`{stable hash: beta hash}`) also holds the previous hashes the stable client still uses, which
+`prev_hash_needed.txt` names emit as `[class~='hash']` fallbacks that CSS Loader never rewrites,
+so pass it to `translate`. Load the translated `css/` on the beta machine in place of the theme's
 own (never edit CSS Loader's `css_translations.json`), and run tests with
 `NIER_TRANSLATIONS=beta-local.json`. Never commit a translated `css/`: the beta branches must
 still build with DeckThemes' `beta.json`.
