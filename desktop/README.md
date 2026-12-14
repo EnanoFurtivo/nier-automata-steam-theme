@@ -1,7 +1,8 @@
 # NieR:Automata for the Steam desktop client
 
 A [CSS Loader](https://docs.deckthemes.com/) theme that dresses the **desktop** Steam client
-(library, game pages, friends and chat, menus, Settings) like the NieR:Automata menus: beige
+(library, game pages, friends and chat, menus, Settings, and the store pages it shows) like
+the NieR:Automata menus: beige
 paper with a fine square grid, the backdrop's long diagonals and arcs, ink text, translucent
 option bars, and the game's focus bar (a solid ink bar with cream text, thin rules above and
 below, and the NieR cursor outside it) on hover and on the selected item, with an optional
@@ -10,9 +11,9 @@ short glitch.
 It is the desktop sister of the Big Picture / game mode theme in this repository and uses the
 same palette and tokens.
 
-This is an unofficial fan theme. It is not affiliated with Square Enix or PlatinumGames and
-uses no game assets: the typefaces are M PLUS 1p and Zen Kaku Gothic New, both free under the
-SIL Open Font License.
+This is an unofficial fan theme. It is not affiliated with or endorsed by Square Enix,
+PlatinumGames or Valve, and uses no game assets: the typefaces are M PLUS 1p and Zen Kaku
+Gothic New, both free under the SIL Open Font License.
 
 ## Options
 
@@ -30,10 +31,16 @@ or the CSS Loader desktop app). The option labels are in Spanish, like the Big P
 
 1. Install Decky Loader and, from its store, CSS Loader. On a desktop Linux distro, open Big
    Picture once to reach the Decky store; CSS Loader then also styles the desktop client.
-2. Install the theme from the DeckThemes store, or copy this folder, with its linked fonts and
-   art, to `~/homebrew/themes/NieR-Automata Desktop`
-   (`cp -rL desktop "$HOME/homebrew/themes/NieR-Automata Desktop"`).
+2. The theme is not on the DeckThemes store yet. Copy this folder, with its linked fonts and
+   art, to `~/homebrew/themes/NieR-Automata Desktop`. From the repository root (the same
+   command updates an existing copy):
+
+   ```sh
+   cp -rL desktop/. "$HOME/homebrew/themes/NieR-Automata Desktop"
+   ```
 3. Turn on **NieR:Automata Desktop** in CSS Loader.
+
+The Steam beta client is not supported yet: the theme targets the stable client.
 
 ## Turn it off
 
@@ -77,5 +84,5 @@ MIT (see `LICENSE` at the repository root).
 - Typefaces: [M PLUS 1p](https://fonts.google.com/specimen/M+PLUS+1p) and
   [Zen Kaku Gothic New](https://fonts.google.com/specimen/Zen+Kaku+Gothic+New), SIL OFL 1.1
   (license files in `fonts/`, that is `shared/fonts/`).
-- NieR:Automata belongs to Square Enix / PlatinumGames. This theme is not affiliated with them
-  and uses none of the game's assets.
+- NieR:Automata belongs to Square Enix / PlatinumGames. This theme is not affiliated with or
+  endorsed by Square Enix, PlatinumGames or Valve, and uses none of the game's assets.

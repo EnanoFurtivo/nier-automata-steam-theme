@@ -15,9 +15,20 @@
 }
 .steamdesktop_TopBar {
   background: var(--nier-strip) !important;
-  box-shadow: 0 2px 0 var(--nier-ink) !important;
+  box-shadow: none !important;
   position: relative;
   z-index: 2;
+  margin-bottom: 26px !important;
+}
+.steamdesktop_TopBar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 24px;
+  background: var(--nier-guard);
+  pointer-events: none;
 }
 .steamdesktop_TitleBar,
 .steamdesktop_SuperNavBar {
@@ -141,13 +152,20 @@
 .steamdesktop_URLBar .steamdesktop_CertError { color: var(--nier-red) !important; }
 .bottombar_BottomBarContainer,
 .bottombar_BottomBar { color: var(--nier-ink) !important; }
-.bottombar_BottomBar {
-  background: var(--nier-strip) !important;
-  box-shadow: none !important;
-}
 .bottombar_BottomBarContainer {
   background: transparent !important;
-  box-shadow: 0 -2px 0 var(--nier-ink) !important;
+  box-shadow: none !important;
+  padding: 6px 16px 8px !important;
+}
+.bottombar_BottomBar {
+  background:
+    linear-gradient(var(--nier-ink), var(--nier-ink)) right 5px bottom 4px / 7px 7px no-repeat,
+    linear-gradient(var(--nier-ink), var(--nier-ink)) 0 0 / 3px 100% no-repeat,
+    linear-gradient(var(--nier-ink), var(--nier-ink)) 6px 0 / 3px 100% no-repeat,
+    var(--nier-paper-lt) !important;
+  box-shadow: 2px 3px 0 rgba(74, 71, 64, 0.25) !important;
+  padding-left: 12px !important;
+  padding-right: 16px !important;
 }
 .bottombar_AddGameButton,
 .bottombar_FriendsButton,
