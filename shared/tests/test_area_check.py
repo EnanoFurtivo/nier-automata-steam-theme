@@ -29,6 +29,50 @@ class OwnerTests(unittest.TestCase):
         for path, area in cases.items():
             self.assertEqual(area_check.owner(path), area, path)
 
+    def test_store_owners(self):
+        cases = {
+            "desktop/dev/src/store/store.css": "storepages-desktop",
+            "desktop/dev/src/store/generated/store-assets.css": "storepages-desktop",
+            "desktop/css/store/store.css": "storepages-desktop",
+            "desktop/css/store/generated/store-assets.css": "storepages-desktop",
+            "desktop/dev/store/store_fonts.py": "storepages-desktop",
+            "bigpicture/dev/src/store/store.css": "storepages-bigpicture",
+            "bigpicture/css/store/store.css": "storepages-bigpicture",
+            "bigpicture/dev/store/tool.py": "storepages-bigpicture",
+            # theme.json, the theme's other files and look-alike names stay with the theme
+            "desktop/theme.json": "desktop", "bigpicture/theme.json": "bigpicture",
+            "desktop/css/base.css": "desktop", "desktop/dev/build.py": "desktop",
+            "desktop/dev/src/storefront.css": "desktop", "desktop/css/store.css": "desktop",
+            "desktop/dev/store_fonts.py": "desktop", "bigpicture/css/storex/a.css": "bigpicture",
+            # store folders only count under the theme folders
+            "shared/dev/store/x.py": "shared", "css/store/a.css": "shared",
+        }
+        for path, area in cases.items():
+            self.assertEqual(area_check.owner(path), area, path)
+
+    def test_store_lanes_and_themes_exclude_each_other(self):
+        store = ["desktop/dev/src/store/store.css", "desktop/css/store/store.css",
+                 "desktop/dev/store/store_fonts.py"]
+        theme = ["desktop/theme.json", "desktop/css/base.css", "desktop/dev/src/base.css"]
+        other = ["bigpicture/css/store/store.css", "shared/dev/build.py"]
+        self.assertEqual(area_check.outside("storepages-desktop", store + theme + other), theme + other)
+        self.assertEqual(area_check.outside("desktop", store + theme + other), store + other)
+        self.assertEqual(area_check.outside("storepages-bigpicture", store + theme + other),
+                         store + theme + other[1:])
+        # beta branches keep their whole theme folder, store included
+        self.assertEqual(area_check.outside("beta-desktop", store + theme + other), other)
+
+    def test_owners_cli(self):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            status = area_check.main(["--owners"], stdin=io.StringIO(
+                "desktop/css/store/store.css\n\nbigpicture/css/base.css\nREADME.md\n"))
+        self.assertEqual(status, 0)
+        self.assertEqual(out.getvalue(), "storepages-desktop\tdesktop/css/store/store.css\n"
+                         "bigpicture\tbigpicture/css/base.css\nshared\tREADME.md\n")
+        with contextlib.redirect_stderr(io.StringIO()):
+            self.assertEqual(area_check.main(["--owner"]), 2)
+
     def test_outside(self):
         paths = ["bigpicture/css/a.css", "shared/dev/build.py", "README.md", "desktop/x"]
         self.assertEqual(area_check.outside("bigpicture", paths),
@@ -102,6 +146,24 @@ class DiffTests(unittest.TestCase):
         self.git("checkout", "-q", "bigpicture")
         self.git("merge", "-q", "--no-edit", "main")
         self.assertEqual(self.check("bigpicture"), 0)
+
+    def test_store_lane_diff(self):
+        self.git("checkout", "-q", "main")
+        self.write("desktop/theme.json", "{}\n")
+        self.write("desktop/dev/src/store/store.css", "a\n")
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "desktop with a store")
+        self.git("checkout", "-q", "-b", "storepages-desktop")
+        self.write("desktop/dev/src/store/store.css", "b\n")
+        self.write("desktop/css/store/store.css", "b\n")
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "store work")
+        self.assertEqual(self.check("storepages-desktop"), 0)
+        self.assertEqual(self.check("desktop"), 1)       # the theme branch may not do this
+        self.assertEqual(self.check("beta-desktop"), 0)  # the beta branch may
+        self.write("desktop/theme.json", '{"inject": {}}\n')
+        self.git("commit", "-q", "-am", "manifest edit")
+        self.assertEqual(self.check("storepages-desktop"), 1)
 
     def beta_branch(self, name):
         """A beta branch cut from main, with a desktop/ file on main to work on."""

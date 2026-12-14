@@ -1,0 +1,10 @@
+/* ==========================================================================
+   NieR-Automata · store                 tab: storepages (store.steampowered.com)
+   Placeholder: nothing is themed on the store pages yet. This folder, its
+   output (css/store/) and bigpicture/dev/store/ belong to the
+   storepages-bigpicture branch (shared/docs/DEVELOPMENT.md, "Store lanes").
+   The store is Valve's web site, not the client UI: its classes are not in
+   CSS Loader's translations, and it cannot load files from the theme folder
+   (/themes_custom/...), so fonts and art have to be inlined (see
+   desktop/dev/store/store_fonts.py).
+   ========================================================================== */
