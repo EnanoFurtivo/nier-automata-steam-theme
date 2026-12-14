@@ -497,7 +497,8 @@ input.DialogInput {
 body:has(:is(.RadioButton, [role="radiogroup"] > [role="radio"],
   .familysharedcomponents_FamilyMemberRow, .contentmanagement_AppBody, .contentmanagement_InstallFolder,
   .appproperties_WorkshopItemRow .DialogCheckbox, .appproperties_UnsubscribeButton,
-  .appdetailsplaysection_SharedLibrary ._cuOVbdpY_ChooseButton, .appfilterpane_FilterStoreTag).gpfocus) .focusring_FocusRing {
+  .appdetailsplaysection_SharedLibrary ._cuOVbdpY_ChooseButton, .appfilterpane_FilterStoreTag,
+  .appfilterpane_FilterBucket).gpfocus) .focusring_FocusRing {
   outline: none !important;
   border: none !important;
   box-shadow: none !important;

@@ -284,6 +284,13 @@
   border-radius: 0 !important;
   padding: 12px 0 8px !important;
 }
+/* the pad stops on a whole panel first and A goes into it: the focused panel on the deeper
+   strip inside an ink frame (Steam: a lighter navy under its faint white focus ring) */
+.appfilterpane_FilterBucket.gpfocus {
+  background: var(--nier-strip-hi) !important;
+  outline: 2px solid var(--nier-ink) !important;
+  outline-offset: 4px;
+}
 .appfilterpane_FilterBucket .appfilterpane_FilterBucketLabel,
 .appfilterpane_SearchBucketLabel {
   display: flex;
