@@ -45,8 +45,9 @@
   white-space: nowrap;
 }
 /* the hide-keyboard key (and "Done" where it stands instead): Steam builds it as a character
-   key at the function keys' size, so it came out paper among the strip-hi function keys */
-.virtualkeyboard_KeyboardKey.virtualkeyboard_KeyboardMetaKeySize { background: var(--nier-strip-hi) !important; }
+   key at the function keys' size, so it came out paper among the strip-hi function keys. The
+   size class sits on the key's hit area, the key face inside it */
+.virtualkeyboard_KeyboardMetaKeySize > .virtualkeyboard_KeyboardKey { background: var(--nier-strip-hi) !important; }
 /* the space bar is a key like the others: a modifier surface with a clear edge, the
    Y glyph inside on the left and the layout name centred */
 .virtualkeyboard_KeyboardSpacebar {
