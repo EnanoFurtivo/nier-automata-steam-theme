@@ -1,0 +1,10 @@
+{
+  "name": "NieR Automata - City Ruins (Menu Music)",
+  "author": "EnanoFurtivo",
+  "version": "v1.0",
+  "description": "City Ruins (Rays of Light) from NieR:Automata as Steam menu music. No audio included: install it with your own copy of the track (python3 -m dev.tools.audio_pack --music <file>).",
+  "manifest_version": 1,
+  "music": true,
+  "ignore": [],
+  "id": "9e25a1d8-efd4-4be1-b543-f80f4fc623ce"
+}

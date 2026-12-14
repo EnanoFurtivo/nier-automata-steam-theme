@@ -10,7 +10,8 @@ Exit 0 when clean, 1 when something was found, 2 when it could not run. It scans
   committed, and every JPEG blob ever committed;
 - every author and committer name and email.
 
-Generic rules live here: `config_USER.json`, audio files, real home paths (`/home/` followed
+Generic rules live here: `config_USER.json`, audio files (by extension, and in the tree also
+by content: ID3, RIFF WAVE, OggS, fLaC, ftyp M4A), real home paths (`/home/` followed
 by a user name), Claude scratch paths (`/tmp/claude-` followed by the uid), authors or
 committers whose email is not a noreply address, and JPEG screenshots without the privacy
 marker (a JPEG Comment containing `nier-privacy`, written by the privacy-mode capture).
@@ -32,6 +33,7 @@ from pathlib import Path
 DENYLIST = Path("dev/tools/privacy_denylist.local")
 MARKER = b"nier-privacy"
 AUDIO = (".mp3", ".ogg", ".wav", ".flac", ".opus", ".m4a", ".aac", ".wma")
+M4A_BRANDS = (b"M4A ", b"M4B ", b"M4P ")
 JPEG = (".jpg", ".jpeg")
 # screenshots that are not JPEGs cannot carry the marker, so they are never published
 SHOT_DIRS = ("screenshots/", ".shots/")
@@ -63,6 +65,21 @@ def load_denylist(path):
         if line and not line.startswith("#"):
             out.append(line)
     return out
+
+
+def audio_kind(data):
+    """Name of the audio container the bytes start with (whatever the file is called), or None."""
+    if data[:3] == b"ID3":
+        return "MP3 (ID3)"
+    if data[:4] == b"RIFF" and data[8:12] == b"WAVE":
+        return "WAV (RIFF)"
+    if data[:4] == b"OggS":
+        return "Ogg"
+    if data[:4] == b"fLaC":
+        return "FLAC"
+    if data[4:8] == b"ftyp" and data[8:12] in M4A_BRANDS:
+        return "M4A (ftyp)"
+    return None
 
 
 def jpeg_has_marker(data):
@@ -134,6 +151,9 @@ class Checker:
             if not f.is_file():
                 continue
             data = f.read_bytes()
+            kind = audio_kind(data)
+            if kind:
+                self.add(where, f"contenido de audio ({kind})", path)
             self.check_jpeg(where, path, data)
             self.scan_text(where, data.decode("utf-8", "replace"))
         if git(self.repo, "ls-files", str(DENYLIST)).strip():

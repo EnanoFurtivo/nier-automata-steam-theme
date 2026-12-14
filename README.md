@@ -155,3 +155,12 @@ MIT (see `LICENSE`). The typefaces keep their SIL OFL 1.1 license.
   (licenses in `fonts/`).
 - NieR:Automata belongs to Square Enix / PlatinumGames. This theme is not affiliated with them
   and uses no assets from the game.
+
+## Audio (optional)
+
+Sounds and menu music come from the [Audio Loader](https://github.com/DeckThemes/SDH-AudioLoader)
+Decky plugin, not from this theme, and this repository contains no audio. Recommended setup:
+the [NieR Perfect YoRHa OS Sound FX](https://deckthemes.com/themes/view?themeId=622f7fe1-9984-4383-9964-03e3177c5b7c)
+pack by Who!#6464, plus City Ruins as menu music from a file you own, installed with
+`python3 -m dev.tools.audio_pack --music <your-file>` (music volume 0.15). Details and known
+issues: [docs/AUDIO.md](docs/AUDIO.md).
