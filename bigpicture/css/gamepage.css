@@ -96,6 +96,7 @@
   box-shadow: var(--nier-shadow) !important;
   outline: none !important;
 }
+._tUxgBulx_ShortDateAndTime { color: var(--nier-ink-soft) !important; }
 .appdetailsplaysection_PlayBarLabel {
   color: var(--nier-ink-soft) !important;
   font-size: 12px !important;
