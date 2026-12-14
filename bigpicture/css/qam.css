@@ -666,7 +666,7 @@
 .quickaccessmenu_TabGroupPanel .gamepaddialog_FieldChildrenInner > .DialogButton:has(> svg:only-child) > svg { transform: none !important; }
 .quickaccessmenu_TabGroupPanel .gamepaddialog_FieldChildrenInner:has(> .DialogButton > svg:only-child) { display: flex !important; }
 .quickaccessmenu_TabGroupPanel div[class~="CSSLoader_QAM_CollapseButton_Container"] {
-  --nier-cl-lift: 34px;
+  --nier-cl-lift: 32px;
   position: relative;
   z-index: 1;
   margin-top: calc(-1 * var(--nier-cl-lift)) !important;
@@ -674,7 +674,7 @@
 }
 .quickaccessmenu_TabGroupPanel div[class~="CSSLoader_QAM_CollapseButton_Container"] .gamepaddialog_FieldChildrenInner > .DialogButton:has(> svg:only-child) {
   width: 68px !important;
-  height: 22px !important;
+  height: 18px !important;
   min-height: 0 !important;
   pointer-events: auto;
 }

@@ -24,7 +24,7 @@
 .gamepaddialog_Field { --nier-fh: 54px; }
 .gamepaddialog_Field + .gamepaddialog_Field,
 .gamepaddialog_Field + div:not([class]):empty + .gamepaddialog_Field { margin-top: calc(var(--nier-fh) * 0.22) !important; }
-.gamepaddialog_Field:not(.gamepaddialog_ChildrenWidthGrow, .gamepaddialog_WithChildrenBelow) > ._EifR99lo_FieldRightColumn:has(.DialogDropDown, [role="combobox"]) {
+.gamepaddialog_Field:not(.gamepaddialog_ChildrenWidthGrow, .gamepaddialog_WithChildrenBelow) > ._EifR99lo_FieldRightColumn:has(.DialogDropDown, ._eXtyzArd_DropDownControlButton, [role="combobox"]) {
   max-width: 60% !important;
 }
 .gamepaddialog_Field.gamepaddialog_WithBottomSeparatorStandard::after,
