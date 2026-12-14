@@ -127,6 +127,7 @@
    cards), the label and the time: Steam's grey-blue → ink-soft */
 ._el87YGja_EventDetailTimeInfo,
 ._tUxgBulx_ShortDateAndTime { color: var(--nier-ink-soft) !important; }
+._el87YGja_EventDetailTimeInfo ._tUxgBulx_RightSideTitles { color: inherit !important; }
 /* stats next to the button */
 .appdetailsplaysection_PlayBarLabel {
   color: var(--nier-ink-soft) !important;
