@@ -1043,6 +1043,10 @@ html.GamepadMode body .tab_filter_control_label.gpfocus { filter: grayscale(1) b
 html body :is([data-featuretarget="personal-calendar-home"], [data-featuretarget="discounts-and-events"], [data-featuretarget="discovery-queue-home"]) div.Panel > img[src*="/store_item_assets/"][alt=""] {
   opacity: 1 !important;
 }
+/* a focused calendar day zooms its picture by 5% (Valve's transform on the inner frame): the
+   picture then reached past the day and covered the paper gap and ink frame drawn around it.
+   The zoom stays inside the day */
+html.GamepadMode body [data-featuretarget="personal-calendar-home"] .gpfocus:has(img, video) { overflow: hidden !important; }
 /* trailers and micro-trailers (capsules on focus, the app page's player) print like the art,
    with the Carátulas option's filter (none when it is off); so does whatever the calendar swaps
    in on a focused day (a trailer or a screenshot, from hosts the option's list may not know) */
