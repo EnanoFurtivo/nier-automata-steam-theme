@@ -251,6 +251,15 @@ body { color: var(--nier-ink) !important; }
 }
 .appdetailsfriendssection_FriendsPlayingNowBadge svg { fill: currentColor !important; }
 .appdetailsfriendssection_Count { color: inherit !important; }
+/* "new" dot on a tab (What's New): a small square in the tab's ink (cream on the selected
+   tab) instead of Steam's blue disc. TabDotBadge is in no translations list yet: its raw
+   names on stable (dMeP6…) and on the beta of Dec 2026 (_9A8F…). */
+.gamepadtabbedpage_TabBadge:is(.dMeP6nQOzmGaNM8EMLiSk, ._9A8FDueYSu4-) {
+  background: currentColor !important;
+  border-radius: 0 !important;
+  width: 7px !important;
+  height: 7px !important;
+}
 
 /* --- what's new cards (module not in the translation list: structural) ------------- */
 .gamepadhomewhatsnew_LibraryHomeWhatsNew { color: var(--nier-ink) !important; }
