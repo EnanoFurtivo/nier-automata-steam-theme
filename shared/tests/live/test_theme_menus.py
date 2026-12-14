@@ -49,7 +49,10 @@ class QuickAccessTest(ThemeCase):
         sliver = qam.eval("[...document.querySelectorAll('.SteamDeckChatsHidden')]"
                           ".map(e => e.getBoundingClientRect().width).filter(w => w > 1)")
         self.assertEqual(sliver, [], "la columna de chat oculta asoma al costado de la lista")
-        chat_js = "!!document.querySelector('.chatWindow')"
+        # a chat on screen: Steam keeps the last chat window mounted, 0px wide, inside the hidden
+        # chats column, and that one must not count as an open chat
+        chat_js = ("[...document.querySelectorAll('.chatWindow')].some(e => "
+                   "!e.closest('.SteamDeckChatsHidden') && e.getBoundingClientRect().width > 50)")
         had_chat = qam.eval(chat_js)
         if not had_chat:
             qam.key("right")

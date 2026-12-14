@@ -53,7 +53,11 @@ COLLECT_JS = """(() => [...document.querySelectorAll(%s)].filter(e => e.complete
               src: e.currentSrc.replace(/[?#].*/, '').slice(-60)})))()"""
 
 
-FOCUSED_ART_JS = "!!document.querySelector('.gpfocus img')"
+# a focused item holding game art that has loaded (right after a Steam restart the covers are
+# still loading, and COLLECT_JS leaves out images without a currentSrc)
+FOCUSED_IMG_JS = "!!document.querySelector('.gpfocus img')"
+FOCUSED_ART_JS = ("[...document.querySelectorAll('.gpfocus img')]"
+                  ".some(i => i.complete && !!i.currentSrc)")
 ACHIEVEMENTS_JS = "!!document.querySelector(%s)" % json.dumps(names.selector(".achievementiconbase_Icon"))
 # installed games with Steam achievements (store category 22); their page may show achievement icons
 ACHIEVEMENT_APPS_JS = ("collectionStore.localGamesCollection.allApps"
@@ -91,10 +95,13 @@ def open_screen(screen):
     time.sleep(3)
     if screen in FOCUS_SCREENS:
         bp = steam.page(steam.BP)
-        if not bp.eval(FOCUSED_ART_JS):
+        if not bp.eval(FOCUSED_IMG_JS):
             bp.key("up")  # home re-entered after Esc has no focus; Up lands on the first capsule
+            time.sleep(1)
+            if not bp.eval(FOCUSED_IMG_JS):
+                bp.key("down")  # right after a Steam restart Up lands on the header's search box
         try:
-            steam.wait_for(bp, FOCUSED_ART_JS, timeout=6)
+            steam.wait_for(bp, FOCUSED_ART_JS, timeout=15)
         except TimeoutError:
             pass  # test_focused_card_keeps_filter reports it
 
