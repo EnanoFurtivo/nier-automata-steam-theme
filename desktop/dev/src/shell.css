@@ -24,10 +24,22 @@
 /* --- title bar ------------------------------------------------------------- */
 .steamdesktop_TopBar {
   background: var(--nier-strip) !important;
-  /* the 2px rule of NieR's guard under the bars (a hairline stacked on it made a 3px band) */
-  box-shadow: 0 2px 0 var(--nier-ink) !important;
+  box-shadow: none !important;
   position: relative;
   z-index: 2;
+  /* room for the guard that hangs under the bars */
+  margin-bottom: 26px !important;
+}
+/* NieR's guard under the bars (its rule, dashes and three-dot marks), as Big Picture's header */
+.steamdesktop_TopBar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 24px;
+  background: var(--nier-guard);
+  pointer-events: none;
 }
 .steamdesktop_TitleBar,
 .steamdesktop_SuperNavBar {
@@ -188,16 +200,23 @@
 /* --- bottom bar: Add a Game / downloads / Friends & Chat --------------------- */
 .bottombar_BottomBarContainer,
 .bottombar_BottomBar { color: var(--nier-ink) !important; }
-/* one strip, the tone of the top bar: the container (bar + update banner) stays clear, or the
-   two strips stacked into a darker band. Steam's slate hairline on top of the bar goes; the
-   container draws the 2px rule of NieR's guard (a hairline stacked on it made a 3px band) */
-.bottombar_BottomBar {
-  background: var(--nier-strip) !important;
-  box-shadow: none !important;
-}
+/* NieR's help strip: a cream strip set in from the edges, a double ink bar on its left, a
+   small ink square in its bottom-right corner and the offset shadow. The container (bar +
+   update banner) stays clear and only holds the inset; Steam's slate hairline goes */
 .bottombar_BottomBarContainer {
   background: transparent !important;
-  box-shadow: 0 -2px 0 var(--nier-ink) !important;
+  box-shadow: none !important;
+  padding: 6px 16px 8px !important;
+}
+.bottombar_BottomBar {
+  background:
+    linear-gradient(var(--nier-ink), var(--nier-ink)) right 5px bottom 4px / 7px 7px no-repeat,
+    linear-gradient(var(--nier-ink), var(--nier-ink)) 0 0 / 3px 100% no-repeat,
+    linear-gradient(var(--nier-ink), var(--nier-ink)) 6px 0 / 3px 100% no-repeat,
+    var(--nier-paper-lt) !important;
+  box-shadow: 2px 3px 0 rgba(74, 71, 64, 0.25) !important;
+  padding-left: 12px !important;
+  padding-right: 16px !important;
 }
 .bottombar_AddGameButton,
 .bottombar_FriendsButton,
