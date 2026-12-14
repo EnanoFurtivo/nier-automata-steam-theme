@@ -7,8 +7,8 @@ import json
 import re
 import time
 
-from dev.tools import names, steam
-from tests.live.base import LiveTestCase
+from shared.dev.tools import names, steam
+from shared.tests.live.base import LiveTestCase
 
 MAX_SECONDS = 0.16
 OPTION = "Glitch al enfocar"

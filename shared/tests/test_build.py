@@ -2,7 +2,7 @@ import os
 import tempfile
 import unittest
 
-from tests.helpers import FIXTURES
+from shared.tests.helpers import FIXTURES
 
 import build
 

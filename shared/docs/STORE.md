@@ -1,120 +1,82 @@
-# Publicar en la tienda de CSS Loader (DeckThemes)
+# Publishing to the CSS Loader store (DeckThemes)
 
-La tienda que usa CSS Loader es [deckthemes.com](https://deckthemes.com). Este documento dice
-qué pide, cómo cumple el tema y los pasos exactos para mandarlo. Nada de esto se hace solo:
-el envío lo hacés vos, con tu cuenta.
+CSS Loader's store is [deckthemes.com](https://deckthemes.com). This repo has two themes, each
+submitted on its own:
 
-## Requisitos (fuentes primarias, revisadas en diciembre de 2026)
+| `--theme` | Folder | Store name | Target | Store branch |
+|---|---|---|---|---|
+| `bigpicture` | `bigpicture/` | NieR-Automata (shown as NieR:Automata) | System-Wide | `store-bigpicture` |
+| `desktop` | `desktop/` | NieR-Automata Desktop (shown as NieR:Automata Desktop) | Desktop | `store-desktop` |
 
-La lista completa, requisito por requisito con cita, fuente, estado y evidencia, está en
-[`COMPLIANCE.md`](COMPLIANCE.md) (en inglés). Esta tabla es el resumen.
+Every requirement, with its source and the evidence, is in [COMPLIANCE.md](COMPLIANCE.md)
+(audited for the Big Picture theme). In short: unpacked theme and zip ≤ 10 MiB each (both
+themes are ~5 MiB: fonts are WOFF2), manifest 9 with a single valid target, every injected
+file exists and is CSS, custom properties prefixed `--nier-` (or Steam's own), the keyboard
+styling of the System-Wide theme behind a checkbox, 1-5 JPG/PNG images ≤ 1 MiB each, no game
+assets. Nothing here is submitted automatically: you submit with your own account.
 
-Fuentes: [docs.deckthemes.com/Submission](https://docs.deckthemes.com/Submission/),
-[docs.deckthemes.com/CSSLoader/Features](https://docs.deckthemes.com/CSSLoader/Features/),
-el código del sitio ([DeckThemes/DeckThemes](https://github.com/DeckThemes/DeckThemes),
-`components/Submit/`, `.env`), el del backend que valida los envíos
-([DeckThemes/CssLoader-ThemeApi](https://github.com/DeckThemes/CssLoader-ThemeApi):
-`ValidateCssThemeTask.cs`, `CssManifestV1…V9Validator.cs`, `SubmissionService.cs`,
-`appsettings.example.json`) y el de CSS Loader
-([DeckThemes/SDH-CssLoader](https://github.com/DeckThemes/SDH-CssLoader), `css_theme.py`:
-`CSS_LOADER_VER = 9`).
+Still open before a first submission: test on the Steam beta channel (COMPLIANCE.md row 4);
+the desktop theme also needs store images and its own audit.
 
-| Requisito | Cómo está el tema |
-|---|---|
-| Tema descomprimido ≤ 10 MiB (el backend lo mide y lo rechaza si pasa) y zip ≤ 10 MiB | 5,1 MiB / 4,9 MiB. Las tipografías van en WOFF2 (sin pérdida: cada glifo y cada tabla quedan idénticos al descomprimir; solo se cae la firma DSIG); con TTF eran 12,4 MiB y la tienda lo rechazaba. La conversión la hizo una vez `dev/tools/fonts_woff2.py`, que necesita `brotli` |
-| `manifest_version` 1–9 | 9 (lo máximo que aceptan CSS Loader y la tienda; `display_name` necesita 9) |
-| `name` sin `/`, ≤ 100 caracteres, no usado por otro tema | `NieR-Automata` (en la tienda no hay otro tema CSS con ese nombre) |
-| `author` ≤ 100, `version` ≤ 16, `description` ≤ 1000 | `EnanoFurtivo`, `v1.0.0` (semver, como recomienda la documentación), descripción en inglés de 221 caracteres |
-| `target` válido y marcado bien | `System-Wide` (el tema viste todo el modo juego) |
-| Opciones (`patches`) con `values` y el `default` dentro; tipos `dropdown`/`checkbox`/`slider`/`none` | Sí (lo revisan `dev/package.py` y los tests) |
-| Cada archivo de `inject` existe y es `.css` | Sí |
-| Tema system-wide que toca el teclado: el teclado tiene que poder apagarse | Nueva opción **Teclado en pantalla** (Sí por defecto). La búsqueda universal pasó a `css/search.css` para que no se apague con el teclado |
-| Variables CSS propias con prefijo único | Todas son `--nier-*`; las demás (`--radius-*`, `--keycap-*`, …) son de Steam y el tema solo las pisa |
-| `*` y `!important` solo si hace falta | Se usan para ganarle a los estilos en línea de Steam; no se tocó el CSS visual |
-| No incluir otros temas; usar `dependencies` | No incluye ni depende de otros temas |
-| Autor original o permiso; derechos del contenido del autor o atribuidos | Tema propio (MIT). Tipografías SIL OFL 1.1, con sus licencias en el zip y atribución en `NOTICE.txt` |
-| Apto para todo público | Sí |
-| Funciona en SteamOS estable y beta, Decky Loader y CSS Loader actuales | Probado en CachyOS (Steam estable). **Pendiente:** probarlo en el canal beta de Steam antes de mandarlo |
-| Imágenes: 1 a 5, JPG o PNG, ≤ 1 MiB cada una; sin texto agregado salvo para explicar opciones | 5 capturas en modo privacidad (dist/imagenes/). La de carátulas tiene rótulos con los nombres de la opción, que es lo permitido |
+## Building the package
 
-Propiedad intelectual: NieR:Automata es de Square Enix (desarrollado por PlatinumGames). El
-tema no usa assets del juego: `art/backdrop.svg` es un dibujo propio (círculos y líneas a 45°
-que imitan la geometría del fondo del juego) y no hay íconos externos: los de Steam se
-pintan con CSS. La descripción y `NOTICE.txt` lo aclaran.
-
-## Armar el paquete
-
-Desde la raíz del repo:
+From the repo root:
 
 ```sh
-python3 dev/build.py      # si cambiaste algo en dev/src/
-python3 dev/package.py    # revisa todo y escribe dist/
+python3 bigpicture/dev/build.py                    # after changing bigpicture/dev/src/
+python3 shared/dev/package.py --theme bigpicture   # checks everything, writes dist/bigpicture/
+python3 shared/dev/package.py --theme desktop --check   # checks only, writes nothing
 ```
 
-Sale `dist/NieR-Automata-v1.0.0.zip` (el tema en la raíz del zip: `theme.json`, `css/`,
-`fonts/`, `art/`, `LICENSE`, `NOTICE.txt`) y `dist/imagenes/` con las 5
-capturas numeradas en el orden de subida. `dist/` lo ignora git. `python3 dev/package.py
---check` solo revisa. Si algo no cumple, termina con código 1 y dice qué.
+It writes `dist/<theme>/<name>-<version>.zip` with the theme at the root of the zip
+(`theme.json`, `css/`, `fonts/`, `art/`, `LICENSE`, `NOTICE.txt`; the symlinked `fonts/`, `art/`
+and `LICENSE` go in as real files) and, for a theme with store images, `dist/<theme>/imagenes/`
+numbered in upload order. Git ignores `dist/`. On any problem it exits 1 and says what.
 
-Antes de mandar: `python3 -m dev.tools.privacy_check` tiene que decir `limpio`.
+## Submitting (Git method, with the store branch)
 
-## Pasos para enviarlo (método Git, con la rama `store`)
+The store clones the repo when you submit and takes one folder. Each theme has its own
+branch whose root is exactly that theme's package (the same files as the zip, no `dev/`, no
+tests, no `config_USER.json`). `shared/dev/store_branch.py` builds it with git plumbing: it
+never touches your working tree or current branch, and each store commit's only parent is the
+previous commit of that store branch.
 
-La tienda clona el repo cuando apretás enviar y toma una carpeta; no vuelve a mirar el repo
-sola. La raíz de `main` no sirve (pesa más de 10 MiB por las capturas y `dev/`), así que hay
-una rama aparte, `store`, cuya raíz es exactamente el tema empaquetado (lo mismo que el zip).
-La arma `dev/store_branch.py` con comandos internos de git: no toca tu carpeta de trabajo ni
-la rama en la que estás, y cada commit de `store` solo tiene de padre al anterior de `store`.
-
-### Cada versión
-
-1. Con todo commiteado (si no, el script se niega), desde la raíz del repo:
+1. With everything committed (the script refuses otherwise):
 
    ```sh
-   python3 -m unittest discover -s tests -t .   # tests offline
-   python3 dev/store_branch.py --version v1.1.0   # la primera vez, sin --version (queda v1.0.0)
+   python3 -m unittest discover -s shared/tests -t .
+   python3 shared/dev/store_branch.py --theme bigpicture --version v1.1.0   # first time: no --version
    ```
 
-   `--version` escribe la versión en `theme.json` y la commitea sola ("Versión v1.1.0"); tiene
-   que ser mayor que la anterior, porque la tienda rechaza una actualización con la misma
-   versión. Después corre las revisiones de `dev/package.py`, regenera `store` ("Tienda:
-   v1.1.0") e imprime los tres valores para pegar. `--dry-run` muestra qué entraría sin cambiar
-   nada.
-2. `python3 -m dev.tools.privacy_check` tiene que decir `limpio`. Después subí la rama (y la
-   tuya, si querés): `git push origin store`. La tienda solo ve lo que está en GitHub.
-3. Entrá a [deckthemes.com](https://deckthemes.com) (la cuenta se crea con Discord), abrí
-   [deckthemes.com/submit](https://deckthemes.com/submit), elegí **CSS Loader** y el método
-   **Git**, y pegá:
+   `--version` writes the version into the theme's `theme.json` and commits it ("Versión
+   v1.1.0"); it must be greater than the current one (the store rejects an update with the
+   same version). Then it runs the package checks, updates `store-bigpicture` ("Tienda:
+   v1.1.0") and prints the three values to paste. `--dry-run` lists what would go in and
+   changes nothing.
+2. `python3 -m shared.dev.tools.privacy_check` must say `limpio`. Then push the branch:
+   `git push origin store-bigpicture`.
+3. On [deckthemes.com/submit](https://deckthemes.com/submit) (account through Discord) pick
+   **CSS Loader** and **Git**, and paste:
    - **Repo URL:** `https://github.com/EnanoFurtivo/nier-automata-steam-theme`
-   - **Commit ID:** el SHA que imprimió el script (sin él, la tienda usaría la rama
-     principal, que es demasiado grande)
-   - **Subfolder:** vacío
-4. Metadatos:
-   - **Theme Target:** `Use JSON Value` (usa `System-Wide` del `theme.json`).
-   - **Images:** el formulario pide al menos una en cada envío. Subí las 5 de
-     `dist/imagenes/` en orden (`python3 dev/package.py` las deja ahí; la primera es la
-     portada).
-   - **Description:** pegá siempre la de abajo. Si queda vacía, la tienda usa la corta del
-     `theme.json` y reemplaza la larga.
-5. Leé los términos, esperá los 10 segundos, marcá la casilla y enviá.
-6. La tienda clona ese commit, valida (manifiesto, tamaño y un validador de CSS cuyos avisos
-   ve el revisor) y deja el envío **pendiente de revisión** manual, también en las
-   actualizaciones. Podés tener hasta 2 envíos pendientes; si reenviás el mismo nombre, el
-   pendiente anterior se rechaza solo. El estado se ve en tu perfil de deckthemes.com.
+   - **Commit ID:** the SHA the script printed (without it the store would use `main`)
+   - **Subfolder:** empty
+4. Metadata: **Theme Target** `Use JSON Value`; **Images**: the ones in
+   `dist/<theme>/imagenes/`, in order (the first is the cover); **Description**: always paste
+   the one below (left empty, the store replaces the long one with `theme.json`'s short one).
+5. Read the terms, wait the 10 seconds, tick the box and submit. The submission waits for
+   manual review (updates too); up to 2 can be pending, and resubmitting the same name
+   replaces the pending one.
 
-El método **Zip** sigue sirviendo como alternativa: mismos pasos, pero subiendo
-`dist/NieR-Automata-<versión>.zip` (de `python3 dev/package.py`) en vez de pegar los tres
-valores.
+The **Zip** method works too: same steps, uploading `dist/<theme>/<name>-<version>.zip`
+instead of the three values. Store help: its [Discord](https://discord.gg/HsU72Kfnpf).
 
-Ayuda de la tienda: su [Discord](https://discord.gg/HsU72Kfnpf).
+## Store texts (Big Picture theme)
 
-## Textos para la tienda
-
-**Nombre visible:** NieR:Automata (`display_name`; la carpeta queda `NieR-Automata`).
+**Display name:** NieR:Automata (`display_name`; the folder stays `NieR-Automata`).
 
 **Target:** System-Wide.
 
-**Descripción** (inglés; la tienda acepta hasta 1000 caracteres y esta tiene 920):
+**Description** (the store accepts up to 1000 characters; this one has 920):
 
 ```
 Paper, ink and squares: Steam's game mode dressed as the NieR:Automata menus.
@@ -126,5 +88,5 @@ Options: background pattern, focus glitch, grid (off / soft / strong), artwork (
 Unofficial fan theme. NieR:Automata belongs to Square Enix; this theme is not affiliated with them and uses no game assets. Fonts: M PLUS 1p and Zen Kaku Gothic New (SIL OFL 1.1). Source (MIT): github.com/EnanoFurtivo/nier-automata-steam-theme
 ```
 
-**Imágenes** (en este orden): menú principal, inicio, biblioteca, acceso rápido y la
-comparación de la opción Carátulas.
+**Images** (in this order): main menu, home, library, quick access and the Carátulas option
+comparison.

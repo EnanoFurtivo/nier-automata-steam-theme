@@ -11,8 +11,8 @@ import json
 import time
 import unittest
 
-from dev.tools import names, steam
-from tests.live.contract import ISAAC, ThemeCase, inject_privacy, inspect, require_installed
+from shared.dev.tools import names, steam
+from shared.tests.live.contract import ISAAC, ThemeCase, inject_privacy, inspect, require_installed
 
 MENU_ITEM = names.selector("._xfZ18oWU_NavigationMenuItem")
 SPLASH = names.selector(".applaunchingdetails_Container")

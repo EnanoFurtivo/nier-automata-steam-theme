@@ -2,7 +2,7 @@
 import unittest
 from unittest import mock
 
-from tests.live import base
+from shared.tests.live import base
 
 
 class RestoreHomeTest(unittest.TestCase):

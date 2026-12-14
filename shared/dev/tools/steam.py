@@ -14,7 +14,8 @@ SHARED = "SharedJSContext"
 QAM = "QuickAccess_uid2"
 MAINMENU = "MainMenu_uid2"
 THEME_NAME = "NieR-Automata"
-THEME_DIR = Path(__file__).resolve().parents[2]
+REPO = Path(__file__).resolve().parents[3]
+THEME_DIR = REPO / "bigpicture"  # the Big Picture theme folder (theme.json, config_USER.json)
 
 _pages = {}
 

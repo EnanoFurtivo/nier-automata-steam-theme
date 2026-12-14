@@ -7,8 +7,8 @@ import json
 import tempfile
 import time
 
-from dev.tools import crawl, steam
-from tests.live.test_screens import ScreenCase
+from shared.dev.tools import crawl, steam
+from shared.tests.live.test_screens import ScreenCase
 
 
 class Recorder(crawl.Crawler):

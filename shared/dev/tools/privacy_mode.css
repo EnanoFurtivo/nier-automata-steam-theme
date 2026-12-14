@@ -1,4 +1,4 @@
-/* Privacy mode for crawler screenshots (python3 -m dev.tools.crawl --privacy).
+/* Privacy mode for crawler screenshots (python3 -m shared.dev.tools.crawl --privacy).
    Every avatar (the user's own, friends, chat, toasts, game page activity) is
    replaced by a plain ink square of the same size, so the captures can be shown
    publicly. The crawler injects this into each Steam window and removes it at the end.

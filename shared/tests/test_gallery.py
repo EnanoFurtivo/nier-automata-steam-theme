@@ -4,9 +4,9 @@ import json
 import unittest
 from unittest import mock
 
-from tests.helpers import THEME
-from dev.tools import gallery
-from dev.tools.privacy_check import jpeg_has_marker
+from shared.tests.helpers import REPO, SHARED, THEME
+from shared.dev.tools import gallery
+from shared.dev.tools.privacy_check import jpeg_has_marker
 
 try:
     from PIL import Image
@@ -16,12 +16,12 @@ except ImportError:  # pragma: no cover
 
 class PlanTest(unittest.TestCase):
     def test_files_match_the_readme_gallery(self):
-        readme = (THEME / "README.md").read_text(encoding="utf-8")
+        readme = (REPO / "README.md").read_text(encoding="utf-8")
         files = [s.file for s in gallery.SHOTS]
         self.assertEqual(len(files), 11)
         for f in files:
             self.assertIn(f"screenshots/{f}", readme)
-        self.assertEqual(sorted(files), sorted(p.name for p in (THEME / "screenshots").glob("*.jpg")))
+        self.assertEqual(sorted(files), sorted(p.name for p in (REPO / "screenshots").glob("*.jpg")))
 
     def test_every_shot_has_a_surface(self):
         g = gallery.Gallery.__new__(gallery.Gallery)
@@ -190,7 +190,7 @@ class PrivacyTermsTest(unittest.TestCase):
         self.assertNotIn("ecreto", gallery.mask("secreto"))
 
     def test_privacy_css_is_present(self):
-        css = (THEME / "dev" / "tools" / "privacy_mode.css").read_text(encoding="utf-8")
+        css = (SHARED / "dev" / "tools" / "privacy_mode.css").read_text(encoding="utf-8")
         self.assertIn("avatar", css)
         self.assertIn("[data-nier-redact]", gallery.REDACT_CSS)
 

@@ -1,5 +1,5 @@
 """The theme's contract, checked on any surface, and the shared navigation of the whole-theme
-live suite (tests/live/test_theme_*.py).
+live suite (shared/tests/live/test_theme_*.py).
 
 One call, `ThemeCase.check_surface(page, name, ...)`, takes a scale-1 CDP screenshot of the
 window into the artifacts folder (.shots/live/<fecha>/, gitignored, privacy mode on) and asserts:
@@ -13,7 +13,7 @@ window into the artifacts folder (.shots/live/<fecha>/, gitignored, privacy mode
 - optionally: the page carries the Cuadrícula grid, the focus is the ink bar with cream text.
 
 Navigation helpers never press keys while a game runs: in game the input goes through the
-virtual pad (dev/tools/gamepad.py) or Steam's own APIs."""
+virtual pad (shared/dev/tools/gamepad.py) or Steam's own APIs."""
 import datetime
 import json
 import os
@@ -22,17 +22,17 @@ import time
 import unittest
 from pathlib import Path
 
-from dev.tools import names, steam
-from tests.helpers import THEME
-from tests.live.base import pixel_stats  # noqa: F401  (re-exported)
-from tests.live.test_screens import ScreenCase
+from shared.dev.tools import names, steam
+from shared.tests.helpers import REPO, SHARED
+from shared.tests.live.base import pixel_stats  # noqa: F401  (re-exported)
+from shared.tests.live.test_screens import ScreenCase
 
 ISAAC = 250900          # The Binding of Isaac: Rebirth, the game the in-game tests launch
 INK = "#4a4740"
 PAPER_HI = "#ece6d2"
 
 OUT = Path(os.environ.get("NIER_LIVE_OUT") or
-           THEME / ".shots" / "live" / datetime.datetime.now().strftime("%Y-%m-%d"))
+           REPO / ".shots" / "live" / datetime.datetime.now().strftime("%Y-%m-%d"))
 
 # windows the privacy style goes into (avatars become ink squares)
 PRIVACY_PAGES = (steam.BP, steam.QAM, steam.MAINMENU, "notificationtoasts_uid2")
@@ -168,7 +168,7 @@ def _close(rgb_str, hex_color, tol):
 
 
 def inject_privacy():
-    css = (THEME / "dev" / "tools" / "privacy_mode.css").read_text(encoding="utf-8")
+    css = (SHARED / "dev" / "tools" / "privacy_mode.css").read_text(encoding="utf-8")
     js = ("(() => { let s = document.getElementById('nier-privacy');"
           " if (!s) { s = document.createElement('style'); s.id = 'nier-privacy';"
           " document.head.appendChild(s); }"

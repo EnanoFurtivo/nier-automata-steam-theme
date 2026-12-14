@@ -7,8 +7,25 @@ import socket
 import struct
 import urllib.request
 
-HOST = os.environ.get("NIER_CDP_HOST", "localhost")
-PORT = int(os.environ.get("NIER_CDP_PORT", "8080"))
+
+
+def endpoint(environ=os.environ):
+    """(host, port) of the debugger: NIER_CDP=host:port (default 127.0.0.1:8080), e.g.
+    NIER_CDP=127.0.0.1:18080 for another PC reached with `ssh -L 18080:localhost:8080`.
+    The older NIER_CDP_HOST / NIER_CDP_PORT still override each part."""
+    host, port = "127.0.0.1", 8080
+    spec = environ.get("NIER_CDP", "").strip()
+    if spec:
+        h, sep, p = spec.rpartition(":")
+        if not sep or not p.isdigit():
+            raise ValueError(f"NIER_CDP={spec!r}: se espera host:puerto")
+        host, port = (h or host), int(p)
+    host = environ.get("NIER_CDP_HOST", host)
+    port = int(environ.get("NIER_CDP_PORT", port))
+    return host, port
+
+
+HOST, PORT = endpoint()
 
 # name -> (key, code, windowsVirtualKeyCode)
 KEYS = {
@@ -52,6 +69,16 @@ def targets(host=None, port=None):
     port = port or PORT
     with urllib.request.urlopen(f"http://{host}:{port}/json", timeout=5) as r:
         return json.load(r)
+
+
+def ws_url(url, host=None, port=None):
+    """The target's WebSocket URL pointed at the endpoint we reached /json on: through a
+    forwarded port the debugger still names its own host and port (localhost:8080), which
+    here would be this PC's Steam."""
+    m = re.match(r"ws://[^/]+(/.*)", url)
+    if not m:
+        raise CDPError(f"URL de depuración inesperada: {url!r}")
+    return f"ws://{host or HOST}:{port or PORT}{m.group(1)}"
 
 
 class _WebSocket:
@@ -171,7 +198,7 @@ class Page:
     def _connect(self):
         for t in targets(self.host, self.port):
             if t.get("type") == "page" and re.search(self.title_rx, t.get("title", "")):
-                return _WebSocket(t["webSocketDebuggerUrl"])
+                return _WebSocket(ws_url(t["webSocketDebuggerUrl"], self.host, self.port))
         raise CDPError(f"no hay un objetivo que coincida con {self.title_rx!r}")
 
     def call(self, method, **params):

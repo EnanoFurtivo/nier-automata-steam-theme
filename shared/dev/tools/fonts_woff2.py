@@ -1,11 +1,11 @@
-"""One-off: convert fonts/*.woff to WOFF2 and verify nothing changed but the packaging.
+"""One-off: convert shared/fonts/*.woff to WOFF2 and verify nothing changed but the packaging.
 
 Needs the `brotli` module, which the system Python lacks, so run it with the fonts venv:
 
-    ~/.cache/nier-fonts-venv/bin/python dev/tools/fonts_woff2.py
+    ~/.cache/nier-fonts-venv/bin/python shared/dev/tools/fonts_woff2.py
 
-(any Python with `fonttools` and `brotli` works). For each fonts/<name>.woff it writes
-fonts/<name>.woff2, decompresses it again and checks that every table is identical to the
+(any Python with `fonttools` and `brotli` works). For each shared/fonts/<name>.woff it writes
+shared/fonts/<name>.woff2, decompresses it again and checks that every table is identical to the
 WOFF's: byte for byte for all tables except glyf/loca (WOFF2 rebuilds those from its
 transformed form, so their padding can differ), and glyph by glyph (compiled outline and
 instructions) for glyf; in head only the checksum and the flag bit 11 that WOFF2 sets
@@ -20,7 +20,7 @@ import sys
 
 from fontTools.ttLib import TTFont
 
-ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 
 
 def sfnt(font_bytes):
@@ -65,7 +65,7 @@ def compare(a, b):
 
 
 def main():
-    woffs = sorted(glob.glob(os.path.join(ROOT, "fonts", "*.woff")))
+    woffs = sorted(glob.glob(os.path.join(ROOT, "shared", "fonts", "*.woff")))
     if not woffs:
         print("no hay fonts/*.woff")
         return 0

@@ -10,10 +10,10 @@ import json
 import re
 import time
 
-from dev.tools import cdp, crawl, names, steam
-from tests.helpers import THEME
-from tests.live.base import token
-from tests.live.test_screens import SURFACES, ScreenCase, open_game_page
+from shared.dev.tools import cdp, crawl, names, steam
+from shared.tests.helpers import THEME
+from shared.tests.live.base import token
+from shared.tests.live.test_screens import SURFACES, ScreenCase, open_game_page
 
 TOL = 8
 GUARD = 24          # height of the guard under the top bar / over the help strip
@@ -217,7 +217,7 @@ class ToastsWindowTest(ScreenCase):
         self.assertEqual(paper.strip().lower(), token("paper"), "base.css no está en la ventana de toasts")
         plate = names.hashes_for("shorttemplates_ShortTemplate")[0]
         injected = toasts.eval("""((h) => [...document.querySelectorAll('style')]
-          .some(s => s.textContent.includes('Generated from dev/src/toasts.css') && s.textContent.includes(h)))(%s)"""
+          .some(s => s.textContent.includes('Generated from bigpicture/dev/src/toasts.css') && s.textContent.includes(h)))(%s)"""
                                % json.dumps(plate))
         self.assertTrue(injected, "toasts.css no está inyectado en la ventana de toasts")
 

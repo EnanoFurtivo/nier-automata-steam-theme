@@ -1,6 +1,6 @@
 """Install the NieR menu-music pack for Audio Loader from an audio file you own.
 
-    python3 -m dev.tools.audio_pack --music <path-to-your-own-file> [--force] [--sounds-dir DIR]
+    python3 -m shared.dev.tools.audio_pack --music <path-to-your-own-file> [--force] [--sounds-dir DIR]
 
 The repository never ships audio. It ships only the pack template (audio/menu-music/pack.json);
 this script copies that template and your file into Audio Loader's packs folder
@@ -19,14 +19,14 @@ Selecting the pack is left to Audio Loader itself (Quick Access > Audio Loader >
 dropdown, which rescans the packs folder when opened). The plugin has no outside API for this: its backend methods (get_config /
 set_config / parse_packs) are only reachable from its own frontend through Decky, and editing
 ~/homebrew/sounds/config.json while Steam runs gets overwritten by the plugin's in-memory
-state. See docs/AUDIO.md."""
+state. See shared/docs/AUDIO.md."""
 import argparse
 import json
 import shutil
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 TEMPLATE = ROOT / "audio" / "menu-music" / "pack.json"
 SOUNDS = Path.home() / "homebrew" / "sounds"
 # formats Steam's Chromium <audio> element plays

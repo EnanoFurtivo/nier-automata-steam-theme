@@ -1,7 +1,7 @@
 """Offline checks for the virtual gamepad's name mapping (no device is created)."""
 import unittest
 
-from dev.tools import gamepad
+from shared.dev.tools import gamepad
 
 
 class ButtonNames(unittest.TestCase):

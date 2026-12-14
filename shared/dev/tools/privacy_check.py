@@ -1,6 +1,6 @@
 """Privacy gate for the public repo: run it before every push.
 
-    python3 -m dev.tools.privacy_check [--repo PATH] [--denylist PATH]
+    python3 -m shared.dev.tools.privacy_check [--repo PATH] [--denylist PATH]
 
 Exit 0 when clean, 1 when something was found, 2 when it could not run. It scans:
 
@@ -17,7 +17,7 @@ committers whose email is not a noreply address, and JPEG screenshots without th
 marker (a JPEG Comment containing `nier-privacy`, written by the privacy-mode capture).
 
 Personal strings (real email, name, machine paths) are read from the untracked file
-dev/tools/privacy_denylist.local, one per line, `#` for comments, matched ignoring case. They
+shared/dev/tools/privacy_denylist.local, one per line, `#` for comments, matched ignoring case. They
 are never printed: a finding shows only where it is (file, commit) and a masked hint.
 
 The path rules only match something that looks like a real path, with a user-name character
@@ -30,7 +30,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-DENYLIST = Path("dev/tools/privacy_denylist.local")
+DENYLIST = Path("shared/dev/tools/privacy_denylist.local")
 MARKER = b"nier-privacy"
 AUDIO = (".mp3", ".ogg", ".wav", ".flac", ".opus", ".m4a", ".aac", ".wma")
 M4A_BRANDS = (b"M4A ", b"M4B ", b"M4P ")

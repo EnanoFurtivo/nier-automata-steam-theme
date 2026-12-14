@@ -6,14 +6,14 @@ import re
 import time
 import unittest
 
-import tests.helpers  # noqa: F401  (puts dev/ on sys.path)
-from dev.tools import cdp, names, steam
+import shared.tests.helpers  # noqa: F401  (puts shared/dev/ on sys.path)
+from shared.dev.tools import cdp, names, steam
 
 
 def token(name):
     """Hex value of a colour token (`paper`, `ink`, `paper-hi`...) in base.css's :root, so the
     live tests follow the palette instead of copying it."""
-    from tests.helpers import THEME
+    from shared.tests.helpers import THEME
     src = (THEME / "dev" / "src" / "base.css").read_text(encoding="utf-8")
     root = src[src.index(":root {"):]
     m = re.search(r"--nier-" + re.escape(name) + r":\s*(#[0-9a-fA-F]{6})", root)

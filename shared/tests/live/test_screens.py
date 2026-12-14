@@ -6,9 +6,9 @@ import time
 import unittest
 from pathlib import Path
 
-from dev.tools import names, steam
-from tests.live.base import LiveTestCase, pixel_stats, token
-from tests.live.test_classes import PENDING_DOM, PENDING_SCANNED, present_in_dom
+from shared.dev.tools import names, steam
+from shared.tests.live.base import LiveTestCase, pixel_stats, token
+from shared.tests.live.test_classes import PENDING_DOM, PENDING_SCANNED, present_in_dom
 
 SURFACES = tuple(token(t) for t in ("paper", "paper-lt", "panel", "panel-deep"))
 INK = token("ink")

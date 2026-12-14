@@ -2,11 +2,10 @@
 import json
 import tempfile
 
-from tests.helpers import TRANSLATIONS, require_translations
-from tests.live.base import LiveTestCase
+from shared.tests.helpers import TRANSLATIONS, require_translations, theme_build
+from shared.tests.live.base import LiveTestCase
 
-import build  # noqa: E402  (dev/ is on sys.path via tests.helpers)
-from dev.tools import names, steam  # noqa: E402
+from shared.dev.tools import names, steam  # noqa: E402
 
 # Only Steam's own stylesheets count: they are <link> elements. Everything injected as
 # <style> (CSS Loader themes carry class="css-loader-style" and already hold the translated
@@ -35,7 +34,7 @@ PENDING_SCANNED = []
 
 def used_names():
     with tempfile.TemporaryDirectory() as tmp:
-        return sorted(build.build(build.SRC, tmp, str(TRANSLATIONS)).used)
+        return sorted(theme_build("bigpicture").build(out=tmp, translations=str(TRANSLATIONS)).used)
 
 
 def missing_from(text, friendly_names, hashes_for=names.hashes_for):

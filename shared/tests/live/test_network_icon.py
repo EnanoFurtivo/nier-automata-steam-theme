@@ -4,8 +4,8 @@ replacement image (a separate theme such as "Ethernet Icon" may, and then it own
 import json
 import time
 
-from dev.tools import names, steam
-from tests.live.base import LiveTestCase, token
+from shared.dev.tools import names, steam
+from shared.tests.live.base import LiveTestCase, token
 
 INK = token("ink")
 PAPER_HI = token("paper-hi")

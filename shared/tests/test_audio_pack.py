@@ -1,4 +1,4 @@
-"""Offline tests of dev/tools/audio_pack.py and the audio/ template (no Steam, no real audio:
+"""Offline tests of shared/dev/tools/audio_pack.py and the audio/ template (no Steam, no real audio:
 the "songs" are throwaway bytes in a temp folder, never in the repo)."""
 import contextlib
 import io
@@ -9,15 +9,15 @@ import unittest
 import uuid
 from pathlib import Path
 
-from tests.helpers import THEME
-from dev.tools import audio_pack as ap
+from shared.tests.helpers import REPO
+from shared.dev.tools import audio_pack as ap
 
 NAME = "NieR Automata - City Ruins (Menu Music)"
 
 
 class TemplateTest(unittest.TestCase):
     def test_template_fields(self):
-        pack = ap.load_template(THEME / "audio" / "menu-music" / "pack.json")
+        pack = ap.load_template(REPO / "audio" / "menu-music" / "pack.json")
         self.assertEqual(pack["name"], NAME)
         self.assertIs(pack["music"], True)
         self.assertEqual(pack["author"], "EnanoFurtivo")
@@ -27,7 +27,7 @@ class TemplateTest(unittest.TestCase):
         self.assertTrue(pack["description"].isascii())
 
     def test_audio_folder_holds_no_audio(self):
-        for f in (THEME / "audio").rglob("*"):
+        for f in (REPO / "audio").rglob("*"):
             if f.is_file():
                 self.assertEqual(f.name, "pack.json", f)
 

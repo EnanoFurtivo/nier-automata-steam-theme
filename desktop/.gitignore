@@ -1,6 +1,2 @@
 # CSS Loader writes the user's option choices here
 config_USER.json
-# Local dev links to the repo's shared fonts and art (dev/link_assets.sh). The store
-# branch copies the real files in, since a theme cannot load files outside its folder.
-/fonts
-/art

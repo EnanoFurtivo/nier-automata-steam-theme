@@ -4,8 +4,8 @@ import tempfile
 import unittest
 from unittest import mock
 
-import tests.helpers  # noqa: F401
-from dev.tools import crawl
+import shared.tests.helpers  # noqa: F401
+from shared.dev.tools import crawl
 
 
 class BlocklistTest(unittest.TestCase):

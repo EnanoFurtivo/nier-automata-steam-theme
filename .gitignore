@@ -1,14 +1,15 @@
-# CSS Loader writes the user's option choices here
+# CSS Loader writes the user's option choices here, inside each theme folder
+# (bigpicture/config_USER.json, desktop/config_USER.json)
 config_USER.json
 # Python
 __pycache__/
 *.pyc
-# Screenshots: only privacy-mode JPEG captures are published (see dev/tools/privacy_check.py)
+# Screenshots: only privacy-mode JPEG captures are published (see shared/dev/tools/privacy_check.py)
 screenshots/*
 !screenshots/*.jpg
 .shots/
 # Never publish audio, anywhere in the tree (audio/ holds only pack templates; the music is
-# yours and gets installed by dev/tools/audio_pack.py straight into Audio Loader's folder)
+# yours and gets installed by shared/dev/tools/audio_pack.py straight into Audio Loader's folder)
 *.mp3
 *.wav
 *.ogg
@@ -20,7 +21,7 @@ screenshots/*
 .superpowers/
 
 # Local personal-data denylist for the privacy check (never committed)
-dev/tools/privacy_denylist.local
+shared/dev/tools/privacy_denylist.local
 
-# Store package (python3 dev/package.py)
+# Store packages (python3 shared/dev/package.py --theme ...)
 dist/

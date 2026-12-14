@@ -4,9 +4,9 @@ rounded black dots. Synthetic elements copy the structure the ProtonDB plugin re
 import json
 import time
 
-from dev.tools import names, steam
-from tests.live.base import LiveTestCase
-from tests.live.test_screens import first_installed_appid
+from shared.dev.tools import names, steam
+from shared.tests.live.base import LiveTestCase
+from shared.tests.live.test_screens import first_installed_appid
 
 INK = "#4a4740"
 INK_MUTED = "#858170"

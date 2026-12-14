@@ -10,8 +10,8 @@ import json
 import re
 import time
 
-from dev.tools import steam
-from tests.live.base import LiveTestCase
+from shared.dev.tools import steam
+from shared.tests.live.base import LiveTestCase
 
 CELLS_MIN, CELLS_MAX = 140, 200    # cells per screen height (the CSS asks for 170)
 MIN_LINE_DEVICE_PX = 2             # thick enough to read on a 4K TV from the couch

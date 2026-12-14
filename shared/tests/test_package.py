@@ -1,4 +1,4 @@
-"""Store package (dev/package.py): what goes into the DeckThemes zip and the store checks."""
+"""Store package (shared/dev/package.py): what goes into the DeckThemes zip and the store checks."""
 import copy
 import json
 import os
@@ -7,7 +7,7 @@ import tempfile
 import unittest
 import zipfile
 
-from tests.helpers import THEME
+from shared.tests.helpers import DESKTOP, REPO, SHARED, THEME
 
 import package
 
@@ -171,10 +171,10 @@ class ManifestCheckTests(unittest.TestCase):
 
 class ImageTests(unittest.TestCase):
     def test_store_images_ok(self):
-        self.assertEqual(package.check_images(package.STORE_IMAGES, ROOT), [])
+        self.assertEqual(package.check_images(package.STORE_IMAGES, str(REPO)), [])
 
     def test_too_many_images(self):
-        errs = package.check_images(package.STORE_IMAGES + ["screenshots/03-juego.jpg"], ROOT)
+        errs = package.check_images(package.STORE_IMAGES + ["screenshots/03-juego.jpg"], str(REPO))
         self.assertTrue(errs)
 
 
@@ -218,18 +218,39 @@ class ZipTests(unittest.TestCase):
             self.assertTrue(any("descomprimido" in e for e in errors))
 
 
+class DesktopPackageTests(unittest.TestCase):
+    """The desktop theme packages on its own too: same runtime files, checks pass."""
+
+    def setUp(self):
+        self.root = str(DESKTOP)
+
+    def test_ships_runtime_files_only(self):
+        tops = {f.split("/")[0] for f in package.collect_files(self.root)}
+        self.assertEqual(tops, {"theme.json", "LICENSE", "NOTICE.txt", "css", "fonts", "art"})
+
+    def test_checks_pass(self):
+        with tempfile.TemporaryDirectory() as out:
+            errors, path = package.run(self.root, out_dir=out, check_only=True, log=quiet)
+            self.assertEqual(errors, [])
+            self.assertIsNone(path)
+
+    def test_store_branches_differ(self):
+        self.assertEqual({t["branch"] for t in package.THEMES.values()},
+                         {"store-bigpicture", "store-desktop"})
+
+
 class GitignoreTests(unittest.TestCase):
     def test_dist_ignored(self):
-        with open(os.path.join(ROOT, ".gitignore"), encoding="utf-8") as fh:
+        with open(os.path.join(REPO, ".gitignore"), encoding="utf-8") as fh:
             self.assertIn("dist/", fh.read().split())
 
 
 class StoreDocTests(unittest.TestCase):
     def test_store_description_fits(self):
         import re
-        with open(os.path.join(ROOT, "docs", "STORE.md"), encoding="utf-8") as fh:
+        with open(os.path.join(SHARED, "docs", "STORE.md"), encoding="utf-8") as fh:
             doc = fh.read()
-        desc = re.search(r"\*\*Descripción\*\*.*?```\n(.*?)```", doc, re.S).group(1).strip()
+        desc = re.search(r"\*\*Description\*\*.*?```\n(.*?)```", doc, re.S).group(1).strip()
         self.assertLessEqual(len(desc), package.MAX_DESCRIPTION)
         self.assertIn("not affiliated", desc)
 

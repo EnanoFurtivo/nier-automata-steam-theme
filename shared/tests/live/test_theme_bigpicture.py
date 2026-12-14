@@ -1,5 +1,5 @@
 """Whole theme, Big Picture window: every page the theme dresses, each checked against the
-contract (tests/live/contract.py) with a screenshot in .shots/live/<fecha>/.
+contract (shared/tests/live/contract.py) with a screenshot in .shots/live/<fecha>/.
 
 Home and its tabs, the library tabs, the game page (top, every tab, scrolled, play strip,
 ProtonDB / compatibility / family badges), every Settings page, the game's Properties, search
@@ -8,8 +8,8 @@ modals and the power menu. Read only: nothing is activated but navigation, menus
 import json
 import time
 
-from dev.tools import names, steam
-from tests.live.contract import ISAAC, ThemeCase, require_installed
+from shared.dev.tools import names, steam
+from shared.tests.live.contract import ISAAC, ThemeCase, require_installed
 
 TAB = names.selector(".gamepadtabbedpage_Tab")
 PAGE_ITEM = names.selector(".gamepadpagedsettings_PagedSettingsDialog_PageListItem")

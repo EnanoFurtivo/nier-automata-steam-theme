@@ -3,8 +3,8 @@ a timeout is never retried, and only read-only requests are resent after their r
 import socket
 import unittest
 
-import tests.helpers  # noqa: F401
-from dev.tools import cdp
+import shared.tests.helpers  # noqa: F401
+from shared.dev.tools import cdp
 
 
 class FakeWS:

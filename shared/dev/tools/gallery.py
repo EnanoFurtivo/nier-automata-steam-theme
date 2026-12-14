@@ -1,6 +1,6 @@
 """Regenerates every README gallery image (screenshots/NN-*.jpg) with the same file names.
 
-    python3 -m dev.tools.gallery [--dry-run] [--only NAME[,NAME...]] [--out DIR]
+    python3 -m shared.dev.tools.gallery [--dry-run] [--only NAME[,NAME...]] [--out DIR]
 
 What a run does (against the real Steam, through the CEF debugger):
 
@@ -32,11 +32,11 @@ import tempfile
 import time
 from pathlib import Path
 
-THEME_DIR = Path(__file__).resolve().parents[2]
-THEME_JSON = THEME_DIR / "theme.json"
-OUT_DIR = THEME_DIR / "screenshots"
-DENYLIST = THEME_DIR / "dev" / "tools" / "privacy_denylist.local"
-FONT = THEME_DIR / "fonts" / "MPLUS1p-Regular.ttf"
+REPO = Path(__file__).resolve().parents[3]
+THEME_JSON = REPO / "bigpicture" / "theme.json"
+OUT_DIR = REPO / "screenshots"  # the README gallery, at the repo root
+DENYLIST = Path(__file__).with_name("privacy_denylist.local")
+FONT = REPO / "shared" / "fonts" / "MPLUS1p-Regular.woff2"
 
 GAME = 250900            # The Binding of Isaac: Rebirth: its page is shown, never launched
 WIDTH = 1920             # every full-screen image: 1920x1080 (half of the 4K capture)
@@ -634,7 +634,7 @@ class Gallery:
 
 
 def parse_args(argv=None):
-    ap = argparse.ArgumentParser(prog="python3 -m dev.tools.gallery",
+    ap = argparse.ArgumentParser(prog="python3 -m shared.dev.tools.gallery",
                                  description=__doc__.split("\n")[0])
     ap.add_argument("--dry-run", action="store_true", help="lista los pasos sin tocar Steam")
     ap.add_argument("--only", metavar="NAME[,NAME]", help="solo estas capturas (10-toast, 10 o toast)")

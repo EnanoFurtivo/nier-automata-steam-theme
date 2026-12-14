@@ -1,10 +1,10 @@
-"""Offline tests of dev/tools/names.py (no Steam needed)."""
+"""Offline tests of shared/dev/tools/names.py (no Steam needed)."""
 import subprocess
 import sys
 import unittest
 
-from tests.helpers import THEME, require_translations
-from dev.tools import names
+from shared.tests.helpers import REPO, require_translations
+from shared.dev.tools import names
 
 
 class SelectorTest(unittest.TestCase):
@@ -26,8 +26,8 @@ class SelectorTest(unittest.TestCase):
 
 class ImportTest(unittest.TestCase):
     def test_module_imports_without_helpers(self):
-        r = subprocess.run([sys.executable, "-c", "import dev.tools.names"],
-                           cwd=THEME, capture_output=True, text=True)
+        r = subprocess.run([sys.executable, "-c", "import shared.dev.tools.names"],
+                           cwd=REPO, capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stderr)
 
 

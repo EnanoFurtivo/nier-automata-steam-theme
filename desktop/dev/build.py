@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Build the NieR-Automata Desktop CSS Loader theme.
 
-Same pipeline as the Big Picture theme (dev/build.py at the repo root, which becomes
-shared/dev/build.py): sources in desktop/dev/src are written with CSS Loader's readable
+Same pipeline as the Big Picture theme, through the shared engine (shared/dev/build.py):
+sources in desktop/dev/src are written with CSS Loader's readable
 class names (.steamdesktop_TitleBar, .gamelistentry_Selected, ...) and checked against
 css_translations.json; CSS Loader rewrites them to Steam's hashed names when it injects.
 Output goes to desktop/css/ (what desktop/theme.json injects): never edit it by hand.
@@ -23,11 +23,7 @@ OUT = os.path.join(THEME, "css")
 TRANSLATIONS = os.environ.get(
     "NIER_TRANSLATIONS", os.path.expanduser("~/homebrew/themes/css_translations.json"))
 
-# the shared build lives at dev/ today and moves to shared/dev/ with the repo split
-for candidate in (os.path.join(REPO, "shared", "dev"), os.path.join(REPO, "dev")):
-    if os.path.isfile(os.path.join(candidate, "build.py")):
-        sys.path.insert(0, candidate)
-        break
+sys.path.insert(0, os.path.join(REPO, "shared", "dev"))
 import build as shared  # noqa: E402
 
 # global Steam classes that look like module names but are not hashed

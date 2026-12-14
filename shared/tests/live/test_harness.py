@@ -1,6 +1,6 @@
 """Smoke test of the live harness: the theme is loaded and CSS Loader reports no errors."""
-from dev.tools import steam
-from tests.live.base import LiveTestCase
+from shared.dev.tools import steam
+from shared.tests.live.base import LiveTestCase
 
 
 class HarnessTest(LiveTestCase):

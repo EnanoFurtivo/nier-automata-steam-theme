@@ -1,4 +1,4 @@
-/* NieR-Automata theme for CSS Loader. Generated from dev/src/shell.css by dev/build.py: edit the source, not this file. */
+/* NieR-Automata theme for CSS Loader. Generated from bigpicture/dev/src/shell.css by bigpicture/dev/build.py: edit the source, not this file. */
 .header_Header {
   background: var(--nier-grid), var(--nier-vignette) 0 0 / 100vw 100vh no-repeat, var(--nier-deco) 0 0 / 100vw 100vh no-repeat, var(--nier-pattern) 0 0 / var(--nier-pattern-size), var(--nier-paper) !important;
   border-bottom: none !important;

@@ -20,7 +20,7 @@ It is not part of this theme and is not redistributed here; all credit to its au
 your copy of the soundtrack. From the repo root:
 
 ```sh
-python3 -m dev.tools.audio_pack --music /path/to/your/city-ruins.mp3
+python3 -m shared.dev.tools.audio_pack --music /path/to/your/city-ruins.mp3
 ```
 
 It copies the template and your file into `~/homebrew/sounds/NieR Automata - City Ruins (Menu Music)/`
@@ -61,7 +61,7 @@ if it bothers you on the desktop.
 ## Why no audio is committed
 
 `.gitignore` ignores `*.mp3 *.wav *.ogg *.flac *.m4a *.opus *.aac` anywhere, and
-`python3 -m dev.tools.privacy_check` fails if any file that would be committed has an audio
+`python3 -m shared.dev.tools.privacy_check` fails if any file that would be committed has an audio
 extension or starts like an audio file (ID3, RIFF WAVE, OggS, fLaC, ftyp M4A). `audio/` is
-outside the packaged theme: `dev/package.py` ships only `theme.json`, `css/`, `fonts/`, `art/`,
+outside the packaged theme: `shared/dev/package.py` ships only `theme.json`, `css/`, `fonts/`, `art/`,
 `LICENSE` and `NOTICE.txt`.

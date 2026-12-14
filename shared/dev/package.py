@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Build the DeckThemes store zip for the NieR-Automata theme.
+"""Build the DeckThemes store zip for one of the repo's themes.
 
-    python3 dev/package.py            # check + write dist/NieR-Automata-<version>.zip and dist/imagenes/
-    python3 dev/package.py --check    # only run the checks, write nothing
+    python3 shared/dev/package.py --theme bigpicture          # check + write dist/bigpicture/<name>-<version>.zip and dist/bigpicture/imagenes/
+    python3 shared/dev/package.py --theme desktop --check     # only run the checks, write nothing
 
-The zip holds only what CSS Loader loads (theme.json, css/, fonts/, art/) plus
-LICENSE and NOTICE.txt, at the root of the archive (the layout the DeckThemes zip upload
-expects). Everything else in the repository (dev/, tests/, docs/, screenshots/, README,
-.superpowers/, config_USER.json, ...) stays out.
+The zip holds only what CSS Loader loads from the theme folder (theme.json, css/, fonts/,
+art/) plus LICENSE and NOTICE.txt, at the root of the archive (the layout the DeckThemes zip
+upload expects). fonts/, art/ and LICENSE are committed symlinks to the shared copies
+(../shared/fonts, ../shared/art, ../LICENSE): the zip holds the real files. Everything else
+(dev/, shared/, tests, docs, screenshots/, README, config_USER.json, ...) stays out.
 
 The checks mirror the DeckThemes backend (github.com/DeckThemes/CssLoader-ThemeApi:
 ValidateCssThemeTask, CssManifestV1..V9Validator, FolderSizeConstraintTask, appsettings):
@@ -19,7 +20,7 @@ the submission terms that can be checked mechanically (docs.deckthemes.com/Submi
 single target (the site enforces one), every custom property the theme declares is either
 prefixed --nier- or one of Steam's own variables that the theme overrides, and the on-screen
 keyboard styling of this System-Wide theme sits only behind a checkbox option. The full list
-of requirements and how each one is met is in docs/COMPLIANCE.md.
+of requirements and how each one is met is in shared/docs/COMPLIANCE.md.
 """
 import argparse
 import io
@@ -28,9 +29,33 @@ import os
 import re
 import shutil
 import sys
+import urllib.parse
 import zipfile
 
-THEME = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+# The repo's themes, by --theme id: folder, manifest name, store branch (shared/dev/store_branch.py)
+# and store preview images (repo-relative, in upload order: the first one is the cover).
+THEMES = {
+    "bigpicture": {
+        "dir": "bigpicture", "name": "NieR-Automata", "branch": "store-bigpicture",
+        "images": [
+            "screenshots/04-menu.jpg",
+            "screenshots/01-inicio.jpg",
+            "screenshots/02-biblioteca.jpg",
+            "screenshots/06-acceso-rapido.jpg",
+            "screenshots/11-caratulas.jpg",
+        ],
+    },
+    # no store images yet: the package warns instead of failing
+    "desktop": {"dir": "desktop", "name": "NieR-Automata Desktop", "branch": "store-desktop",
+                "images": []},
+}
+THEME = os.path.join(REPO, THEMES["bigpicture"]["dir"])  # default theme folder
+
+
+def theme_dir(theme):
+    return os.path.join(REPO, THEMES[theme]["dir"])
 
 # What gets shipped: files and whole folders, relative to the theme root.
 SHIP_FILES = ["theme.json", "LICENSE", "NOTICE.txt"]
@@ -54,14 +79,8 @@ VALID_TARGETS = {
     "Lock Screen", "Media", "Other", "Settings", "Snippet", "Store", "System-Wide", "Tweak",
 }
 
-# Store preview images, in the order they should be uploaded (first one is the cover).
-STORE_IMAGES = [
-    "screenshots/04-menu.jpg",
-    "screenshots/01-inicio.jpg",
-    "screenshots/02-biblioteca.jpg",
-    "screenshots/06-acceso-rapido.jpg",
-    "screenshots/11-caratulas.jpg",
-]
+# Store preview images of the Big Picture theme (repo-relative).
+STORE_IMAGES = THEMES["bigpicture"]["images"]
 
 FIXED_DATE = (1980, 1, 1, 0, 0, 0)  # reproducible zips
 
@@ -186,6 +205,7 @@ def check_asset_urls(manifest, files, root=THEME):
         with open(os.path.join(root, rel), encoding="utf-8") as fh:
             css = fh.read()
         for folder, path in URL_RE.findall(css):
+            folder, path = urllib.parse.unquote(folder), urllib.parse.unquote(path)
             if folder != manifest["name"]:
                 errors.append(f"{rel}: url apunta a /themes_custom/{folder}/ (no es {manifest['name']})")
             elif path not in shipped:
@@ -203,6 +223,9 @@ STEAM_VARS = {
     "--color-accent-contrast", "--color-text-light-title", "--color-text-light-subtitle",
     "--color-text-light-note", "--color-text-light-description", "--color-text-light-body",
     "--box-shadow-elevation-1", "--box-shadow-elevation-2", "--box-shadow-elevation--1",
+    # desktop client: the design system's blue scale and its meters' inline --background
+    "--color-blue-7", "--color-blue-8", "--color-blue-9", "--color-blue-10", "--color-blue-11",
+    "--background",
 }
 VAR_DECL_RE = re.compile(r"(?<![\w(-])(--[A-Za-z0-9_-]+)\s*:")
 KEYBOARD_SELECTOR = "virtualkeyboard_"
@@ -246,7 +269,15 @@ def check_keyboard_toggle(manifest, files, root=THEME):
     return errors
 
 
-def check_images(images=STORE_IMAGES, root=THEME):
+def images_for(manifest):
+    """Store images configured for the theme with this manifest name (repo-relative)."""
+    for cfg in THEMES.values():
+        if cfg["name"] == manifest.get("name"):
+            return list(cfg["images"])
+    return []
+
+
+def check_images(images=STORE_IMAGES, root=REPO):
     errors = []
     if not 1 <= len(images) <= MAX_IMAGES:
         errors.append(f"hacen falta entre 1 y {MAX_IMAGES} imágenes")
@@ -274,18 +305,25 @@ def build_zip(files, root=THEME):
     return buf.getvalue()
 
 
-def run(root=THEME, out_dir=None, check_only=False, images=STORE_IMAGES, log=print):
-    """Check the theme and (unless check_only) write the zip and the images.
+def run(root=THEME, out_dir=None, check_only=False, images=None, log=print):
+    """Check the theme in `root` and (unless check_only) write the zip and the images.
 
+    images: repo-relative store images; default the ones configured for the theme. With
+    none, the package is still checked and written, with a warning.
     Returns (errors, zip_path or None)."""
     manifest = load_manifest(root)
+    if images is None:
+        images = images_for(manifest)
     files = collect_files(root)
     errors = validate_manifest(manifest, files)
     errors += check_asset_urls(manifest, files, root)
     errors += check_css_variables(files, root)
     if "System-Wide" in (manifest.get("target") if isinstance(manifest.get("target"), list) else [manifest.get("target")]):
         errors += check_keyboard_toggle(manifest, files, root)
-    errors += check_images(images, root)
+    if images:
+        errors += check_images(images, REPO)
+    else:
+        log(f"AVISO: {manifest.get('name')} no tiene imágenes para la tienda todavía")
     raw = sum(os.path.getsize(os.path.join(root, f)) for f in files)
     if raw > MAX_THEME_BYTES:
         errors.append(f"el tema descomprimido pesa {raw} bytes (máximo {MAX_THEME_BYTES})")
@@ -301,27 +339,29 @@ def run(root=THEME, out_dir=None, check_only=False, images=STORE_IMAGES, log=pri
     if check_only:
         log("ok (sin escribir nada)")
         return errors, None
-    out_dir = out_dir or os.path.join(root, "dist")
+    out_dir = out_dir or os.path.join(REPO, "dist", os.path.basename(os.path.normpath(root)))
     os.makedirs(out_dir, exist_ok=True)
     zip_path = os.path.join(out_dir, f"{manifest['name']}-{manifest.get('version', 'v1.0')}.zip")
     with open(zip_path, "wb") as fh:
         fh.write(data)
+    log(f"zip: {os.path.relpath(zip_path)}")
     img_dir = os.path.join(out_dir, "imagenes")
     shutil.rmtree(img_dir, ignore_errors=True)
-    os.makedirs(img_dir)
-    for i, rel in enumerate(images, 1):
-        shutil.copyfile(os.path.join(root, rel), os.path.join(img_dir, f"{i}-{os.path.basename(rel)}"))
-    log(f"zip: {os.path.relpath(zip_path, root)}")
-    log(f"imágenes (subirlas en este orden): {os.path.relpath(img_dir, root)}/")
+    if images:
+        os.makedirs(img_dir)
+        for i, rel in enumerate(images, 1):
+            shutil.copyfile(os.path.join(REPO, rel), os.path.join(img_dir, f"{i}-{os.path.basename(rel)}"))
+        log(f"imágenes (subirlas en este orden): {os.path.relpath(img_dir)}/")
     return errors, zip_path
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Arma el zip para la tienda DeckThemes.")
+    ap.add_argument("--theme", required=True, choices=sorted(THEMES), help="qué tema empaquetar")
     ap.add_argument("--check", action="store_true", help="solo revisar, no escribir dist/")
-    ap.add_argument("--out", help="carpeta de salida (por defecto dist/)")
+    ap.add_argument("--out", help="carpeta de salida (por defecto dist/<tema>/)")
     args = ap.parse_args(argv)
-    errors, _ = run(out_dir=args.out, check_only=args.check)
+    errors, _ = run(theme_dir(args.theme), out_dir=args.out, check_only=args.check)
     return 1 if errors else 0
 
 

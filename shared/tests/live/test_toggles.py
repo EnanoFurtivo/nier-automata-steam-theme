@@ -11,9 +11,9 @@ import tempfile
 import time
 from pathlib import Path
 
-from dev.tools import crawl, names, png, steam
-from tests.live.base import restore_home, token
-from tests.live.test_screens import ScreenCase
+from shared.dev.tools import crawl, names, png, steam
+from shared.tests.live.base import restore_home, token
+from shared.tests.live.test_screens import ScreenCase
 
 INK = "#4a4740"
 PAPER = token("paper")       # --nier-paper: the rail of a resting row (the row strip is translucent)

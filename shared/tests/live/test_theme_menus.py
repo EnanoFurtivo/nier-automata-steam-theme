@@ -9,8 +9,8 @@ The chat is only opened (never typed into) and closed again; test toasts are loc
 import json
 import time
 
-from dev.tools import steam
-from tests.live.contract import ThemeCase
+from shared.dev.tools import steam
+from shared.tests.live.contract import ThemeCase
 
 TOASTS = "notificationtoasts_uid2"
 

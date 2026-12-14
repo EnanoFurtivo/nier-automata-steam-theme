@@ -11,8 +11,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-import tests.helpers  # noqa: F401
-from dev.tools import privacy_check as pc
+import shared.tests.helpers  # noqa: F401
+from shared.dev.tools import privacy_check as pc
 
 NOREPLY = "Tester <123+tester@users.noreply.github.com>"
 FAKE_EMAIL = "fulano.ficticio@ejemplo.invalid"  # fictitious denylist entry

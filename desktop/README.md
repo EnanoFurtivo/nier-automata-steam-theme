@@ -30,8 +30,9 @@ or the CSS Loader desktop app). The option labels are in Spanish, like the Big P
 
 1. Install Decky Loader and, from its store, CSS Loader. On a desktop Linux distro, open Big
    Picture once to reach the Decky store; CSS Loader then also styles the desktop client.
-2. Install the theme from the DeckThemes store, or copy this folder to
-   `~/homebrew/themes/NieR-Automata Desktop` (with the `fonts/` and `art/` folders inside it).
+2. Install the theme from the DeckThemes store, or copy this folder, with its linked fonts and
+   art, to `~/homebrew/themes/NieR-Automata Desktop`
+   (`cp -rL desktop "$HOME/homebrew/themes/NieR-Automata Desktop"`).
 3. Turn on **NieR:Automata Desktop** in CSS Loader.
 
 ## Turn it off
@@ -48,12 +49,20 @@ CSS Loader and Steam looks exactly as before.
 - `dev/src/`: the CSS sources, one per area (`base`, `controls`, `shell`, `library`,
   `gamepage`, `friends`, `menus`, `dialogs`, and `opt/` for the options), written with CSS
   Loader's readable class names (`steamdesktop_TitleBar`, `gamelistentry_Selected`, ...).
+- `fonts/`, `art/`, `LICENSE`: committed symlinks to the repository's `shared/fonts`,
+  `shared/art` and root `LICENSE`, so the folder works on its own as
+  `/themes_custom/NieR-Automata%20Desktop/…`; the store package holds the real files.
 - `dev/build.py`: checks every class name against CSS Loader's `css_translations.json` and
-  writes `css/`. Uses the repository's shared build (`dev/build.py`, later `shared/dev/`).
+  writes `css/`, through the repository's shared engine (`shared/dev/build.py`).
+- `dev/store_fonts.py`: inlines Latin subsets of the fonts and the backdrop art for the store
+  pages (`dev/src/generated/store-assets.css`).
+
+From the repository root:
 
 ```sh
-sh desktop/dev/link_assets.sh     # once: link fonts/, art/ and the CSS Loader themes folder
-python3 desktop/dev/build.py      # after every change in desktop/dev/src/
+python3 shared/dev/link_theme.py --theme desktop   # once: ~/homebrew/themes/NieR-Automata Desktop -> desktop/
+python3 desktop/dev/build.py                       # after every change in desktop/dev/src/
+python3 shared/dev/package.py --theme desktop      # store package (shared/docs/STORE.md)
 ```
 
 Then reload the themes in CSS Loader.
@@ -64,6 +73,6 @@ MIT (see `LICENSE` at the repository root).
 
 - Typefaces: [M PLUS 1p](https://fonts.google.com/specimen/M+PLUS+1p) and
   [Zen Kaku Gothic New](https://fonts.google.com/specimen/Zen+Kaku+Gothic+New), SIL OFL 1.1
-  (license files in `fonts/`).
+  (license files in `fonts/`, that is `shared/fonts/`).
 - NieR:Automata belongs to Square Enix / PlatinumGames. This theme is not affiliated with them
   and uses none of the game's assets.

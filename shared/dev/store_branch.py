@@ -1,24 +1,26 @@
 #!/usr/bin/env python3
-"""Regenerate the `store` branch: a branch whose root is exactly the packaged theme.
+"""Regenerate a theme's store branch: a branch whose root is exactly that theme's package.
 
-    python3 dev/store_branch.py                  # checks, update refs/heads/store, print what to paste
-    python3 dev/store_branch.py --version v1.1   # same, after writing v1.1 into theme.json and committing it
-    python3 dev/store_branch.py --dry-run        # only list what would go in, change nothing
+    python3 shared/dev/store_branch.py --theme bigpicture                  # checks, update refs/heads/store-bigpicture, print what to paste
+    python3 shared/dev/store_branch.py --theme desktop --version v1.1      # same, after writing v1.1 into desktop/theme.json and committing it
+    python3 shared/dev/store_branch.py --theme bigpicture --dry-run        # only list what would go in, change nothing
 
-The branch holds the same files as the store zip (dev/package.py: theme.json, css/, fonts/,
-art/, LICENSE, NOTICE.txt), at its root, so DeckThemes can take it with the git
-method (Repo URL, Commit = the SHA printed here, Subfolder empty). Its history is separate
-from the development branches: each commit's only parent is the previous `store` commit
-(the first one has none), and the message is "Tienda: <version>".
+Branches: `store-bigpicture` (bigpicture/) and `store-desktop` (desktop/). Each holds the same
+files as that theme's store zip (shared/dev/package.py: theme.json, css/, fonts/, art/,
+LICENSE, NOTICE.txt), at its root, with the symlinked fonts/, art/ and LICENSE stored as real
+files, so DeckThemes can take it with the git method (Repo URL, Commit = the SHA printed
+here, Subfolder empty). Its history is separate from the development branches: each
+commit's only parent is the previous commit of that store branch (the first one has none),
+and the message is "Tienda: <version>".
 
 It is built with git plumbing (hash-object, a throwaway index, write-tree, commit-tree,
 update-ref), so the working tree, the real index and the checked-out branch are never
-touched. Files are read from the working tree, like dev/package.py, so the working tree has
+touched. Files are read from the working tree, like shared/dev/package.py, so the working tree has
 to be clean (what goes to the store is what is committed). If the tree did not change, no
 new commit is made and the current SHA is printed. Nothing is pushed: push the branch
-(`git push origin store`) and paste the three values it prints into deckthemes.com/submit.
+(`git push origin store-<theme>`) and paste the three values it prints into deckthemes.com/submit.
 
---version vX.Y writes the version into theme.json and commits only that file ("Versión
+--version vX.Y writes the version into the theme's theme.json and commits only that file ("Versión
 vX.Y") on the current branch before building; it must be greater than the current one
 (DeckThemes refuses an update with the same version).
 """
@@ -32,7 +34,7 @@ import tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import package  # noqa: E402
 
-BRANCH = "store"
+BRANCH = package.THEMES["bigpicture"]["branch"]
 ZERO = "0" * 40
 
 
@@ -141,38 +143,40 @@ def paste_values(root, sha):
     ]
 
 
-def release(root=package.THEME, version=None, dry_run=False, log=print):
+def release(root=package.THEME, version=None, dry_run=False, log=print, branch=BRANCH):
     """Checks, optional version bump, store branch. Returns the store SHA (None on dry run)."""
     if not dry_run and git(root, "status", "--porcelain"):
         raise RuntimeError("hay cambios sin commitear: la rama store tiene que salir de lo commiteado")
     if version and not dry_run:
         errors, _ = package.run(root, check_only=True, log=log)
         if errors:
-            raise RuntimeError("dev/package.py encontró problemas")
+            raise RuntimeError("package.py encontró problemas")
         bump_version(root, version)
     elif version:
         check_version(version, package.load_manifest(root).get("version", ""))
         log(f"(con --version escribiría {version} en theme.json y lo commitearía)")
     errors, _ = package.run(root, check_only=True, log=log)
     if errors:
-        raise RuntimeError("dev/package.py encontró problemas")
-    sha, _ = update_store_branch(root, dry_run=dry_run, log=log)
+        raise RuntimeError("package.py encontró problemas")
+    sha, _ = update_store_branch(root, branch=branch, dry_run=dry_run, log=log)
     if sha:
         log("")
         log("Para deckthemes.com/submit (CSS Loader, método Git), después de")
-        log(f"git push origin {BRANCH}:")
+        log(f"git push origin {branch}:")
         for label, value in paste_values(root, sha):
             log(f"  {label:<10} {value}")
     return sha
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="Regenera la rama store con el tema empaquetado.")
+    ap = argparse.ArgumentParser(description="Regenera la rama store-<tema> con el tema empaquetado.")
+    ap.add_argument("--theme", required=True, choices=sorted(package.THEMES), help="qué tema")
     ap.add_argument("--version", help="versión nueva (v1.1): se escribe en theme.json y se commitea")
     ap.add_argument("--dry-run", action="store_true", help="solo mostrar qué entraría, sin cambiar nada")
     args = ap.parse_args(argv)
     try:
-        release(version=args.version, dry_run=args.dry_run)
+        release(package.theme_dir(args.theme), version=args.version, dry_run=args.dry_run,
+                branch=package.THEMES[args.theme]["branch"])
     except RuntimeError as e:
         print(f"ERROR: {e}", file=sys.stderr)
         return 1

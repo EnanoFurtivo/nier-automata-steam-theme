@@ -1,5 +1,5 @@
 # names whose previous hash the Steam client still uses: written by
-# `python3 dev/build.py --detect-prev-hash`, read by the build
+# `python3 bigpicture/dev/build.py --detect-prev-hash`, read by the build
 mainmenu_Active
 mainmenu_ActiveDot
 mainmenu_Collapsed

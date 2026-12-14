@@ -12,6 +12,15 @@ New), both free under the SIL Open Font License and bundled in `fonts/`.
 
 Made and tested on CachyOS Handheld Edition, with a 4K TV over HDMI.
 
+This repository holds two CSS Loader themes and their shared tooling:
+
+- `bigpicture/`: this theme, **NieR-Automata** (game mode / Big Picture, target System-Wide).
+- `desktop/`: **NieR-Automata Desktop**, its sister theme for the desktop Steam client
+  (see [desktop/README.md](desktop/README.md)).
+- `shared/`: the build engine, dev tools, tests, docs, and the canonical `fonts/` and `art/`
+  (each theme folder links to them).
+- `audio/`: Audio Loader pack templates (no audio).
+
 ## What it covers
 
 Main menu, quick access (Decky included), home, library, game page, settings, on-screen
@@ -50,7 +59,9 @@ option names are in Spanish, as in the theme's manifest:
 ## Install
 
 1. Install Decky Loader and, from its store, CSS Loader.
-2. Copy this folder to `~/homebrew/themes/NieR-Automata`.
+2. Copy the `bigpicture/` folder, with its linked fonts and art, to
+   `~/homebrew/themes/NieR-Automata`: `cp -rL bigpicture ~/homebrew/themes/NieR-Automata`
+   (for development, link it instead: `python3 shared/dev/link_theme.py --theme bigpicture`).
 3. Quick access menu (`…` button) → plug icon → CSS Loader → turn on **NieR:Automata**.
 
 ## Turning it off (or if something breaks)
@@ -65,48 +76,60 @@ The theme only injects CSS: it does not touch Steam's files or any other plugin'
 
 ## How it is made
 
+Everything below runs from the repo root. In `bigpicture/` (the desktop theme has the same shape):
+
 - `theme.json`: CSS Loader manifest (version 9): which CSS goes to which window, and the options.
 - `css/`: what CSS Loader injects. **Generated**, never edited by hand.
+- `fonts/`, `art/`, `LICENSE`: committed symlinks to `shared/fonts`, `shared/art` and the
+  root `LICENSE`, so the folder works on its own as `/themes_custom/NieR-Automata/…`.
 - `dev/src/`: the CSS sources, one per area (`base`, `shell`, `mainmenu`, `qam`, `controls`,
   `library`, `gamepage`, `settings`, `keyboard`, `dialogs`, `toasts`, and `opt/` for the options).
-- `dev/build.py`: generates `css/` from `dev/src/`. It uses CSS Loader's stable class names
-  (`mainmenu_Item`, `gamepaddialog_Field`, …), so the theme survives Steam updates. If the
-  installed Steam still uses a class's previous hash, it adds that hash as a fallback
+- `dev/build.py`: generates `css/` from `dev/src/` through the shared engine
+  (`shared/dev/build.py`). It uses CSS Loader's stable class names (`mainmenu_Item`,
+  `gamepaddialog_Field`, …), so the theme survives Steam updates. If the installed Steam
+  still uses a class's previous hash, it adds that hash as a fallback
   (`:is(.name, [class~='previousHash'])`) only for the classes listed in
-  `dev/prev_hash_needed.txt` (the fallback on every class made style recalculation 4-7 times
-  slower); after a Steam update: `python3 dev/build.py --detect-prev-hash`.
+  `bigpicture/dev/prev_hash_needed.txt` (the fallback on every class made style recalculation
+  4-7 times slower); after a Steam update: `python3 bigpicture/dev/build.py --detect-prev-hash`.
 
-After editing anything in `dev/src/`:
+The builds read CSS Loader's `css_translations.json` from `~/homebrew/themes/` (or
+`NIER_TRANSLATIONS=<path>`). After editing a theme's `dev/src/`:
 
 ```sh
-python3 dev/build.py
+python3 bigpicture/dev/build.py    # or: python3 desktop/dev/build.py
+python3 shared/dev/link_theme.py --theme bigpicture   # once: ~/homebrew/themes/NieR-Automata -> bigpicture/
 ```
 
-and reload the themes from CSS Loader.
+and reload the themes from CSS Loader. Store packages: `python3 shared/dev/package.py --theme
+bigpicture|desktop` (see [shared/docs/STORE.md](shared/docs/STORE.md)). Branches and the
+`main` automation: [shared/docs/DEVELOPMENT.md](shared/docs/DEVELOPMENT.md).
 
 ## Tests
 
 Standard library `unittest` (the live tests also use Pillow, and the virtual pad
-python-evdev). From the theme's root:
+python-evdev). From the repo root:
 
 ```sh
-# offline: build, generated CSS, manifest, tools (a second or two, no Steam needed)
-python3 -m unittest discover -s tests -t .
+# offline: both builds, generated CSS, manifests, packages, tools (a few seconds, no Steam needed)
+python3 -m unittest discover -s shared/tests -t .
 
-# live: against the real Steam (game mode running, CEF debugger on localhost:8080)
-NIER_LIVE=1 python3 -m unittest discover -s tests/live -t .
+# live: against the real Steam (game mode running, CEF debugger on 127.0.0.1:8080)
+NIER_LIVE=1 python3 -m unittest discover -s shared/tests/live -t .
 
 # only the whole-theme surface suite, or one part of it
-NIER_LIVE=1 python3 -m unittest tests.live.test_theme_bigpicture tests.live.test_theme_menus
-NIER_LIVE=1 python3 -m unittest tests.live.test_theme_ingame
+NIER_LIVE=1 python3 -m unittest shared.tests.live.test_theme_bigpicture shared.tests.live.test_theme_menus
+NIER_LIVE=1 python3 -m unittest shared.tests.live.test_theme_ingame
 ```
+
+`NIER_CDP=host:port` points the live tests and tools at another debugger, e.g. the living-room
+PC through `ssh -L 18080:localhost:8080 <host>` and `NIER_CDP=127.0.0.1:18080`.
 
 Without `NIER_LIVE=1`, or with Steam's debugger unreachable, the live tests are skipped. They
 need the theme active in CSS Loader and take the screen while they run; every test leaves
 Steam as it found it: menus closed, back on Home, keyboard hidden, no game running, virtual
 pad removed, theme options restored. They work with Steam in Spanish or in English.
 
-`tests/live/test_theme_*.py` walk every surface the theme dresses: home and its tabs, every
+`shared/tests/live/test_theme_*.py` walk every surface the theme dresses: home and its tabs, every
 library tab, the game page (top, tabs, scrolled, play strip, ProtonDB / compatibility /
 family badges, Manage menu), every Settings and game Properties page, controller
 configuration and "no controllers connected", search and its tabs, the on-screen keyboard,
@@ -114,7 +137,7 @@ Downloads, Media, context menus, modals, the power menu, the main menu, every qu
 tab (with a friend chat open), notification toasts, the game launch splash and, with The
 Binding of Isaac: Rebirth (appid 250900) running, the in-game menus (main menu, quick access,
 Achievements, Guides, Notes, Game recording, controller configuration) at native and at low
-resolution. On each one they check the theme's contract (`tests/live/contract.py`): no element
+resolution. On each one they check the theme's contract (`shared/tests/live/contract.py`): no element
 painted Steam blue or navy and no blue pixels outside images, enough paper on screen, the
 theme's typeface on every text, no text without contrast against its background, no label cut
 vertically, the Cuadrícula grid present and the focus drawn as the ink bar with cream text.
@@ -123,13 +146,13 @@ Each surface leaves a scale-1 screenshot (privacy mode: avatars as ink squares) 
 
 The in-game tests launch Isaac and quit it through Steam's "Exit game"; they are skipped if
 the game is not installed or another game is already running. While the game runs, input goes
-only through Steam's APIs or the virtual pad (`dev/tools/gamepad.py`), never the keyboard.
+only through Steam's APIs or the virtual pad (`shared/dev/tools/gamepad.py`), never the keyboard.
 
 ### Regenerating the gallery
 
 ```sh
-python3 -m dev.tools.gallery --dry-run      # list the steps, touch nothing
-python3 -m dev.tools.gallery [--only toast] # rewrite screenshots/*.jpg (or one of them)
+python3 -m shared.dev.tools.gallery --dry-run      # list the steps, touch nothing
+python3 -m shared.dev.tools.gallery [--only toast] # rewrite screenshots/*.jpg (or one of them)
 ```
 
 It saves your option values, switches every option to its default, turns privacy mode on
@@ -143,7 +166,7 @@ is launched (the game page is Isaac's) and no key is sent while a game is runnin
 The repository is public. Before every `git push`, from the repo root:
 
 ```sh
-python3 -m dev.tools.privacy_check
+python3 -m shared.dev.tools.privacy_check
 ```
 
 It must end with `limpio` (clean, exit code 0); otherwise do not publish. It checks the files
@@ -152,7 +175,7 @@ author and committer signatures. It looks for `config_USER.json`, audio, real ma
 (`/home/<user>/…`, `/tmp/claude-<uid>/…`), e-mails that are not noreply, and JPEG screenshots
 without the privacy-mode marker (`Comment=nier-privacy`).
 
-Your personal data (e-mail, name, your own paths) goes in `dev/tools/privacy_denylist.local`,
+Your personal data (e-mail, name, your own paths) goes in `shared/dev/tools/privacy_denylist.local`,
 one per line (`#` for comments). Git ignores that file and the check never prints its
 contents: it only says where each item appeared and a masked hint. Without that file it only
 checks the generic patterns and warns.
@@ -165,7 +188,7 @@ MIT (see `LICENSE`). The typefaces keep their SIL OFL 1.1 license.
 
 - Typefaces: [M PLUS 1p](https://fonts.google.com/specimen/M+PLUS+1p) and
   [Zen Kaku Gothic New](https://fonts.google.com/specimen/Zen+Kaku+Gothic+New), SIL OFL 1.1
-  (licenses in `fonts/`).
+  (licenses in `shared/fonts/`).
 - NieR:Automata belongs to Square Enix / PlatinumGames. This theme is not affiliated with them
   and uses no assets from the game.
 
@@ -175,5 +198,5 @@ Sounds and menu music come from the [Audio Loader](https://github.com/DeckThemes
 Decky plugin, not from this theme, and this repository contains no audio. Recommended setup:
 the [NieR Perfect YoRHa OS Sound FX](https://deckthemes.com/themes/view?themeId=622f7fe1-9984-4383-9964-03e3177c5b7c)
 pack by Who!#6464, plus City Ruins as menu music from a file you own, installed with
-`python3 -m dev.tools.audio_pack --music <your-file>` (music volume 0.15). Details and known
-issues: [docs/AUDIO.md](docs/AUDIO.md).
+`python3 -m shared.dev.tools.audio_pack --music <your-file>` (music volume 0.15). Details and known
+issues: [shared/docs/AUDIO.md](shared/docs/AUDIO.md).

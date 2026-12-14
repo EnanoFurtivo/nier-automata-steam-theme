@@ -1,7 +1,7 @@
 import json
 import unittest
 
-from tests.helpers import THEME
+from shared.tests.helpers import THEME
 
 BUILTIN_TABS = {"bigpicture", "QuickAccess", "MainMenu", "notificationtoasts", "bigpictureoverlay"}
 

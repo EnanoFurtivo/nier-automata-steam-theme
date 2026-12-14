@@ -1,4 +1,6 @@
-"""dev/store_branch.py: the `store` branch built with git plumbing, in a throwaway repo."""
+"""shared/dev/store_branch.py: a theme's store branch built with git plumbing, in a throwaway
+repo laid out like this one (theme folder with fonts/, art/ and LICENSE symlinked to the shared
+copies)."""
 import json
 import os
 import shutil
@@ -6,7 +8,7 @@ import subprocess
 import tempfile
 import unittest
 
-from tests.helpers import THEME
+from shared.tests.helpers import REPO, SHARED, THEME
 
 import package
 import store_branch
@@ -27,15 +29,21 @@ class StoreBranchTests(unittest.TestCase):
         self._env = {k: os.environ.get(k) for k in GIT_ENV}
         os.environ.update(GIT_ENV)
         self.tmp = tempfile.mkdtemp()
-        self.root = os.path.join(self.tmp, "repo")
-        os.makedirs(self.root)
-        for rel in package.SHIP_FILES:
-            shutil.copyfile(os.path.join(THEME, rel), os.path.join(self.root, rel))
-        for d in package.SHIP_DIRS:
-            shutil.copytree(os.path.join(THEME, d), os.path.join(self.root, d))
-        for rel in package.STORE_IMAGES + ["README.md", "dev/build.py"]:
-            os.makedirs(os.path.dirname(os.path.join(self.root, rel)) or self.root, exist_ok=True)
-            shutil.copyfile(os.path.join(THEME, rel), os.path.join(self.root, rel))
+        self.repo = os.path.join(self.tmp, "repo")
+        self.root = os.path.join(self.repo, "bigpicture")
+        # the shared copies and repo-root files the theme links to
+        for d in ("fonts", "art"):
+            shutil.copytree(SHARED / d, os.path.join(self.repo, "shared", d))
+        for rel in ["LICENSE", "README.md"] + package.STORE_IMAGES:
+            os.makedirs(os.path.dirname(os.path.join(self.repo, rel)), exist_ok=True)
+            shutil.copyfile(REPO / rel, os.path.join(self.repo, rel))
+        # the theme folder: its own files, a dev/ file that must stay out, and the symlinks
+        for rel in ("theme.json", "NOTICE.txt", "dev/build.py"):
+            os.makedirs(os.path.dirname(os.path.join(self.root, rel)), exist_ok=True)
+            shutil.copyfile(THEME / rel, os.path.join(self.root, rel))
+        shutil.copytree(THEME / "css", os.path.join(self.root, "css"))
+        for name, target in (("fonts", "../shared/fonts"), ("art", "../shared/art"), ("LICENSE", "../LICENSE")):
+            os.symlink(target, os.path.join(self.root, name))
         self.git("init", "-q", "-b", "main")
         self.git("remote", "add", "origin", "git@github.com:someone/some-theme.git")
         self.git("add", "-A")
@@ -50,17 +58,23 @@ class StoreBranchTests(unittest.TestCase):
                 os.environ[k] = v
 
     def git(self, *args):
-        return subprocess.run(["git", "-C", self.root, *args], check=True, capture_output=True,
+        return subprocess.run(["git", "-C", self.repo, *args], check=True, capture_output=True,
                               text=True).stdout.strip()
 
     def test_branch_root_is_the_package(self):
         head_before = self.git("rev-parse", "HEAD")
         sha = store_branch.release(self.root, log=quiet)
-        self.assertEqual(self.git("rev-parse", "refs/heads/store"), sha)
+        self.assertEqual(self.git("rev-parse", "refs/heads/store-bigpicture"), sha)
         listed = self.git("ls-tree", "-r", "--name-only", sha).splitlines()
         self.assertEqual(sorted(listed), package.collect_files(self.root))
         self.assertNotIn("README.md", listed)
-        self.assertFalse(any(f.startswith(("dev/", "screenshots/")) for f in listed))
+        self.assertFalse(any(f.startswith(("dev/", "shared/", "screenshots/", "bigpicture/")) for f in listed))
+        # the symlinked fonts/, art/ and LICENSE are stored as regular files
+        modes = {line.split()[0] for line in self.git("ls-tree", "-r", sha).splitlines()}
+        self.assertEqual(modes, {"100644"})
+        self.assertIn("fonts/MPLUS1p-Regular.woff2", listed)
+        self.assertIn("art/backdrop.svg", listed)
+        self.assertIn("LICENSE", listed)
         self.assertEqual(self.git("log", "-1", "--format=%s", sha), "Tienda: v1.0.0")
         self.assertEqual(self.git("rev-list", "--count", sha), "1")  # no development history
         # the working tree, index and current branch are untouched
@@ -70,7 +84,7 @@ class StoreBranchTests(unittest.TestCase):
 
     def test_blob_contents_match(self):
         sha = store_branch.release(self.root, log=quiet)
-        shown = subprocess.run(["git", "-C", self.root, "show", f"{sha}:fonts/MPLUS1p-Regular.woff2"],
+        shown = subprocess.run(["git", "-C", self.repo, "show", f"{sha}:fonts/MPLUS1p-Regular.woff2"],
                                check=True, capture_output=True).stdout
         with open(os.path.join(self.root, "fonts/MPLUS1p-Regular.woff2"), "rb") as fh:
             self.assertEqual(shown, fh.read())
@@ -119,7 +133,7 @@ class StoreBranchTests(unittest.TestCase):
 
     def test_refuses_branch_checked_out_in_worktree(self):
         store_branch.release(self.root, log=quiet)
-        self.git("worktree", "add", "-q", os.path.join(self.tmp, "wt"), "store")
+        self.git("worktree", "add", "-q", os.path.join(self.tmp, "wt"), store_branch.BRANCH)
         self.git("commit", "-q", "--allow-empty", "-m", "otro")
         with open(os.path.join(self.root, "NOTICE.txt"), "a", encoding="utf-8") as fh:
             fh.write("x\n")

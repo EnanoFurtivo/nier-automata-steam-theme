@@ -2,7 +2,7 @@
 a 4K screenshot (plus a 1600 px JPG) of each, with a coverage report of what was visited and
 what was deliberately left alone.
 
-    python3 -m dev.tools.crawl --out .shots/<fecha> [--privacy] [--only area1,area2] [--game APPID]
+    python3 -m shared.dev.tools.crawl --out .shots/<fecha> [--privacy] [--only area1,area2] [--game APPID]
 
 The in-game area (`juego-en-curso`) launches a game and closes it at the end, so it is opt-in:
 it runs only with `--game APPID` (or NIER_CRAWL_GAME=APPID) and only if no game is already

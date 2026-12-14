@@ -5,8 +5,8 @@ ring other than the theme's soft offset shadow, and Steam's floating white focus
 import json
 import time
 
-from dev.tools import names, steam
-from tests.live.test_screens import ScreenCase
+from shared.dev.tools import names, steam
+from shared.tests.live.test_screens import ScreenCase
 
 POD = "M1 9L8 3L24 9L8 15Z"                       # the arrow head path inside --nier-cursor
 POD_URL = POD.replace(" ", "%20")

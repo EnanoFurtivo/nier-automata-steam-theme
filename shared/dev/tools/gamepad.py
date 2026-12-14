@@ -4,16 +4,16 @@ Creates a uinput device that looks like a wired Xbox 360 pad (045e:028e), so Ste
 a controller and switches the help strip to controller glyphs. Needs read/write access to
 /dev/uinput (no root, no udev rules) and python-evdev.
 
-    python3 -m dev.tools.gamepad press a            # one tap of A
-    python3 -m dev.tools.gamepad press a b y        # several taps in a row
-    python3 -m dev.tools.gamepad dpad down
-    python3 -m dev.tools.gamepad stick left 0 -1    # left stick fully up, then centred
-    python3 -m dev.tools.gamepad press a --hold-open 20   # keep the device alive 20 s after
-    python3 -m dev.tools.gamepad chord rb --profile ps4  # Steam screenshot while a game runs
+    python3 -m shared.dev.tools.gamepad press a            # one tap of A
+    python3 -m shared.dev.tools.gamepad press a b y        # several taps in a row
+    python3 -m shared.dev.tools.gamepad dpad down
+    python3 -m shared.dev.tools.gamepad stick left 0 -1    # left stick fully up, then centred
+    python3 -m shared.dev.tools.gamepad press a --hold-open 20   # keep the device alive 20 s after
+    python3 -m shared.dev.tools.gamepad chord rb --profile ps4  # Steam screenshot while a game runs
 
 From Python:
 
-    from dev.tools.gamepad import Gamepad
+    from shared.dev.tools.gamepad import Gamepad
     with Gamepad() as pad:
         pad.press("a"); pad.dpad("down"); pad.hold("lb", 0.5)
 
@@ -195,7 +195,7 @@ class Gamepad:
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog="python3 -m dev.tools.gamepad", description=__doc__.split("\n")[0])
+    ap = argparse.ArgumentParser(prog="python3 -m shared.dev.tools.gamepad", description=__doc__.split("\n")[0])
     common = argparse.ArgumentParser(add_help=False)
     common.add_argument("--hold-open", type=float, default=0.0, metavar="S",
                         help="keep the device alive S seconds after the input")

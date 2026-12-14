@@ -1,9 +1,9 @@
-"""Glitch al enfocar: fast (<= 160 ms), at least 8 steps, one shared duration (offline, from dev/src)."""
+"""Glitch al enfocar: fast (<= 160 ms), at least 8 steps, one shared duration (offline, from bigpicture/dev/src)."""
 import re
 import unittest
 from pathlib import Path
 
-from tests.helpers import THEME
+from shared.tests.helpers import THEME
 
 SRC = Path(THEME) / "dev" / "src"
 
