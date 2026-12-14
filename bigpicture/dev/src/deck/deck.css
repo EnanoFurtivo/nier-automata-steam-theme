@@ -97,6 +97,64 @@
      type) and the logo is 56px tall with 6px margins: centred, they run from y 87 to 441 */
   :root ._xfZ18oWU_NavigationMenuItem { --nier-fh: 30px; font-size: 15px !important; }
   :root img._xfZ18oWU_CurrentGameLogo { height: 56px !important; margin: 6px 20px !important; }
+
+  /* --- touch ----------------------------------------------------------------------------
+     The Deck's screen takes taps, where a CSS px is 0.18 mm. The theme's bars stand fh*0.22
+     apart, and a tap in that gap hit nothing: the main menu's 32px bars (5.6 mm, Steam's are
+     48px with no gap), Settings' 36px pages and the power page's 36px entries (Steam's 42
+     and 48). The ■ in front of each bar keeps its size and place, but its box takes padding
+     into half of each gap and across the bar (margins give the room back). A tap in the gap
+     lands on the ■, which belongs to its bar: 39px, 44px and 44px tall. */
+  :root .mainmenu_Item::before,
+  :root .gamepadpagedsettings_PagedSettingsDialog_PageListItem::before,
+  :root .gamepadcontextmenu_contextMenuItem::before {
+    --nier-tap: calc(var(--nier-fh) * 0.61 - 5px);
+    padding: var(--nier-tap) calc(100% - 40px) var(--nier-tap) 0;
+    margin-top: calc(0px - var(--nier-tap));
+    margin-bottom: calc(0px - var(--nier-tap));
+    margin-right: calc(52px - 100%);
+    /* important: the ■'s colours (red for Shutdown…) come in background shorthands */
+    background-clip: content-box !important;
+  }
+
+  /* --- fit ------------------------------------------------------------------------------ */
+  /* a drop-down's value (16px at 0.06em) ended in an ellipsis in its 215px box on the Deck:
+     "1280x800 (Recommended)" (Settings › Display) needs 224px, "Global Setting (1280x800)"
+     (Properties) 230. At 15px and 0.04em they take 202 and 208 */
+  :root [class~="DialogDropDown_CurrentDisplay"] {
+    font-size: 15px !important;
+    letter-spacing: 0.04em !important;
+  }
+  /* Properties' pages keep one line on the TV, where their column is up to 340px. Steam
+     makes it 240px on the Deck: the bars' text has 126px and "Game Versions & Betas" (177)
+     ended in an ellipsis. Here it wraps onto a second line, as Settings' pages do */
+  :root .appproperties_AppProperties .gamepadpagedsettings_PageListItem_Title {
+    white-space: normal;
+    overflow: visible;
+  }
+  /* the game's name over Properties' pages: 20px capitals in 148px, and Steam's box for it
+     (44px, shrinking in its flex column) showed two lines: "THE / BINDING OF", the rest cut
+     off (test-deck). At 16px it takes three lines ("THE BINDING / OF ISAAC: / REBIRTH"), the
+     box grows to hold them and pushes the list down; a longer name ends in an ellipsis on
+     the third */
+  :root .gamepadpagedsettings_PagedSettingsDialog_Title {
+    font-size: 16px !important;
+    letter-spacing: 0.1em !important;
+    height: auto !important;
+    flex: none !important;
+    display: -webkit-box !important;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow-wrap: normal;
+  }
+
+  /* --- small text -----------------------------------------------------------------------
+     Steam's own 10 and 11px text, under Valve's legibility bar on this screen (a lowercase
+     x 9 panel pixels tall; the theme's face draws it 0.52em tall, so 12px at 1.5x): the
+     Storage page's legend under the drive bar and a notification's title in Quick Access */
+  :root .contentmanagement_DriveUsageText,
+  :root .contentmanagement_DriveUsageNumber { font-size: 12px !important; }
+  :root .quickaccesscontrols_QuickAccessNotifications .standardtemplates_Title { font-size: 12px !important; }
 }
 
 /* --- a 16:10 screen ---------------------------------------------------------------------
