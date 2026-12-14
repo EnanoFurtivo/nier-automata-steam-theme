@@ -53,9 +53,10 @@
    window's own width where the screen is narrower (the Deck's 853.33) */
 .QAMFriendExpanded .quickaccessmenu_QuickAccessMenu { --nier-qam-x: min(100vw, 854px); }
 /* the screen's exact size where it is a common one: device-width and -height are the screen in
-   CSS px in every window (the TV's 1500 x 843.75; Big Picture's own viewport is a device px
+   CSS px in every window, rounded down to whole px (Big Picture's own viewport is a device px
    taller some runs, the window's box with it). The width is what places the grid's columns
-   at the panel's edge; the height sizes the layers and the grid's period */
+   at the panel's edge; the height sizes the layers and the grid's period. The TV's 1500 x
+   843.75 reads 1500 x 843: there the height is the width's 16:9 */
 @media (min-device-width: 1279.9px) and (max-device-width: 1280.1px) { .quickaccessmenu_QuickAccessMenu:not(.quickaccessmenu_HeaderAndFooterVisible) { --nier-qam-screen-w: 1280px; } }
 @media (min-device-width: 1365.9px) and (max-device-width: 1366.1px) { .quickaccessmenu_QuickAccessMenu:not(.quickaccessmenu_HeaderAndFooterVisible) { --nier-qam-screen-w: 1366px; } }
 @media (min-device-width: 1439.9px) and (max-device-width: 1440.1px) { .quickaccessmenu_QuickAccessMenu:not(.quickaccessmenu_HeaderAndFooterVisible) { --nier-qam-screen-w: 1440px; } }
@@ -67,7 +68,7 @@
 @media (min-device-height: 719.9px) and (max-device-height: 720.1px) { .quickaccessmenu_QuickAccessMenu:not(.quickaccessmenu_HeaderAndFooterVisible) { --nier-qam-screen-h: 720px; } }
 @media (min-device-height: 767.9px) and (max-device-height: 768.1px) { .quickaccessmenu_QuickAccessMenu:not(.quickaccessmenu_HeaderAndFooterVisible) { --nier-qam-screen-h: 768px; } }
 @media (min-device-height: 799.9px) and (max-device-height: 800.1px) { .quickaccessmenu_QuickAccessMenu:not(.quickaccessmenu_HeaderAndFooterVisible) { --nier-qam-screen-h: 800px; } }
-@media (min-device-height: 843.65px) and (max-device-height: 843.85px) { .quickaccessmenu_QuickAccessMenu:not(.quickaccessmenu_HeaderAndFooterVisible) { --nier-qam-screen-h: 843.75px; } }
+@media (min-device-width: 1499.9px) and (max-device-width: 1500.1px) and (min-device-height: 842.9px) and (max-device-height: 843.1px) { .quickaccessmenu_QuickAccessMenu:not(.quickaccessmenu_HeaderAndFooterVisible) { --nier-qam-screen-h: 843.75px; } }
 @media (min-device-height: 863.9px) and (max-device-height: 864.1px) { .quickaccessmenu_QuickAccessMenu:not(.quickaccessmenu_HeaderAndFooterVisible) { --nier-qam-screen-h: 864px; } }
 @media (min-device-height: 899.9px) and (max-device-height: 900.1px) { .quickaccessmenu_QuickAccessMenu:not(.quickaccessmenu_HeaderAndFooterVisible) { --nier-qam-screen-h: 900px; } }
 @media (min-device-height: 1079.9px) and (max-device-height: 1080.1px) { .quickaccessmenu_QuickAccessMenu:not(.quickaccessmenu_HeaderAndFooterVisible) { --nier-qam-screen-h: 1080px; } }
