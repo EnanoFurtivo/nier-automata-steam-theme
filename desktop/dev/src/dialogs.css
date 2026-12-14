@@ -84,15 +84,24 @@ html:not(.ModalDialogPopup) .ModalPosition_Content > .DialogContent {
       right 0 top 24px / 6px calc(100% - 48px) no-repeat !important;
   border: none !important;
   box-shadow: none !important;
-  /* a little wider than Steam's 1/4 so "Game Recording" fits beside its square */
+  /* as wide as its longest entry, so NieR's one-line bars never cut a page name: Steam's
+     fixed quarter cut "Game Versions & Betas" and most Spanish names ("Archivos instala...").
+     min-content is the widest nowrap entry or the title's longest word; the clamp keeps
+     short lists at the old width and very long names from eating the page (they ellipsize) */
+  flex: 0 0 auto !important;
+  width: min-content !important;
   min-width: 212px !important;
+  max-width: 300px !important;
 }
 /* "STEAM SETTINGS": the menu's title, ink caps with NieR's faint ghost copy */
 .pagedsettings_PagedSettingsDialog_Title {
   color: var(--nier-title) !important;
-  font-size: 17px !important;
+  font-size: 15px !important;
   font-weight: 400 !important;
-  letter-spacing: 0.22em !important;
+  letter-spacing: 0.16em !important;
+  /* break between words only ("CONFIGURACIONES" was split mid-word) */
+  overflow-wrap: normal !important;
+  word-break: normal !important;
   text-transform: uppercase;
   text-shadow: -5px 4px 0 rgba(74, 71, 64, 0.16) !important;
   padding-left: 30px !important;
@@ -193,6 +202,9 @@ html:not(.ModalDialogPopup) .ModalPosition_Content > .DialogContent {
 }
 .pagedsettings_PagedSettingsDialog .DialogBody { padding-left: 28px !important; }
 .pagedsettings_PagedSettingsDialog .DialogHeader { margin-left: 28px !important; margin-right: 12px !important; }
+/* a few pages (Controller) draw their title inside the body, which already has that gutter
+   and a 12px top padding: without this it sat one gutter further right and 12px lower */
+.pagedsettings_PagedSettingsDialog .DialogBody .DialogHeader { margin-left: 0 !important; margin-top: -4px !important; }
 /* page title: ink caps, a ■, a tick ruler under it and NieR's ghost copy */
 :is(.PopupFullWindow, .ModalPosition) .DialogHeader {
   position: relative;
@@ -236,6 +248,39 @@ html:not(.ModalDialogPopup) .ModalPosition_Content > .DialogContent {
   height: 1px;
   background: var(--nier-line);
 }
+/* Notifications: the heading shares its row with the two column labels ("Show toast",
+   "Play sound"). Steam sized those to their text, so long translations pushed them off the
+   toggles below and squeezed the heading onto two lines; they sit in a box as wide as the
+   rows' toggle pair instead, each centred on its toggle, and wrap there */
+._PxFNrUxD_NotificationSectionHeader { align-items: flex-end !important; }
+._PxFNrUxD_NotificationSectionHeader .SettingsDialogSubHeader {
+  flex: 1 1 auto !important;
+  min-width: 0;
+  white-space: nowrap;
+  /* the labels reach 30px left of their box: the heading's rule stops before them */
+  margin-right: 40px !important;
+}
+._PxFNrUxD_NotificationSectionHeader .notificationssettings_Toggles {
+  /* the rows' toggle pair: 168px wide, ending at the rows' 12px padding */
+  flex: 0 0 168px !important;
+  width: 168px !important;
+  margin-right: 12px !important;
+  justify-content: space-between !important;
+  align-items: flex-end;
+  color: var(--nier-ink-mute) !important;
+  font-size: 10px !important;
+  letter-spacing: 0.06em !important;
+  line-height: 1.25;
+}
+._PxFNrUxD_NotificationSectionHeader .notificationssettings_Toggles > * {
+  flex: 0 0 100px !important;
+  width: 100px !important;
+  color: inherit !important;
+  text-align: center !important;
+  white-space: normal !important;
+}
+._PxFNrUxD_NotificationSectionHeader .notificationssettings_Toggles > :first-child { margin-left: -30px; }
+._PxFNrUxD_NotificationSectionHeader .notificationssettings_Toggles > :last-child { margin-right: -30px; }
 
 /* --- field rows ---------------------------------------------------------------------- */
 :is(.PopupFullWindow, .ModalPosition) .gamepaddialog_Field {
@@ -449,6 +494,8 @@ html:not(.ModalDialogPopup) .ModalPosition_Content > .DialogContent {
   color: var(--nier-ink) !important;
   border-radius: 0 !important;
   box-shadow: none !important;
+  /* Steam's blue glow around the unchecked labels read as blue text */
+  text-shadow: none !important;
   letter-spacing: 0.06em;
 }
 :is(.PopupFullWindow, .ModalPosition) .Shared_Radio_Group .RadioButton:hover {
@@ -619,3 +666,61 @@ html:not(.ModalDialogPopup) .ModalPosition_Content > .DialogContent {
 /* Steam keeps it at 20% (white on navy); ink on paper needs more to be found */
 :is(.PopupFullWindow, .ModalPosition) ._I9WnwGLI_CloseContainer svg { opacity: 0.65 !important; }
 :is(.PopupFullWindow, .ModalPosition) ._I9WnwGLI_CloseContainer:hover svg { opacity: 1 !important; }
+
+/* --- Family: members in ink, the "Me" badge an ink tag (Steam: blue names, a green pill) --- */
+:is(.PopupFullWindow, .ModalPosition) ._kkA7z2zc_MeBadge {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  border-radius: 0 !important;
+  letter-spacing: 0.08em;
+}
+:is(.PopupFullWindow, .ModalPosition) .familysharedcomponents_FamilyMemberRow .personanameandstatus_playerName { color: var(--nier-ink) !important; font-weight: 400 !important; }
+/* the role's person icon is drawn in white paths */
+:is(.PopupFullWindow, .ModalPosition) .familysharedcomponents_RoleIcon :is(path, circle) { fill: var(--nier-ink) !important; }
+:is(.PopupFullWindow, .ModalPosition) .familysharedcomponents_RoleAndIcon { font-weight: 400 !important; letter-spacing: 0.08em; }
+:is(.PopupFullWindow, .ModalPosition) .familysharedcomponents_FamilyMemberRow :is(.personanameandstatus_gameName, .personanameandstatus_richPresenceLabel) { color: var(--nier-ink-soft) !important; }
+/* the avatar's presence edge (Account, Family): mint when online, as in the friends list */
+:is(.PopupFullWindow, .ModalPosition) .avatarStatus { background: var(--nier-ink-mute) !important; }
+:is(.PopupFullWindow, .ModalPosition) :is(.online, .ingame) > .avatarStatus,
+:is(.PopupFullWindow, .ModalPosition) .avatarStatus:is(.online, .ingame) { background: var(--nier-mint) !important; }
+
+/* --- Security: Steam Guard's green check ------------------------------------------------- */
+:is(.PopupFullWindow, .ModalPosition) ._Fw2R7HaS_SteamGuardIcon { color: inherit !important; }
+:is(.PopupFullWindow, .ModalPosition) ._Fw2R7HaS_SteamGuardIcon :is(path, circle, rect) { fill: currentColor !important; }
+
+/* --- Downloads: the example game link in the updates box (grey-blue) -------------------- */
+:is(.PopupFullWindow, .ModalPosition) ._ZSDYGBEE_LastGamePlayed {
+  color: var(--nier-ink) !important;
+  text-decoration: underline 1px var(--nier-line) !important;
+  text-underline-offset: 0.18em;
+}
+
+/* --- Game Recording: the modes' grey-blue copy and their idle pips ------------------------ */
+:is(.PopupFullWindow, .ModalPosition) ._L9JpLJcP_RecordingModeOption :is(._L9JpLJcP_Body, ._L9JpLJcP_Body *) { color: var(--nier-ink-soft) !important; }
+:is(.PopupFullWindow, .ModalPosition) ._L9JpLJcP_Pip { background: var(--nier-ink-mute) !important; border-radius: 0 !important; }
+
+/* --- Voice: the microphone test meter (a navy track, a blue fill set inline) --------------- */
+:is(.PopupFullWindow, .ModalPosition) ._6ieBNZfe_VolumeBar {
+  background: var(--nier-panel-deep) !important;
+  border-radius: 0 !important;
+}
+:is(.PopupFullWindow, .ModalPosition) ._6ieBNZfe_VolumeBar > div {
+  background: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+
+/* --- Properties: section rules, the Steam Input box, the DLC list's navy header ----------- */
+:is(.PopupFullWindow, .ModalPosition) ._zzZzSSlx_SectionTopLine { border-color: var(--nier-line) !important; }
+:is(.PopupFullWindow, .ModalPosition) ._zzZzSSlx_SteamInputStatusGrid { background: var(--nier-strip) !important; border-radius: 0 !important; }
+:is(.PopupFullWindow, .ModalPosition) ._zzZzSSlx_DlcGrid { border-color: var(--nier-line) !important; }
+:is(.PopupFullWindow, .ModalPosition) ._zzZzSSlx_DlcHeader {
+  background: transparent !important;
+  box-shadow: inset 0 -1px 0 var(--nier-line) !important;
+  color: var(--nier-ink-soft) !important;
+  font-size: 12px !important;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+:is(.PopupFullWindow, .ModalPosition) ._zzZzSSlx_DlcHeader * { color: inherit !important; }
+:is(.PopupFullWindow, .ModalPosition) ._zzZzSSlx_DlcHeader :is(svg, svg *) { fill: currentColor !important; }
+:is(.PopupFullWindow, .ModalPosition) ._XZbDzoMh_Gloss { display: none !important; }
