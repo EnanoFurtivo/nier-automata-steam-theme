@@ -344,6 +344,67 @@ class ToastTimingTest(unittest.TestCase):
         self.assertEqual(log, ["read", "read", "read"])
 
 
+class SurfaceOrderTest(unittest.TestCase):
+    """The order of the steps inside the game page and keyboard slots (Steam faked)."""
+
+    def _fake(self, evals):
+        g = gallery.Gallery.__new__(gallery.Gallery)
+        log = []
+        g.go = lambda path, wait=2.0: log.append(("go", path))
+        g.default_glyphs = lambda: log.append("glyphs")
+        g.capture = lambda tag, pages=None, toast=False: log.append(("capture", tag)) or "im"
+        g.steam = mock.Mock()
+        g.steam.wait_for = lambda pg, js, timeout=5: log.append("wait tab") or True
+        g.bp, g.sh = mock.Mock(), mock.Mock()
+        g.bp.eval.side_effect = lambda js, **kw: log.append(("bp", js)) or evals(js)
+        g.sh.eval.side_effect = lambda js, **kw: log.append(("sh", js))
+        return g, log
+
+    def test_game_page_is_its_own_game_on_the_info_tab(self):
+        """Isaac (the toast and properties game) has 480 h and five friends who played it
+        recently; the page slot shows another game, on the tab with no friends."""
+        steps = "\n".join(gallery.select("juego")[0].steps)
+        self.assertIn(f"/library/app/{gallery.PAGE_GAME}", steps)
+        self.assertNotEqual(gallery.PAGE_GAME, gallery.GAME)
+        tips = iter([True, True, False])
+        g, log = self._fake(lambda js: next(tips) if js == gallery.REMOTE_TIP_JS else True)
+        with mock.patch.object(gallery.time, "sleep"), \
+                mock.patch.object(gallery, "fit_full", side_effect=lambda im: im):
+            self.assertEqual(g.s_juego(), "im")
+        self.assertEqual(log[0], ("go", f"/library/app/{gallery.PAGE_GAME}"))
+        self.assertIn(json.dumps(gallery.PAGE_TAB), log[1][1])  # the tab click
+        self.assertEqual(log[2], "wait tab")
+        self.assertEqual(log.count(("bp", gallery.REMOTE_TIP_JS)), 3)
+        self.assertEqual(log[-1], ("capture", "juego"))
+
+    def test_game_page_refuses_a_tip_that_stays(self):
+        g, log = self._fake(lambda js: True)
+        clock = iter(range(0, 1000, 5))
+        with mock.patch.object(gallery.time, "sleep"), \
+                mock.patch.object(gallery.time, "time", side_effect=lambda: next(clock)):
+            with self.assertRaises(RuntimeError):
+                g.s_juego()
+        self.assertNotIn(("capture", "juego"), log)
+
+    def test_keyboard_opens_after_the_glyphs_pad(self):
+        """A pad plugged in or out while the keyboard is open leaves two blue trackpad
+        cursors on it: the glyphs pad goes first, then the keyboard."""
+        g, log = self._fake(lambda js: 0)
+        with mock.patch.object(gallery.time, "sleep"), \
+                mock.patch.object(gallery, "fit_full", side_effect=lambda im: im):
+            self.assertEqual(g.s_teclado(), "im")
+        shown = log.index(("sh", gallery.KBD_JS % "SetVirtualKeyboardVisible"))
+        self.assertLess(log.index("glyphs"), shown)
+        self.assertLess(shown, log.index(("bp", gallery.KBD_CURSORS_JS)))
+        self.assertEqual(log[-1], ("capture", "teclado"))
+
+    def test_keyboard_refuses_trackpad_cursors(self):
+        g, log = self._fake(lambda js: 2 if js == gallery.KBD_CURSORS_JS else None)
+        with mock.patch.object(gallery.time, "sleep"):
+            with self.assertRaises(RuntimeError):
+                g.s_teclado()
+        self.assertNotIn(("capture", "teclado"), log)
+
 @unittest.skipIf(Image is None, "hace falta Pillow")
 class EncodingTest(unittest.TestCase):
     def test_full_screen_is_1920_wide(self):
