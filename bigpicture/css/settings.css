@@ -691,6 +691,9 @@ button._guvuNVRL_FatButton :is(._guvuNVRL_Label, ._guvuNVRL_Details, svg) { colo
 button._guvuNVRL_FatButton._guvuNVRL_FatButtonFocus ._guvuNVRL_Details,
 button._guvuNVRL_FatButton.gpfocus ._guvuNVRL_Details { opacity: 0.82; }
 ._guvuNVRL_Highlight { color: inherit !important; }
+._guvuNVRL_RewardsDisclaimer { color: var(--nier-ink-soft) !important; }
+.gpfocus ._guvuNVRL_RewardsDisclaimer,
+.gpfocuswithin ._guvuNVRL_RewardsDisclaimer { color: inherit !important; opacity: 0.82; }
 ._zzZzSSlx_BuildInfo,
 ._zzZzSSlx_BuildInfo *,
 ._zzZzSSlx_PrivacyDLCDescription { color: var(--nier-ink-soft) !important; }
@@ -750,6 +753,7 @@ button._guvuNVRL_FatButton.gpfocus ._guvuNVRL_Details { opacity: 0.82; }
   outline: none !important;
 }
 ._tSXd7x61_ConfigurationButton._tSXd7x61_Selected:not(.gpfocus) { box-shadow: inset 4px 0 0 var(--nier-salmon) !important; }
+._tSXd7x61_ConfigurationButton._tSXd7x61_Recommended:not(._tSXd7x61_Selected):not(.gpfocus) { box-shadow: inset 2px 0 0 var(--nier-ink-mute) !important; }
 ._tSXd7x61_ConfigurationButton * { color: inherit !important; }
 ._tSXd7x61_ConfigurationButton svg,
 ._tSXd7x61_ConfigurationButton svg * { fill: currentColor !important; }
