@@ -1,0 +1,19 @@
+/* ==========================================================================
+   NieR-Automata · Steam Deck: on-screen keyboard     option: Teclado en pantalla
+   The Deck's adaptations of keyboard.css. A System-Wide theme styles the keyboard
+   only through a checkbox option (shared/dev/package.py, check_keyboard_toggle):
+   "Teclado en pantalla" = Yes injects this file right after css/keyboard.css.
+   Every rule sits inside @media, with deck.css's query on the screen: a Deck docked
+   to a TV keeps the TV's keyboard.
+   ========================================================================== */
+
+@media (min-height: 300px) and (min-device-height: 471px) and (max-device-height: 600px) {
+  /* Backspace is a 99px key on the Deck: its X glyph (to x 26 of the key) covered the first
+     letter of the label, right-aligned in the key (BACKSPACE at 13px / 0.08em is 73px wide,
+     at 12px / 0.02em still 68px on the Deck). At 11px with no tracking it is about 61px and
+     starts 4px after the glyph. */
+  :root .virtualkeyboard_KeyboardBackspace {
+    font-size: 11px !important;
+    letter-spacing: 0 !important;
+  }
+}

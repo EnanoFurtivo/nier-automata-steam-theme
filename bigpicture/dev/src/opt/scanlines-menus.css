@@ -15,8 +15,9 @@ html:root {
   --nier-grid: var(--nier-grid-h), var(--nier-grid-v);
 }
 
-/* the quick access menu's title paints the page under it (qam.css): the grid there keeps Big
-   Picture's period, screen height / 170, not the shorter window's */
+/* the quick access window paints the page under its panel and its title (qam.css): the grid
+   there keeps Big Picture's period, screen height / 170, not the shorter window's */
+.quickaccessmenu_QuickAccessMenu,
 .quickaccessmenu_Title,
 .remoteplay_QuickAccessTitle {
   --nier-scan-period: round(calc(var(--nier-qam-screen-h, 100vh) / 170), var(--nier-dpx));
