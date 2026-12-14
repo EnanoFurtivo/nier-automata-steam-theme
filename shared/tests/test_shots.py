@@ -164,8 +164,11 @@ class ScreensListTest(unittest.TestCase):
             self.assertIn(f"nier-{ref}", screens)
 
     def test_crawler_areas_are_mapped(self):
-        from shared.dev.tools import crawl
-        for area in crawl.Crawler.AREAS:
+        # read from the source: importing crawl.py needs css_translations.json
+        src = (Path(shots.__file__).with_name("crawl.py")).read_text(encoding="utf-8")
+        areas = re.findall(r'^\s+"([a-z-]+)": "area_', src, re.M)
+        self.assertGreater(len(areas), 10)
+        for area in areas:
             if area == "tienda":
                 continue  # skipped by the crawler: the store is a web page
             self.assertNotEqual(shots.infer_screen(f"2026-12-13/{area}/001-x.png"),
