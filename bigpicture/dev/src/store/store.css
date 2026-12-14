@@ -1021,7 +1021,9 @@ html.GamepadMode body :is(.responsive_block_header, .block_title.vrsupport, .det
 
 /* React labels on a solid accent (inline --background at steps 8-10: "IN LIBRARY" and other
    badges) are ink bars after the palette remap: their text and icons are cream, not the ink the
-   page text gets */
+   page text gets. The bar itself is asserted too: the gamepad sheet empties some of them
+   ("Includes 2 Achievement Sets" on the Deck), which left cream text on the paper */
+html body :is([style*="--background: var(--color-blue-8)"], [style*="--background: var(--color-blue-9)"], [style*="--background: var(--color-blue-10)"], [style*="--background: var(--color-storegreen-8)"], [style*="--background: var(--color-storegreen-9)"], [style*="--background: var(--color-storegreen-10)"], [style*="--background: var(--color-accent-8)"], [style*="--background: var(--color-accent-9)"], [style*="--background: var(--color-accent-10)"]) { background: var(--background) !important; border-radius: 0 !important; }
 html body :is([style*="--background: var(--color-blue-8)"], [style*="--background: var(--color-blue-9)"], [style*="--background: var(--color-blue-10)"], [style*="--background: var(--color-storegreen-8)"], [style*="--background: var(--color-storegreen-9)"], [style*="--background: var(--color-storegreen-10)"], [style*="--background: var(--color-accent-8)"], [style*="--background: var(--color-accent-9)"], [style*="--background: var(--color-accent-10)"]),
 html body :is([style*="--background: var(--color-blue-8)"], [style*="--background: var(--color-blue-9)"], [style*="--background: var(--color-blue-10)"], [style*="--background: var(--color-storegreen-8)"], [style*="--background: var(--color-storegreen-9)"], [style*="--background: var(--color-storegreen-10)"], [style*="--background: var(--color-accent-8)"], [style*="--background: var(--color-accent-9)"], [style*="--background: var(--color-accent-10)"]) :is(*, svg) {
   color: var(--nier-paper-hi) !important;
@@ -1066,10 +1068,30 @@ html.GamepadMode body [data-featuretarget="purchase-options"] .gpfocus:not(butto
    the deal, holding the discount and then the two prices. The discount has no readable class
    (the label is in the page's language): it is the first child's only child, when a second
    child holds both prices. Salmon chip, as StoreSaleDiscountBox */
-html body div[role="link"][aria-label]:has(> div:first-child + div:last-child > div + div:last-child) > div:first-child > div:only-child {
+html body div[role="link"][aria-label]:has(> div:first-child + div:last-child > div + div:last-child) > div:first-child > div:only-child,
+/* a franchise or publisher sale's capsule shows "Up to -90%" in that slot instead: text only */
+html body [data-featuretarget="discounts-and-events"] a > div:first-child + div:last-child > div:only-child:not([role]):not(:has(*)) {
   background: var(--nier-salmon) !important;
   color: var(--nier-ink) !important;
   padding: 0 4px;
+}
+
+/* a section's subtitle: Steam halves its opacity, which a dark page can afford; here soft ink */
+html body [class~='SaleSectionSubtitle'] { opacity: 1 !important; color: var(--nier-ink-soft) !important; }
+
+/* wishlist rows (React, no readable classes): the line before the user tags holds the Deck mark (an svg),
+   a status text ("Early Access", Steam's blue chip) and a link ("Demo available", a chip). Found
+   by that order: the status is a label in ink, the link a strip chip as the tags beside it */
+html body div:has(> span svg):has(+ div > span + button) > span:not(:has(*)) {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  border-radius: 0 !important;
+}
+html body div:has(> span svg):has(+ div > span + button) > a[role="button"]:not(.gpfocus):not(#nier-none) {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+  padding: 4px 6px;
 }
 
 /* the gamepad app page (React) */
@@ -1086,6 +1108,7 @@ html body [data-featuretarget="purchase-options-dlc"] a > div > span:first-child
 html body [data-featuretarget="recommendation-reasons"] svg { color: inherit !important; }
 /* the franchise / curator banner: its art is an inline picture under a white title; the title
    stays light on the art (cream, a soft shadow), as on Valve's banner */
+html body [data-featuretarget="franchise-notice"] :is(a, a > div) { border-radius: 0 !important; }
 html body [data-featuretarget="franchise-notice"] a > div:not([style*="background-image"]) {
   color: var(--nier-paper-hi) !important;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7) !important;
