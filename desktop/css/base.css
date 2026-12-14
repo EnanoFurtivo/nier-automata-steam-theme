@@ -11,7 +11,7 @@
   src: url("/themes_custom/NieR-Automata%20Desktop/fonts/ZenKakuGothicNew-Regular.woff2") format("woff2"); }
 @font-face { font-family: "NieR Zen"; ascent-override: 107.4%; descent-override: 37.4%; line-gap-override: 0%; font-weight: 450 1000; font-display: block;
   src: url("/themes_custom/NieR-Automata%20Desktop/fonts/ZenKakuGothicNew-Medium.woff2") format("woff2"); }
-:root {
+:root:where(:root:not(.GamepadMode), :root:not(.GamepadMode) *) {
   --nier-paper: #d2ccb5;        
   --nier-paper-hi: #ece6d2;     
   --nier-paper-lt: #e0dac1;     
@@ -74,27 +74,27 @@
   --color-blue-10: var(--nier-ink-soft);
   --color-blue-11: var(--nier-ink-soft);
 }
-@media (resolution: 1dppx) { :root { --nier-dpx: 1px; } }
-@media (resolution: 1.5dppx) { :root { --nier-dpx: calc(1px / 1.5); } }
-@media (resolution: 2dppx) { :root { --nier-dpx: 0.5px; } }
-@media (min-resolution: 2.55dppx) and (max-resolution: 2.57dppx) { :root { --nier-dpx: calc(1px / 2.56); } }
-@media (resolution: 3dppx) { :root { --nier-dpx: calc(1px / 3); } }
-html body,
-html body *:not(svg):not(path) {
+@media (resolution: 1dppx) { :root:where(:root:not(.GamepadMode), :root:not(.GamepadMode) *) { --nier-dpx: 1px; } }
+@media (resolution: 1.5dppx) { :root:where(:root:not(.GamepadMode), :root:not(.GamepadMode) *) { --nier-dpx: calc(1px / 1.5); } }
+@media (resolution: 2dppx) { :root:where(:root:not(.GamepadMode), :root:not(.GamepadMode) *) { --nier-dpx: 0.5px; } }
+@media (min-resolution: 2.55dppx) and (max-resolution: 2.57dppx) { :root:where(:root:not(.GamepadMode), :root:not(.GamepadMode) *) { --nier-dpx: calc(1px / 2.56); } }
+@media (resolution: 3dppx) { :root:where(:root:not(.GamepadMode), :root:not(.GamepadMode) *) { --nier-dpx: calc(1px / 3); } }
+html:where(:root:not(.GamepadMode), :root:not(.GamepadMode) *) body,
+html:where(:root:not(.GamepadMode), :root:not(.GamepadMode) *) body *:not(svg):not(path) {
   font-family: var(--nier-font), Twemoji, "Motiva Sans", "Noto Sans", sans-serif !important;
 }
-::-webkit-scrollbar { width: 8px !important; height: 8px !important; background: transparent !important; }
-::-webkit-scrollbar-thumb {
+:where(:root:not(.GamepadMode), :root:not(.GamepadMode) *)::-webkit-scrollbar { width: 8px !important; height: 8px !important; background: transparent !important; }
+:where(:root:not(.GamepadMode), :root:not(.GamepadMode) *)::-webkit-scrollbar-thumb {
   background: var(--nier-ink-soft) !important;
   border: 2px solid transparent !important;
   background-clip: content-box !important;
   border-radius: 0 !important;
 }
-::-webkit-scrollbar-thumb:hover { background: var(--nier-ink) !important; background-clip: content-box !important; }
-::-webkit-scrollbar-track { background: linear-gradient(90deg, transparent 2px, rgba(74, 71, 64, 0.14) 2px 6px, transparent 6px) !important; }
-::-webkit-scrollbar-corner { background: transparent !important; }
-::selection { background: var(--nier-ink); color: var(--nier-paper-hi); }
-a:not([class]) {
+:where(:root:not(.GamepadMode), :root:not(.GamepadMode) *)::-webkit-scrollbar-thumb:hover { background: var(--nier-ink) !important; background-clip: content-box !important; }
+:where(:root:not(.GamepadMode), :root:not(.GamepadMode) *)::-webkit-scrollbar-track { background: linear-gradient(90deg, transparent 2px, rgba(74, 71, 64, 0.14) 2px 6px, transparent 6px) !important; }
+:where(:root:not(.GamepadMode), :root:not(.GamepadMode) *)::-webkit-scrollbar-corner { background: transparent !important; }
+:where(:root:not(.GamepadMode), :root:not(.GamepadMode) *)::selection { background: var(--nier-ink); color: var(--nier-paper-hi); }
+a:not([class]):where(:root:not(.GamepadMode), :root:not(.GamepadMode) *) {
   color: var(--nier-ink) !important;
   text-decoration: underline 1px var(--nier-line) !important;
   text-underline-offset: 0.18em;
