@@ -290,19 +290,31 @@
   align-self: flex-start;
   margin-left: 12px;
 }
-/* thumbnails: a sunk placeholder while they load, a cream edge on the focused ink bar */
+/* thumbnails: a sunk placeholder while they load, a cream edge on the focused ink bar. The
+   Points Shop ones are pictures, printed by the Carátulas filter (opt/art.css matches their
+   /community_assets/images/items/ source); top-aligned, so no strip of the placeholder shows
+   under the picture (the inline image's baseline gap) */
 .customizationsettings_StartupMovieOption {
   background: var(--nier-panel-deep) !important;
   border-radius: 0 !important;
 }
+.customizationsettings_StartupMovieOption > img.customizationsettings_PreviewImage { vertical-align: top; }
 .gamepaddialog_Field.gpfocus .customizationsettings_StartupMovieOption,
 .gamepaddialog_Field.gpfocuswithin .customizationsettings_StartupMovieOption,
 .customizationsettings_StartupMovieOption.gpfocus {
   box-shadow: 0 0 0 2px var(--nier-paper-hi) !important;
 }
-/* Steam's own movie ("Inicio", black with a white logo): printed as a paper card with an ink logo */
+/* Steam's own movie ("Inicio", black with a white logo): a paper card with an ink frame and the
+   logo printed in ink. The picture's black turns transparent and its white ink (the controller
+   drawings' filter, base.css), the card is the option's own paper background; whatever
+   Carátulas is set to, it is never a white box */
+.customizationsettings_StartupMovieOption:has(> img.customizationsettings_PreviewImage[src^="/images/"]) {
+  background: var(--nier-paper) !important;
+  outline: 1px solid var(--nier-ink);
+  outline-offset: -1px;
+}
 img.customizationsettings_PreviewImage[src^="/images/"] {
-  filter: invert(1) var(--nier-art-filter, sepia(0.4)) !important;
+  filter: var(--nier-ctl-thin) !important;
 }
 
 /* --- Home page settings --------------------------------------------------------------------- */
@@ -523,7 +535,12 @@ div:has(> [role="radiogroup"]) > .settings_SettingsDialogBodyText::after {
 .contentmanagement_InstallFolder svg,
 .contentmanagement_InstallFolder svg * { fill: currentColor !important; color: inherit !important; }
 /* usage bar: ink / soft ink / mute / salmon ("not Steam") on a sunk rail */
-.contentmanagement_DriveUsage .contentmanagement_DriveName { color: var(--nier-ink-soft) !important; }
+/* the install path keeps its own case (Steam capitalises it, and Linux paths are
+   case-sensitive) */
+.contentmanagement_DriveUsage .contentmanagement_DriveName {
+  color: var(--nier-ink-soft) !important;
+  text-transform: none !important;
+}
 .contentmanagement_DriveUsageIndicator {
   background: var(--nier-panel-deep) !important;
   border-radius: 0 !important;
@@ -533,6 +550,20 @@ div:has(> [role="radiogroup"]) > .settings_SettingsDialogBodyText::after {
 .contentmanagement_DriveUsageDLC { background: var(--nier-ink-soft) !important; }
 .contentmanagement_DriveUsageBar.contentmanagement_DriveUsageDLC { box-shadow: inset 2px 0 0 var(--nier-panel-deep); }
 .contentmanagement_DriveUsageShader { background: var(--nier-ink-mute) !important; }
+/* the other three (Steam's green Workshop, dark green Media, coral Updates) are the same inks
+   hatched, so eight segments still tell apart: Workshop ink over mute (a 2px gap after the
+   DLC like the DLC's own), Media mute over the rail, Updates (staged downloads) salmon over
+   the rail. Bar and legend square share the class */
+.contentmanagement_DriveUsageWorkshop {
+  background: repeating-linear-gradient(135deg, var(--nier-ink) 0 2px, var(--nier-ink-mute) 2px 4px) !important;
+}
+.contentmanagement_DriveUsageBar.contentmanagement_DriveUsageWorkshop { box-shadow: inset 2px 0 0 var(--nier-panel-deep); }
+._tTQwnZZA_DriveUsageMedia {
+  background: repeating-linear-gradient(135deg, var(--nier-ink-mute) 0 2px, var(--nier-panel-deep) 2px 4px) !important;
+}
+.contentmanagement_DriveUsageUpdates {
+  background: repeating-linear-gradient(135deg, var(--nier-salmon) 0 2px, var(--nier-panel-deep) 2px 4px) !important;
+}
 .contentmanagement_DriveUsageOther,
 /* the "not Steam" legend item is the one with the ⓘ (four children) */
 .contentmanagement_AppUsageItem:has(> :nth-child(4)) > .contentmanagement_DriveUsageDot { background: var(--nier-salmon) !important; }
