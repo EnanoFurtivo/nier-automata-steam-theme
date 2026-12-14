@@ -15,7 +15,7 @@ css_translations.json; a beta client needs the beta_map output).
 
 Usage:
     python3 bigpicture/dev/deck/render.py SNAP.mhtml OUT.png [--size 854x534] [--dpr 1.5]
-        [--strip-theme] [--css FILE ...] [--replace INDEX:FILE ...] [--eval JS]
+        [--strip-theme] [--css FILE ...] [--replace INDEX:FILE ...] [--eval JS] [--screen WxH]
         [--translations JSON] [--width-out 1280]
 """
 import argparse
@@ -154,14 +154,19 @@ def theme_files(window):
 
 def render(snapshot, out, size=(854, 534), dpr=1.5, strip_theme=False, css=(), js=None,
            width_out=None, settle=0.5, browser=None, replace=(), translations=None,
-           fonts=True):
-    """Render `snapshot` to `out` (PNG); returns the value of `js` if given."""
+           fonts=True, screen=None):
+    """Render `snapshot` to `out` (PNG); returns the value of `js` if given. `screen` (CSS px,
+    WxH) is what the device-* media features read: the screen the window sits on. It defaults
+    to the window's size (Big Picture fills the screen); give it for the side windows (Deck
+    853x533, TV 1500x843: screen.width/height as measured)."""
     translations = translations or default_translations()
     own = browser is None
     b = browser or Browser()
     try:
+        screen = screen or size
         b.ws.call("Emulation.setDeviceMetricsOverride", width=size[0], height=size[1],
-                  deviceScaleFactor=dpr, mobile=False)
+                  deviceScaleFactor=dpr, mobile=False,
+                  screenWidth=screen[0], screenHeight=screen[1])
         b.ws.call("Page.enable")
         b.ws.call("Page.navigate", url="file://" + os.path.abspath(snapshot))
         for _ in range(200):
@@ -219,6 +224,8 @@ def main(argv=None):
     ap.add_argument("out", nargs="?", help="PNG to write (omit with --eval for values only)")
     ap.add_argument("--size", default="854x534", help="CSS viewport, WxH")
     ap.add_argument("--dpr", type=float, default=1.5)
+    ap.add_argument("--screen", help="screen size in CSS px, WxH, for the device-* media "
+                                     "features (default: --size)")
     ap.add_argument("--strip-theme", action="store_true", help="drop CSS Loader's styles")
     ap.add_argument("--rebuild", metavar="WINDOW",
                     help="put the current build (bigpicture/css) in place of the theme's own "
@@ -237,8 +244,9 @@ def main(argv=None):
     replace = [(int(i), f) for i, f in (r.split(":", 1) for r in a.replace)]
     if a.rebuild:
         replace = list(enumerate(theme_files(a.rebuild))) + replace
+    screen = tuple(int(v) for v in a.screen.lower().split("x")) if a.screen else None
     value = render(a.snapshot, a.out, (w, h), a.dpr, a.strip_theme, a.css, a.js, a.width_out,
-                   replace=replace, translations=a.translations)
+                   replace=replace, translations=a.translations, screen=screen)
     if a.js:
         print(json.dumps(value, indent=1, ensure_ascii=False))
 
