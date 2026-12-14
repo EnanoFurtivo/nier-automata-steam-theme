@@ -636,8 +636,11 @@ html body [style*="--auto-advance-ratio"] {
 html body [class~='contenthubmaincarousel'] button:has(> svg[class~='SVGIcon_CutArrow']) { opacity: 1 !important; background: transparent !important; }
 html body [class~='contenthubmaincarousel'] button:has(> svg[class~='SVGIcon_CutArrow']):hover { background: var(--nier-strip) !important; }
 html body [class~='contenthubmaincarousel'] img { box-shadow: none !important; }
-html body :is(div, span, button, a, th) svg :is(path, circle, ellipse, rect, polygon, line)[fill="none"] { fill: none !important; }
+html body :is(div, span, button, a, th) svg :is(path, circle, ellipse, rect, polygon, polyline, line)[fill="none"] { fill: none !important; }
 html body svg[class*='SVGIcon_'] [stroke^="url"] { stroke: currentColor !important; }
+html body svg :is(path, circle, ellipse, rect, polygon, polyline, line):is([stroke="#ffffff" i], [stroke="#fff" i], [stroke="white" i]) {
+  stroke: currentColor !important;
+}
 html body div:has(> [class~='DialogCheckbox_Container']) { opacity: 1 !important; }
 html body :is(.carousel__back-button, .carousel__next-button) { opacity: 1 !important; }
 html body :is(.carousel__back-button, .carousel__next-button) > svg { opacity: 0.55 !important; }
