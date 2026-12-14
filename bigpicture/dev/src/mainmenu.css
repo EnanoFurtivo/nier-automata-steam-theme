@@ -475,8 +475,6 @@ html body img._xfZ18oWU_CurrentGameLogo {
 ._xfZ18oWU_AppColumnContent [class~="_3i_h6xYLxqWT-wquwrB4P8"] {
   --nier-tg-c: var(--nier-ink);
   --nier-tg-b: var(--nier-paper);
-  --track-width: 68px;
-  --track-height: 30px;
   flex: none;
   width: 68px !important;
   height: 30px !important;
@@ -525,11 +523,7 @@ html body img._xfZ18oWU_CurrentGameLogo {
    placeholder (#afafaf) went nearly white on the paper. Resting: soft-ink placeholder, ink
    text, no blue outline once it has a value. Focused: the theme's focus, an ink field with
    cream text, caret and placeholder, like the modal text fields (dialogs.css) */
-._xfZ18oWU_AppColumnContent [class~="_1vE-LsK6l_D_5yjbywZV1p"] {
-  --color-placeholder-text: var(--nier-ink-soft);
-  --text-muted-color: var(--nier-ink-soft);
-  caret-color: var(--nier-ink);
-}
+._xfZ18oWU_AppColumnContent [class~="_1vE-LsK6l_D_5yjbywZV1p"] { caret-color: var(--nier-ink); }
 ._xfZ18oWU_AppColumnContent :is(input, textarea)[class~="_1vE-LsK6l_D_5yjbywZV1p"] { color: var(--nier-ink) !important; }
 ._xfZ18oWU_AppColumnContent [class~="_1vE-LsK6l_D_5yjbywZV1p"]::placeholder {
   color: var(--nier-ink-soft) !important;
@@ -544,8 +538,6 @@ html body img._xfZ18oWU_CurrentGameLogo {
 ._xfZ18oWU_AppColumnContent [class~="_1cd-wdIp5lIWsydAxII-vY"]:has([class~="_1vE-LsK6l_D_5yjbywZV1p"]):is(.gpfocus, .gpfocuswithin, :focus-within) :is(*, input) {
   color: var(--nier-paper-hi) !important;
   caret-color: var(--nier-paper-hi) !important;
-  --color-placeholder-text: color-mix(in srgb, var(--nier-paper-hi) 60%, transparent);
-  --text-muted-color: color-mix(in srgb, var(--nier-paper-hi) 60%, transparent);
 }
 ._xfZ18oWU_AppColumnContent [class~="_1cd-wdIp5lIWsydAxII-vY"]:has([class~="_1vE-LsK6l_D_5yjbywZV1p"]):is(.gpfocus, .gpfocuswithin, :focus-within) [class~="_1vE-LsK6l_D_5yjbywZV1p"]::placeholder {
   color: color-mix(in srgb, var(--nier-paper-hi) 60%, transparent) !important;
