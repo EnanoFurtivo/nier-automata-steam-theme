@@ -52,6 +52,9 @@ The Carátulas (covers) option: Color original, Sepia and Paleta NieR.
 - **The Steam Deck** (see below).
 - **Store pages** (see below).
 
+Steam Community pages opened inside Big Picture (profiles, friends' activity) are not themed in
+this version; they keep Steam's own dark look.
+
 ### On the Steam Deck
 
 The Deck shows Big Picture at 1280×800 (16:10). Its adjustments ship in the same theme, so there
