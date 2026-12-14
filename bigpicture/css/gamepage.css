@@ -279,6 +279,15 @@
   box-shadow: inset 0 0 0 1px var(--nier-ink) !important;
 }
 .EuYeqeoEgCU-._7JHo85-6YU8-::after { background-color: var(--nier-salmon) !important; }
+.LGdQvqwvKH0- { display: none !important; }
+:is(.F0eRwJLT4Nw-, .q4Z2slQyh-4-, .K09F10Jw1wQ-) {
+  background: var(--nier-panel) !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 0 0 1px var(--nier-ink) !important;
+}
+.q4Z2slQyh-4- .F0eRwJLT4Nw- { background: transparent !important; box-shadow: none !important; }
+.hzuF9M5ShnE- .lr16tXpmDlY- { display: none !important; }
+.hzuF9M5ShnE- svg { box-shadow: none !important; filter: var(--nier-ctl-thin) !important; }
 .appdetailsplaysection_DownloadProgressBar,
 .downloads_ProgressBar {
   border-radius: 0 !important;

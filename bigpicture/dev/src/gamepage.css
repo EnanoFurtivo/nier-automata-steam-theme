@@ -342,6 +342,20 @@
   box-shadow: inset 0 0 0 1px var(--nier-ink) !important;
 }
 .EuYeqeoEgCU-._7JHo85-6YU8-::after { background-color: var(--nier-salmon) !important; }
+/* (beta client) The rewritten achievements page's header backdrop: the game's hero, darkened
+   and blurred, sits behind the summary and the first rows (a navy band once scrolled). Off,
+   so the page stays on the paper like every other page. */
+.LGdQvqwvKH0- { display: none !important; }
+/* its summary card (blue-violet glow and scrolling star tiles once the game is complete) and
+   the friends card: printed panels with an ink hairline; the award icon in ink */
+:is(.F0eRwJLT4Nw-, .q4Z2slQyh-4-, .K09F10Jw1wQ-) {
+  background: var(--nier-panel) !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 0 0 1px var(--nier-ink) !important;
+}
+.q4Z2slQyh-4- .F0eRwJLT4Nw- { background: transparent !important; box-shadow: none !important; }
+.hzuF9M5ShnE- .lr16tXpmDlY- { display: none !important; }
+.hzuF9M5ShnE- svg { box-shadow: none !important; filter: var(--nier-ctl-thin) !important; }
 /* downloads: salmon progress */
 .appdetailsplaysection_DownloadProgressBar,
 .downloads_ProgressBar {
