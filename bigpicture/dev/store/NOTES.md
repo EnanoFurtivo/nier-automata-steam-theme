@@ -170,11 +170,37 @@ page's section subtitle (Steam's half opacity) and its tabs: the open one was un
 Steam marks it only by its colour (the container's `--SaleTabActiveColor`, allowed by the
 package check's `STEAM_VARS`). That colour, remapped to ink, now draws a rule under each tab.
 
+## Design pass (2026-12-14)
+
+A critique of the Big Picture store against the client theme, from the Deck's and the TV's
+saved pages. What held up: the paper, the sepia art, the salmon chips, the list rows' bar and
+pod, the picture frames. What did not feel like NieR or broke the pad's reading, ranked:
+
+1. Two focus marks. The home lists' first row kept Steam's desktop `.focus` (the previewed
+   row) and with it the ink bar and pod, while the pad's focus was elsewhere; the open home
+   list tab was the ink bar too. `.focus` counts only off the pad now (layer 2), and the home
+   tabs are marked like the section tabs (an ink rule under the open one).
+2. Section headings in four styles (sentence case at 600, caps at 0.14em, 18px medium, 26px
+   bold). They take the client's group heading: a small ink square, caps, regular weight,
+   wide tracking, and a hairline to the end of the row where the heading spans it.
+3. Page titles without the client's title: a hub's title (`ContentHubTitle`) and the app's
+   name in its summary (12px bold) take its colour, weight, tracking and ghost copy.
+4. The discovery queue's text was ink on its screenshots (Steam's purple gradient under it is
+   dropped): a paper gradient in its place.
+5. Faint Steam-blue tints that the palette scan did not count (alpha 8-12%): the home
+   capsules' tags, the home list tabs, the accessibility features' rows. Strip chips and bars.
+6. The client's guard (its rule and hanging blocks) under the store's menu bar, in the 8px
+   below its buttons, as under Big Picture's top bar.
+
+Left: the gamepad app page's own section headings (REVIEWS, FEATURES ...) have no readable
+hook (hashed spans at varied depths); they are caps with a rule already. Capsule "LIVE"
+labels are faint on bright art. The recommendation carousels' tag lines are loose.
+
 ## Open
 
 - The ProtonDB plugin's badge floats over the app page: another plugin's, left alone.
 - The d-pad traces on the TV moved only partly (the probe opened a new virtual pad for each
   press); a trace with one pad held open would confirm every focus state live.
-- Not seen live yet: the closed tabs' faint ink rule (relative colour), the tag page's subtitle
-  (the RPG category has none), Steam's 5% zoom on a focused day (not seen to fire), the app
-  page's recommendation and creator links framed.
+- Not seen live yet: the design pass (above); the closed tabs' faint ink rule (relative
+  colour), the tag page's subtitle (the RPG category has none), Steam's 5% zoom on a focused
+  day (not seen to fire), the app page's recommendation and creator links framed.
