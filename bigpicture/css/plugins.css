@@ -1,0 +1,51 @@
+/* NieR-Automata theme for CSS Loader. Generated from bigpicture/dev/src/plugins.css by bigpicture/dev/build.py: edit the source, not this file. */
+.DialogBody:has(a[href*="protondb.schelstraete.org"]) :is(
+  [style*="color: rgb(255, 255, 255)"],
+  [style*="color: rgb(224, 224, 224)"],
+  [style*="color: rgb(204, 204, 204)"],
+  [style*="color: rgb(192, 192, 192)"],
+  [style*="color: rgb(170, 170, 170)"],
+  [style*="color: rgb(122, 179, 240)"],
+  [style*="color: rgb(74, 222, 128)"]) { color: var(--nier-ink) !important; }
+.DialogBody:has(a[href*="protondb.schelstraete.org"]) :is(
+  [style*="color: rgb(136, 136, 136)"],
+  [style*="color: rgb(102, 102, 102)"]) { color: var(--nier-ink-soft) !important; }
+.DialogBody:has(a[href*="protondb.schelstraete.org"]) [style*="color: rgb(248, 113, 113)"] { color: var(--nier-red) !important; }
+.DialogBody:has(a[href*="protondb.schelstraete.org"]) [style*="color: rgb(250, 204, 21)"] { color: var(--nier-salmon) !important; }
+.DialogBody:has(a[href*="protondb.schelstraete.org"]) [style*="solid rgb(122, 179, 240)"] { border-bottom-color: var(--nier-ink) !important; }
+.DialogBody:has(a[href*="protondb.schelstraete.org"]) [style*="solid rgb(74, 222, 128)"] { border-left-color: var(--nier-ink) !important; }
+.DialogBody:has(a[href*="protondb.schelstraete.org"]) [style*="solid rgb(248, 113, 113)"] { border-left-color: var(--nier-red) !important; }
+.DialogBody:has(a[href*="protondb.schelstraete.org"]) [style*="background: rgba(255, 255, 255"] { background: var(--nier-strip) !important; }
+.DialogBody:has(a[href*="protondb.schelstraete.org"]) [style*="border-radius"] { border-radius: 0 !important; }
+.DialogBody:has(a[href*="protondb.schelstraete.org"]) svg [fill="#ccc"] { fill: var(--nier-ink) !important; }
+.DialogBody:has(a[href*="protondb.schelstraete.org"]) svg [fill="#888"] { fill: var(--nier-ink-soft) !important; }
+.DialogBody:has(a[href*="protondb.schelstraete.org"]) svg [fill="#4caf50"] { fill: var(--nier-ink) !important; }
+.DialogBody:has(a[href*="protondb.schelstraete.org"]) svg [stroke="#4caf50"] { stroke: var(--nier-ink) !important; }
+.DialogBody:has(a[href*="protondb.schelstraete.org"]) svg [fill="#f44336"] { fill: var(--nier-red) !important; }
+.DialogBody:has(a[href*="protondb.schelstraete.org"]) svg [stroke="#f44336"] { stroke: var(--nier-red) !important; }
+.quickaccessmenu_TabGroupPanel .quickaccesscontrols_PanelSectionRow > div:not([class]) > p {
+  margin: 0 0 4px !important;
+  padding-left: 36px !important;
+  color: var(--nier-ink) !important;
+  letter-spacing: var(--nier-track) !important;
+}
+[style*="margin-top: 50px"]:has(> img[src*="/plugins/EmuDecky/assets/"]) {
+  color: var(--nier-ink) !important;
+  padding: 0 48px 48px !important;
+}
+[style*="margin-top: 50px"]:has(> img[src*="/plugins/EmuDecky/assets/"]) > div:first-child {
+  gap: 12px;
+  margin-bottom: 24px;
+}
+[style*="margin-top: 50px"]:has(> img[src*="/plugins/EmuDecky/assets/"]) > div:first-child > .DialogButton {
+  flex: 0 1 auto !important;
+  width: auto !important;
+  min-width: 180px !important;
+}
+img[src*="/plugins/EmuDecky/assets/"][alt="Hotkeys"] {
+  display: block;
+  max-width: 1280px;
+  margin: 0 auto;
+  filter: var(--nier-ctl-thin) !important;
+}
+img[src*="/plugins/EmuDecky/assets/steamdecklogo"] { filter: var(--nier-ctl-thin) !important; }

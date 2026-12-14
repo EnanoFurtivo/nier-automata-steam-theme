@@ -1,0 +1,86 @@
+/* ==========================================================================
+   NieR-Automata · plugins
+   Third-party Decky plugins, restyled from here (their files untouched).
+   Steam's own controls inside a plugin (quick access rows, toggles, dropdowns,
+   dialogs, context menus, toasts) already follow qam.css, controls.css and
+   dialogs.css; this file only covers what a plugin draws by itself.
+   ProtonDB Badges' chips live with their surface: gamepage.css (tier badge and
+   buttons over the hero) and library.css (the dot on the capsules).
+   See shared/docs/COMPATIBILITY.md.
+   Injected in Big Picture, quick access and the toasts window.
+   ========================================================================== */
+
+/* --- ProtonDB Badges · analysis dialog (the chart button beside the badge) ---------
+   The plugin paints its own dark palette inline: near-white text, grey labels, a blue
+   tab rule and link, green / red / yellow ratings. On the theme's paper sheet the
+   light text vanished. Light greys become ink, mid greys soft ink, blue and green
+   ink, red the theme's red, yellow salmon. Scoped to the dialog that links to the
+   plugin's site. */
+.DialogBody:has(a[href*="protondb.schelstraete.org"]) :is(
+  [style*="color: rgb(255, 255, 255)"],
+  [style*="color: rgb(224, 224, 224)"],
+  [style*="color: rgb(204, 204, 204)"],
+  [style*="color: rgb(192, 192, 192)"],
+  [style*="color: rgb(170, 170, 170)"],
+  [style*="color: rgb(122, 179, 240)"],
+  [style*="color: rgb(74, 222, 128)"]) { color: var(--nier-ink) !important; }
+.DialogBody:has(a[href*="protondb.schelstraete.org"]) :is(
+  [style*="color: rgb(136, 136, 136)"],
+  [style*="color: rgb(102, 102, 102)"]) { color: var(--nier-ink-soft) !important; }
+.DialogBody:has(a[href*="protondb.schelstraete.org"]) [style*="color: rgb(248, 113, 113)"] { color: var(--nier-red) !important; }
+.DialogBody:has(a[href*="protondb.schelstraete.org"]) [style*="color: rgb(250, 204, 21)"] { color: var(--nier-salmon) !important; }
+/* the active tab's blue underline and the reports' green / red left rules */
+.DialogBody:has(a[href*="protondb.schelstraete.org"]) [style*="solid rgb(122, 179, 240)"] { border-bottom-color: var(--nier-ink) !important; }
+.DialogBody:has(a[href*="protondb.schelstraete.org"]) [style*="solid rgb(74, 222, 128)"] { border-left-color: var(--nier-ink) !important; }
+.DialogBody:has(a[href*="protondb.schelstraete.org"]) [style*="solid rgb(248, 113, 113)"] { border-left-color: var(--nier-red) !important; }
+/* white tints over a dark sheet: the theme's darker strip over paper instead */
+.DialogBody:has(a[href*="protondb.schelstraete.org"]) [style*="background: rgba(255, 255, 255"] { background: var(--nier-strip) !important; }
+.DialogBody:has(a[href*="protondb.schelstraete.org"]) [style*="border-radius"] { border-radius: 0 !important; }
+/* the 5-year chart: axis labels and the two curves */
+.DialogBody:has(a[href*="protondb.schelstraete.org"]) svg [fill="#ccc"] { fill: var(--nier-ink) !important; }
+.DialogBody:has(a[href*="protondb.schelstraete.org"]) svg [fill="#888"] { fill: var(--nier-ink-soft) !important; }
+.DialogBody:has(a[href*="protondb.schelstraete.org"]) svg [fill="#4caf50"] { fill: var(--nier-ink) !important; }
+.DialogBody:has(a[href*="protondb.schelstraete.org"]) svg [stroke="#4caf50"] { stroke: var(--nier-ink) !important; }
+.DialogBody:has(a[href*="protondb.schelstraete.org"]) svg [fill="#f44336"] { fill: var(--nier-red) !important; }
+.DialogBody:has(a[href*="protondb.schelstraete.org"]) svg [stroke="#f44336"] { stroke: var(--nier-red) !important; }
+
+/* --- quick access: loose paragraphs in a plugin row (EmuDecky's aspect ratios) ----- */
+/* plain <p> lines in a row line up with the row text, in ink, without the browser's
+   1em gaps between them */
+.quickaccessmenu_TabGroupPanel .quickaccesscontrols_PanelSectionRow > div:not([class]) > p {
+  margin: 0 0 4px !important;
+  padding-left: 36px !important;
+  color: var(--nier-ink) !important;
+  letter-spacing: var(--nier-track) !important;
+}
+
+/* --- EmuDecky · cheat sheets (Hotkeys › a system) --------------------------------
+   Each sheet is a page with a row of buttons (Controls, Hotkeys, Expert…) over a
+   1280x681 picture: white lines and labels on Steam's near-black navy. The picture is
+   printed in ink straight onto the page, like the controller drawings (controls.css):
+   luminance becomes ink alpha, so the navy disappears and the lines stay. The plugin
+   gives the page no class: the wrapper is found by its inline style and its picture. */
+[style*="margin-top: 50px"]:has(> img[src*="/plugins/EmuDecky/assets/"]) {
+  color: var(--nier-ink) !important;
+  /* TODO(live): clear the top bar + guard if Decky's route container does not */
+  padding: 0 48px 48px !important;
+}
+[style*="margin-top: 50px"]:has(> img[src*="/plugins/EmuDecky/assets/"]) > div:first-child {
+  gap: 12px;
+  margin-bottom: 24px;
+}
+[style*="margin-top: 50px"]:has(> img[src*="/plugins/EmuDecky/assets/"]) > div:first-child > .DialogButton {
+  flex: 0 1 auto !important;
+  width: auto !important;
+  min-width: 180px !important;
+}
+img[src*="/plugins/EmuDecky/assets/"][alt="Hotkeys"] {
+  display: block;
+  /* the sheets are 1280px wide: no blurry upscale on a wide page */
+  max-width: 1280px;
+  margin: 0 auto;
+  filter: var(--nier-ctl-thin) !important;
+}
+
+/* --- EmuDecky · CloudSync toasts: the blue Steam Deck logo becomes an ink mark ---- */
+img[src*="/plugins/EmuDecky/assets/steamdecklogo"] { filter: var(--nier-ctl-thin) !important; }
