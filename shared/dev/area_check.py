@@ -1,18 +1,23 @@
 #!/usr/bin/env python3
-"""Check that an area branch only changes its own folder (run by .github/workflows/combine.yml
+"""Check that an area branch only changes its own paths (run by .github/workflows/combine.yml
 and .github/workflows/beta.yml).
 
     python3 shared/dev/area_check.py AREA [BASE]     # BASE defaults to origin/main
+    ... | python3 shared/dev/area_check.py --owners  # "OWNER<TAB>PATH" for each path on stdin
 
 Each long-lived branch owns one area of the repo (shared/docs/DEVELOPMENT.md):
 
-    bigpicture  bigpicture/**
-    desktop     desktop/**
-    audio       audio/**
-    shared      shared/** and everything outside the three folders above
-                (README.md, LICENSE, .gitignore, .github/**, screenshots/, ...)
+    bigpicture             bigpicture/**, except its store paths
+    desktop                desktop/**, except its store paths
+    storepages-bigpicture  bigpicture/dev/src/store/**, bigpicture/css/store/**,
+                           bigpicture/dev/store/**
+    storepages-desktop     the same three folders under desktop/
+    audio                  audio/**
+    shared                 shared/** and everything outside the folders above
+                           (README.md, LICENSE, .gitignore, .github/**, screenshots/, ...)
 
-The beta lane (.github/workflows/beta.yml) has two more branches, each limited to its theme:
+theme.json stays with its theme area. The beta lane (.github/workflows/beta.yml) has two more
+branches, each limited to its whole theme folder (store paths included):
 
     beta-bigpicture  bigpicture/**
     beta-desktop     desktop/**
@@ -25,15 +30,25 @@ import subprocess
 import sys
 
 FOLDERS = {"bigpicture": "bigpicture", "desktop": "desktop", "audio": "audio"}
-# beta branches: they may only change the folder of the area they stand in for
+# store lanes: their folders inside a theme, carved out of the theme's area
+STORE = {f"storepages-{theme}": (f"{theme}/dev/src/store", f"{theme}/css/store", f"{theme}/dev/store")
+         for theme in ("bigpicture", "desktop")}
+# beta branches: they may change the whole folder of the theme they stand in for
 BETA = {"beta-bigpicture": "bigpicture", "beta-desktop": "desktop"}
-AREAS = tuple(FOLDERS) + ("shared",) + tuple(BETA)
+AREAS = tuple(FOLDERS) + tuple(STORE) + ("shared",) + tuple(BETA)
+
+
+def _inside(path, folder):
+    return path == folder or path.startswith(folder + "/")
 
 
 def owner(path):
     """The area that owns `path` (repo-relative, with "/")."""
+    for area, folders in STORE.items():
+        if any(_inside(path, f) for f in folders):
+            return area
     for area, folder in FOLDERS.items():
-        if path == folder or path.startswith(folder + "/"):
+        if _inside(path, folder):
             return area
     return "shared"
 
@@ -42,8 +57,9 @@ def outside(area, paths):
     """The paths among `paths` that `area` does not own."""
     if area not in AREAS:
         raise ValueError(f"unknown area {area!r} (expected one of {', '.join(AREAS)})")
-    own = BETA.get(area, area)
-    return [p for p in paths if owner(p) != own]
+    if area in BETA:
+        return [p for p in paths if not _inside(p, BETA[area])]
+    return [p for p in paths if owner(p) != area]
 
 
 def changed_paths(base, head="HEAD"):
@@ -52,9 +68,14 @@ def changed_paths(base, head="HEAD"):
     return [p for p in out.splitlines() if p]
 
 
-def main(argv=None):
+def main(argv=None, stdin=None):
     args = sys.argv[1:] if argv is None else argv
-    if not 1 <= len(args) <= 2:
+    if args == ["--owners"]:
+        for p in (stdin or sys.stdin).read().splitlines():
+            if p:
+                print(f"{owner(p)}\t{p}")
+        return 0
+    if not 1 <= len(args) <= 2 or args[0].startswith("-"):
         print(__doc__.split("\n\n")[1], file=sys.stderr)
         return 2
     area, base = args[0], (args[1] if len(args) > 1 else "origin/main")

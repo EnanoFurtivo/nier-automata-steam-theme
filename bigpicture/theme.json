@@ -19,6 +19,9 @@
     ],
     "toasts": [
       "notificationtoasts_.*"
+    ],
+    "storepages": [
+      "~https://store.steampowered.com~"
     ]
   },
   "inject": {
@@ -63,6 +66,9 @@
       "bigpicture",
       "QuickAccess",
       "toasts"
+    ],
+    "css/store/store.css": [
+      "storepages"
     ]
   },
   "patches": {

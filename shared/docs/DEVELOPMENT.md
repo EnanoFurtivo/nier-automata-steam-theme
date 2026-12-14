@@ -35,10 +35,12 @@ folder:
 
 | Branch | Owns |
 |---|---|
-| `bigpicture` | `bigpicture/**` |
-| `desktop` | `desktop/**` |
+| `bigpicture` | `bigpicture/**`, except its store paths (`theme.json` included) |
+| `desktop` | `desktop/**`, except its store paths (`theme.json` included) |
+| `storepages-bigpicture` | `bigpicture/dev/src/store/**`, `bigpicture/css/store/**`, `bigpicture/dev/store/**` |
+| `storepages-desktop` | `desktop/dev/src/store/**`, `desktop/css/store/**`, `desktop/dev/store/**` |
 | `audio` | `audio/**` |
-| `shared` | `shared/**` and everything outside the three folders above: `README.md`, `LICENSE`, `.gitignore`, `.github/**`, `screenshots/`, ... |
+| `shared` | `shared/**` and everything outside the folders above: `README.md`, `LICENSE`, `.gitignore`, `.github/**`, `screenshots/`, ... |
 
 Nobody pushes `main` (the one exception is the coordinator promoting a beta branch, below). A
 push to an area branch runs `.github/workflows/combine.yml`, which:
@@ -49,7 +51,7 @@ push to an area branch runs `.github/workflows/combine.yml`, which:
 3. on the merged tree runs the privacy check (generic patterns only: CI has no denylist), the
    offline tests that need neither Steam nor `css_translations.json`, the package checks of
    both themes (10 MiB limits included), and a rebuild of both themes with DeckThemes'
-   `stable.json` (a mismatch fails only for the branch that owns that theme);
+   `stable.json` (a mismatching output file fails only the branch that owns it);
 4. pushes `main`.
 
 If any step fails, `main` is not touched and the run fails. Runs go one at a time and none is
@@ -69,6 +71,32 @@ runs is the copy in the pushed branch, so keep area branches merged with `origin
 Before every push, locally, still mandatory: rebuild the theme you touched, run the offline
 tests, and `python3 -m shared.dev.tools.privacy_check` (CI cannot check your personal data:
 the denylist only exists on your machine).
+
+## Store lanes
+
+The store pages (store.steampowered.com, CSS Loader tab `storepages`) of each theme are their
+own area, worked on by their own session, and reach `main` through `combine.yml` like any other
+area branch:
+
+| Branch | Sources | Output | Tools |
+|---|---|---|---|
+| `storepages-desktop` | `desktop/dev/src/store/` | `desktop/css/store/` | `desktop/dev/store/` (`store_fonts.py`) |
+| `storepages-bigpicture` | `bigpicture/dev/src/store/` | `bigpicture/css/store/` | `bigpicture/dev/store/` |
+
+The theme's `dev/build.py` builds the store sources with the rest (`dev/src/store/x.css` →
+`css/store/x.css`); the store branch commits its own `css/store/` and is the only one the
+rebuild check holds to it (the theme branch, in turn, is not held to `css/store/`).
+
+`theme.json` stays with the theme area, so the store branches never touch it. A store change
+that needs the manifest (a new file to inject, a new tab, injecting `base.css` into the store
+pages, an option) goes in pieces: the store branch pushes its files, then the `bigpicture` or
+`desktop` branch adds the `theme.json` entry. Until it does, a new store file is built and
+packaged but not injected. The Big Picture theme already injects `css/store/store.css` (a
+placeholder) on its `storepages` tab and nothing else there; the desktop theme injects
+`css/store/generated/store-assets.css` and `css/store/store.css` on `storepages`, after
+`base.css` and `controls.css` from its `everywhere` tab.
+
+The beta branches keep their whole theme folder, store paths included.
 
 ## Beta lane
 
@@ -95,6 +123,11 @@ the fixes it needs live apart from `main`, on two more long-lived branches:
   committed `css/`. The bot's merges are pushed with the workflow token, which starts no
   checks: the next session push checks the merged branch.
 
+Promotion into `main` is manual, by the coordinator only (merge the beta branch into `main` and
+push). A fix that is known to be safe on the stable client too doesn't have to wait for that:
+push it to the normal area branch (`bigpicture` or `desktop`) and it reaches `main` now, and
+the beta branches with the next sync.
+
 ### Trying a theme on the beta before DeckThemes maps it
 
 Until DeckThemes' `beta.json` lists the beta's class names (on 2026-12-13 it was identical to
@@ -114,8 +147,3 @@ misses go to the report. Load the translated `css/` on the beta machine in place
 own (never edit CSS Loader's `css_translations.json`), and run tests with
 `NIER_TRANSLATIONS=beta-local.json`. Never commit a translated `css/`: the beta branches must
 still build with DeckThemes' `beta.json`.
-
-Promotion into `main` is manual, by the coordinator only (merge the beta branch into `main` and
-push). A fix that is known to be safe on the stable client too doesn't have to wait for that:
-push it to the normal area branch (`bigpicture` or `desktop`) and it reaches `main` now, and
-the beta branches with the next sync.
