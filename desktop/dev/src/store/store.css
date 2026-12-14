@@ -12,8 +12,11 @@
    The same tab is the store Big Picture shows, where the site marks <html> with
    GamepadMode: this theme must stay out of it. So every selector carries a
    guard that adds no specificity: html:where(:not(.GamepadMode)) when it starts
-   with html, a :where(html:not(.GamepadMode)) prefix otherwise. A new rule needs
-   it too: `store_shots.py classes` fails on a selector without it.
+   with html, a :where(html:not(.GamepadMode)) prefix otherwise. The prefix asks
+   for a descendant of <html>: a rule that reaches <html> itself (the page's
+   ::-webkit-scrollbar, *, a class the store puts on <html> such as .responsive)
+   starts with html instead. A new rule needs the guard too: `store_shots.py
+   classes` fails on a selector without it or with the prefix where it cannot work.
    ========================================================================== */
 
 /* the paper is laid on the canvas once (html), not on every section */
