@@ -48,7 +48,10 @@ COVER_MODES = (("Color original", "COLOR ORIGINAL"), ("Sepia", "SEPIA"),
                ("Paleta NieR", "PALETA NIER"))
 # covers comparison: per mode, a bottom-aligned crop of the 4K home screen (fractions of the
 # capture), shrunk to a 630x930 panel; three panels with 15 px gutters under a 70 px header
-COVER_CROP = (0.135, 0.139, 0.328, 1.0)   # left, top, width, bottom
+# left, top, width, bottom of the unfocused home: the 3rd and 4th capsule slots whole, half a
+# neighbour on each side, the shelf below, and nothing of the help strip (it starts at ~94%).
+# 630:930 at 1080p, so the panel is a plain resize of the crop, never stretched.
+COVER_CROP = (0.6034, 0.064, 0.328125, 0.925)
 COVER_PANEL = (630, 930)
 COVER_GUTTER = 15
 COVER_HEADER = 70
@@ -326,6 +329,14 @@ REDACT_CSS = """
 RUNNING_JS = "SteamUIStore.RunningApps.map(a => a.appid)"
 KBD_JS = "SteamUIStore.ActiveWindowInstance.m_VirtualKeyboardManager.%s()"
 MENU_SEL = ".contextMenuItem"
+FOCUSED_IMG_JS = "!!document.querySelector('.gpfocus img')"  # a focused capsule
+# finite animations and transitions still running (route changes zoom the page in, and a heavy
+# cover filter can slow that down); endless ones (glitch, spinners) do not count
+BUSY_JS = r"""document.getAnimations().filter(a => a.playState === 'running'
+  && (a.effect?.getComputedTiming?.().iterations ?? 1) !== Infinity).length"""
+# any visible text in the notifications window (e.g. "Control desconectado" after the pad)
+TOAST_TEXT_JS = r"""[...document.querySelectorAll('body *')].some(e => !e.childElementCount
+  && (e.textContent || '').trim() && e.getBoundingClientRect().height > 0)"""
 QAM_QUICK_SETTINGS = 4   # DFL.Navigation.OpenQuickAccessMenu tab of Quick settings
 
 
@@ -357,6 +368,7 @@ class Gallery:
         self.privacy_css = (Path(__file__).with_name("privacy_mode.css")
                             .read_text(encoding="utf-8")) + REDACT_CSS
         self.written, self.failed = [], []
+        self.keyed = True  # the help strip may still show keyboard glyphs from earlier
 
     # ---- guards and low level
     def running(self):
@@ -367,7 +379,42 @@ class Gallery:
         if self.running():
             raise GameRunning("hay un juego en curso: no se envían teclas")
         pg.key(name)
+        self.keyed = True
         time.sleep(wait)
+
+    def default_glyphs(self):
+        """Keys switch the help strip to keyboard glyphs (Mayús + Tab, Entrar, Esc). Plugging
+        a virtual pad in and out, with no input, puts back Steam's default ones (STEAM, A, B),
+        the ones a TV with a controller shows, without moving the focus."""
+        if not self.keyed:
+            return
+        with self.steam.virtual_gamepad(first_input=None):
+            time.sleep(0.5)
+        time.sleep(1.0)
+        self.wait_no_toast()
+        self.keyed = False
+
+    def wait_still(self, pg, timeout=10):
+        """Until the page has no finite animation running, on two reads in a row."""
+        quiet, end = 0, time.time() + timeout
+        while quiet < 2 and time.time() < end:
+            quiet = quiet + 1 if not pg.eval(BUSY_JS) else 0
+            time.sleep(0.25)
+
+    def toast_shown(self):
+        with contextlib.suppress(Exception):
+            return bool(self.toasts.eval(TOAST_TEXT_JS))
+        return False
+
+    def wait_no_toast(self, appear=10, timeout=30):
+        """Steam announces the pad leaving ("Control desconectado") about 6 s later and keeps
+        the toast up for a while: wait for it to show, then to go."""
+        end = time.time() + appear
+        while time.time() < end and not self.toast_shown():
+            time.sleep(0.4)
+        end = time.time() + timeout
+        while time.time() < end and self.toast_shown():
+            time.sleep(0.4)
 
     def go(self, path, wait=2.0):
         self.steam.close_side_menus()
@@ -449,6 +496,8 @@ class Gallery:
     def capture(self, tag, pages=None):
         """Privacy check, then a 4K gamescope screenshot; returns the PIL image."""
         from PIL import Image
+        self.default_glyphs()
+        self.wait_still(self.bp)
         time.sleep(self.SETTLE)
         self.check_privacy(pages or [("Big Picture", self.bp)])
         png = self.work / f"{tag}.png"
@@ -482,8 +531,17 @@ class Gallery:
 
     def s_menu(self):
         self.go("/library/home")
-        self.steam.open_main_menu()
-        self.steam.wait_for(self.mm, "!!document.querySelector('.gpfocus')")
+        for attempt in range(3):  # the open can be swallowed while the page is still settling
+            self.steam.open_main_menu()
+            try:
+                self.steam.wait_for(self.mm, "!!document.querySelector('.gpfocus')", timeout=6)
+                break
+            except TimeoutError:
+                if attempt == 2:
+                    raise
+                self.steam.close_side_menus()
+                time.sleep(1.0)
+        time.sleep(0.8)
         return fit_full(self.capture("menu", [("Big Picture", self.bp), ("menú principal", self.mm)]))
 
     def s_configuracion(self):
@@ -508,7 +566,14 @@ class Gallery:
 
     def s_menu_contextual(self):
         self.go("/library/home")
-        self.key(self.bp, "down")
+        # the home opens with nothing focused: Up usually lands on the first capsule, but
+        # right after a restart it lands on the header search box, and then Down does
+        for k in ("up", "down"):
+            if self.bp.eval(FOCUSED_IMG_JS):
+                break
+            self.key(self.bp, k, 1.0)
+        if not self.bp.eval(FOCUSED_IMG_JS):
+            raise RuntimeError("no se pudo enfocar una carátula del inicio")
         for _ in range(3):  # F9 can be swallowed while the home is still settling
             self.key(self.bp, "f9", 1.2)
             if self.menu_open(self.bp):
@@ -556,6 +621,7 @@ class Gallery:
         try:
             for value, _ in COVER_MODES:
                 self.set_value(name, value)
+                self.go("/library", 1.0)  # leave and come back: the home reopens unfocused
                 self.go("/library/home", 2.5)
                 images.append(self.capture(f"caratulas-{value}"))
         finally:
