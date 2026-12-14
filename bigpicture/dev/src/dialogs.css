@@ -229,6 +229,26 @@
   color: var(--nier-paper-hi) !important;
   opacity: 0.82;
 }
+/* its title is a span with Steam's own white, mixed-case 16px type inside the DialogHeader:
+   it takes the header's page-title type (settings.css) instead */
+.steamdeckcompatfilter_CompatFilterDialogTitle {
+  color: inherit !important;
+  font: inherit !important;
+  letter-spacing: inherit !important;
+  text-transform: inherit !important;
+}
+/* "Mostrar avanzado", the centred row under the options (not a radio): an option bar, the ink
+   bar when focused (Steam: navy, white when focused) */
+.steamdeckcompatfilter_CompatFilterDialogRow.steamdeckcompatfilter_Center {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+.steamdeckcompatfilter_CompatFilterDialogRow.steamdeckcompatfilter_Center.gpfocus {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  box-shadow: var(--nier-shadow) !important;
+}
 
 /* Steam's blue highlights and info icons: ink */
 .appproperties_BlueHighlight { color: var(--nier-ink) !important; font-weight: 500 !important; }
