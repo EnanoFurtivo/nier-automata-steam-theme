@@ -172,6 +172,40 @@ class RestoreTest(unittest.TestCase):
         self.assertFalse(any(isinstance(e, tuple) and e[0] == "shot" for e in state["log"]))
         self.assertIn("privacy_off", state["log"])
 
+    def test_keys_are_followed_by_steam_default_glyphs(self):
+        """Keys switch the help strip to keyboard glyphs; before the next capture a virtual
+        pad is plugged in and out with no input, which puts back STEAM / A / B."""
+        g = gallery.Gallery.__new__(gallery.Gallery)
+        g.running = lambda: []
+        g.steam = mock.MagicMock()
+        g.wait_no_toast = lambda: None
+        g.keyed = False
+        pg = mock.Mock()
+        with mock.patch.object(gallery.time, "sleep"):
+            g.default_glyphs()
+            g.steam.virtual_gamepad.assert_not_called()
+            g.key(pg, "down")
+            g.default_glyphs()
+            g.steam.virtual_gamepad.assert_called_once_with(first_input=None)
+            g.default_glyphs()  # nothing typed since: no second pad
+            g.steam.virtual_gamepad.assert_called_once()
+
+    def test_wait_still_returns_after_two_quiet_reads(self):
+        g = gallery.Gallery.__new__(gallery.Gallery)
+        pg = mock.Mock()
+        pg.eval.side_effect = [2, 0, 1, 0, 0, "never read"]
+        with mock.patch.object(gallery.time, "sleep"):
+            g.wait_still(pg)
+        self.assertEqual(pg.eval.call_count, 5)
+
+    def test_wait_no_toast_waits_for_the_late_toast_to_come_and_go(self):
+        g = gallery.Gallery.__new__(gallery.Gallery)
+        g.toasts = mock.Mock()
+        g.toasts.eval.side_effect = [False, False, True, True, True, False, "never read"]
+        with mock.patch.object(gallery.time, "sleep"):
+            g.wait_no_toast()
+        self.assertEqual(g.toasts.eval.call_count, 6)
+
     def test_key_refuses_while_a_game_runs(self):
         g = gallery.Gallery.__new__(gallery.Gallery)
         g.running = lambda: [250900]
@@ -216,6 +250,17 @@ class EncodingTest(unittest.TestCase):
         self.assertEqual(out.getpixel((300, 500)), (255, 0, 0))
         self.assertEqual(out.getpixel((640, 500)), gallery.INK)  # gutter
         self.assertEqual(out.getpixel((1600, 500)), (0, 0, 255))
+
+    def test_cover_crop_keeps_the_panel_shape_and_skips_the_help_strip(self):
+        """The crop is only scaled, never stretched, into its panel, and it stops above the
+        bottom help strip (which starts at about 94% of the screen height)."""
+        left, top, width, bottom = gallery.COVER_CROP
+        crop_ratio = (width * 3840) / ((bottom - top) * 2160)
+        panel_ratio = gallery.COVER_PANEL[0] / gallery.COVER_PANEL[1]
+        self.assertAlmostEqual(crop_ratio, panel_ratio, places=2)
+        self.assertLessEqual(bottom, 0.93)
+        self.assertGreaterEqual(top, 0.05)  # below the clock header
+        self.assertLessEqual(left + width, 1.0)
 
     def test_jpeg_has_marker_and_fits_the_limit(self):
         noisy = Image.effect_noise((1920, 1080), 90).convert("RGB")
