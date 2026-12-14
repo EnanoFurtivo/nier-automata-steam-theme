@@ -14,7 +14,8 @@ shared/dev/tools/beta_map.py translate first).
 
 Usage:
     python3 bigpicture/dev/deck/render.py SNAP.mhtml OUT.png [--size 854x534] [--dpr 1.5]
-        [--strip-theme] [--css FILE ...] [--eval JS] [--width-out 1280]
+        [--strip-theme] [--css FILE ...] [--replace INDEX:FILE ...] [--eval JS]
+        [--width-out 1280]
 """
 import argparse
 import base64
@@ -95,7 +96,7 @@ class Browser:
 
 
 def render(snapshot, out, size=(854, 534), dpr=1.5, strip_theme=False, css=(), js=None,
-           width_out=None, settle=0.5, browser=None):
+           width_out=None, settle=0.5, browser=None, replace=()):
     """Render `snapshot` to `out` (PNG); returns the value of `js` if given."""
     own = browser is None
     b = browser or Browser()
@@ -111,6 +112,16 @@ def render(snapshot, out, size=(854, 534), dpr=1.5, strip_theme=False, css=(), j
         if strip_theme:
             b.eval(f"document.querySelectorAll({json.dumps(THEME_STYLE_SELECTOR)})"
                    ".forEach(s => s.remove())")
+        for index, path in replace:
+            # the snapshot keeps every <style> as a <link> to a part of the archive, in the
+            # document's order: CSS Loader's files first, in theme.json's injection order
+            with open(path, encoding="utf-8") as fh:
+                text = fh.read()
+            b.eval("(() => { const old = document.styleSheets[%d].ownerNode;"
+                   " const s = document.createElement('style');"
+                   " s.dataset.nierDeck = %s; s.textContent = %s;"
+                   " old.replaceWith(s); })()"
+                   % (index, json.dumps(os.path.basename(path)), json.dumps(text)))
         for path in css:
             with open(path, encoding="utf-8") as fh:
                 text = fh.read()
@@ -145,11 +156,17 @@ def main(argv=None):
     ap.add_argument("--dpr", type=float, default=1.5)
     ap.add_argument("--strip-theme", action="store_true", help="drop CSS Loader's styles")
     ap.add_argument("--css", action="append", default=[], help="extra stylesheet (repeatable)")
+    ap.add_argument("--replace", action="append", default=[], metavar="INDEX:FILE",
+                    help="put FILE in place of document.styleSheets[INDEX] (repeatable); "
+                         "css/deck/deck.css is sheet 2 in the bigpicture, QuickAccess and "
+                         "MainMenu windows (after base.css and controls.css)")
     ap.add_argument("--eval", dest="js", help="JS to evaluate after styling; prints the value")
     ap.add_argument("--width-out", type=int, help="downscale the PNG to this width")
     a = ap.parse_args(argv)
     w, h = (int(v) for v in a.size.lower().split("x"))
-    value = render(a.snapshot, a.out, (w, h), a.dpr, a.strip_theme, a.css, a.js, a.width_out)
+    replace = [(int(i), f) for i, f in (r.split(":", 1) for r in a.replace)]
+    value = render(a.snapshot, a.out, (w, h), a.dpr, a.strip_theme, a.css, a.js, a.width_out,
+                   replace=replace)
     if a.js:
         print(json.dumps(value, indent=1, ensure_ascii=False))
 
