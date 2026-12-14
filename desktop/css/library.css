@@ -9,9 +9,14 @@
 .libraryhome_InnerContainer {
   background: transparent !important;
 }
-.library_LeftListSizableContainer {
-  box-shadow: 1px 0 0 var(--nier-line), 4px 0 0 -1px var(--nier-ink) !important;
+.library_LeftListSizableContainer { box-shadow: none !important; }
+.library_LibraryWindowDivider,
+.library_LibraryWindowDivider.library_Sizable:hover {
+  width: 5px !important;
+  min-width: 5px !important;
+  background: linear-gradient(90deg, var(--nier-line) 0 1px, transparent 1px 4px, var(--nier-ink) 4px 5px) !important;
 }
+.library_TopGradient { display: none !important; }
 .gamelisthome_Bar,
 .gamelistdropdown_MenuHeader {
   background: var(--nier-strip) !important;
@@ -31,7 +36,19 @@
 .gamelistdropdown_Bar svg * { fill: currentColor !important; }
 .gamelistdropdown_ViewName,
 .gamelisthome_Label { color: inherit !important; }
-.gamelisthome_Icon { background-image: none !important; }
+.gamelistdropdown_AppCount { opacity: 1 !important; }
+.gamelisthome_Icon { display: none !important; }
+.gamelisthome_CollectionIconBox { background: currentColor !important; border-radius: 0 !important; }
+.gamelistdropdown_CheckboxWithImage { color: var(--nier-ink) !important; border-radius: 0 !important; }
+.gamelistdropdown_CheckboxWithImage svg :is(path, line, polyline, circle) { stroke: currentColor !important; }
+.gamelistdropdown_Bar .gamelistdropdown_CheckboxWithImage svg [fill="none"] { fill: none !important; }
+.gamelistdropdown_CheckboxWithImage:not(.gamelistdropdown_Disabled):hover { background: var(--nier-strip) !important; }
+.gamelistdropdown_CheckboxWithImage.gamelistdropdown_Active,
+.gamelistdropdown_CheckboxWithImage.gamelistdropdown_Active:hover {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+}
+.gamelistdropdown_CheckboxWithImage.gamelistdropdown_Disabled { color: var(--nier-ink-mute) !important; }
 .gamelistdropdown_Bar,
 .gamelistbar_GameListHomeAndSearch { background: transparent !important; }
 .gamelistbar_GameListHomeAndSearch { box-shadow: none !important; }
@@ -45,8 +62,74 @@
   border-radius: 0 !important;
   box-shadow: inset 0 0 0 1px var(--nier-line) !important;
 }
-.gamelistsearchbar_Container input.DialogInput::placeholder { color: var(--nier-ink-mute) !important; }
+.gamelistsearchbar_Container input.DialogInput::placeholder { color: var(--nier-ink-soft) !important; }
 .gamelistsearchbar_Container input.DialogInput:focus { box-shadow: inset 0 0 0 1px var(--nier-ink) !important; }
+.gamelistsearchbar_AdvancedSearchContainer {
+  background: transparent !important;
+  border-radius: 0 !important;
+}
+.gamelistsearchbar_AdvancedSearchContainer:not(.gamelistsearchbar_Disabled):hover,
+.gamelistsearchbar_AdvancedSearchContainer.gamelistsearchbar_Extended { background: var(--nier-strip) !important; }
+.gamelistsearchbar_AdvancedSearchButton svg path { fill: var(--nier-ink) !important; }
+.gamelistsearchbar_AdvancedSearchContainer.gamelistsearchbar_Disabled svg path { fill: var(--nier-ink-mute) !important; }
+.gamelistsearchbar_AdvancedSearchContainer .gamelistsearchbar_Active {
+  background: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+.gamelistsearchbar_AdvancedSearchContainer .gamelistsearchbar_Active svg path { fill: var(--nier-paper-hi) !important; }
+.gamelistsearchbar_AdvancedSearchPane {
+  background: var(--nier-grid), var(--nier-paper) !important;
+  color: var(--nier-ink) !important;
+  border: 1px solid var(--nier-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: var(--nier-shadow) !important;
+}
+.gamelistsearchbar_AdvancedSearchPaneContainer::before { background: transparent !important; }
+.appfilterpane_Container { color: var(--nier-ink) !important; }
+.appfilterpane_FilterBucketLabel,
+.appfilterpane_SearchBucketLabel {
+  color: var(--nier-ink) !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.14em;
+}
+.appfilterpane_Description { color: var(--nier-ink-soft) !important; }
+.appfilterpane_Checkbox:hover { color: var(--nier-ink) !important; }
+.appfilterpane_Container .DialogCheckbox {
+  background: var(--nier-paper-lt) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 0 0 1px var(--nier-ink) !important;
+}
+.appfilterpane_Container .DialogCheckbox.Active,
+.appfilterpane_Container .DialogCheckbox[aria-checked="true"] { background: var(--nier-ink) !important; }
+.appfilterpane_Container .DialogCheckbox svg,
+.appfilterpane_Container .DialogCheckbox svg * { fill: var(--nier-paper-hi) !important; stroke: var(--nier-paper-hi) !important; }
+.appfilterpane_FilterStoreTag {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+.appfilterpane_FilterStoreTag:is(.appfilterpane_Selected, .gpfocus) {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+}
+.appfilterpane_FilterStoreTag.appfilterpane_Error { background: var(--nier-red) !important; color: var(--nier-paper-hi) !important; }
+.appfilterpane_SearchResultsBox .appfilterpane_FilterBucketBoxes {
+  background: var(--nier-grid), var(--nier-paper) !important;
+  border: 1px solid var(--nier-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: var(--nier-shadow) !important;
+}
+.gamelistsearchbar_FilterTag {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  border-radius: 0 !important;
+}
+.gamelistsearchbar_FilterTag.gamelistsearchbar_Error,
+.gamelistsearchbar_FilterTag.gamelistsearchbar_RemovedAppTag { background: var(--nier-red) !important; color: var(--nier-paper-hi) !important; }
+.gamelistsearchbar_FilterTag svg { opacity: 0.8 !important; }
+.gamelistsearchbar_FilterTag svg * { fill: currentColor !important; stroke: currentColor !important; }
+.gamelistsearchbar_FilterTag :is(img, .gamelistsearchbar_GameIcon) { border-radius: 0 !important; }
 .gamelistsectionheader_Container {
   color: var(--nier-ink-soft) !important;
   background: transparent !important;
@@ -61,6 +144,10 @@
 .gamelistsectionheader_SectionRule { background: var(--nier-line) !important; height: 1px !important; }
 .gamelistsectionheader_Container svg,
 .gamelistsectionheader_Container svg * { stroke: var(--nier-ink-soft) !important; fill: none !important; }
+.gamelistsectionheader_Container:is(.gamelistsectionheader_Selected, .gamelistsectionheader_HasContextMenuOpen) {
+  box-shadow: none !important;
+  border-color: transparent !important;
+}
 .gamelistentry_Container {
   --nier-fh: 22px;
   margin-left: 26px !important;
@@ -75,12 +162,20 @@
 .gamelistentry_GameListEntryName,
 .gamelistentry_GameListEntryName span { color: inherit !important; }
 .gamelistentry_Container.gamelistentry_Uninstalled { color: var(--nier-ink-soft) !important; }
-.gamelistentry_Container.gamelistentry_Uninstalled .gamelistentry_GameListEntryName { opacity: 0.72; }
+.gamelistentry_Container.gamelistentry_Uninstalled .gamelistentry_GameListEntryName { opacity: 0.85; }
 .gamelistentry_Container.gamelistentry_Uninstalled:is(:hover, .gamelistentry_Selected) .gamelistentry_GameListEntryName { opacity: 1; }
+.gamelistentry_GameIcon { border-radius: 0 !important; }
+.gamelistentry_AppIconDownloading { border-radius: 0 !important; }
+.gamelistentry_AppIconDownloading .gamelistentry_GameIcon { filter: none !important; }
+.gamelistentry_AppIconDownloading .gamelistentry_DownloadProgressSVG { display: none !important; }
+.gamelistentry_GameListEntryContainer svg:not(.gamelistentry_DownloadProgressSVG) { color: inherit !important; }
+.gamelistentry_GameListEntryContainer svg:not(.gamelistentry_DownloadProgressSVG, [class~="SVGIcon_FriendIcon"]) :is(polyline, path, circle) { stroke: currentColor !important; }
+.gamelistentry_GameListEntryContainer :where(svg:not(.gamelistentry_DownloadProgressSVG, [class~="SVGIcon_FriendIcon"]) circle) { fill: none !important; }
+:is(.gamelistentry_InvalidOSType, .gamelistentry_GameWillStream) svg :is(circle, path) { fill: currentColor !important; }
 ._WUhuT09I_GameListEntryLabels,
 ._WUhuT09I_GameListEntryLabels * { font-weight: 400 !important; }
 .gamelistentry_DownloadProgress { color: var(--nier-salmon-ink) !important; }
-.gamelistentry_Container:is(:hover, .gamelistentry_Selected, .gpfocus, .gamelistentry_HasContextMenuOpen) .gamelistentry_DownloadProgress { color: var(--nier-salmon) !important; }
+.gamelistentry_Container:is(:hover, .gamelistentry_Selected, .gpfocus, .gamelistentry_HasContextMenuOpen) .gamelistentry_DownloadProgress { color: var(--nier-paper-hi) !important; }
 .gamelistentry_Running .gamelistentry_GameListEntryName::after {
   content: "";
   display: inline-block;
@@ -102,6 +197,8 @@
   border-width: 0 !important;
   border-image: linear-gradient(var(--nier-ink), var(--nier-ink)) 1 0 / 1px 0 / 3px 0 !important;
 }
+.gamelistentry_Container.gamelistentry_Selected { box-shadow: none !important; }
+.gamelistentry_Container.gamelistentry_Selected :hover { background-color: transparent !important; }
 .gamelistentry_Container:is(:hover, .gamelistentry_Selected, .gpfocus) .gamelistentry_GameListEntryContainer {
   animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1;
 }
@@ -128,6 +225,20 @@
 .gamelist_Container:hover .gamelistentry_Container.gamelistentry_Selected:not(:hover)::before { opacity: 0.45; }
 .gamelistentry_FriendIsPlaying svg,
 .gamelistentry_FriendIsPlaying svg * { fill: currentColor !important; }
+.gamelistentry_FriendStatusHover {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  border-radius: 0 !important;
+  box-shadow: var(--nier-shadow) !important;
+}
+.gamelist_NoResultsLink:hover { color: var(--nier-ink) !important; }
+.gamelistentry_Container:is(.gamelistentry_DropOption, .gamelistentry_DropTarget),
+.gamelistsectionheader_Container:is(.gamelistsectionheader_DropOption, .gamelistsectionheader_DropTarget) {
+  border-color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+.gamelistentry_Container.gamelistentry_DropTarget,
+.gamelistsectionheader_Container.gamelistsectionheader_DropTarget { background: var(--nier-strip-hi) !important; }
 .libraryhome_LibraryHome { color: var(--nier-ink) !important; }
 .library_AppDetailsTransitionGroup,
 .library_AppDetailsOverlayTransitionGroup { background: transparent !important; }
@@ -143,14 +254,51 @@
 .libraryhomeshowcases_Rule,
 .libraryhomeshowcases_RuleLeft,
 .libraryhomeshowcases_RuleRight,
-.libraryhome_Rule { background: var(--nier-line) !important; }
-.libraryhomeshowcases_AddShowcase { color: var(--nier-ink-soft) !important; }
-.libraryhomeshowcases_AddShowcase svg,
-.libraryhomeshowcases_AddShowcase svg * { fill: currentColor !important; stroke: currentColor !important; }
-.libraryhomeshowcases_ShowcaseArrow svg,
-.libraryhomeshowcases_ShowcaseArrow svg *,
+.libraryhome_Rule {
+  background: var(--nier-line) !important;
+  height: 1px !important;
+}
+.libraryhomeshowcases_AddShowcase {
+  color: var(--nier-ink-soft) !important;
+  opacity: 1 !important;
+}
+.libraryhomeshowcases_AddShowcaseRow.libraryhomeshowcases_ButtonHovered .libraryhomeshowcases_AddShowcase { color: var(--nier-ink) !important; }
+.libraryhomeshowcases_AddShowcase.libraryhomeshowcases_Disabled { color: var(--nier-ink-mute) !important; }
+.libraryhomeshowcases_AddShowcaseRow svg :is(line, circle) { stroke: currentColor !important; }
+.libraryhomeshowcases_AddShowcaseRow svg circle { fill: none !important; }
+.libraryhomeshowcases_ShowcaseArrow svg * {
+  fill: none !important;
+  stroke: var(--nier-ink-soft) !important;
+}
 .pageablecontainer_HeaderPageControls svg,
 .pageablecontainer_HeaderPageControls svg * { fill: var(--nier-ink) !important; }
+.pageablecontainer_HeaderPageControls svg :is(line, polyline) { stroke: var(--nier-ink) !important; }
+.pageablecontainer_PageClickContainer :is(.pageablecontainer_PageLeft, .pageablecontainer_PageRight) { color: var(--nier-ink) !important; }
+.pageablecontainer_PageClickContainer :is(.pageablecontainer_PageLeft, .pageablecontainer_PageRight) :is(polyline, line) { stroke: var(--nier-ink) !important; }
+.libraryhomeshowcases_ShowcaseHeader .libraryhomeshowcases_Collapser {
+  background: transparent !important;
+  border-radius: 0 !important;
+}
+.libraryhomeshowcases_ShowcaseHeader .libraryhomeshowcases_Collapser:hover { background: var(--nier-strip) !important; }
+.libraryhomeshowcases_ShowcaseHeader .libraryhomeshowcases_Collapser polyline,
+.libraryhomeshowcases_ShowcaseHeader .libraryhomeshowcases_DeleteButton svg path { stroke: var(--nier-ink) !important; }
+.libraryhomeshowcases_ShowcaseHeader .libraryhomeshowcases_DragHandle { stroke: var(--nier-ink-soft) !important; fill: var(--nier-ink-soft) !important; }
+.libraryhomeshowcases_ShowcaseHeader [class~="SVGIcon_ReadyToPlay"] circle { stroke: var(--nier-ink) !important; }
+.libraryhomeshowcases_ShowcaseHeader [class~="SVGIcon_ReadyToPlay"] path { fill: var(--nier-ink) !important; }
+.libraryhomeshowcases_CollectionDropDown .libraryhomeshowcases_DropDownLabel { color: var(--nier-ink-soft) !important; }
+.libraryhomeshowcases_DropOption .libraryhomeshowcases_Showcase { border: 1px dashed var(--nier-ink) !important; border-radius: 0 !important; }
+.libraryhomeshowcases_DropTarget .libraryhomeshowcases_Showcase {
+  border: 1px solid var(--nier-ink) !important;
+  border-radius: 0 !important;
+  background: var(--nier-strip) !important;
+}
+.libraryhome_UpdateLoweredPriorityNotice { color: var(--nier-ink-soft) !important; }
+.libraryhome_UpdateLoweredPriorityUndo {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+.libraryhome_UpdateLoweredPriorityUndo:hover { background: var(--nier-ink) !important; color: var(--nier-paper-hi) !important; }
 .libraryhome_UpdatesContainer {
   background: var(--nier-strip) !important;
   box-shadow: 0 1px 0 var(--nier-line), 0 -1px 0 var(--nier-line) !important;
@@ -161,19 +309,52 @@
   color: var(--nier-ink) !important;
 }
 .libraryhomenewupdates_GameIconAndName {
-  background: transparent !important;
-  box-shadow: inset 0 0 0 1px var(--nier-line) !important;
+  background: var(--nier-strip) !important;
+  box-shadow: none !important;
   border-radius: 0 !important;
 }
 .libraryhomenewupdates_GameName,
-.libraryhomenewupdates_GameName span { color: var(--nier-ink-soft) !important; }
+.libraryhomenewupdates_GameName span { color: var(--nier-ink) !important; }
 .libraryhomenewupdates_GameIconAndName:hover { background: var(--nier-ink) !important; }
 .libraryhomenewupdates_GameIconAndName:hover .libraryhomenewupdates_GameName,
 .libraryhomenewupdates_GameIconAndName:hover .libraryhomenewupdates_GameName span { color: var(--nier-paper-hi) !important; }
+.libraryhomenewupdates_GameIcon { border-radius: 0 !important; }
+.libraryhomenewupdates_GameIconAndName:hover .libraryhomenewupdates_GameIcon { filter: none !important; }
+.libraryhomenewupdates_ArrowWrapper svg polygon { fill: var(--nier-ink) !important; }
+.libraryhomenewupdates_ArrowWrapper:hover svg polygon { fill: var(--nier-ink-soft) !important; }
+.libraryhomenewupdates_SettingsButton { color: var(--nier-ink-soft) !important; }
+.libraryhomenewupdates_SettingsButton:hover { color: var(--nier-ink) !important; }
+.libraryhomenewupdates_SettingsButton svg,
+.libraryhomenewupdates_SettingsButton svg path { fill: currentColor !important; color: inherit !important; }
+.libraryhomenewupdates_SettingsButton svg :is(circle, polyline) { stroke: currentColor !important; }
+.libraryhomenewupdates_EventOptions > div {
+  background-color: var(--nier-paper-hi) !important;
+  border-radius: 0 !important;
+}
+.libraryhomenewupdates_EventOptions:hover > div { background-color: var(--nier-ink) !important; }
+:is(.libraryhomenewupdates_HoversEnabled:hover, .gpfocus > .libraryhomenewupdates_HoversEnabled) .libraryhomenewupdates_EventSummaryContainer {
+  background-color: color-mix(in srgb, var(--nier-panel) 90%, transparent) !important;
+}
+:is(.libraryhomenewupdates_HoversEnabled:hover, .gpfocus > .libraryhomenewupdates_HoversEnabled) .libraryhomenewupdates_EventSummaryText { color: var(--nier-ink) !important; }
+:is(.libraryhomenewupdates_HoversEnabled:hover, .gpfocus > .libraryhomenewupdates_HoversEnabled) .libraryhomenewupdates_EventSummaryType {
+  color: var(--nier-ink-soft) !important;
+  letter-spacing: 0.14em;
+}
+.libraryhomenewupdates_DialogLabelSoft { color: var(--nier-ink-soft) !important; }
+.libraryhomenewupdates_WhatsNewPriorityContainer {
+  background: var(--nier-strip) !important;
+  border-radius: 0 !important;
+}
 .libraryhomenewupdates_EventTimeSpan { background: var(--nier-salmon) !important; color: var(--nier-ink) !important; }
 .libraryhomenewupdates_EventTimeSpan * { color: inherit !important; }
 .appportrait_LibraryItemBox { border-radius: 0 !important; }
 .appportrait_LibraryItemBoxShine { display: none !important; }
+._E9TkPRCA_NumberOfCopies {
+  background: var(--nier-grid), var(--nier-paper) !important;
+  color: var(--nier-ink) !important;
+  border: 1px solid var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
 .appportrait_Draggable:is(:hover, .gpfocus, :focus-visible, :has(.gpfocus)) .appportrait_LibraryItemBox {
   transform: none !important;
   box-shadow: var(--nier-shadow) !important;
@@ -216,7 +397,7 @@
 .appportraithover_AppStatus,
 .appportraithover_AppStatus * { color: var(--nier-paper-hi) !important; }
 .appportraithover_PlaytimeDetails,
-.appportraithover_PlaytimeDetails * { color: rgba(236, 230, 210, 0.75) !important; }
+.appportraithover_PlaytimeDetails * { color: rgba(236, 230, 210, 0.85) !important; }
 .appportraithover_PlaytimeDetails .appportraithover_Header {
   color: var(--nier-paper-hi) !important;
   letter-spacing: 0.14em;
@@ -254,7 +435,61 @@
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
+.appgrid_AppGridSectionHeader::after { background: transparent !important; }
+.appgrid_ShowingReadyToPlay,
+.appgrid_ShowingReadyToPlay * { color: var(--nier-ink) !important; }
+.appgrid_CollectionOptionsRightJustified [class~="SVGIcon_Installed"] { fill: var(--nier-ink) !important; }
+.appgrid_ShowingReadyToPlay svg circle,
+.appgrid_CollectionOptionsRightJustified [class~="SVGIcon_Installed"] * { stroke: var(--nier-ink) !important; }
+.appgrid_ShowingReadyToPlay svg path { fill: var(--nier-ink) !important; }
+.appgrid_InstalledCheckBox { color: var(--nier-ink) !important; }
+.appgrid_InstalledCheckBox .DialogCheckbox {
+  background: var(--nier-paper-lt) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 0 0 1px var(--nier-ink) !important;
+}
+.appgrid_InstalledCheckBox .DialogCheckbox:is(.Active, [aria-checked="true"]) { background: var(--nier-ink) !important; }
+.appgrid_InstalledCheckBox .DialogCheckbox svg,
+.appgrid_InstalledCheckBox .DialogCheckbox svg * { fill: var(--nier-paper-hi) !important; stroke: var(--nier-paper-hi) !important; }
+.appgrid_CoverSizeLabel { color: var(--nier-ink-soft) !important; }
+.appgrid_CoverSizeSlider [class~="DialogSlider_Slider"] {
+  background: var(--nier-line) !important;
+  height: 1px !important;
+  box-shadow: none !important;
+}
+.appgrid_CoverSizeSlider [class~="DialogSlider_Grabber"] {
+  background: var(--nier-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.appgrid_CoverSizePicker {
+  color: var(--nier-ink-soft) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+.appgrid_CoverSizePicker:hover { color: var(--nier-ink) !important; background: var(--nier-strip) !important; }
+.appgrid_CoverSizePicker.appgrid_Active {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+}
+.appgrid_CoverSizePicker svg * { fill: currentColor !important; }
+.appgrid_EmptyGridMessageLine { color: var(--nier-ink) !important; }
+.appgrid_ReadyToPlayBigButton {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.appgrid_ReadyToPlayBigButton:hover { background: var(--nier-ink) !important; color: var(--nier-paper-hi) !important; }
+.appgrid_ReadyToPlayBigButton :is(.appgrid_CountGamesExcluded, .appgrid_CountGamesExcludedDesc),
+.appgrid_ReadyToPlayBigButton .appgrid_ReadyToPlayIcon::after { color: inherit !important; }
+.appgrid_ReadyToPlayBigButton svg * { stroke: currentColor !important; }
+.appgrid_ReadyToPlayBigButton svg path { fill: currentColor !important; }
 .allcollections_ScrollContainer { background: transparent !important; }
+.allcollections_ScrollContainer .allcollections_Header { color: var(--nier-ink) !important; }
 .allcollections_Header .allcollections_Label {
   color: var(--nier-ink) !important;
   letter-spacing: 0.14em;
@@ -275,6 +510,22 @@
   overflow: visible !important;
 }
 .allcollections_CollectionImage { overflow: hidden !important; }
+.allcollections_Collection .allcollections_CollectionImage .allcollections_CapsuleImage {
+  filter: none !important;
+  border: 1px solid var(--nier-line) !important;
+  border-radius: 0 !important;
+}
+.allcollections_Collection:is(:hover, :focus) .allcollections_CapsuleImage { box-shadow: none !important; }
+.allcollections_Collection .allcollections_DynamicCollection svg {
+  fill: var(--nier-paper-hi) !important;
+  background-color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+.allcollections_Collection.allcollections_DropOption { border: 1px dashed var(--nier-ink) !important; }
+.allcollections_Collection.allcollections_DropTarget {
+  border: 1px solid var(--nier-ink) !important;
+  background: var(--nier-strip-hi) !important;
+}
 .allcollections_CollectionLabel,
 .allcollections_CollectionLabel * {
   color: var(--nier-paper-hi) !important;
@@ -283,7 +534,7 @@
 .allcollections_CollectionLabelCount { opacity: 0.8; }
 .allcollections_Collection.allcollections_NewCollection {
   background: var(--nier-strip) !important;
-  box-shadow: inset 0 0 0 1px var(--nier-line) !important;
+  box-shadow: none !important;
 }
 .allcollections_NewCollection .allcollections_CollectionLabel { color: var(--nier-ink) !important; text-shadow: none !important; }
 .allcollections_NewCollection .allcollections_BigPlus { color: var(--nier-ink) !important; }

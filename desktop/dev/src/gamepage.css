@@ -33,8 +33,10 @@
   .posttextentry_Label) {
   color: var(--nier-ink-soft) !important;
 }
+/* icons follow the text; shapes Steam draws as outlines only (fill="none": rings, clock faces)
+   stay outlines instead of turning into solid discs. :where keeps the old weight. */
 .appdetails_ScrollContainer svg:not([class*="Spinner"]),
-.appdetails_ScrollContainer svg:not([class*="Spinner"]) * { fill: currentColor; }
+.appdetails_ScrollContainer svg:not([class*="Spinner"]) :where(:not([fill="none"])) { fill: currentColor; }
 
 /* section headings: NieR caps */
 .appdetailssectionheader_LabelText,
@@ -57,6 +59,14 @@
   text-transform: uppercase;
   letter-spacing: 0.12em;
 }
+/* the play bar is not inside the page's scroll container (live, Steam's white labels at 52% and
+   32% and the white Update label survived the rules above): its text gets the same ink here,
+   the labels and values soft ink; the buttons on ink below name both containers */
+.appdetailsplaysection_Container :is(div, span, a, p, label) {
+  color: var(--nier-ink) !important;
+  text-shadow: none !important;
+}
+.appdetailsplaysection_Container :is(.appdetailsplaysection_PlayBarLabel, .appdetailsplaysection_PlayBarDetailLabel, .appdetailsplaysection_LastPlayedInfo) { color: var(--nier-ink-soft) !important; }
 /* Play / Install / Update: the ink focus bar with its two rules (no green, no blue) */
 .appactionbutton_PlayButton,
 .appactionbutton_PlayButton.appactionbutton_ButtonChild {
@@ -68,8 +78,8 @@
   border-width: 0 !important;
   border-image: linear-gradient(var(--nier-ink), var(--nier-ink)) 1 0 / 1px 0 / 4px 0 !important;
 }
-.appdetails_ScrollContainer .appactionbutton_PlayButton *,
-.appdetails_ScrollContainer .appactionbutton_ButtonText {
+:is(.appdetails_ScrollContainer, .appdetailsplaysection_Container) .appactionbutton_PlayButton *,
+:is(.appdetails_ScrollContainer, .appdetailsplaysection_Container) .appactionbutton_ButtonText {
   color: var(--nier-paper-hi) !important;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -81,6 +91,90 @@
   animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1, var(--nier-glitch-text) var(--nier-glitch-time) steps(1, end) 1;
 }
 .appactionbutton_PlayButton:is(:hover, :focus-visible, .gpfocus) { background: var(--nier-ink-soft) !important; }
+/* the stop button beside it while the game runs: a strip with an ink icon (Steam: white at 50%
+   on a pale tint), the ink bar on hover; its waiting ring in ink, not blue */
+.appactionbutton_ShutdownAppButton {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+.appactionbutton_ShutdownAppButton:is(:hover, .gpfocus):not(.appactionbutton_ForceShutdownButton) {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+}
+.appactionbutton_ShutdownAppButton svg { color: inherit !important; fill: currentColor !important; }
+.appactionbutton_ShutdownAppButton svg :is(circle, polyline) { stroke: currentColor !important; }
+.appactionbutton_WaitingForShutdownSpinner { border-top-color: var(--nier-ink) !important; border-left-color: var(--nier-ink) !important; }
+
+/* the stats in the bar (cloud, play time): Steam draws their icons white at 40%, pale blots on
+   the strip. Ink pictograms. */
+/* (the achievement badge keeps its own print, below) */
+.appdetailsplaysection_GameStat :is(.appdetailsplaysection_GameStatIcon, .appdetailsplaysection_GameStatIconForced) svg:not(.appdetailsplaysection_AchievementSVG),
+.appdetailsplaysection_GameStat .appdetailsplaysection_CloudIconSVG { color: var(--nier-ink) !important; }
+.appdetailsplaysection_Playtime :is(.appdetailsplaysection_PlaytimeIcon, .appdetailsplaysection_PlaytimeIconForced) svg { color: var(--nier-ink) !important; }
+.appdetailsplaysection_Playtime :is(.appdetailsplaysection_PlaytimeIcon, .appdetailsplaysection_PlaytimeIconForced) svg circle {
+  fill: var(--nier-ink) !important;
+  stroke: var(--nier-ink) !important;
+}
+.appdetailsplaysection_Playtime :is(.appdetailsplaysection_PlaytimeIcon, .appdetailsplaysection_PlaytimeIconForced) svg polyline {
+  fill: none !important;
+  stroke: var(--nier-paper-hi) !important;
+}
+/* today's clock is one filled path, a disc with the hands cut out: an ink disc */
+.appdetailsplaysection_Playtime :is(.appdetailsplaysection_PlaytimeIcon, .appdetailsplaysection_PlaytimeIconForced) svg path {
+  fill: currentColor !important;
+  stroke: none !important;
+}
+/* the controller-support icon: Steam forces it to 80% white */
+.DesktopUI .appdetailsplaysection_ControllerSupportInfo.appdetailsplaysection_ControllerSupportInfo svg { color: var(--nier-ink) !important; }
+.appdetailsplaysection_PrivateAppActiveIndicator svg.appdetailsplaysection_FeatureHidden { color: var(--nier-ink) !important; }
+/* stats that open something (e.g. cloud conflicts): no tinted box at rest, the ink bar on
+   hover with everything inside in cream (the page's ink text rule would hide it) */
+.DialogButton.appdetailsplaysection_ClickablePlayBarItem { background: transparent !important; }
+:is(.appdetails_ScrollContainer, .appdetailsplaysection_Container) .DialogButton.appdetailsplaysection_ClickablePlayBarItem:not(:disabled):hover,
+:is(.appdetails_ScrollContainer, .appdetailsplaysection_Container) .DialogButton.appdetailsplaysection_ClickablePlayBarItem:not(:disabled):hover * { color: var(--nier-paper-hi) !important; }
+.appdetailsplaysection_CloudSyncProblem { background: var(--nier-strip) !important; }
+.appdetailsplaysection_CloudSyncProblem.gpfocus { background: var(--nier-strip-hi) !important; color: var(--nier-ink) !important; }
+/* "Steam Cloud: up to date" between two rules: Steam draws them 2px; hairlines here */
+.appdetailsplaysection_CloudStatusRow::before,
+.appdetailsplaysection_CloudStatusRow::after {
+  height: 1px !important;
+  background-color: var(--nier-line) !important;
+}
+/* "recently updated": a small salmon square instead of Steam's glowing blue dot */
+.appdetailsplaysection_RecentlyUpdatedIcon {
+  background-color: var(--nier-salmon) !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+/* the game info toggle: an option strip with an ink arrow (Steam: dark slate, blue arrow), the
+   ink bar on hover */
+.appdetailsplaysection_GameInfoButton {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+.appdetailsplaysection_GameInfoButton .appdetailsplaysection_Arrow polygon { fill: currentColor !important; }
+.appdetailsplaysection_GameInfoButton:hover { background: var(--nier-ink) !important; }
+:is(.appdetails_ScrollContainer, .appdetailsplaysection_Container) .appdetailsplaysection_GameInfoButton:hover,
+:is(.appdetails_ScrollContainer, .appdetailsplaysection_Container) .appdetailsplaysection_GameInfoButton:hover * { color: var(--nier-paper-hi) !important; }
+/* "claim"/free-weekend button: the ink bar with cream label instead of Steam's blue gradient */
+.appdetailsplaysection_ButtonChild {
+  background: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+.appdetailsplaysection_Disabled > .appdetailsplaysection_ButtonChild { background: var(--nier-strip) !important; }
+:is(.appdetails_ScrollContainer, .appdetailsplaysection_Container) :not(.appdetailsplaysection_Disabled) > .appdetailsplaysection_ButtonChild :is(div, span),
+:is(.appdetails_ScrollContainer, .appdetailsplaysection_Container) :not(.appdetailsplaysection_Disabled) > .appdetailsplaysection_ButtonChild { color: var(--nier-paper-hi) !important; }
+:not(.appdetailsplaysection_Disabled) > .appdetailsplaysection_ButtonChild svg,
+:not(.appdetailsplaysection_Disabled) > .appdetailsplaysection_ButtonChild svg * { fill: var(--nier-paper-hi) !important; }
+:not(.appdetailsplaysection_Disabled) > .appdetailsplaysection_ButtonChild svg :is(path, line, polygon) { stroke: var(--nier-paper-hi) !important; }
+.appdetailsplaysection_ClaimButtonContainer { background: transparent !important; box-shadow: none !important; }
+/* the sticky bar's icon is square; no dark shadow under the sticky bar; the cover-art loading
+   bar in ink without its blue glow */
+.appdetailsplaysection_PlayBarGameIcon { border-radius: 0 !important; }
+.appdetailsplaysection_StickyHeaderShadow { background: none !important; }
+.appdetailsplaysection_PortraitBar { background-color: var(--nier-ink) !important; box-shadow: none !important; border-radius: 0 !important; }
 
 /* --- sections: translucent option strips ----------------------------------- */
 .appdetailssection_AppDetailsSectionContainer,
@@ -94,32 +188,111 @@
   border-radius: 0 !important;
   box-shadow: none !important;
 }
+/* an activity entry: an option strip like the sections, not an outlined box; Steam's dark
+   gradient and its 1px image border go */
 .appactivityday_EventBody {
-  background: transparent !important;
-  box-shadow: inset 0 0 0 1px var(--nier-line) !important;
+  background: var(--nier-strip) !important;
+  border-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
 }
+/* the post box is an input: light paper, a hairline, ink text (Steam's text is a pale grey) */
 .posttextentry_PostTextEntryArea {
   background: var(--nier-paper-lt) !important;
-  box-shadow: inset 0 0 0 1px var(--nier-line) !important;
-}
-.posttextentry_PostButton { background: var(--nier-strip) !important; }
-
-/* review prompt: Steam blue answers become ink chips */
-.writereview_ReviewThumbButton,
-.writereview_ReviewThumbButton * {
   color: var(--nier-ink) !important;
-}
-.writereview_ReviewThumbButton {
-  background: transparent !important;
-  box-shadow: inset 0 0 0 1px var(--nier-ink) !important;
+  box-shadow: inset 0 0 0 1px var(--nier-line) !important;
   border-radius: 0 !important;
 }
-.writereview_ReviewThumbButton:hover { background: var(--nier-ink) !important; }
-.writereview_ReviewThumbButton:hover,
-.writereview_ReviewThumbButton:hover * { color: var(--nier-paper-hi) !important; }
+.posttextentry_PostTextEntryArea::placeholder { color: var(--nier-ink-soft) !important; }
+.posttextentry_PostTextEntryArea:focus { box-shadow: inset 0 0 0 1px var(--nier-ink) !important; }
+/* Post and the emoticon button: option strips (Steam: near-black boxes, the enabled Post in the
+   blue gradient), the ink bar on hover */
+.posttextentry_PostButton,
+.posttextentry_Controls .posttextentry_EmoticonButton {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+.posttextentry_PostButton.posttextentry_Enabled:hover,
+.posttextentry_Controls .posttextentry_EmoticonButton:hover {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+}
+.appdetails_ScrollContainer .posttextentry_PostButton.posttextentry_Enabled .posttextentry_Label { color: var(--nier-ink) !important; }
+.appdetails_ScrollContainer .posttextentry_PostButton.posttextentry_Enabled:hover .posttextentry_Label { color: var(--nier-paper-hi) !important; }
+/* (the emoticon button is also a chat-entry button: Steam's grey svg colour and 1px dark edge) */
+.posttextentry_EmoticonButton svg { color: inherit !important; }
+.posttextentry_EmoticonButton :is(line, circle, path) { stroke: currentColor !important; }
 
-/* links row (Store Page, DLC, Community Hub ...) */
+/* review prompt: Steam's blue answers become option strips (no outline frame), the ink bar on
+   hover and for the chosen one. The doubled class matches the weight of Steam's !important
+   white hover text and, coming later, wins. */
+.writereview_ReviewThumbButton,
+.writereview_CompactThumbButton,
+.writereview_ReviewThumbButton *,
+.writereview_CompactThumbButton * {
+  color: var(--nier-ink) !important;
+}
+.writereview_ReviewThumbButton,
+.writereview_CompactThumbButton {
+  background: var(--nier-strip) !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+.writereview_ReviewThumbButton.writereview_ReviewThumbButton:is(:hover, .writereview_Selected),
+.writereview_CompactThumbButton.writereview_CompactThumbButton:is(:hover, .writereview_Selected) { background: var(--nier-ink) !important; }
+.writereview_ReviewThumbButton.writereview_ReviewThumbButton:is(:hover, .writereview_Selected),
+.writereview_ReviewThumbButton.writereview_ReviewThumbButton:is(:hover, .writereview_Selected) *,
+.writereview_CompactThumbButton.writereview_CompactThumbButton:is(:hover, .writereview_Selected),
+.writereview_CompactThumbButton.writereview_CompactThumbButton:is(:hover, .writereview_Selected) * { color: var(--nier-paper-hi) !important; }
+.writereview_ThumbIcon,
+.writereview_ThumbIcon.writereview_Selected,
+.writereview_ReviewThumbButton:not(.writereview_Selected):hover .writereview_ThumbIcon { fill: currentColor !important; }
+.writereview_DelayIcon { fill: var(--nier-ink) !important; }
+/* writing the review: Steam's slate boxes and blue buttons. The options panel is a strip, the
+   text box an input, the buttons strips with the ink bar on hover, errors in red. */
+.writereview_OptionsContainer { background: var(--nier-strip) !important; }
+.writereview_OptionsContainer .writereview_LeftContainer { border-inline-end-color: var(--nier-line) !important; }
+.writereview_ReviewTextArea,
+.writereview_FormContainer .writereview_ReviewTextArea {
+  background: var(--nier-paper-lt) !important;
+  color: var(--nier-ink) !important;
+  border: 1px solid var(--nier-line) !important;
+  border-radius: 0 !important;
+}
+.writereview_OptionsContainer .writereview_OptionButton {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+.writereview_OptionsContainer .writereview_OptionButton:hover { background: var(--nier-ink) !important; }
+.appdetails_ScrollContainer .writereview_OptionButton:hover,
+.appdetails_ScrollContainer .writereview_OptionButton:hover * { color: var(--nier-paper-hi) !important; }
+.appdetails_ScrollContainer .writereview_Error {
+  border-color: var(--nier-red) !important;
+  color: var(--nier-red) !important;
+}
+
+/* links row (Store Page, DLC, Community Hub ...): no band of its own (Steam forces a grey
+   radial tint with !important, hence the longer selector); each link plain at rest and the ink
+   bar on hover or keyboard focus; a disabled link reads as disabled, not as ink */
 .appdetailsprimarylinkssection_Text { letter-spacing: 0.08em; }
+.appdetails_ScrollContainer .appdetailsprimarylinkssection_LinksSection > div { background: transparent !important; }
+.appdetailsprimarylinkssection_Anchor .appdetailsprimarylinkssection_Link { border-radius: 0 !important; }
+.appdetailsprimarylinkssection_Anchor .appdetailsprimarylinkssection_Link:is(:hover, :focus-within) { background-color: var(--nier-ink) !important; }
+.appdetails_ScrollContainer .appdetailsprimarylinkssection_Link:is(:hover, :focus-within) .appdetailsprimarylinkssection_Text { color: var(--nier-paper-hi) !important; }
+.appdetails_ScrollContainer .appdetailsprimarylinkssection_Link.appdetailsprimarylinkssection_Disabled .appdetailsprimarylinkssection_Text { color: var(--nier-ink-mute) !important; }
+/* the row's buttons and its "..." menu: strips with ink, not Steam's near-black boxes and 32% white */
+.appdetailsprimarylinkssection_NavButton {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+.appdetailsprimarylinkssection_NavButton:hover { background: var(--nier-ink) !important; }
+.appdetails_ScrollContainer .appdetailsprimarylinkssection_NavButton:hover,
+.appdetails_ScrollContainer .appdetailsprimarylinkssection_NavButton:hover * { color: var(--nier-paper-hi) !important; }
+.appdetailsprimarylinkssection_MenuButton { stroke: var(--nier-ink) !important; fill: var(--nier-ink) !important; }
 
 /* the split button beside Play (streaming / launch options): a softer ink block */
 .appactionbutton_StreamingSelector {
@@ -130,20 +303,273 @@
 .appactionbutton_StreamingSelector svg,
 .appactionbutton_StreamingSelector svg * { fill: var(--nier-paper-hi) !important; color: var(--nier-paper-hi) !important; }
 
-/* settings / info / favourite buttons at the right of the play bar */
+/* settings / info / favourite buttons at the right of the play bar: option strips like NieR's
+   top tabs (no outline frame), the ink bar on hover or while their menu is open. Steam paints
+   the icons white at 50% on the svg and its strokes: they follow the button. */
 .appdetailsplaysection_MenuButton {
-  background: transparent !important;
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+.appdetailsplaysection_MenuButton:is(:hover, .appdetailsplaysection_MenuActive) {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+}
+.appdetailsplaysection_MenuButton :is(svg, .appdetailsplaysection_DotDotDot) { color: inherit !important; }
+/* the icons sit in wrappers that the page's ink text rule would hold at ink on the ink bar */
+:is(.appdetails_ScrollContainer, .appdetailsplaysection_Container) :is(.appdetailsplaysection_MenuButton, .appactionbutton_ShutdownAppButton) :is(div, span) { color: inherit !important; }
+.appdetailsplaysection_MenuButton svg,
+.appdetailsplaysection_MenuButton svg * { fill: currentColor !important; }
+.appdetailsplaysection_MenuButton svg :is(circle, polyline),
+.appdetailsplaysection_MenuButton.appdetailsplaysection_FavoriteButton svg path { stroke: currentColor !important; }
+/* a favourite is marked with the salmon accent, not Steam blue (fill and outline, at rest and
+   on hover); three classes to outweigh the currentColor rules just above */
+.appdetailsplaysection_MenuButton.appdetailsplaysection_FavoriteButton.appdetailsplaysection_Favorited svg,
+.appdetailsplaysection_MenuButton.appdetailsplaysection_FavoriteButton.appdetailsplaysection_Favorited svg * {
+  fill: var(--nier-salmon) !important;
+  stroke: var(--nier-salmon) !important;
+}
+
+/* --- friends who play ------------------------------------------------------------------ */
+/* Steam tints the rows slate on hover and the play-time banner blue, the "playing now" block
+   green: no tints here (a strip on hover); its count badge is a small mint square with ink
+   text, mint being the theme's friends-online accent */
+.appdetailsfriendssection_AvatarAndLabel:hover { background-color: var(--nier-strip) !important; }
+/* (Steam greys the play time with !important: the doubled class outweighs it) */
+.appdetailsfriendssection_AvatarAndLabel.appdetailsfriendssection_AvatarAndLabel .appdetailsfriendssection_PlaytimeStatus { color: var(--nier-ink-soft) !important; }
+button.TextButton.appdetailsfriendssection_ShowMore { color: var(--nier-ink-soft) !important; }
+button.TextButton.appdetailsfriendssection_ShowMore:hover { color: var(--nier-ink) !important; }
+.appdetailsfriendssection_PlaytimeSection,
+.appdetailsfriendssection_FriendsSectionPlayingNow .appdetailsfriendssection_PlayingNowBody { background: transparent !important; }
+.appdetailsfriendssection_FriendsPlayingNowBadge {
+  background-color: var(--nier-mint) !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+.appdetailsfriendssection_FriendsPlayingNowBadge.appdetailsfriendssection_InFriendsTab { background-color: var(--nier-strip) !important; }
+.appdetailsfriendssection_FriendsPlayingNowBadge.appdetailsfriendssection_InFriendsTab.appdetailsfriendssection_TabSelected { background-color: var(--nier-mint) !important; }
+/* the "+8" square closing a row of friend avatars: an ink square with a cream count */
+.appdetails_ScrollContainer ._gFV3re5o_Remainder {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  border-radius: 0 !important;
+}
+
+/* --- activity -------------------------------------------------------------------------- */
+/* hairlines instead of Steam's white and slate gradients */
+.appactivityday_AppActivityDate .appactivityday_Rule,
+.appactivityday_Event .appactivityday_EventBodyDivider { background: var(--nier-line) !important; }
+.appactivityday_DeleteButton .appactivityday_DeleteUserNews { fill: var(--nier-ink-soft) !important; stroke: var(--nier-ink-soft) !important; }
+.appactivityday_DeleteButton:hover .appactivityday_DeleteUserNews { fill: var(--nier-ink) !important; stroke: var(--nier-ink) !important; }
+/* news and update entries: option strips without Steam's bitmap frame or blue featured border;
+   the featured header is an ink bar with cream text; a major update keeps a NieR guard at its
+   left in ink instead of a 4px blue bar with a glow */
+:is(.appactivityday_PartnerEvent, .appactivityday_PartnerEventUpdate, .appactivityday_PartnerEventLargeUpdate, .appactivityday_PartnerEventTextOnly, .appactivityday_PartnerEventFeatured) {
+  background: var(--nier-strip) !important;
+  border-image: none !important;
+  border-color: transparent !important;
+  border-radius: 0 !important;
+}
+.appactivityday_PartnerEventTextOnly:hover { background: var(--nier-strip-hi) !important; }
+/* the featured news card lays a dark slate radial wash under its text (ink on it read ~1.5:1) */
+._b5AGtz9j_PartnerEventMediumImage_Container { background-image: none !important; }
+.appactivityday_Event .appactivityday_PartnerEventFeaturedHeader { background: var(--nier-ink) !important; }
+.appdetails_ScrollContainer .appactivityday_PartnerEventFeaturedHeader,
+.appdetails_ScrollContainer .appactivityday_PartnerEventFeaturedHeader * { color: var(--nier-paper-hi) !important; }
+.appactivityday_LeftSideMajorUpdateBar { background: linear-gradient(to right, transparent 0 20px, var(--nier-ink) 20px 22px) !important; }
+.appactivityday_PartnerEventPlaceholder,
+.appactivityday_StoreGameCapsule { background: var(--nier-strip) !important; }
+.appactivityday_GameIcon { border-radius: 0 !important; }
+.appactivityday_CarouselThumbs .appactivityday_CarouselThumb.appactivityday_Active { border-color: var(--nier-ink) !important; }
+/* review entries: Steam's blue and red boxes become ink squares with cream thumbs */
+.appactivityday_ReviewIcon { border-radius: 0 !important; }
+.appactivityday_ReviewIconThumbsUp,
+.appactivityday_ReviewIconThumbsDownBox { background: var(--nier-ink) !important; }
+.appactivityday_ReviewIconThumbsUpColor,
+.appactivityday_ReviewIconThumbsDownColor { fill: var(--nier-paper-hi) !important; }
+.appactivityday_ReviewIconVoteColor { fill: var(--nier-ink-soft) !important; }
+/* a badge not earned yet: a square dashed hairline instead of a round 2px grey ring */
+.appactivityday_Badge.appactivityday_EmptyCircle,
+.appdetailstradingcardssection_Badge.appdetailstradingcardssection_EmptyCircle {
+  border: 1px dashed var(--nier-ink-soft) !important;
+  border-radius: 0 !important;
+}
+/* a spoiler screenshot: Steam's black veil keeps the page's ink text unreadable; an ink veil
+   with cream text */
+.appactivityday_ImageWrapper .appactivityday_SpoilerOverlay { background-color: var(--nier-ink) !important; }
+.appdetails_ScrollContainer .appactivityday_SpoilerOverlay,
+.appdetails_ScrollContainer .appactivityday_SpoilerOverlay * { color: var(--nier-paper-hi) !important; }
+/* the feed's own controls: "load more" and "view news" as strips with the ink bar on hover, the
+   end-of-feed rule and the empty/loading boxes as hairlines, the status box as an input */
+.appdetailsactivitysection_ActivityFeedContainer .appdetailsactivitysection_FetchMoreContainer,
+.appdetailscommunityfeed_LoadContentButton,
+.appdetailsactivitysection_ViewLastNews {
+  background: var(--nier-strip) !important;
+  border-radius: 0 !important;
+}
+.appdetailsactivitysection_ActivityFeedContainer .appdetailsactivitysection_FetchMoreContainer:hover,
+.appdetailscommunityfeed_LoadContentButton:hover,
+.appdetailsactivitysection_ViewLastNews:hover { background: var(--nier-ink) !important; }
+.appdetails_ScrollContainer :is(.appdetailsactivitysection_FetchMoreContainer, .appdetailscommunityfeed_LoadContentButton, .appdetailsactivitysection_ViewLastNews),
+.appdetails_ScrollContainer :is(.appdetailsactivitysection_FetchMoreContainer, .appdetailscommunityfeed_LoadContentButton, .appdetailsactivitysection_ViewLastNews) * { color: var(--nier-ink) !important; }
+.appdetails_ScrollContainer :is(.appdetailsactivitysection_FetchMoreContainer, .appdetailscommunityfeed_LoadContentButton, .appdetailsactivitysection_ViewLastNews):hover,
+.appdetails_ScrollContainer :is(.appdetailsactivitysection_FetchMoreContainer, .appdetailscommunityfeed_LoadContentButton, .appdetailsactivitysection_ViewLastNews):hover * { color: var(--nier-paper-hi) !important; }
+.appdetailsactivitysection_EndofFeed .appdetailsactivitysection_EndRule {
+  height: 1px !important;
+  background-color: var(--nier-line) !important;
+}
+.appdetailsactivitysection_Settings .appdetailsactivitysection_SettingsDivider { background-color: var(--nier-line) !important; }
+.appdetailsactivitysection_NoActivity,
+.appdetailsactivitysection_Loading {
+  border: 1px dashed var(--nier-line) !important;
+  border-radius: 0 !important;
+}
+.appdetailsactivitysection_StatusInputBox .appdetailsactivitysection_StatusInputTextArea {
+  background: var(--nier-paper-lt) !important;
+  color: var(--nier-ink) !important;
+  border: 1px solid var(--nier-line) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.appdetailsactivitysection_StatusInputBox .appdetailsactivitysection_StatusInputTextArea:focus-within { border-color: var(--nier-ink) !important; }
+.appdetailsactivitysection_StatusInputBox .appdetailsactivitysection_StatusInputTextArea::placeholder { color: var(--nier-ink-soft) !important; }
+.appdetailsactivitysection_StatusControlsRow button.appdetailsactivitysection_FormattingButton {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+.appdetailsactivitysection_StatusControlsRow button.appdetailsactivitysection_FormattingButton:hover {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+}
+.appdetailsactivitysection_FormattingButton :is(line, circle, path) { stroke: currentColor !important; }
+
+/* --- achievements, DLC, trading cards --------------------------------------------------- */
+/* Steam's dark boxes become strips (the section itself is one), the meters a recess in the
+   paper with an ink fill */
+.appdetailsachievementssection_InnerContainer { background: transparent !important; }
+.appdetailsachievementssection_AdditionalItem,
+.appdetailsachievementssection_AchievementCarouselItem.appdetailsachievementssection_Detailed { background-color: var(--nier-strip) !important; }
+.appdetailsachievementssection_AchievementProgressContainer,
+.appdetailsachievementssection_SingleAchievementProgressBar {
+  background-color: var(--nier-panel-deep) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+:is(.appdetailsachievementssection_AchievementProgressContainer, .appdetailsachievementssection_SingleAchievementProgressBar) .appdetailsachievementssection_AchievementProgress {
+  background-color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+.appdetailsachievementssection_UnachievedSection.appdetailsachievementssection_ShowDivider { border-top-color: var(--nier-line) !important; }
+/* achievement sets over the list ("1 base game set" in a pale blue box, the DLC sets on a
+   purple gradient): strips. The row has no class in the translations: it is the body's first
+   box when the game has sets */
+.appdetailssection_Body:has(> .appdetailsachievementssection_RightAchievementSection) > div:first-child:not(.appdetailsachievementssection_RightAchievementSection) > div {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+/* "+N" over the blurred icons of the remaining achievements: Steam's white number is turned to
+   ink by the page's text rule; cream on an ink veil reads over any icon */
+.appdetails_ScrollContainer .appdetailsachievementssection_Remainder .appdetailsachievementssection_RemainderText {
+  color: var(--nier-paper-hi) !important;
+  background: rgba(74, 71, 64, 0.82) !important;
+}
+/* a DLC without art: an ink tile with a cream title, not Steam's dark red with a gloss */
+.appdetailsdlcsection_DLCArt .appdetailsdlcsection_Title { background-color: var(--nier-ink) !important; }
+.appdetails_ScrollContainer .appdetailsdlcsection_DLCArt .appdetailsdlcsection_Title,
+.appdetails_ScrollContainer .appdetailsdlcsection_DLCArt .appdetailsdlcsection_Title * { color: var(--nier-paper-hi) !important; }
+.appdetailsdlcsection_DLCArt .appdetailsdlcsection_Gloss { display: none !important; }
+.appdetailsdlcsection_Remainder { background-color: var(--nier-strip) !important; }
+/* trading cards: "you can craft a badge" as the ink bar, cards in a hairline (Steam: blue
+   gradient, a hard black edge); the badge image is not brightened on hover */
+.appdetailstradingcardssection_CardsLeft.appdetailstradingcardssection_CanLevelUp {
+  background: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+.appdetails_ScrollContainer .appdetailstradingcardssection_CardsLeft.appdetailstradingcardssection_CanLevelUp,
+.appdetails_ScrollContainer .appdetailstradingcardssection_CardsLeft.appdetailstradingcardssection_CanLevelUp * { color: var(--nier-paper-hi) !important; }
+.appdetailstradingcardssection_Card .appdetailstradingcardssection_CardContainer {
+  border: 1px solid var(--nier-line) !important;
+  border-radius: 0 !important;
+}
+.appdetailstradingcardssection_Badge:hover { filter: none !important; }
+
+/* --- game info, spotlight, community ------------------------------------------------------- */
+/* the feature icons are white bitmaps: printed in ink, as in Big Picture */
+.appdetailsgameinfopanel_FeaturesList img { filter: brightness(0) opacity(0.62) !important; }
+/* social links: Steam shows their icons at 25%, nearly invisible on the paper */
+.appdetailsgameinfopanel_SocialMedia .appdetailsgameinfopanel_Account .appdetailsgameinfopanel_Icon { opacity: 0.85 !important; }
+.appdetailsgameinfopanel_SocialMedia .appdetailsgameinfopanel_Account:hover .appdetailsgameinfopanel_Icon { opacity: 1 !important; }
+.appdetailsgameinfopanel_Portrait { border-radius: 0 !important; }
+.appdetailsgameinfopanel_Portrait .appdetailsgameinfopanel_ZoomInButton {
+  background-color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+/* Steam Deck compatibility band: a strip, its "details" link a deeper strip, ink when focused */
+.appdetailsgameinfopanel_DeckVerifiedInfo,
+.appdetailsgameinfopanel_DeckVerifiedInfo.appdetailsgameinfopanel_Focused {
+  background-color: var(--nier-strip) !important;
+  border-radius: 0 !important;
+}
+.appdetailsgameinfopanel_DeckVerifiedInfo .appdetailsgameinfopanel_Details {
+  background-color: var(--nier-strip-hi) !important;
+  border-radius: 0 !important;
+}
+.appdetailsgameinfopanel_DeckVerifiedInfo.appdetailsgameinfopanel_Focused .appdetailsgameinfopanel_Details { background-color: var(--nier-ink) !important; }
+.appdetails_ScrollContainer .appdetailsgameinfopanel_DeckVerifiedInfo.appdetailsgameinfopanel_Focused .appdetailsgameinfopanel_Details { color: var(--nier-paper-hi) !important; }
+/* spotlight boxes (DLC, demo, review prompt): strips without Steam's purple frame, blue glow
+   or grey icons; "got it" as the ink chip */
+.appdetailsspotlight_SpotlightDLC,
+.appdetailsspotlight_AppDetailsSpotlightDemo {
+  background: var(--nier-strip) !important;
+  border-image: none !important;
+  border-color: transparent !important;
+  border-radius: 0 !important;
+}
+.appdetailsspotlight_SpotlightDLC:hover { background: var(--nier-strip-hi) !important; }
+.appdetailsspotlight_Icon { color: var(--nier-ink) !important; }
+.appdetailsspotlight_ReviewContainer .appdetailsspotlight_CloseButton { opacity: 0.85 !important; }
+.appdetailsspotlight_ReviewContainer .appdetailsspotlight_CloseButton:hover { opacity: 1 !important; }
+.appdetailsspotlight_GotItMessage {
+  background: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+.appdetailsspotlight_GotItMessage:hover { background: var(--nier-ink-soft) !important; }
+.appdetails_ScrollContainer .appdetailsspotlight_GotItMessage { color: var(--nier-paper-hi) !important; }
+/* community: paper cards ruled by a hairline, captions on the panel, ink menu buttons, as in
+   Big Picture; no dark header glow, author fade or guide box */
+.appdetailscommunityfeed_HeaderStyles,
+.appdetailscommunityfeed_AuthorSection { background: transparent !important; }
+.appdetailscommunityfeed_CommunityItem {
+  background: var(--nier-panel) !important;
   box-shadow: inset 0 0 0 1px var(--nier-line) !important;
   border-radius: 0 !important;
 }
-.appdetailsplaysection_MenuButton:hover { background: var(--nier-ink) !important; }
-.appdetailsplaysection_MenuButton svg,
-.appdetailsplaysection_MenuButton svg * { fill: var(--nier-ink) !important; }
-.appdetailsplaysection_MenuButton:hover svg,
-.appdetailsplaysection_MenuButton:hover svg * { fill: var(--nier-paper-hi) !important; }
-/* a favourite is marked with the salmon accent, not Steam blue */
-.appdetailsplaysection_FavoriteButton.appdetailsplaysection_Favorited svg,
-.appdetailsplaysection_FavoriteButton.appdetailsplaysection_Favorited svg * { fill: var(--nier-salmon) !important; }
+.appdetailscommunityfeed_CommunityItem.appdetailscommunityfeed_Blank { background: var(--nier-panel-deep) !important; }
+.appdetailscommunityfeed_CommunityItem .appdetailscommunityfeed_PreviewContainer { border-radius: 0 !important; }
+.appdetailscommunityfeed_ArtItem .appdetailscommunityfeed_BottomSection { background: color-mix(in srgb, var(--nier-panel) 90%, transparent) !important; }
+.appdetailscommunityfeed_Guide .appdetailscommunityfeed_TopSectionInner {
+  background: var(--nier-strip) !important;
+  border-radius: 0 !important;
+}
+.appdetailscommunityfeed_InappropriateOverlay { background-color: color-mix(in srgb, var(--nier-panel) 90%, transparent) !important; }
+.appdetailscommunityfeed_MenuButton {
+  background: var(--nier-panel) !important;
+  border-radius: 0 !important;
+}
+.appdetailscommunityfeed_MenuButton:hover { background: var(--nier-ink) !important; }
+.appdetailscommunityfeed_MenuButton svg { fill: var(--nier-ink) !important; color: var(--nier-ink) !important; }
+.appdetailscommunityfeed_MenuButton:hover svg { fill: var(--nier-paper-hi) !important; color: var(--nier-paper-hi) !important; }
+/* "COMMUNITY GUIDE" and the like: a small ink tag */
+.appdetailscommunityfeed_Guide .appdetailscommunityfeed_GuideTitle {
+  display: inline-block !important;
+  background: var(--nier-ink) !important;
+  letter-spacing: 0.14em !important;
+}
+.appdetails_ScrollContainer .appdetailscommunityfeed_Guide .appdetailscommunityfeed_GuideTitle { color: var(--nier-paper-hi) !important; }
 
 /* meters (achievement progress): Steam's design-system bar, coloured through inline
    variables; the track becomes a recess in the paper, the fill ink */

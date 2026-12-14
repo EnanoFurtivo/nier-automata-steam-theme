@@ -9,6 +9,7 @@
   letter-spacing: var(--nier-track);
   text-shadow: none !important;
 }
+.DialogButton.Primary { background: var(--nier-strip-hi) !important; }
 .DialogButton:not(:disabled):hover,
 .DialogButton.gpfocus,
 .DialogDropDown:not(.Disabled):hover,
@@ -17,9 +18,6 @@
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
   box-shadow: var(--nier-shadow) !important;
-}
-.DialogButton.Primary {
-  box-shadow: inset 0 0 0 1px var(--nier-ink) !important;
 }
 .DialogButton:disabled { opacity: 0.45 !important; }
 .DialogButton svg,
@@ -37,4 +35,4 @@
 }
 .DialogInput:focus,
 .DialogTextInputBase:focus { box-shadow: inset 0 0 0 1px var(--nier-ink) !important; }
-.DialogInput::placeholder { color: var(--nier-ink-mute) !important; }
+:is(.DialogInput, .DialogTextInputBase)::placeholder { color: var(--nier-ink-soft) !important; }

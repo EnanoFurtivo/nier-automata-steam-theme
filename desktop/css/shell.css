@@ -15,7 +15,7 @@
 }
 .steamdesktop_TopBar {
   background: var(--nier-strip) !important;
-  box-shadow: 0 1px 0 var(--nier-line), 0 4px 0 -1px var(--nier-ink) !important;
+  box-shadow: 0 2px 0 var(--nier-ink) !important;
   position: relative;
   z-index: 2;
 }
@@ -42,22 +42,31 @@
   background: transparent !important;
   color: var(--nier-ink) !important;
   border-radius: 0 !important;
-  box-shadow: inset 0 0 0 1px var(--nier-line) !important;
+  box-shadow: none !important;
 }
 .titlebarcontrols_Button:hover,
 .titlebarcontrols_AccountMenu:hover {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
 }
-.titlebarcontrols_AnnouncementsButton.titlebarcontrols_HasNew {
-  background: transparent !important;
-  box-shadow: inset 0 0 0 1px var(--nier-ink), inset 4px 0 0 var(--nier-salmon) !important;
+.titlebarcontrols_SupportAlertsButton:not(.titlebarcontrols_AckOnlyAlerts) { --nier-tb-mark: var(--nier-red); }
+.titlebarcontrols_AnnouncementsButton:is(.titlebarcontrols_Active, .titlebarcontrols_HasNew),
+.titlebarcontrols_NotificationsButton.titlebarcontrols_HasNew,
+:is(.titlebarcontrols_SupportAlertsButton, .titlebarcontrols_OSEndOfLifeAlertsButton) {
+  background: linear-gradient(var(--nier-tb-mark, var(--nier-salmon)), var(--nier-tb-mark, var(--nier-salmon))) right 3px top 3px / 6px 6px no-repeat !important;
 }
-.titlebarcontrols_TitleBarControls svg,
-.titlebarcontrols_TitleBarControls svg * { fill: currentColor !important; }
+.titlebarcontrols_AnnouncementsButton:is(.titlebarcontrols_Active, .titlebarcontrols_HasNew):hover,
+.titlebarcontrols_NotificationsButton.titlebarcontrols_HasNew:hover,
+:is(.titlebarcontrols_SupportAlertsButton, .titlebarcontrols_OSEndOfLifeAlertsButton):hover {
+  background: linear-gradient(var(--nier-tb-mark, var(--nier-salmon)), var(--nier-tb-mark, var(--nier-salmon))) right 3px top 3px / 6px 6px no-repeat, var(--nier-ink) !important;
+}
+.titlebarcontrols_Icon { color: inherit !important; }
+.titlebarcontrols_TitleBarControls svg:not(.titlebarcontrols_AnnouncementWaveSVG),
+.titlebarcontrols_TitleBarControls svg:not(.titlebarcontrols_AnnouncementWaveSVG) * { fill: currentColor !important; }
 .titlebarcontrols_AccountName,
 .titlebarcontrols_AccountMenu.online .titlebarcontrols_AccountName { color: inherit !important; }
 .titlebarcontrols_WalletBalance { color: var(--nier-ink-soft) !important; }
+.titlebarcontrols_AccountMenu:hover .titlebarcontrols_WalletBalance { color: inherit !important; }
 .steamdesktop_WindowControls .title-bar-actions .title-area-icon,
 .steamdesktop_WindowControls .title-bar-actions > * {
   color: var(--nier-ink) !important;
@@ -102,67 +111,93 @@
 .steamdesktop_URLBarReplacement { background: transparent !important; box-shadow: none !important; }
 .steamdesktop_URLBar {
   background: transparent !important;
+  box-shadow: none !important;
   color: var(--nier-ink-soft) !important;
 }
 .steamdesktop_URLBarText,
-.steamdesktop_URL { color: var(--nier-ink-soft) !important; }
+.steamdesktop_URL,
+.steamdesktop_StatusIcon { color: var(--nier-ink-soft) !important; }
 .steamdesktop_URLBar svg,
-.steamdesktop_URLBar svg * { fill: var(--nier-ink-soft) !important; }
+.steamdesktop_URLBar svg * { fill: currentColor !important; }
+.steamdesktop_URLBar :is(.steamdesktop_URLBarText, .steamdesktop_ReloadButton) { border-radius: 0 !important; }
+.steamdesktop_URLBar :is(.steamdesktop_URLBarText, .steamdesktop_ReloadButton):hover {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+}
+.steamdesktop_URLBarText:hover :is(.steamdesktop_URL, .steamdesktop_StatusIcon) { color: inherit !important; }
+.steamdesktop_URLBar .steamdesktop_CertError { color: var(--nier-red) !important; }
 .bottombar_BottomBarContainer,
+.bottombar_BottomBar { color: var(--nier-ink) !important; }
 .bottombar_BottomBar {
   background: var(--nier-strip) !important;
-  color: var(--nier-ink) !important;
+  box-shadow: none !important;
 }
-.bottombar_BottomBar { box-shadow: none !important; }
 .bottombar_BottomBarContainer {
-  box-shadow: 0 -1px 0 var(--nier-line), 0 -4px 0 -1px var(--nier-ink) !important;
+  background: transparent !important;
+  box-shadow: 0 -2px 0 var(--nier-ink) !important;
 }
 .bottombar_AddGameButton,
 .bottombar_FriendsButton,
-.bottombar_DownloadStatus {
+.bottombar_DownloadStatus,
+.bottombar_DownloadStatusContent {
   color: var(--nier-ink) !important;
   letter-spacing: var(--nier-track);
   border-radius: 0 !important;
 }
 .bottombar_AddGameButton:hover,
 .bottombar_FriendsButton:hover,
-.bottombar_DownloadStatus:hover {
+.bottombar_DownloadStatusContent:hover {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
 }
 .bottombar_BottomBar svg,
 .bottombar_BottomBar svg * { fill: currentColor !important; }
 .bottombar_IconBevel { background: transparent !important; box-shadow: none !important; }
-.bottombar_ProgressBarWrapper { background: var(--nier-panel-deep) !important; border-radius: 0 !important; }
-.bottombar_ProgressBar { background: var(--nier-salmon) !important; border-radius: 0 !important; }
+.bottombar_DetailedDownloadProgress .bottombar_Icon { box-shadow: none !important; }
+.bottombar_ProgressBarWrapper { background: transparent !important; }
+.bottombar_ProgressBar {
+  background-color: rgba(74, 71, 64, 0.2) !important;
+  border-radius: 0 !important;
+}
+.bottombar_ProgressBar::after { background-color: var(--nier-salmon) !important; }
+.bottombar_DownloadStatusContent:hover .bottombar_ProgressBar {
+  background-color: color-mix(in srgb, var(--nier-paper-hi) 25%, transparent) !important;
+}
 .bottombar_Text,
+.bottombar_Status,
 .bottombar_StatusLine,
 .bottombar_Percentage { color: inherit !important; }
 .bottombar_Icon { color: inherit !important; }
 .bottombar_Queue { color: var(--nier-ink-soft) !important; }
-.bottombar_DownloadStatus:hover .bottombar_Queue { color: inherit !important; }
+.bottombar_DownloadStatusContent:hover .bottombar_Queue { color: inherit !important; }
 .updatealert_Alert {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
+  border-radius: 0 !important;
   box-shadow: inset 0 1px 0 var(--nier-paper-hi), inset 0 -1px 0 var(--nier-paper-hi) !important;
 }
-.updatealert_Alert :is(.updatealert_PrimaryMessage, .updatealert_SecondaryMessage) { color: var(--nier-paper-hi) !important; }
+.updatealert_Alert :is(.updatealert_PrimaryMessage, .updatealert_SecondaryMessage, .updatealert_DownloadingLabel,
+  .updatealert_Percentage, .updatealert_ByteProgress, .updatealert_BytesDownloaded, .updatealert_TimeRemaining,
+  .updatealert_PatchNotesLink, .updatealert_FeedbackLink) { color: var(--nier-paper-hi) !important; }
 .updatealert_PrimaryMessage { letter-spacing: 0.14em; text-transform: uppercase; }
 .updatealert_SecondaryMessage { opacity: 0.8; }
+.updatealert_ProgressTrack {
+  background: color-mix(in srgb, var(--nier-paper-hi) 20%, transparent) !important;
+  border-radius: 0 !important;
+}
+.updatealert_Progress { background: var(--nier-salmon) !important; border-radius: 0 !important; }
 .updatealert_AlertButton {
-  background: transparent !important;
+  background: color-mix(in srgb, var(--nier-paper-hi) 16%, transparent) !important;
   color: var(--nier-paper-hi) !important;
   border-radius: 0 !important;
-  box-shadow: inset 0 0 0 1px var(--nier-paper-hi) !important;
+  box-shadow: none !important;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
-.updatealert_AlertButton:hover {
+.updatealert_AlertButton:not(.updatealert_Disabled):hover {
   background: var(--nier-paper-hi) !important;
   color: var(--nier-ink) !important;
 }
-.titlebarcontrols_Icon { color: inherit !important; }
-.titlebarcontrols_NotificationsButton.titlebarcontrols_NoNew:not(:hover) { color: var(--nier-ink-mute) !important; }
 .smartscrollcontainer_ScrollToTopButton > div {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;

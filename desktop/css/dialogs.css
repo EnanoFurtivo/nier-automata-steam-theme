@@ -55,8 +55,8 @@ html:not(.ModalDialogPopup) .ModalPosition_Content > .DialogContent {
 :is(.PopupFullWindow, .ModalPosition) .ModalPosition_Content { box-shadow: none !important; }
 .pagedsettings_PagedSettingsDialog_PageListColumn {
   background:
-    linear-gradient(90deg, var(--nier-line) 0 1px, transparent 1px 4px, var(--nier-ink) 4px 6px)
-      right 0 top 24px / 6px calc(100% - 48px) no-repeat !important;
+    linear-gradient(90deg, rgba(74, 71, 64, 0.24) 0 8px, transparent 8px 11px, var(--nier-line) 11px 12px)
+      right 0 top 24px / 12px calc(100% - 48px) no-repeat !important;
   border: none !important;
   box-shadow: none !important;
   flex: 0 0 auto !important;
@@ -77,7 +77,7 @@ html:not(.ModalDialogPopup) .ModalPosition_Content > .DialogContent {
   padding-right: 18px !important;
 }
 .pagedsettings_PagedSettingsDialog_PageList {
-  padding: 4px 18px 24px 30px !important;
+  padding: 4px 24px 24px 30px !important;
   box-sizing: border-box;
 }
 .pagedsettings_PagedSettingsDialog_PageList::-webkit-scrollbar { width: 0 !important; }
@@ -153,6 +153,13 @@ html:not(.ModalDialogPopup) .ModalPosition_Content > .DialogContent {
   height: 1px !important;
   margin: 2px 0 10px !important;
 }
+.pagedsettings_HidePageListButton {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+.pagedsettings_HidePageListButton:hover { background: var(--nier-ink) !important; color: var(--nier-paper-hi) !important; }
+.pagedsettings_HidePageListButton :is(svg, svg *) { fill: currentColor !important; }
 .pagedsettings_PagedSettingsDialog_PageContent {
   padding-left: 14px !important;
   padding-right: 14px !important;
@@ -213,7 +220,7 @@ html:not(.ModalDialogPopup) .ModalPosition_Content > .DialogContent {
   margin-right: 12px !important;
   justify-content: space-between !important;
   align-items: flex-end;
-  color: var(--nier-ink-mute) !important;
+  color: var(--nier-ink-soft) !important;
   font-size: 10px !important;
   letter-spacing: 0.06em !important;
   line-height: 1.25;
@@ -304,9 +311,9 @@ html:not(.ModalDialogPopup) .ModalPosition_Content > .DialogContent {
 }
 :is(.PopupFullWindow, .ModalPosition) .gamepaddialog_Field.gamepaddialog_Disabled { opacity: 0.5; }
 :is(.PopupFullWindow, .ModalPosition) .gamepaddialog_Field.gamepaddialog_HighlightOnFocus:is(:hover, .gpfocus, .gpfocuswithin, :has(:focus-visible)) :is(.DialogButton, .DialogDropDown) {
-  background: transparent !important;
+  background: color-mix(in srgb, var(--nier-paper-hi) 14%, transparent) !important;
   color: var(--nier-paper-hi) !important;
-  box-shadow: inset 0 0 0 1px var(--nier-paper-hi) !important;
+  box-shadow: none !important;
 }
 :is(.PopupFullWindow, .ModalPosition) .gamepaddialog_Field.gamepaddialog_HighlightOnFocus:is(:hover, .gpfocus, .gpfocuswithin, :has(:focus-visible)) :is(.DialogButton:not(:disabled):hover, .DialogButton.gpfocus, .DialogButton:focus-visible, .DialogDropDown:not(.Disabled):hover, .DialogDropDown.gpfocus, .DialogDropDown:focus-visible, .DialogDropDown.Active) {
   background: var(--nier-paper-hi) !important;
@@ -443,19 +450,27 @@ html:not(.ModalDialogPopup) .ModalPosition_Content > .DialogContent {
   opacity: 0.8;
 }
 :is(.PopupFullWindow, .ModalPosition) .settings_SettingsLink,
+:is(.PopupFullWindow, .ModalPosition) .settings_SettingsDialogLink,
 :is(.PopupFullWindow, .ModalPosition) .gamepaddialog_FieldDescription a {
   color: inherit !important;
   text-decoration: underline 1px !important;
   text-underline-offset: 0.18em;
 }
 :is(.PopupFullWindow, .ModalPosition) .gamepaddialog_FieldLabel :is(.personanameandstatus_playerName, .personanameandstatus_statusAndName) { color: inherit !important; }
-:is(.PopupFullWindow, .ModalPosition) .gamepaddialog_FieldLabel :is(.personanameandstatus_gameName, .personanameandstatus_richPresenceLabel) { color: inherit !important; opacity: 0.75; }
+:is(.PopupFullWindow, .ModalPosition) .gamepaddialog_FieldLabel :is(.personanameandstatus_gameName, .personanameandstatus_richPresenceLabel) { color: inherit !important; opacity: 0.85; }
+:is(.PopupFullWindow, .ModalPosition) :is(.notificationssettings_NotificationDescription, .notificationssettings_FriendsDescription, .voicesettings_HotkeySettingDescription) {
+  color: inherit !important;
+}
+:is(.PopupFullWindow, .ModalPosition) :is(.familysettings_UserListHeader, .remoteplaysettings_TableHeader) { color: var(--nier-ink-soft) !important; }
+.accountpanel_FatButton svg { color: inherit !important; }
 .accountpanel_FatButton svg,
 .accountpanel_FatButton svg * { fill: currentColor !important; }
 .accountpanel_FatButton :is(.accountpanel_Label, .accountpanel_Label_) { color: inherit !important; letter-spacing: 0.08em; }
-.accountpanel_FatButton .accountpanel_Details { color: inherit !important; opacity: 0.75; }
+.accountpanel_FatButton .accountpanel_Details { color: inherit !important; opacity: 0.85; }
 .contentmanagement_ContentManagement { color: var(--nier-ink) !important; }
 .contentmanagement_ContentManagement :is(.contentmanagement_DriveName, .contentmanagement_DriveSize, .contentmanagement_InstallDropdownOption) { color: inherit !important; }
+.contentmanagement_InstallDropdownOption svg { color: inherit !important; }
+.contentmanagement_InstallDropdownOption .tool-tip-source svg { color: var(--nier-ink) !important; }
 .contentmanagement_LibraryHeader .contentmanagement_DriveName {
   color: var(--nier-ink-soft) !important;
   letter-spacing: 0.08em;
@@ -497,21 +512,31 @@ html:not(.ModalDialogPopup) .ModalPosition_Content > .DialogContent {
 .contentmanagement_DriveUsageFreeSpace { background: var(--nier-panel-deep) !important; box-shadow: inset 0 0 0 1px var(--nier-line); }
 .contentmanagement_DriveUsageBar.contentmanagement_DriveUsageFreeSpace { box-shadow: none; }
 .contentmanagement_AppBody:hover { background: var(--nier-strip) !important; }
-:is(.PopupFullWindow, .ModalPosition) :is(.appproperties_BlueHighlight, .broadcastsettings_ConfigureMic, ._cUqvpUrs_LearnMore) {
+:is(.PopupFullWindow, .ModalPosition) :is(.appproperties_BlueHighlight, .broadcastsettings_ConfigureMic, ._cUqvpUrs_LearnMore, .appproperties_LocalFilesLink a) {
   color: var(--nier-ink) !important;
   text-decoration: underline 1px var(--nier-line) !important;
   text-underline-offset: 0.18em;
 }
-:is(.PopupFullWindow, .ModalPosition) :is(.dropdownlabel_DropDownLabelTitle, .appproperties_NameText, .appproperties_BetaLabel,
+:is(.PopupFullWindow, .ModalPosition) :is(.appproperties_NameText, .appproperties_BetaLabel, .appproperties_Title,
   .appproperties_SteamInputStatus, ._zzZzSSlx_BetaName, ._zzZzSSlx_DescText, .familysettings_FamilyName,
   .familysharedcomponents_RoleName, .notificationssettings_Sound, ._L9JpLJcP_Header) {
   color: var(--nier-ink) !important;
 }
+:is(.PopupFullWindow, .ModalPosition) .dropdownlabel_DropDownLabelTitle { color: inherit !important; }
+:is(.PopupFullWindow, .ModalPosition) .appproperties_Error { color: var(--nier-red) !important; }
+:is(.PopupFullWindow, .ModalPosition) ._zzZzSSlx_OfflineWarning { color: var(--nier-salmon-ink) !important; }
+:is(.PopupFullWindow, .ModalPosition) ._zzZzSSlx_OfflineWarning :is(svg, svg *) { fill: currentColor !important; }
 :is(.PopupFullWindow, .ModalPosition) :is(._zzZzSSlx_DefaultOptionText, .appproperties_PrivacyDLCDescription) { color: var(--nier-ink-soft) !important; }
 :is(.PopupFullWindow, .ModalPosition) :is(._zzZzSSlx_BetaRow, .familysharedcomponents_FamilyMemberRow, ._ZSDYGBEE_FakeContainer, ._L9JpLJcP_RecordingModeOption) {
   background: var(--nier-strip) !important;
   border-radius: 0 !important;
 }
+:is(.PopupFullWindow, .ModalPosition) .appproperties_Checkbox {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+:is(.PopupFullWindow, .ModalPosition) .appproperties_Checkbox._zzZzSSlx_Disabled { color: var(--nier-ink-mute) !important; }
 :is(.PopupFullWindow, .ModalPosition) .appproperties_DlcGrid { background: transparent !important; }
 :is(.PopupFullWindow, .ModalPosition) ._zzZzSSlx_BetaRow.appproperties_Selected { background: var(--nier-ink) !important; }
 :is(.PopupFullWindow, .ModalPosition) ._zzZzSSlx_BetaRow.appproperties_Selected :is(._zzZzSSlx_BetaName, ._zzZzSSlx_DescText, .appproperties_NameText) { color: var(--nier-paper-hi) !important; }
@@ -536,7 +561,7 @@ html:not(.ModalDialogPopup) .ModalPosition_Content > .DialogContent {
 }
 :is(.PopupFullWindow, .ModalPosition) ._I9WnwGLI_IconCircle._I9WnwGLI_Muted { background: var(--nier-ink-mute) !important; }
 :is(.PopupFullWindow, .ModalPosition) ._I9WnwGLI_SinglePageIntro ._I9WnwGLI_IconCircle :is(svg, svg *) { fill: var(--nier-paper-hi) !important; }
-:is(.PopupFullWindow, .ModalPosition) .dropdownlabel_DropDownLabelDescription { color: inherit !important; opacity: 0.75; }
+:is(.PopupFullWindow, .ModalPosition) .dropdownlabel_DropDownLabelDescription { color: inherit !important; opacity: 0.85; }
 :is(.PopupFullWindow, .ModalPosition) .appproperties_BuildInfo { color: var(--nier-ink-soft) !important; letter-spacing: 0.04em; }
 :is(.PopupFullWindow, .ModalPosition) ._zzZzSSlx_BetaHeaderRow {
   background: transparent !important;
@@ -550,11 +575,10 @@ html:not(.ModalDialogPopup) .ModalPosition_Content > .DialogContent {
 :is(.PopupFullWindow, .ModalPosition) ._zzZzSSlx_BetaRow { border-color: transparent !important; accent-color: var(--nier-ink); }
 :is(.PopupFullWindow, .ModalPosition) ._zzZzSSlx_BetaRow.appproperties_Selected { accent-color: var(--nier-paper-hi); }
 :is(.PopupFullWindow, .ModalPosition) ._zzZzSSlx_BetaRow.appproperties_Selected ._zzZzSSlx_BetaLastUpdated { color: var(--nier-paper-hi) !important; }
-:is(.PopupFullWindow, .ModalPosition) ._zzZzSSlx_BetasTable { border-color: var(--nier-line) !important; box-shadow: none !important; }
+:is(.PopupFullWindow, .ModalPosition) ._zzZzSSlx_BetasTable { border-color: transparent !important; box-shadow: none !important; }
 :is(.PopupFullWindow, .ModalPosition) ._zzZzSSlx_BetaRow ._zzZzSSlx_BetaRadioButton { border-color: transparent !important; }
 :is(.PopupFullWindow, .ModalPosition) ._I9WnwGLI_CloseContainer :is(svg, svg *) { stroke: var(--nier-ink) !important; }
-:is(.PopupFullWindow, .ModalPosition) ._I9WnwGLI_CloseContainer svg { opacity: 0.65 !important; }
-:is(.PopupFullWindow, .ModalPosition) ._I9WnwGLI_CloseContainer:hover svg { opacity: 1 !important; }
+:is(.PopupFullWindow, .ModalPosition) ._I9WnwGLI_CloseContainer svg { opacity: 1 !important; }
 :is(.PopupFullWindow, .ModalPosition) ._kkA7z2zc_MeBadge {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
@@ -563,6 +587,7 @@ html:not(.ModalDialogPopup) .ModalPosition_Content > .DialogContent {
 }
 :is(.PopupFullWindow, .ModalPosition) .familysharedcomponents_FamilyMemberRow .personanameandstatus_playerName { color: var(--nier-ink) !important; font-weight: 400 !important; }
 :is(.PopupFullWindow, .ModalPosition) .familysharedcomponents_RoleIcon :is(path, circle) { fill: var(--nier-ink) !important; }
+:is(.PopupFullWindow, .ModalPosition) .familysettings_YourFamily > svg { color: var(--nier-ink) !important; }
 :is(.PopupFullWindow, .ModalPosition) .familysharedcomponents_RoleAndIcon { font-weight: 400 !important; letter-spacing: 0.08em; }
 :is(.PopupFullWindow, .ModalPosition) .familysharedcomponents_FamilyMemberRow :is(.personanameandstatus_gameName, .personanameandstatus_richPresenceLabel) { color: var(--nier-ink-soft) !important; }
 :is(.PopupFullWindow, .ModalPosition) .avatarStatus { background: var(--nier-ink-mute) !important; }
@@ -587,7 +612,9 @@ html:not(.ModalDialogPopup) .ModalPosition_Content > .DialogContent {
 }
 :is(.PopupFullWindow, .ModalPosition) ._zzZzSSlx_SectionTopLine { border-color: var(--nier-line) !important; }
 :is(.PopupFullWindow, .ModalPosition) ._zzZzSSlx_SteamInputStatusGrid { background: var(--nier-strip) !important; border-radius: 0 !important; }
-:is(.PopupFullWindow, .ModalPosition) ._zzZzSSlx_DlcGrid { border-color: var(--nier-line) !important; }
+:is(.PopupFullWindow, .ModalPosition) ._zzZzSSlx_ControllerPip { border-radius: 0 !important; }
+:is(.PopupFullWindow, .ModalPosition) ._zzZzSSlx_ControllerPip._zzZzSSlx_ControllerConnected { background: var(--nier-ink) !important; filter: none !important; }
+:is(.PopupFullWindow, .ModalPosition) ._zzZzSSlx_DlcGrid { border-color: transparent !important; box-shadow: none !important; }
 :is(.PopupFullWindow, .ModalPosition) ._zzZzSSlx_DlcHeader {
   background: transparent !important;
   box-shadow: inset 0 -1px 0 var(--nier-line) !important;
@@ -599,7 +626,30 @@ html:not(.ModalDialogPopup) .ModalPosition_Content > .DialogContent {
 :is(.PopupFullWindow, .ModalPosition) ._zzZzSSlx_DlcHeader * { color: inherit !important; }
 :is(.PopupFullWindow, .ModalPosition) ._zzZzSSlx_DlcHeader :is(svg, svg *) { fill: currentColor !important; }
 :is(.PopupFullWindow, .ModalPosition) ._XZbDzoMh_Gloss { display: none !important; }
-:is(.PopupFullWindow, .ModalPosition) .savecollectiondialog_Description { color: var(--nier-ink-soft) !important; }
+:is(.PopupFullWindow, .ModalPosition) .appproperties_WorkshopItemRowsScroll { border: 0 !important; box-shadow: none !important; background: transparent !important; }
+:is(.PopupFullWindow, .ModalPosition) .appproperties_WorkshopItemRow {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+:is(.PopupFullWindow, .ModalPosition) .appproperties_WorkshopItemRow :is(.appproperties_Details, .appproperties_NameText, a) { color: inherit !important; }
+:is(.PopupFullWindow, .ModalPosition) .appproperties_WorkshopItemRow .appproperties_WorkshopHeader {
+  background: transparent !important;
+  box-shadow: inset 0 -1px 0 var(--nier-line) !important;
+  color: var(--nier-ink-soft) !important;
+  letter-spacing: 0.14em;
+}
+:is(.PopupFullWindow, .ModalPosition) ._zzZzSSlx_WorkshopItemAuthorSnapshot { background: var(--nier-strip) !important; border-radius: 0 !important; }
+:is(.PopupFullWindow, .ModalPosition) ._zzZzSSlx_WorkshopItemAuthorSnapshot._zzZzSSlx_UsedAuthorSnapshot { background: var(--nier-ink) !important; color: var(--nier-paper-hi) !important; }
+:is(.PopupFullWindow, .ModalPosition) :is(.savecollectiondialog_TwoOptionsContainer, .savecollectiondialog_DynamicDescContainer) {
+  background: transparent !important;
+  border-radius: 0 !important;
+}
+:is(.PopupFullWindow, .ModalPosition) .savecollectiondialog_Description {
+  background: transparent !important;
+  color: var(--nier-ink-soft) !important;
+}
+:is(.PopupFullWindow, .ModalPosition) .savecollectiondialog_CollectionSummary { color: var(--nier-ink) !important; }
 [class~="ModalPosition_Dismiss"] .closeButton svg line { stroke: var(--nier-ink) !important; }
 [class~="ModalPosition_Dismiss"] .closeButton:hover { background: var(--nier-ink) !important; }
 [class~="ModalPosition_Dismiss"] .closeButton:hover svg line { stroke: var(--nier-paper-hi) !important; }

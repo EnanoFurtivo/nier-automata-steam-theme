@@ -16,10 +16,19 @@
 .libraryhome_InnerContainer {
   background: transparent !important;
 }
-/* the list is a column of its own: a double rail between it and the main panel */
-.library_LeftListSizableContainer {
-  box-shadow: 1px 0 0 var(--nier-line), 4px 0 0 -1px var(--nier-ink) !important;
+/* the list is a column of its own: NieR's double rail between it and the main panel, a hairline,
+   a gap and an ink rule, both 1px. It is drawn on Steam's divider (a 2px near-black bar that
+   covered the old box-shadow rail, which itself added up to 3px of solid ink); the divider is
+   still the handle that resizes the list, so it keeps the rail on hover. */
+.library_LeftListSizableContainer { box-shadow: none !important; }
+.library_LibraryWindowDivider,
+.library_LibraryWindowDivider.library_Sizable:hover {
+  width: 5px !important;
+  min-width: 5px !important;
+  background: linear-gradient(90deg, var(--nier-line) 0 1px, transparent 1px 4px, var(--nier-ink) 4px 5px) !important;
 }
+/* Steam's dark fade under the top of the main panel */
+.library_TopGradient { display: none !important; }
 
 /* --- home, view dropdown, search -------------------------------------------- */
 .gamelisthome_Bar,
@@ -41,8 +50,28 @@
 .gamelistdropdown_Bar svg * { fill: currentColor !important; }
 .gamelistdropdown_ViewName,
 .gamelisthome_Label { color: inherit !important; }
-/* Steam's logo watermark behind Home */
-.gamelisthome_Icon { background-image: none !important; }
+/* the view's game count: Steam fades it to half opacity */
+.gamelistdropdown_AppCount { opacity: 1 !important; }
+/* Steam's logo watermark behind Home: an svg, which the fill above would paint in ink */
+.gamelisthome_Icon { display: none !important; }
+/* the four squares of the Collections button follow the bar's text (ink, cream on the bar)
+   instead of Steam's grey squares that turn white */
+.gamelisthome_CollectionIconBox { background: currentColor !important; border-radius: 0 !important; }
+
+/* the filter toggles beside the view name (platform, sort by recent, ready to play): Steam
+   strokes them grey and makes the active one blue. Here ink, the active one an ink square with
+   a cream icon. The outline shapes (the clock's and the play icon's rings) keep no fill, or the
+   fill above turns them into solid discs that swallow the hands and the triangle. */
+.gamelistdropdown_CheckboxWithImage { color: var(--nier-ink) !important; border-radius: 0 !important; }
+.gamelistdropdown_CheckboxWithImage svg :is(path, line, polyline, circle) { stroke: currentColor !important; }
+.gamelistdropdown_Bar .gamelistdropdown_CheckboxWithImage svg [fill="none"] { fill: none !important; }
+.gamelistdropdown_CheckboxWithImage:not(.gamelistdropdown_Disabled):hover { background: var(--nier-strip) !important; }
+.gamelistdropdown_CheckboxWithImage.gamelistdropdown_Active,
+.gamelistdropdown_CheckboxWithImage.gamelistdropdown_Active:hover {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+}
+.gamelistdropdown_CheckboxWithImage.gamelistdropdown_Disabled { color: var(--nier-ink-mute) !important; }
 .gamelistdropdown_Bar,
 .gamelistbar_GameListHomeAndSearch { background: transparent !important; }
 /* Steam's slate hairlines: around Home / search, and over the main panel */
@@ -58,8 +87,84 @@
   border-radius: 0 !important;
   box-shadow: inset 0 0 0 1px var(--nier-line) !important;
 }
-.gamelistsearchbar_Container input.DialogInput::placeholder { color: var(--nier-ink-mute) !important; }
+/* the hint is read before typing: soft ink, as Big Picture's inputs (ink-mute is for disabled) */
+.gamelistsearchbar_Container input.DialogInput::placeholder { color: var(--nier-ink-soft) !important; }
 .gamelistsearchbar_Container input.DialogInput:focus { box-shadow: inset 0 0 0 1px var(--nier-ink) !important; }
+/* the filter button at the end of the box: Steam's grey icon, slate hover and blue square while
+   filters are on become an ink icon, the strip on hover and an ink square with a cream icon */
+.gamelistsearchbar_AdvancedSearchContainer {
+  background: transparent !important;
+  border-radius: 0 !important;
+}
+.gamelistsearchbar_AdvancedSearchContainer:not(.gamelistsearchbar_Disabled):hover,
+.gamelistsearchbar_AdvancedSearchContainer.gamelistsearchbar_Extended { background: var(--nier-strip) !important; }
+.gamelistsearchbar_AdvancedSearchButton svg path { fill: var(--nier-ink) !important; }
+.gamelistsearchbar_AdvancedSearchContainer.gamelistsearchbar_Disabled svg path { fill: var(--nier-ink-mute) !important; }
+.gamelistsearchbar_AdvancedSearchContainer .gamelistsearchbar_Active {
+  background: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+.gamelistsearchbar_AdvancedSearchContainer .gamelistsearchbar_Active svg path { fill: var(--nier-paper-hi) !important; }
+/* the pane it opens (play state, genre, features...): a NieR sheet like the menus, paper and
+   grid in an ink frame, instead of Steam's dark slate card; the tab that joined it to the
+   button goes */
+.gamelistsearchbar_AdvancedSearchPane {
+  background: var(--nier-grid), var(--nier-paper) !important;
+  color: var(--nier-ink) !important;
+  border: 1px solid var(--nier-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: var(--nier-shadow) !important;
+}
+.gamelistsearchbar_AdvancedSearchPaneContainer::before { background: transparent !important; }
+/* the filter pane's contents (also on a dynamic collection's page): ink headings instead of
+   Steam blue, soft-ink descriptions, checkboxes as in the dialogs, tags as option strips */
+.appfilterpane_Container { color: var(--nier-ink) !important; }
+.appfilterpane_FilterBucketLabel,
+.appfilterpane_SearchBucketLabel {
+  color: var(--nier-ink) !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.14em;
+}
+.appfilterpane_Description { color: var(--nier-ink-soft) !important; }
+.appfilterpane_Checkbox:hover { color: var(--nier-ink) !important; }
+.appfilterpane_Container .DialogCheckbox {
+  background: var(--nier-paper-lt) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 0 0 1px var(--nier-ink) !important;
+}
+.appfilterpane_Container .DialogCheckbox.Active,
+.appfilterpane_Container .DialogCheckbox[aria-checked="true"] { background: var(--nier-ink) !important; }
+.appfilterpane_Container .DialogCheckbox svg,
+.appfilterpane_Container .DialogCheckbox svg * { fill: var(--nier-paper-hi) !important; stroke: var(--nier-paper-hi) !important; }
+.appfilterpane_FilterStoreTag {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+.appfilterpane_FilterStoreTag:is(.appfilterpane_Selected, .gpfocus) {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+}
+.appfilterpane_FilterStoreTag.appfilterpane_Error { background: var(--nier-red) !important; color: var(--nier-paper-hi) !important; }
+/* the tag search's results drop below its box: the same sheet as the pane */
+.appfilterpane_SearchResultsBox .appfilterpane_FilterBucketBoxes {
+  background: var(--nier-grid), var(--nier-paper) !important;
+  border: 1px solid var(--nier-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: var(--nier-shadow) !important;
+}
+/* filter tags typed into the search box: ink chips with cream text, the game icon square */
+.gamelistsearchbar_FilterTag {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  border-radius: 0 !important;
+}
+.gamelistsearchbar_FilterTag.gamelistsearchbar_Error,
+.gamelistsearchbar_FilterTag.gamelistsearchbar_RemovedAppTag { background: var(--nier-red) !important; color: var(--nier-paper-hi) !important; }
+.gamelistsearchbar_FilterTag svg { opacity: 0.8 !important; }
+.gamelistsearchbar_FilterTag svg * { fill: currentColor !important; stroke: currentColor !important; }
+.gamelistsearchbar_FilterTag :is(img, .gamelistsearchbar_GameIcon) { border-radius: 0 !important; }
 
 /* --- the list: section headers and games ------------------------------------- */
 .gamelistsectionheader_Container {
@@ -76,6 +181,11 @@
 .gamelistsectionheader_SectionRule { background: var(--nier-line) !important; height: 1px !important; }
 .gamelistsectionheader_Container svg,
 .gamelistsectionheader_Container svg * { stroke: var(--nier-ink-soft) !important; fill: none !important; }
+/* a header that was clicked or has its menu open: no slate glow or blue frame around it */
+.gamelistsectionheader_Container:is(.gamelistsectionheader_Selected, .gamelistsectionheader_HasContextMenuOpen) {
+  box-shadow: none !important;
+  border-color: transparent !important;
+}
 
 /* every game row moves right to leave a gutter for the NieR cursor */
 .gamelistentry_Container {
@@ -91,17 +201,34 @@
 .gamelistentry_GameListEntryContainer { overflow: visible !important; }
 .gamelistentry_GameListEntryName,
 .gamelistentry_GameListEntryName span { color: inherit !important; }
-/* not installed: soft ink, like NieR's unavailable options */
+/* not installed: soft ink, like NieR's unavailable options; faded only as far as it still
+   reads (0.72 made the names a pale grey) */
 .gamelistentry_Container.gamelistentry_Uninstalled { color: var(--nier-ink-soft) !important; }
-.gamelistentry_Container.gamelistentry_Uninstalled .gamelistentry_GameListEntryName { opacity: 0.72; }
+.gamelistentry_Container.gamelistentry_Uninstalled .gamelistentry_GameListEntryName { opacity: 0.85; }
 .gamelistentry_Container.gamelistentry_Uninstalled:is(:hover, .gamelistentry_Selected) .gamelistentry_GameListEntryName { opacity: 1; }
+/* game icons are square (Steam rounds them 2px) */
+.gamelistentry_GameIcon { border-radius: 0 !important; }
+/* a game with an update queued, paused or downloading: Steam clips its icon to a circle, dims it
+   to 40% (on the icon's wrapper, stacking with the Carátulas print of the <img> inside) and draws
+   a blue progress ring over it. The icon stays square and only carries the Carátulas filter; the
+   status is already written beside the name in salmon. */
+.gamelistentry_AppIconDownloading { border-radius: 0 !important; }
+.gamelistentry_AppIconDownloading .gamelistentry_GameIcon { filter: none !important; }
+.gamelistentry_AppIconDownloading .gamelistentry_DownloadProgressSVG { display: none !important; }
+/* the row's small status icons (streaming, other OS, cloud...): Steam draws them in white at
+   25-40% and blue, which vanish on the paper; here they follow the row's text, ink or cream */
+.gamelistentry_GameListEntryContainer svg:not(.gamelistentry_DownloadProgressSVG) { color: inherit !important; }
+.gamelistentry_GameListEntryContainer svg:not(.gamelistentry_DownloadProgressSVG, [class~="SVGIcon_FriendIcon"]) :is(polyline, path, circle) { stroke: currentColor !important; }
+.gamelistentry_GameListEntryContainer :where(svg:not(.gamelistentry_DownloadProgressSVG, [class~="SVGIcon_FriendIcon"]) circle) { fill: none !important; }
+:is(.gamelistentry_InvalidOSType, .gamelistentry_GameWillStream) svg :is(circle, path) { fill: currentColor !important; }
 /* a row with a download status drops to weight 300 and reads paler than its neighbours */
 ._WUhuT09I_GameListEntryLabels,
 ._WUhuT09I_GameListEntryLabels * { font-weight: 400 !important; }
 /* "Update Queued" / "Update Paused": salmon text on the paper can't be read, so a deep salmon;
-   the light one only on the ink bar */
+   on the ink bar cream like the name (light salmon there measured 3.55:1, under 2.2:1 on the
+   quieter selected bar) */
 .gamelistentry_DownloadProgress { color: var(--nier-salmon-ink) !important; }
-.gamelistentry_Container:is(:hover, .gamelistentry_Selected, .gpfocus, .gamelistentry_HasContextMenuOpen) .gamelistentry_DownloadProgress { color: var(--nier-salmon) !important; }
+.gamelistentry_Container:is(:hover, .gamelistentry_Selected, .gpfocus, .gamelistentry_HasContextMenuOpen) .gamelistentry_DownloadProgress { color: var(--nier-paper-hi) !important; }
 .gamelistentry_Running .gamelistentry_GameListEntryName::after {
   content: "";
   display: inline-block;
@@ -125,6 +252,10 @@
   border-width: 0 !important;
   border-image: linear-gradient(var(--nier-ink), var(--nier-ink)) 1 0 / 1px 0 / 3px 0 !important;
 }
+/* Steam haloes the open game in black (a 16px shadow); the bar and its rules are enough */
+.gamelistentry_Container.gamelistentry_Selected { box-shadow: none !important; }
+/* and paints whatever the mouse is on inside the open game Steam blue (#586f96): the bar shows */
+.gamelistentry_Container.gamelistentry_Selected :hover { background-color: transparent !important; }
 /* the glitch tears the row's content, never the row itself: the row is what holds :hover, and
    the tear's clip-path / translate would move it out from under the mouse, drop the hover and
    restart the animation in a loop. It runs once each time a row gains hover or becomes the
@@ -157,6 +288,23 @@
 .gamelist_Container:hover .gamelistentry_Container.gamelistentry_Selected:not(:hover)::before { opacity: 0.45; }
 .gamelistentry_FriendIsPlaying svg,
 .gamelistentry_FriendIsPlaying svg * { fill: currentColor !important; }
+/* the card of friends playing a game (hovering that icon): an ink card like a cover's, not
+   Steam's near-black box */
+.gamelistentry_FriendStatusHover {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  border-radius: 0 !important;
+  box-shadow: var(--nier-shadow) !important;
+}
+.gamelist_NoResultsLink:hover { color: var(--nier-ink) !important; }
+/* dragging games into a collection: Steam's blue dashed edges and navy target become ink */
+.gamelistentry_Container:is(.gamelistentry_DropOption, .gamelistentry_DropTarget),
+.gamelistsectionheader_Container:is(.gamelistsectionheader_DropOption, .gamelistsectionheader_DropTarget) {
+  border-color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+.gamelistentry_Container.gamelistentry_DropTarget,
+.gamelistsectionheader_Container.gamelistsectionheader_DropTarget { background: var(--nier-strip-hi) !important; }
 
 /* --- library home ------------------------------------------------------------ */
 .libraryhome_LibraryHome { color: var(--nier-ink) !important; }
@@ -173,17 +321,64 @@
 }
 .libraryhomeshowcases_CountDisplay,
 .appgrid_SortingDropDownLabel { color: var(--nier-ink-soft) !important; letter-spacing: 0.1em; }
+/* hairlines: Steam draws the shelf and section rules 2px tall, and grows the "Add shelf" rules
+   into a 17px band on hover */
 .libraryhomeshowcases_Rule,
 .libraryhomeshowcases_RuleLeft,
 .libraryhomeshowcases_RuleRight,
-.libraryhome_Rule { background: var(--nier-line) !important; }
-.libraryhomeshowcases_AddShowcase { color: var(--nier-ink-soft) !important; }
-.libraryhomeshowcases_AddShowcase svg,
-.libraryhomeshowcases_AddShowcase svg * { fill: currentColor !important; stroke: currentColor !important; }
-.libraryhomeshowcases_ShowcaseArrow svg,
-.libraryhomeshowcases_ShowcaseArrow svg *,
+.libraryhome_Rule {
+  background: var(--nier-line) !important;
+  height: 1px !important;
+}
+/* "Add shelf": readable soft ink (Steam fades it to 50%), ink on hover; its plus-in-a-circle is
+   drawn with strokes, so only the strokes take the colour (a fill made it a grey disc) */
+.libraryhomeshowcases_AddShowcase {
+  color: var(--nier-ink-soft) !important;
+  opacity: 1 !important;
+}
+.libraryhomeshowcases_AddShowcaseRow.libraryhomeshowcases_ButtonHovered .libraryhomeshowcases_AddShowcase { color: var(--nier-ink) !important; }
+.libraryhomeshowcases_AddShowcase.libraryhomeshowcases_Disabled { color: var(--nier-ink-mute) !important; }
+.libraryhomeshowcases_AddShowcaseRow svg :is(line, circle) { stroke: currentColor !important; }
+.libraryhomeshowcases_AddShowcaseRow svg circle { fill: none !important; }
+/* the empty shelf's sketched arrow ("drag games here") is a dashed stroke: soft ink, no fill */
+.libraryhomeshowcases_ShowcaseArrow svg * {
+  fill: none !important;
+  stroke: var(--nier-ink-soft) !important;
+}
 .pageablecontainer_HeaderPageControls svg,
 .pageablecontainer_HeaderPageControls svg * { fill: var(--nier-ink) !important; }
+.pageablecontainer_HeaderPageControls svg :is(line, polyline) { stroke: var(--nier-ink) !important; }
+/* the shelves' page arrows (Steam's white double arrows): ink strokes */
+.pageablecontainer_PageClickContainer :is(.pageablecontainer_PageLeft, .pageablecontainer_PageRight) { color: var(--nier-ink) !important; }
+.pageablecontainer_PageClickContainer :is(.pageablecontainer_PageLeft, .pageablecontainer_PageRight) :is(polyline, line) { stroke: var(--nier-ink) !important; }
+/* the shelf header's controls: Steam's round grey collapse button, white drag handle, grey
+   delete cross and blue "ready to play" icon, in ink */
+.libraryhomeshowcases_ShowcaseHeader .libraryhomeshowcases_Collapser {
+  background: transparent !important;
+  border-radius: 0 !important;
+}
+.libraryhomeshowcases_ShowcaseHeader .libraryhomeshowcases_Collapser:hover { background: var(--nier-strip) !important; }
+.libraryhomeshowcases_ShowcaseHeader .libraryhomeshowcases_Collapser polyline,
+.libraryhomeshowcases_ShowcaseHeader .libraryhomeshowcases_DeleteButton svg path { stroke: var(--nier-ink) !important; }
+.libraryhomeshowcases_ShowcaseHeader .libraryhomeshowcases_DragHandle { stroke: var(--nier-ink-soft) !important; fill: var(--nier-ink-soft) !important; }
+.libraryhomeshowcases_ShowcaseHeader [class~="SVGIcon_ReadyToPlay"] circle { stroke: var(--nier-ink) !important; }
+.libraryhomeshowcases_ShowcaseHeader [class~="SVGIcon_ReadyToPlay"] path { fill: var(--nier-ink) !important; }
+.libraryhomeshowcases_CollectionDropDown .libraryhomeshowcases_DropDownLabel { color: var(--nier-ink-soft) !important; }
+/* dragging a shelf: Steam's blue dashed frame and navy target */
+.libraryhomeshowcases_DropOption .libraryhomeshowcases_Showcase { border: 1px dashed var(--nier-ink) !important; border-radius: 0 !important; }
+.libraryhomeshowcases_DropTarget .libraryhomeshowcases_Showcase {
+  border: 1px solid var(--nier-ink) !important;
+  border-radius: 0 !important;
+  background: var(--nier-strip) !important;
+}
+/* "update priority lowered" notice under the shelves: soft ink, its Undo an option strip */
+.libraryhome_UpdateLoweredPriorityNotice { color: var(--nier-ink-soft) !important; }
+.libraryhome_UpdateLoweredPriorityUndo {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+.libraryhome_UpdateLoweredPriorityUndo:hover { background: var(--nier-ink) !important; color: var(--nier-paper-hi) !important; }
 
 /* What's New: a translucent band instead of Steam's dark gradient */
 .libraryhome_UpdatesContainer {
@@ -195,16 +390,52 @@
 .libraryhomenewupdates_PartnerEventRowCapsule > div:not(.libraryhomenewupdates_HoversEnabled):not(.libraryhomenewupdates_GameIconAndName) * {
   color: var(--nier-ink) !important;
 }
+/* the game under each event: an option strip (no outline frame), the ink bar on hover; its icon
+   square and without Steam's hover brightening on top of the Carátulas print */
 .libraryhomenewupdates_GameIconAndName {
-  background: transparent !important;
-  box-shadow: inset 0 0 0 1px var(--nier-line) !important;
+  background: var(--nier-strip) !important;
+  box-shadow: none !important;
   border-radius: 0 !important;
 }
 .libraryhomenewupdates_GameName,
-.libraryhomenewupdates_GameName span { color: var(--nier-ink-soft) !important; }
+.libraryhomenewupdates_GameName span { color: var(--nier-ink) !important; }
 .libraryhomenewupdates_GameIconAndName:hover { background: var(--nier-ink) !important; }
 .libraryhomenewupdates_GameIconAndName:hover .libraryhomenewupdates_GameName,
 .libraryhomenewupdates_GameIconAndName:hover .libraryhomenewupdates_GameName span { color: var(--nier-paper-hi) !important; }
+.libraryhomenewupdates_GameIcon { border-radius: 0 !important; }
+.libraryhomenewupdates_GameIconAndName:hover .libraryhomenewupdates_GameIcon { filter: none !important; }
+/* the row's scroll arrows and the gear beside "What's New": Steam's pale grey and white at 50%
+   vanish on the paper */
+.libraryhomenewupdates_ArrowWrapper svg polygon { fill: var(--nier-ink) !important; }
+.libraryhomenewupdates_ArrowWrapper:hover svg polygon { fill: var(--nier-ink-soft) !important; }
+.libraryhomenewupdates_SettingsButton { color: var(--nier-ink-soft) !important; }
+.libraryhomenewupdates_SettingsButton:hover { color: var(--nier-ink) !important; }
+.libraryhomenewupdates_SettingsButton svg,
+.libraryhomenewupdates_SettingsButton svg path { fill: currentColor !important; color: inherit !important; }
+.libraryhomenewupdates_SettingsButton svg :is(circle, polyline) { stroke: currentColor !important; }
+/* an event's options square (top right of its art): cream at rest, the ink square on hover
+   instead of Steam blue */
+.libraryhomenewupdates_EventOptions > div {
+  background-color: var(--nier-paper-hi) !important;
+  border-radius: 0 !important;
+}
+.libraryhomenewupdates_EventOptions:hover > div { background-color: var(--nier-ink) !important; }
+/* hovering an event shows its summary over the art: Steam veils it in navy with white and blue
+   text; here a paper veil with ink text, as in Big Picture */
+:is(.libraryhomenewupdates_HoversEnabled:hover, .gpfocus > .libraryhomenewupdates_HoversEnabled) .libraryhomenewupdates_EventSummaryContainer {
+  background-color: color-mix(in srgb, var(--nier-panel) 90%, transparent) !important;
+}
+:is(.libraryhomenewupdates_HoversEnabled:hover, .gpfocus > .libraryhomenewupdates_HoversEnabled) .libraryhomenewupdates_EventSummaryText { color: var(--nier-ink) !important; }
+:is(.libraryhomenewupdates_HoversEnabled:hover, .gpfocus > .libraryhomenewupdates_HoversEnabled) .libraryhomenewupdates_EventSummaryType {
+  color: var(--nier-ink-soft) !important;
+  letter-spacing: 0.14em;
+}
+/* What's New settings: Steam's 40% white labels and dark priority box */
+.libraryhomenewupdates_DialogLabelSoft { color: var(--nier-ink-soft) !important; }
+.libraryhomenewupdates_WhatsNewPriorityContainer {
+  background: var(--nier-strip) !important;
+  border-radius: 0 !important;
+}
 /* the dates of an upcoming event: Steam's blue tag becomes salmon */
 .libraryhomenewupdates_EventTimeSpan { background: var(--nier-salmon) !important; color: var(--nier-ink) !important; }
 .libraryhomenewupdates_EventTimeSpan * { color: inherit !important; }
@@ -214,6 +445,14 @@
    on the draggable wrapper, which holds :hover and never moves; the box itself clips. */
 .appportrait_LibraryItemBox { border-radius: 0 !important; }
 .appportrait_LibraryItemBoxShine { display: none !important; }
+/* "N copies in your Steam Family": Steam's grey disc becomes a square paper chip ruled in ink,
+   as in Big Picture */
+._E9TkPRCA_NumberOfCopies {
+  background: var(--nier-grid), var(--nier-paper) !important;
+  color: var(--nier-ink) !important;
+  border: 1px solid var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
 .appportrait_Draggable:is(:hover, .gpfocus, :focus-visible, :has(.gpfocus)) .appportrait_LibraryItemBox {
   transform: none !important;
   box-shadow: var(--nier-shadow) !important;
@@ -260,7 +499,7 @@
 .appportraithover_AppStatus,
 .appportraithover_AppStatus * { color: var(--nier-paper-hi) !important; }
 .appportraithover_PlaytimeDetails,
-.appportraithover_PlaytimeDetails * { color: rgba(236, 230, 210, 0.75) !important; }
+.appportraithover_PlaytimeDetails * { color: rgba(236, 230, 210, 0.85) !important; }
 .appportraithover_PlaytimeDetails .appportraithover_Header {
   color: var(--nier-paper-hi) !important;
   letter-spacing: 0.14em;
@@ -301,12 +540,72 @@
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
+/* the section label sticks to the top while scrolling: Steam backs it with a navy glow; the
+   paper shows through instead */
+.appgrid_AppGridSectionHeader::after { background: transparent !important; }
+/* the options above the covers (ready-to-play toggle, installed-only checkbox, cover size):
+   Steam's light greys and blue for the dark page, in ink; the size slider is a hairline with an
+   ink square, the size buttons lose their grey frame and the active one is the ink square */
+.appgrid_ShowingReadyToPlay,
+.appgrid_ShowingReadyToPlay * { color: var(--nier-ink) !important; }
+.appgrid_CollectionOptionsRightJustified [class~="SVGIcon_Installed"] { fill: var(--nier-ink) !important; }
+.appgrid_ShowingReadyToPlay svg circle,
+.appgrid_CollectionOptionsRightJustified [class~="SVGIcon_Installed"] * { stroke: var(--nier-ink) !important; }
+.appgrid_ShowingReadyToPlay svg path { fill: var(--nier-ink) !important; }
+.appgrid_InstalledCheckBox { color: var(--nier-ink) !important; }
+.appgrid_InstalledCheckBox .DialogCheckbox {
+  background: var(--nier-paper-lt) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 0 0 1px var(--nier-ink) !important;
+}
+.appgrid_InstalledCheckBox .DialogCheckbox:is(.Active, [aria-checked="true"]) { background: var(--nier-ink) !important; }
+.appgrid_InstalledCheckBox .DialogCheckbox svg,
+.appgrid_InstalledCheckBox .DialogCheckbox svg * { fill: var(--nier-paper-hi) !important; stroke: var(--nier-paper-hi) !important; }
+.appgrid_CoverSizeLabel { color: var(--nier-ink-soft) !important; }
+.appgrid_CoverSizeSlider [class~="DialogSlider_Slider"] {
+  background: var(--nier-line) !important;
+  height: 1px !important;
+  box-shadow: none !important;
+}
+.appgrid_CoverSizeSlider [class~="DialogSlider_Grabber"] {
+  background: var(--nier-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.appgrid_CoverSizePicker {
+  color: var(--nier-ink-soft) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+.appgrid_CoverSizePicker:hover { color: var(--nier-ink) !important; background: var(--nier-strip) !important; }
+.appgrid_CoverSizePicker.appgrid_Active {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+}
+.appgrid_CoverSizePicker svg * { fill: currentColor !important; }
+/* an empty collection's message and its "ready to play" button */
+.appgrid_EmptyGridMessageLine { color: var(--nier-ink) !important; }
+.appgrid_ReadyToPlayBigButton {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.appgrid_ReadyToPlayBigButton:hover { background: var(--nier-ink) !important; color: var(--nier-paper-hi) !important; }
+.appgrid_ReadyToPlayBigButton :is(.appgrid_CountGamesExcluded, .appgrid_CountGamesExcludedDesc),
+.appgrid_ReadyToPlayBigButton .appgrid_ReadyToPlayIcon::after { color: inherit !important; }
+.appgrid_ReadyToPlayBigButton svg * { stroke: currentColor !important; }
+.appgrid_ReadyToPlayBigButton svg path { fill: currentColor !important; }
 
 /* --- Collections (the grid button beside Home) ----------------------------------------
    Steam paints the page navy and draws white labels; on paper the tiles are ink cards with
    cream labels, and take the same focus as the covers: an ink frame with a gap and the cursor
    pod. The tile clips its art; the clip moves to the art so the pod can sit outside. */
 .allcollections_ScrollContainer { background: transparent !important; }
+.allcollections_ScrollContainer .allcollections_Header { color: var(--nier-ink) !important; }
 .allcollections_Header .allcollections_Label {
   color: var(--nier-ink) !important;
   letter-spacing: 0.14em;
@@ -327,16 +626,37 @@
   overflow: visible !important;
 }
 .allcollections_CollectionImage { overflow: hidden !important; }
+/* the covers inside a tile: Steam brightens and flattens them (a filter on the cover's wrapper,
+   on top of the Carátulas print of the <img>) and frames them with a 3px black edge; here only
+   the Carátulas print and a hairline */
+.allcollections_Collection .allcollections_CollectionImage .allcollections_CapsuleImage {
+  filter: none !important;
+  border: 1px solid var(--nier-line) !important;
+  border-radius: 0 !important;
+}
+.allcollections_Collection:is(:hover, :focus) .allcollections_CapsuleImage { box-shadow: none !important; }
+/* the gear marking a dynamic collection: an ink square with a cream icon, not a grey rounded one */
+.allcollections_Collection .allcollections_DynamicCollection svg {
+  fill: var(--nier-paper-hi) !important;
+  background-color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+/* dragging a game onto a collection: Steam's blue 2px frames and navy target */
+.allcollections_Collection.allcollections_DropOption { border: 1px dashed var(--nier-ink) !important; }
+.allcollections_Collection.allcollections_DropTarget {
+  border: 1px solid var(--nier-ink) !important;
+  background: var(--nier-strip-hi) !important;
+}
 .allcollections_CollectionLabel,
 .allcollections_CollectionLabel * {
   color: var(--nier-paper-hi) !important;
   text-shadow: 0 1px 2px rgba(40, 38, 32, 0.85) !important;
 }
 .allcollections_CollectionLabelCount { opacity: 0.8; }
-/* "Create a new collection": an option strip, not a dark card */
+/* "Create a new collection": an option strip, not a dark card, and no outline frame */
 .allcollections_Collection.allcollections_NewCollection {
   background: var(--nier-strip) !important;
-  box-shadow: inset 0 0 0 1px var(--nier-line) !important;
+  box-shadow: none !important;
 }
 .allcollections_NewCollection .allcollections_CollectionLabel { color: var(--nier-ink) !important; text-shadow: none !important; }
 .allcollections_NewCollection .allcollections_BigPlus { color: var(--nier-ink) !important; }

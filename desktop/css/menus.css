@@ -57,16 +57,33 @@ html.contextmenu_ContextMenuPopup .contextmenu_contextMenu {
 .titlebarcontrols_LogoutButton,
 .rootmenu_StatusEntry { position: relative; color: inherit !important; }
 .contextmenu_contextMenuItem:not(.disabled):not(.menu_Disabled):not(.contextmenu_MenuSectionHeader):is(:hover, .contextmenu_active, .gpfocus, :focus-visible),
-.menu_MenuItem.menu_Item:not(.disabled):not(.menu_Disabled):is(:hover, .gpfocus, :focus-visible) {
-  background-color: var(--nier-ink) !important;
+.menu_MenuItem.menu_Item:not(.disabled):not(.menu_Disabled):is(:hover, .gpfocus, :focus-visible),
+.dropdown_DialogDropDownMenu_Item:not(._Nwv0yZVC_DialogDropDownMenu_Separator):is(:hover, :focus) {
+  position: relative !important;
+  z-index: 0 !important;   
+  background: transparent !important;
   color: var(--nier-paper-hi) !important;
   border-style: solid !important;
   border-width: 0 !important;
   border-image: linear-gradient(var(--nier-ink), var(--nier-ink)) 1 0 / 1px 0 / 3px 0 !important;
-  animation: var(--nier-glitch-text) var(--nier-glitch-time) steps(1, end) 1;
+  animation: var(--nier-glitch-text) var(--nier-glitch-time) steps(1, end) 1, var(--nier-glitch-shift) var(--nier-glitch-time) steps(1, end) 1;
+}
+.contextmenu_contextMenuItem:not(.disabled):not(.menu_Disabled):not(.contextmenu_MenuSectionHeader):is(:hover, .contextmenu_active, .gpfocus, :focus-visible)::after,
+.menu_MenuItem.menu_Item:not(.disabled):not(.menu_Disabled):is(:hover, .gpfocus, :focus-visible)::after,
+.dropdown_DialogDropDownMenu_Item:not(._Nwv0yZVC_DialogDropDownMenu_Separator):is(:hover, :focus)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(var(--nier-paper-hi), var(--nier-paper-hi)) 9px 50% / 5px 5px no-repeat,
+    var(--nier-ink);
+  pointer-events: none;
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1;
 }
 .contextmenu_contextMenuItem:not(.disabled):not(.menu_Disabled):not(.contextmenu_MenuSectionHeader):is(:hover, .contextmenu_active, .gpfocus, :focus-visible)::before,
-.menu_MenuItem.menu_Item:not(.disabled):not(.menu_Disabled):is(:hover, .gpfocus, :focus-visible)::before {
+.menu_MenuItem.menu_Item:not(.disabled):not(.menu_Disabled):is(:hover, .gpfocus, :focus-visible)::before,
+.dropdown_DialogDropDownMenu_Item:not(._Nwv0yZVC_DialogDropDownMenu_Separator):is(:hover, :focus)::before {
   content: "";
   position: absolute;
   left: -27px;
@@ -77,9 +94,6 @@ html.contextmenu_ContextMenuPopup .contextmenu_contextMenu {
   background: var(--nier-cursor) center / 22px 12px no-repeat;
   pointer-events: none;
   animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1;
-}
-.contextmenu_contextMenuItem:not(.disabled):not(.menu_Disabled):is(:hover, .contextmenu_active, .gpfocus, :focus-visible) > :is(.contextmenu_Label, .titlebarcontrols_LogoutButton, .rootmenu_StatusEntry) {
-  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1, var(--nier-glitch-text) var(--nier-glitch-time) steps(1, end) 1;
 }
 :is(.contextmenu_contextMenuItem, .menu_MenuItem):focus-visible { outline: none !important; }
 .contextmenu_contextMenuItem:is(.disabled, .menu_Disabled),
@@ -126,6 +140,55 @@ html.contextmenu_ContextMenuPopup .contextmenu_contextMenu {
   background: transparent !important;
 }
 .contextmenu_ContextMenuSeparator + .contextmenu_contextMenuItem { border-top: 0 !important; }
+.dropdown_DialogDropDownMenu {
+  position: relative;
+  background:
+    var(--nier-grid),
+    var(--nier-pattern) 0 0 / var(--nier-pattern-size),
+    var(--nier-paper) !important;
+  border: 1px solid var(--nier-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: var(--nier-shadow) !important;
+  outline: 1px solid var(--nier-line) !important;
+  outline-offset: -5px !important;
+  padding: 9px 9px 4px 0 !important;
+  margin: 0 !important;
+  color: var(--nier-ink) !important;
+}
+.dropdown_DialogDropDownMenu_Item {
+  --nier-fh: 25px;
+  position: relative !important;
+  overflow: visible !important;
+  box-sizing: border-box !important;
+  width: auto !important;
+  white-space: nowrap !important;
+  min-height: var(--nier-fh) !important;
+  margin: 0 0 5px 32px !important;
+  padding: 4px 16px 4px 22px !important;
+  background:
+    linear-gradient(currentColor, currentColor) 9px 50% / 5px 5px no-repeat,
+    var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  line-height: 17px !important;
+  letter-spacing: var(--nier-track) !important;
+  text-shadow: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  outline: none !important;
+  transition: none !important;
+}
+.dropdown_DialogDropDownMenu_Item * { color: inherit !important; }
+._Nwv0yZVC_DialogDropDownMenu_Separator {
+  height: 0 !important;
+  min-height: 0 !important;
+  margin: 2px 0 7px 32px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-top: 1px solid var(--nier-line) !important;
+  background: transparent !important;
+}
 .titlebarcontrols_AccountMenuPopup .titlebarcontrols_AccountName,
 .titlebarcontrols_AccountMenuPopup .titlebarcontrols_WalletBalance {
   color: inherit !important;
@@ -138,7 +201,7 @@ html.contextmenu_ContextMenuPopup .contextmenu_contextMenu {
 .titlebarcontrols_NotificationsMenu > div { background: transparent !important; }
 .titlebarcontrols_NotificationHeader {
   background: transparent !important;
-  box-shadow: 0 1px 0 var(--nier-line), 0 4px 0 -1px var(--nier-ink) !important;
+  box-shadow: 0 1px 0 var(--nier-ink) !important;
   margin-bottom: 6px !important;
 }
 .titlebarcontrols_AllNotificationsTitle {
