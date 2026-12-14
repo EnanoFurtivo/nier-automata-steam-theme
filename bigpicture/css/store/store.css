@@ -881,7 +881,7 @@ html.GamepadMode body [data-featuretarget="features-section"] :is(summary, detai
 html.GamepadMode body [class~='WidgetHeaderCtn'] {
   background: linear-gradient(77deg, var(--nier-paper) 0% 45%, color-mix(in srgb, var(--nier-paper) 80%, transparent) 65%, transparent 88%) !important;
 }
-html body :is([style*="--background: var(--color-purple-7)"], [style*="--background: var(--color-blue-7)"]) { --background: var(--nier-strip) !important; }
+html body [style*="--background: var(--color-"][style*="-7)"] { --background: var(--nier-strip) !important; }
 html body [style*='url("undefined")'] { background-color: transparent !important; background-image: none !important; }
 html.GamepadMode body :is(.btn_green_steamui, .btn_green_white_innerfade, .btn_blue_steamui):not(.gpfocus) {
   background: linear-gradient(var(--nier-strip), var(--nier-strip)) var(--nier-paper) !important;
