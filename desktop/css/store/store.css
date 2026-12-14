@@ -577,6 +577,7 @@ html body .details_block a.linkbar {
   margin-bottom: 2px;
   padding: 3px 8px !important;
   text-decoration: none !important;
+  font-weight: 400 !important;   
 }
 html body .details_block a.linkbar:hover { background: var(--nier-ink) !important; color: var(--nier-paper-hi) !important; }
 html body .details_block a.linkbar:hover * { color: var(--nier-paper-hi) !important; }
