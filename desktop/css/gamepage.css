@@ -31,6 +31,15 @@
   letter-spacing: 0.14em !important;
   font-weight: 400 !important;
 }
+.appdetailssectionheader_LabelText::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin: 0 10px 0.12em 0;
+  background: currentColor;
+  vertical-align: middle;
+}
 .appdetailsplaysection_PlayBar,
 .appdetailsplaysection_Glassy {
   background: var(--nier-grid), linear-gradient(var(--nier-strip), var(--nier-strip)), var(--nier-paper) !important;
@@ -392,6 +401,7 @@ button.TextButton.appdetailsfriendssection_ShowMore:hover { color: var(--nier-in
 .appdetails_ScrollContainer .appdetailstradingcardssection_CardsLeft.appdetailstradingcardssection_CanLevelUp,
 .appdetails_ScrollContainer .appdetailstradingcardssection_CardsLeft.appdetailstradingcardssection_CanLevelUp * { color: var(--nier-paper-hi) !important; }
 .appdetailstradingcardssection_Card .appdetailstradingcardssection_CardContainer {
+  background: var(--nier-strip) !important;   
   border: 1px solid var(--nier-line) !important;
   border-radius: 0 !important;
 }
@@ -471,3 +481,6 @@ button.TextButton.appdetailsfriendssection_ShowMore:hover { color: var(--nier-in
 .appdetailsplaysection_AchievementSVG { filter: grayscale(1) brightness(0.42) sepia(0.25) !important; }
 .appdetailsplaysection_DetailsProgressContainer { background: var(--nier-panel-deep) !important; border-radius: 0 !important; }
 .appdetailsplaysection_DetailsProgressBar { background: var(--nier-ink) !important; border-radius: 0 !important; }
+.appdetailsworkshopsection_FeaturedItemHideButton { color: var(--nier-ink) !important; }
+.appdetailsworkshopsection_FeaturedItemHideButton svg :is(line, path) { stroke: currentColor !important; }
+.appdetailsworkshopsection_FeaturedItemHideButton:hover { background: var(--nier-ink) !important; color: var(--nier-paper-hi) !important; }
