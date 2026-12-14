@@ -1278,9 +1278,10 @@ html.GamepadMode body a.gpfocus:not(#nier-none) > [class~='SaleSectionHeader']::
 html.GamepadMode body [class~='SaleSectionForCustomCSS'] > div:nth-child(2) > div:first-child > div:only-child > a[class~='Focusable']:only-child.gpfocus:not(#nier-none)::before {
   background: var(--nier-paper-hi) !important;
 }
-/* the curators' heading sets its first word in bold: in the flex row the space after it is
-   lost, so it is the bold word's margin */
-html.GamepadMode body h2#steam_curators_home_suggested_curators > b:first-child { margin-right: 0.45em; }
+/* the curators' heading sets one word in bold (the first in English, the second in Spanish): in
+   the flex row the bold word and the text beside it were two items and the space between them
+   was lost. Without a box of its own (still bold) it runs on in one text item with them */
+html.GamepadMode body h2#steam_curators_home_suggested_curators > b { display: contents; }
 /* its More button (in a span.right) sat against the heading, the hairline after it: the
    hairline runs from the heading, the button at the row's end */
 html.GamepadMode body h2#steam_curators_home_suggested_curators > span.right {

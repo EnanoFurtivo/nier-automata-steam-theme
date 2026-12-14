@@ -873,7 +873,7 @@ html.GamepadMode body a.gpfocus:not(#nier-none) > [class~='SaleSectionHeader']::
 html.GamepadMode body [class~='SaleSectionForCustomCSS'] > div:nth-child(2) > div:first-child > div:only-child > a[class~='Focusable']:only-child.gpfocus:not(#nier-none)::before {
   background: var(--nier-paper-hi) !important;
 }
-html.GamepadMode body h2#steam_curators_home_suggested_curators > b:first-child { margin-right: 0.45em; }
+html.GamepadMode body h2#steam_curators_home_suggested_curators > b { display: contents; }
 html.GamepadMode body h2#steam_curators_home_suggested_curators > span.right {
   order: 1;
   margin-left: 16px;
