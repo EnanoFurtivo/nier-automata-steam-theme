@@ -87,22 +87,41 @@ html.contextmenu_ContextMenuPopup .contextmenu_contextMenu {
 .rootmenu_StatusEntry { position: relative; color: inherit !important; }
 
 /* hover, keyboard focus and the parent of an open sub menu: the NieR focus bar. Arrow keys
-   move Steam's focus class (.gpfocus); :focus-visible covers native focus as well */
+   move Steam's focus class (.gpfocus); :focus-visible covers native focus as well. Most options
+   hold their text directly (no child to tear), so the bar is painted by ::after under the
+   text and tears there, the text jumps sideways with the colour split (text-indent: no box
+   moves), and the pod tears with them. Nothing the pointer rests on moves, so :hover holds and
+   the tear plays once (a tear on the option itself loses :hover and replays forever). */
 .contextmenu_contextMenuItem:not(.disabled):not(.menu_Disabled):not(.contextmenu_MenuSectionHeader):is(:hover, .contextmenu_active, .gpfocus, :focus-visible),
-.menu_MenuItem.menu_Item:not(.disabled):not(.menu_Disabled):is(:hover, .gpfocus, :focus-visible) {
-  background-color: var(--nier-ink) !important;
+.menu_MenuItem.menu_Item:not(.disabled):not(.menu_Disabled):is(:hover, .gpfocus, :focus-visible),
+.dropdown_DialogDropDownMenu_Item:not(._Nwv0yZVC_DialogDropDownMenu_Separator):is(:hover, :focus) {
+  position: relative !important;
+  z-index: 0 !important;   /* a stacking context: the ::after bar sits under the text */
+  background: transparent !important;
   color: var(--nier-paper-hi) !important;
   border-style: solid !important;
   border-width: 0 !important;
   border-image: linear-gradient(var(--nier-ink), var(--nier-ink)) 1 0 / 1px 0 / 3px 0 !important;
-  /* only the colour split here: a tear (clip-path / translate) on the hovered element
-     itself moves its hit box, it loses :hover and the animation replays forever */
-  animation: var(--nier-glitch-text) var(--nier-glitch-time) steps(1, end) 1;
+  animation: var(--nier-glitch-text) var(--nier-glitch-time) steps(1, end) 1, var(--nier-glitch-shift) var(--nier-glitch-time) steps(1, end) 1;
 }
-/* the cursor pod, in the gutter; it carries the tear (it takes no pointer events, so the
-   hover box never moves). A label inside the option tears too. */
+/* the ink bar with its cream square */
+.contextmenu_contextMenuItem:not(.disabled):not(.menu_Disabled):not(.contextmenu_MenuSectionHeader):is(:hover, .contextmenu_active, .gpfocus, :focus-visible)::after,
+.menu_MenuItem.menu_Item:not(.disabled):not(.menu_Disabled):is(:hover, .gpfocus, :focus-visible)::after,
+.dropdown_DialogDropDownMenu_Item:not(._Nwv0yZVC_DialogDropDownMenu_Separator):is(:hover, :focus)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(var(--nier-paper-hi), var(--nier-paper-hi)) 9px 50% / 5px 5px no-repeat,
+    var(--nier-ink);
+  pointer-events: none;
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1;
+}
+/* the cursor pod, in the gutter */
 .contextmenu_contextMenuItem:not(.disabled):not(.menu_Disabled):not(.contextmenu_MenuSectionHeader):is(:hover, .contextmenu_active, .gpfocus, :focus-visible)::before,
-.menu_MenuItem.menu_Item:not(.disabled):not(.menu_Disabled):is(:hover, .gpfocus, :focus-visible)::before {
+.menu_MenuItem.menu_Item:not(.disabled):not(.menu_Disabled):is(:hover, .gpfocus, :focus-visible)::before,
+.dropdown_DialogDropDownMenu_Item:not(._Nwv0yZVC_DialogDropDownMenu_Separator):is(:hover, :focus)::before {
   content: "";
   position: absolute;
   left: -27px;
@@ -113,9 +132,6 @@ html.contextmenu_ContextMenuPopup .contextmenu_contextMenu {
   background: var(--nier-cursor) center / 22px 12px no-repeat;
   pointer-events: none;
   animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1;
-}
-.contextmenu_contextMenuItem:not(.disabled):not(.menu_Disabled):is(:hover, .contextmenu_active, .gpfocus, :focus-visible) > :is(.contextmenu_Label, .titlebarcontrols_LogoutButton, .rootmenu_StatusEntry) {
-  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1, var(--nier-glitch-text) var(--nier-glitch-time) steps(1, end) 1;
 }
 
 /* the bar already marks the focused option: no browser focus ring on top of it */
@@ -174,6 +190,66 @@ html.contextmenu_ContextMenuPopup .contextmenu_contextMenu {
 }
 .contextmenu_ContextMenuSeparator + .contextmenu_contextMenuItem { border-top: 0 !important; }
 
+/* --- dropdown lists (Settings, Properties, every dialog dropdown) ------------------------- */
+/* the list opens in a context menu window, but straight inside it (no contextMenuContents):
+   Steam's own list box, a slate slab (#373c44) whose entries focus to slate. That box becomes
+   the menus' sheet; the entries are the menus' option bars, the hovered / keyboard one the ink
+   focus bar with the cursor pod */
+.dropdown_DialogDropDownMenu {
+  position: relative;
+  background:
+    var(--nier-grid),
+    var(--nier-pattern) 0 0 / var(--nier-pattern-size),
+    var(--nier-paper) !important;
+  border: 1px solid var(--nier-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: var(--nier-shadow) !important;
+  outline: 1px solid var(--nier-line) !important;
+  outline-offset: -5px !important;
+  padding: 9px 9px 4px 0 !important;
+  margin: 0 !important;
+  color: var(--nier-ink) !important;
+}
+.dropdown_DialogDropDownMenu_Item {
+  --nier-fh: 25px;
+  position: relative !important;
+  overflow: visible !important;
+  box-sizing: border-box !important;
+  /* Steam's 100% width plus the gutter ran past the menu's right edge; one line per entry, so
+     the window (min-width: the dropdown's) widens to the longest one instead of wrapping */
+  width: auto !important;
+  white-space: nowrap !important;
+  min-height: var(--nier-fh) !important;
+  margin: 0 0 5px 32px !important;
+  padding: 4px 16px 4px 22px !important;
+  background:
+    linear-gradient(currentColor, currentColor) 9px 50% / 5px 5px no-repeat,
+    var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  line-height: 17px !important;
+  letter-spacing: var(--nier-track) !important;
+  text-shadow: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  outline: none !important;
+  transition: none !important;
+}
+.dropdown_DialogDropDownMenu_Item * { color: inherit !important; }
+/* (Steam's separators carry the entry class too: they never take the bar, see the focus
+   rules above) */
+/* Steam's separators in long lists: a hairline across the bars */
+._Nwv0yZVC_DialogDropDownMenu_Separator {
+  height: 0 !important;
+  min-height: 0 !important;
+  margin: 2px 0 7px 32px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-top: 1px solid var(--nier-line) !important;
+  background: transparent !important;
+}
+
 /* --- account menu ---------------------------------------------------------------- */
 /* the account name and the wallet balance are Steam blue: ink like their label */
 .titlebarcontrols_AccountMenuPopup .titlebarcontrols_AccountName,
@@ -188,10 +264,11 @@ html.contextmenu_ContextMenuPopup .contextmenu_contextMenu {
   color: var(--nier-ink) !important;
 }
 .titlebarcontrols_NotificationsMenu > div { background: transparent !important; }
-/* the title on a ruled bar, as NieR's panel headings */
+/* the title over a 1px ink rule, as the dialogs' page titles (a hairline over a 2px ink band
+   read as one heavy 3px line) */
 .titlebarcontrols_NotificationHeader {
   background: transparent !important;
-  box-shadow: 0 1px 0 var(--nier-line), 0 4px 0 -1px var(--nier-ink) !important;
+  box-shadow: 0 1px 0 var(--nier-ink) !important;
   margin-bottom: 6px !important;
 }
 .titlebarcontrols_AllNotificationsTitle {
