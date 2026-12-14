@@ -587,6 +587,8 @@ img[src*="steamstatic.com/"] + div:empty {
   animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1 !important;
 }
 ._mP9RJOCZ_ButtonBox * { color: inherit !important; }
+.gamepadpage_GamepadPage.gamepadpage_PadForHeader:has(._wEPhzApt_FullHeight) { padding-top: var(--basicui-header-height, var(--nier-chrome-top)) !important; }
+.gamepadpage_GamepadPage.gamepadpage_PadForFooter:has(._wEPhzApt_FullHeight) { padding-bottom: var(--gamepadui-current-footer-height, var(--nier-chrome-bottom)) !important; }
 ._wEPhzApt_BackgroundImageGlow { display: none !important; }
 ._wEPhzApt_ListItem { border-radius: 0 !important; }
 ._wEPhzApt_ListItem.gpfocus {

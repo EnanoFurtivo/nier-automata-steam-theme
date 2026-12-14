@@ -398,6 +398,14 @@ div.appdetailsachievementssection_Achieved:not(.Panel),
 .appdetailsachievementssection_RemainderContainer.appdetailsachievementssection_Featured:is(.gpfocus, :focus) .appdetailsachievementssection_TextSection :is(.appdetailsachievementssection_Name, .appdetailsachievementssection_Desc) {
   color: var(--nier-paper-hi) !important;
 }
+.appdetailsachievementssection_Remainder {
+  border-radius: 0 !important;
+  box-shadow: 0 0 0 1px var(--nier-ink) !important;
+}
+.appdetailsachievementssection_Remainder .appdetailsachievementssection_RemainderText {
+  color: var(--nier-paper-hi) !important;
+  text-shadow: 1px 1px 0 var(--nier-ink) !important;
+}
 :is(.appdetailstradingcardssection_Badge.appdetailstradingcardssection_EmptyCircle, .appactivityday_Badge.appactivityday_EmptyCircle) {
   border-radius: 0 !important;
   border-color: var(--nier-ink-mute) !important;

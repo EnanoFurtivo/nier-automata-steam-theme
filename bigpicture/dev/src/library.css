@@ -721,6 +721,12 @@ img[src*="steamstatic.com/"] + div:empty {
   animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1 !important;
 }
 ._mP9RJOCZ_ButtonBox * { color: inherit !important; }
+/* Steam pads the Media page for its 40px bar and 40px help strip (PadForHeader / PadForFooter),
+   so the grid's first row started at y 56, 12px under the 68px bar + guard that clips the page
+   (the TV's DOM: 40 + 3 + 13). Padded for the theme's chrome instead, like the settings pages
+   (settings.css): the first row clears the guard, the last one the help strip */
+.gamepadpage_GamepadPage.gamepadpage_PadForHeader:has(._wEPhzApt_FullHeight) { padding-top: var(--basicui-header-height, var(--nier-chrome-top)) !important; }
+.gamepadpage_GamepadPage.gamepadpage_PadForFooter:has(._wEPhzApt_FullHeight) { padding-bottom: var(--gamepadui-current-footer-height, var(--nier-chrome-bottom)) !important; }
 /* screenshot / clip thumbnails: focused, Steam turns their 2px border white and lays a copy of
    the picture behind them, saturated and blurred 50px (the violet halo). The halo is off; the
    focus is the capsules' frame: the border stays clear as the paper gap, an ink ring outside it.
