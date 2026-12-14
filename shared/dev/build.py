@@ -95,7 +95,25 @@ def load_prev_needed(path):
         return frozenset(l.strip() for l in fh if l.strip() and not l.startswith("#"))
 
 
-def transform_selector_text(text, by_name, used, unknown, prev_for=None):
+def load_aliases(path):
+    """Raw class names that a friendly name also matches, {name: (raw, ...)}, from a theme's
+    aliases file: one `friendly raw [raw ...]` per line, `#` starts a comment. They cover a
+    Steam build whose hashes the translations file does not hold yet (the Steam beta), and
+    modules that the translations file lists under another module's names. Each alias is
+    emitted as a class next to the name, `:is(.name,.raw)`, so CSS Loader still rewrites it
+    once its translations list it as an older value."""
+    aliases = {}
+    if not os.path.isfile(path):
+        return aliases
+    with open(path, encoding="utf-8") as fh:
+        for line in fh:
+            words = line.split("#", 1)[0].split()
+            if len(words) >= 2:
+                aliases[words[0]] = aliases.get(words[0], ()) + tuple(words[1:])
+    return aliases
+
+
+def transform_selector_text(text, by_name, used, unknown, prev_for=None, aliases=None):
     def rep(m):
         name = m.group(1)
         vals = by_name.get(name)
@@ -105,13 +123,15 @@ def transform_selector_text(text, by_name, used, unknown, prev_for=None):
             return m.group(0)
         used.add(name)
         prev = previous_hash(vals) if prev_for is None or name in prev_for else None
-        if not prev:
+        alts = [f"[class~='{prev}']"] if prev else []
+        alts += [f".{raw}" for raw in (aliases or {}).get(name, ())]
+        if not alts:
             return m.group(0)
-        return f":is(.{name},[class~='{prev}'])"
+        return f":is(.{name},{','.join(alts)})"
     return CLASS_TOKEN.sub(rep, text)
 
 
-def transform(css, by_name, used, unknown, prev_for=None):
+def transform(css, by_name, used, unknown, prev_for=None, aliases=None):
     # strip comments
     css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
     out = []
@@ -125,7 +145,8 @@ def transform(css, by_name, used, unknown, prev_for=None):
         if ch == "{":
             prelude = buf
             if not prelude.strip().startswith("@"):
-                prelude = transform_selector_text(prelude, by_name, used, unknown, prev_for)
+                prelude = transform_selector_text(prelude, by_name, used, unknown, prev_for,
+                                                  aliases)
             out.append(prelude + "{")
             buf = ""
             depth += 1
@@ -145,11 +166,12 @@ def transform(css, by_name, used, unknown, prev_for=None):
     return re.sub(r"\n\s*\n+", "\n", text).strip() + "\n"
 
 
-def build(src, out, translations, prev_for=frozenset(), header=None):
+def build(src, out, translations, prev_for=frozenset(), header=None, aliases=None):
     """Transform every .css under src into out.
 
     prev_for: names that get the previous-hash fallback (None = every name, frozenset() =
-    none). header: first line of each file, with {rel} for the source path relative to src
+    none). aliases: {name: (raw class, ...)} emitted next to the name (load_aliases).
+    header: first line of each file, with {rel} for the source path relative to src
     (default: HEADER with src and out relative to the repo)."""
     if header is None:
         header = HEADER.format(src=os.path.relpath(src, REPO), rel="{rel}",
@@ -168,7 +190,8 @@ def build(src, out, translations, prev_for=frozenset(), header=None):
             with open(path, encoding="utf-8") as fh:
                 css = fh.read()
             with open(dst, "w", encoding="utf-8") as fh:
-                fh.write(header.format(rel=rel) + transform(css, by_name, used, unknown, prev_for))
+                fh.write(header.format(rel=rel)
+                         + transform(css, by_name, used, unknown, prev_for, aliases))
             n += 1
     return BuildResult(n, used, unknown)
 
