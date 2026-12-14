@@ -14,6 +14,9 @@
   letter-spacing: var(--nier-track);
   text-shadow: none !important;
 }
+/* the primary action: a deeper strip, no frame (an outlined button reads as a box, not a NieR
+   option). Before the hover/focus rule, so .gpfocus (same weight) still turns it to ink. */
+.DialogButton.Primary { background: var(--nier-strip-hi) !important; }
 .DialogButton:not(:disabled):hover,
 .DialogButton.gpfocus,
 .DialogDropDown:not(.Disabled):hover,
@@ -22,10 +25,6 @@
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
   box-shadow: var(--nier-shadow) !important;
-}
-/* the primary action: ink frame and a solid square before the label */
-.DialogButton.Primary {
-  box-shadow: inset 0 0 0 1px var(--nier-ink) !important;
 }
 .DialogButton:disabled { opacity: 0.45 !important; }
 .DialogButton svg,
@@ -44,4 +43,5 @@
 }
 .DialogInput:focus,
 .DialogTextInputBase:focus { box-shadow: inset 0 0 0 1px var(--nier-ink) !important; }
-.DialogInput::placeholder { color: var(--nier-ink-mute) !important; }
+/* the hint says what the field is for: secondary ink, not the disabled mute */
+:is(.DialogInput, .DialogTextInputBase)::placeholder { color: var(--nier-ink-soft) !important; }
