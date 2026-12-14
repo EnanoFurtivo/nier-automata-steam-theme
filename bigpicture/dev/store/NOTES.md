@@ -127,8 +127,25 @@ inject the built file directly do not show this; mapping it the same way first d
   discounts (React price block, no readable class) had no chip; the player's title and time were
   ink on the film.
 
+## Offline scan
+
+Every saved page (Deck 854x410, TV 1500x697: home, app pages owned and not, search, cart, tag,
+age gate, wishlist) rendered with the built CSS, mapped as CSS Loader maps it, and every visible
+element checked for colours off the NieR palette (saturated and far from every token) and text
+under 2.6:1 against the first solid background behind it. Without the theme it lists Steam's
+green chips, blue review texts and pink capsule labels; with it, 2026-12-14, it found three:
+the Deck's "Includes 2 Achievement Sets" (cream text, its ink bar emptied by the gamepad
+sheet), the wishlist's "Early Access" chip (Steam blue) and the franchise notice (cream on its
+art: a false positive, the art is a sibling). A look at each page found two more: the tag
+page's section subtitle (Steam's half opacity) and its tabs: the open one is unmarked, since
+Steam marks it only by its colour (the container's `--SaleTabActiveColor`). Remapping that
+variable needs the package check to allow it (`shared/dev/package.py`, `STEAM_VAR_PATTERNS`).
+
 ## Open
 
 - The ProtonDB plugin's badge floats over the app page: another plugin's, left alone.
 - The d-pad traces on the TV moved only partly (the probe opened a new virtual pad for each
   press); a trace with one pad held open would confirm every focus state live.
+- Not seen live yet: the deal chips, the player overlay, the wishlist chips, the tag page's
+  subtitle, the achievements chip (one batched live look covers them).
+- The tag pages' open tab: unmarked until `--SaleTabActiveColor` may be remapped (above).
