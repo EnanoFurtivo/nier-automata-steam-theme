@@ -456,6 +456,32 @@ html body img._xfZ18oWU_CurrentGameLogo {
 ._xfZ18oWU_AppColumn :is(.DialogButton, .DialogInput, .DialogTextInputBase, [class~="Shared_Radio_Group"]):not(.gpfocus) {
   background: linear-gradient(var(--nier-strip), var(--nier-strip)), var(--nier-onpage-grid) !important;
 }
+/* the scrolled lists of the in-game pages: the page's layers (with the backdrop lines) are
+   painted once on the panel that scrolls, which Steam never transforms, and the rows on it are
+   plain translucent strips (they land on #b1aa97 over the paper, inside the menu window, so
+   gamescope no longer darkens them). The rows' own fixed layers above could only show the
+   grid: Logros is a virtual list whose rows ride one translateY wrapper, and Notas' rows carry
+   a transform of their own, so fixed layers in them scroll with the rows. Logros: the design
+   system's overflow box holding the AchievementsTable; Guías, Notas, Grabación: their panels. */
+._xfZ18oWU_AppColumnContent :is(
+  [class~="_2TSlFWDDfIzDdGWNXFfeFV"]:has([class~="_1BnbXfdEvRubouJucJRU7z"]),
+  ._xfZ18oWU_OverlayGuides, ._xfZ18oWU_OverlayNotes, ._xfZ18oWU_OverlayGR) {
+  background: var(--nier-onpage) !important;
+}
+._xfZ18oWU_AppColumnContent :is(
+  [class~="_2TSlFWDDfIzDdGWNXFfeFV"]:has([class~="_1BnbXfdEvRubouJucJRU7z"]),
+  ._xfZ18oWU_OverlayGuides, ._xfZ18oWU_OverlayNotes, ._xfZ18oWU_OverlayGR) :is(
+  [class~="_1i6AhxSEgz1FAUyiEt1Xsk"], [class~="_1etIudziHyGlyIvr-p4RKq"],
+  [class~="_1d6VIquCc410kNE7rDAje6"], [class~="_5M5Lie39nD-dFXuQVd96I"],
+  [class~="_3Sjbkvk647UKKVLX6J7gsW"], [class~="_1cWmu5TUWFAVHlv1EVaF8e"],
+  [class~="_1Ve4VFO2EEkeNZdel_Asky"], [class~="_1cd-wdIp5lIWsydAxII-vY"],
+  [class~="_2bjWQipeqFQcjno8WMEXDb"],
+  .DialogButton, .DialogInput, .DialogTextInputBase, [class~="Shared_Radio_Group"]):not(.gpfocus) {
+  background: var(--nier-strip) !important;
+}
+._xfZ18oWU_AppColumnContent :is(._xfZ18oWU_OverlayNotes) [class~="_2mL2HfT5AkDXRi1YBnRWKa"][class~="_1ELdDY5kb5jxjXe-FpWBo5"]:not(.gpfocus) {
+  background: var(--nier-strip-hi) !important;
+}
 /* Notas: the note list's rows (Steam's blue gradient for the open note) */
 ._xfZ18oWU_AppColumnContent [class~="_2mL2HfT5AkDXRi1YBnRWKa"] { background: transparent !important; border-radius: 0 !important; }
 ._xfZ18oWU_AppColumnContent [class~="_2mL2HfT5AkDXRi1YBnRWKa"][class~="_1ELdDY5kb5jxjXe-FpWBo5"] { background: linear-gradient(var(--nier-strip-hi), var(--nier-strip-hi)), var(--nier-onpage-grid) !important; }
