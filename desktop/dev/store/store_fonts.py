@@ -81,7 +81,9 @@ def main():
     with open(ART, encoding="utf-8") as fh:
         svg = " ".join(fh.read().split())
     deco = "data:image/svg+xml;utf8," + urllib.parse.quote(svg, safe=" =:/',.;-()")
-    parts.append(f':root {{ --nier-deco: url("{deco}"); }}\n')
+    # only outside Big Picture (html.GamepadMode), as every rule of store.css; @font-face stays as
+    # it is: a font nobody asks for is never used
+    parts.append(f':root:where(:not(.GamepadMode)) {{ --nier-deco: url("{deco}"); }}\n')
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as fh:
         fh.write("".join(parts))
