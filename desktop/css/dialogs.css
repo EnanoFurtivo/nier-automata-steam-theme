@@ -690,3 +690,52 @@ html:not(.ModalDialogPopup) .ModalPosition_Content > .DialogContent {
 [class~="ModalPosition_Dismiss"] .closeButton:hover svg line { stroke: var(--nier-paper-hi) !important; }
 .personastatusicons_PersonaStatusIcon svg,
 .personastatusicons_PersonaStatusIcon svg * { fill: currentColor !important; }
+:is(.PopupFullWindow, .ModalPosition) div[role="combobox"] {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  font-weight: 400 !important;
+  letter-spacing: var(--nier-track);
+}
+:is(.PopupFullWindow, .ModalPosition) div[role="combobox"]:is(:hover, [aria-expanded="true"]) {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  box-shadow: var(--nier-shadow) !important;
+}
+:is(.PopupFullWindow, .ModalPosition) div[role="combobox"] * { color: inherit !important; }
+:is(.PopupFullWindow, .ModalPosition) div[role="combobox"] svg,
+:is(.PopupFullWindow, .ModalPosition) div[role="combobox"] svg * { fill: currentColor !important; }
+._mP9RJOCZ_TopList ._mP9RJOCZ_StickyHeader {
+  background: var(--nier-grid), var(--nier-paper) !important;
+  backdrop-filter: none !important;
+  border: 0 !important;
+  border-image: none !important;
+  box-shadow: 0 1px 0 var(--nier-ink) !important;
+}
+._mP9RJOCZ_TopList ._mP9RJOCZ_StickyHeader ._mP9RJOCZ_TopListTitle {
+  color: var(--nier-title) !important;
+  font-family: inherit !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.16em !important;
+  padding-left: 22px !important;
+  background: linear-gradient(var(--nier-ink), var(--nier-ink)) left 0 top calc(23px + 0.36em) / 10px 10px no-repeat !important;
+  text-shadow: var(--nier-title-ghost) !important;
+}
+._mP9RJOCZ_ButtonBox {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  letter-spacing: var(--nier-track);
+}
+._mP9RJOCZ_ButtonBox * { color: inherit !important; }
+._mP9RJOCZ_ButtonBox svg,
+._mP9RJOCZ_ButtonBox svg * { fill: currentColor !important; }
+._mP9RJOCZ_ButtonBox._mP9RJOCZ_Active,
+._mP9RJOCZ_ButtonBox._mP9RJOCZ_Interactable:not(._mP9RJOCZ_Disabled):hover {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  box-shadow: var(--nier-shadow) !important;
+}
+._mP9RJOCZ_ButtonBox._mP9RJOCZ_Disabled { background: var(--nier-strip) !important; opacity: 0.45 !important; }
