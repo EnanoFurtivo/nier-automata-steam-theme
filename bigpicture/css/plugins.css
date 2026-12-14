@@ -76,6 +76,12 @@ div[style*="background: orange"][style*="border-radius: 50%"] {
   width: 8px !important;
   height: 8px !important;
 }
+.gamepaddialog_FieldLabel [style*="color: rgb(220, 222, 223)"] { color: var(--nier-ink-soft) !important; }
+.gamepaddialog_Field.gamepaddialog_HighlightOnFocus.gpfocus .gamepaddialog_FieldLabel [style*="color: rgb(220, 222, 223)"],
+.gamepaddialog_Field.gpfocuswithin:not(:has(.DialogButton.gpfocus, .DialogDropDown.gpfocus)) .gamepaddialog_FieldLabel [style*="color: rgb(220, 222, 223)"] {
+  color: inherit !important;
+  opacity: 0.82;
+}
 :has(> .deckyErrorBoundary) { background: transparent !important; }
 .deckyErrorBoundary { color: var(--nier-ink) !important; }
 .deckyErrorBoundary .likely-occured-msg {
