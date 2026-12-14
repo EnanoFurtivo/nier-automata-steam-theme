@@ -122,6 +122,10 @@ inject the built file directly do not show this; mapping it the same way first d
   purchase card (it holds its items' icons) took the picture frame instead of the ink bar.
   Left: the ProtonDB Badges plugin's badge over the app page (another plugin); one oversized
   first frame in the cart, gone on the next press (not the theme: its glitch only shifts).
+- 2026-12-14, Steam Deck (stable), main 7ad3843 (with the CSS Loader fix): bundle discounts
+  salmon, banner and player framed, calendar whole. Fixed after it: the Discounts & Events deal
+  discounts (React price block, no readable class) had no chip; the player's title and time were
+  ink on the film.
 
 ## Open
 

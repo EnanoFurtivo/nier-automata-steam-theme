@@ -740,6 +740,11 @@ html.GamepadMode body [data-featuretarget="purchase-options"] .gpfocus:not(butto
   background-color: transparent !important;
 }
 html.GamepadMode body [data-featuretarget="purchase-options"] .gpfocus:not(button):not(#nier-none) :is(svg, svg path) { fill: var(--nier-paper-hi) !important; }
+html body div[role="link"][aria-label]:has(> div:first-child + div:last-child > div + div:last-child) > div:first-child > div:only-child {
+  background: var(--nier-salmon) !important;
+  color: var(--nier-ink) !important;
+  padding: 0 4px;
+}
 html body [data-featuretarget="summary-bar-top"] tbody td > div[class*='Focusable'] > span { box-shadow: none !important; }
 html body [data-featuretarget="purchase-options-dlc"] a > div > span:first-child:not(:only-child) {
   background: var(--nier-ink) !important;
@@ -750,6 +755,11 @@ html body [data-featuretarget="franchise-notice"] a > div:not([style*="backgroun
   color: var(--nier-paper-hi) !important;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7) !important;
 }
+html body [data-featuretarget="gamehighlight-gamepadcarousel"] video ~ div :is(div, span, a, p) {
+  color: var(--nier-paper-hi) !important;
+  text-shadow: 0 0 3px rgba(74, 71, 64, 0.9), 0 1px 2px rgba(74, 71, 64, 0.9) !important;
+}
+html body [data-featuretarget="gamehighlight-gamepadcarousel"] video ~ div :is(svg, path) { fill: var(--nier-paper-hi) !important; }
 html.GamepadMode body :focus { outline: none !important; }
 html.GamepadMode body div:empty[style*="left:"][style*="top:"][style*="width:"][style*="height:"] {
   outline: none !important;
