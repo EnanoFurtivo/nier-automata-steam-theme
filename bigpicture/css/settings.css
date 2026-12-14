@@ -688,7 +688,8 @@ div:has(> [role="radiogroup"]) > .settings_SettingsDialogBodyText::after {
   filter: none !important;
 }
 button._guvuNVRL_FatButton :is(._guvuNVRL_Label, ._guvuNVRL_Details, svg) { color: inherit !important; }
-button._guvuNVRL_FatButton ._guvuNVRL_Details { opacity: 0.75; }
+button._guvuNVRL_FatButton._guvuNVRL_FatButtonFocus ._guvuNVRL_Details,
+button._guvuNVRL_FatButton.gpfocus ._guvuNVRL_Details { opacity: 0.82; }
 ._guvuNVRL_Highlight { color: inherit !important; }
 ._zzZzSSlx_BuildInfo,
 ._zzZzSSlx_BuildInfo *,
@@ -788,6 +789,8 @@ button._guvuNVRL_FatButton ._guvuNVRL_Details { opacity: 0.75; }
   background: var(--nier-strip-hi) !important;
   filter: drop-shadow(3px 4px 0 rgba(74, 71, 64, 0.25)) !important;
 }
+._C0tg64pn_CardinalButtonGroup.gpfocus ._C0tg64pn_CardinalButtonGroupButton:not(._C0tg64pn_SelectedBinding) > div { color: var(--nier-ink-soft) !important; }
+svg._C0tg64pn_GamepadPreview { color: var(--nier-ink) !important; }
 ._C0tg64pn_MouseCenterImage svg [stroke]:not([stroke="none"]) { stroke: var(--nier-ink) !important; }
 ._C0tg64pn_MouseCenterImage svg path[fill]:not([fill="none"]) { fill: var(--nier-ink) !important; }
 ._C0tg64pn_MouseCenterImage svg rect { fill: var(--nier-ink-soft) !important; stroke: var(--nier-ink-soft) !important; }
