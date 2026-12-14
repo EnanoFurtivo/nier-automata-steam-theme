@@ -134,6 +134,15 @@ the same way first does.
   cards the ink bar, every discount salmon, calendar media printed, 0 console errors. Fixed after
   it: a focused calendar day had no frame on screen (computed, but covered): Valve zooms its
   picture 5% on focus, past the day's edge; the zoom is now clipped to the day.
+- 2026-12-14, Steam Deck (stable), main ed7b823 (a8289bf, the coverage pages), 0 off-palette
+  and one mark per step on /specials/, /developer/valve and /points/shop: the specials title
+  with the ghost copy, its headings and opaque subtitles; the creator header on paper with ink
+  marks and Follow a strip with rules (the buy buttons' rest look); no black band. The DLC and
+  the package (NieR, rated 17+) stopped at the age check (themed), so they were not seen.
+  Changed after it: a sale heading with its subtitle beside it had no hairline (the heading is
+  shrink-wrapped in that row): the hairline runs on after the subtitle. Kept: on the Deck's
+  signed-in specials an event section is a "Recommended sale event" heading with the event's
+  name under it, mixed case: the name is the card's title, as a game's name is.
 - 2026-12-14, Steam Deck (stable), main 3c80770 (61bed62), 0 off-palette: one ring or ink
   bar at each step of the app page's walk (both columns) and of the home calendar. From the
   report button on, div#FeatureTarget_points-shop-items keeps .gpfocus and draws nothing (box
@@ -259,5 +268,7 @@ about, login.
 - The ProtonDB plugin's badge floats over the app page: another plugin's, left alone.
 - The d-pad traces on the TV moved only partly (the probe opened a new virtual pad for each
   press); a trace with one pad held open would confirm every focus state live.
-- Not seen live yet: the coverage pages (above), the tag page's subtitle (the RPG category has none), Steam's 5% zoom on a focused
+- Not seen live yet: a DLC page's notice and features' icons, the bundle and sub pages (NieR's
+  are behind the age check: Portal 2's DLC, app 104600, is not), the charts and sale pages,
+  the tag page's subtitle (the RPG category has none), Steam's 5% zoom on a focused
   day (not seen to fire), the app page's recommendation and creator links framed.
