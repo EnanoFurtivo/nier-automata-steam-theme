@@ -513,6 +513,8 @@ svg[class~="SVGIcon_DoubleArrow"] :is(polyline, line, path) {
 .chattabs_CloseButton svg * { fill: currentColor !important; stroke: currentColor !important; }
 .chattabs_ChatTab .chattabs_CloseButton { color: var(--nier-ink) !important; }
 .chattabs_ChatTab.chattabs_Active .chattabs_CloseButton { color: var(--nier-paper-hi) !important; }
+/* Steam paints the svg itself white: it takes the button's ink / cream, like its lines */
+.chattabs_CloseButton svg { color: inherit !important; }
 .chattabs_ChatTab .chattabs_CloseButton svg :is(line, path) { stroke: var(--nier-ink) !important; }
 .chattabs_ChatTab.chattabs_Active .chattabs_CloseButton svg :is(line, path) { stroke: var(--nier-paper-hi) !important; }
 /* a tab with unread messages: a salmon square, Steam's glow off */

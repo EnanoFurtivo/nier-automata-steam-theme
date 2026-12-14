@@ -414,6 +414,7 @@ svg[class~="SVGIcon_DoubleArrow"] :is(polyline, line, path) {
 .chattabs_CloseButton svg * { fill: currentColor !important; stroke: currentColor !important; }
 .chattabs_ChatTab .chattabs_CloseButton { color: var(--nier-ink) !important; }
 .chattabs_ChatTab.chattabs_Active .chattabs_CloseButton { color: var(--nier-paper-hi) !important; }
+.chattabs_CloseButton svg { color: inherit !important; }
 .chattabs_ChatTab .chattabs_CloseButton svg :is(line, path) { stroke: var(--nier-ink) !important; }
 .chattabs_ChatTab.chattabs_Active .chattabs_CloseButton svg :is(line, path) { stroke: var(--nier-paper-hi) !important; }
 .chattabs_UnreadGlow { background: none !important; box-shadow: none !important; }
