@@ -79,10 +79,10 @@ html:root {
   border-bottom: 1px solid var(--nier-ink);
   color: var(--nier-title);
   font-size: 30px;
-  font-weight: 300;
-  letter-spacing: 0.3em;
+  font-weight: var(--nier-title-weight);
+  letter-spacing: var(--nier-title-track);
   line-height: 1.3;
-  text-shadow: -10px 7px 0 rgba(74, 71, 64, 0.18);
+  text-shadow: var(--nier-title-ghost);
   background:
     linear-gradient(var(--nier-ink), var(--nier-ink)) left 13px / 13px 13px no-repeat,
     repeating-linear-gradient(90deg, rgba(74, 71, 64, 0.55) 0 1px, transparent 1px 22px) left bottom / 100% 6px no-repeat;
@@ -450,10 +450,10 @@ html body img._xfZ18oWU_CurrentGameLogo {
   position: relative;
   padding-left: 26px !important;
   color: var(--nier-title) !important;
-  font-weight: 300 !important;
-  letter-spacing: 0.12em !important;
+  font-weight: var(--nier-title-weight) !important;
+  letter-spacing: var(--nier-title-track) !important;
   background: linear-gradient(var(--nier-ink), var(--nier-ink)) left calc(0.5lh - 6px) / 12px 12px no-repeat !important;
-  text-shadow: -8px 6px 0 rgba(74, 71, 64, 0.18) !important;
+  text-shadow: var(--nier-title-ghost) !important;
 }
 ._xfZ18oWU_AppColumnContent [class~="_1wBkhCdENmqPO3srTfk8wb"] { color: var(--nier-ink-soft) !important; }
 ._xfZ18oWU_AppColumnContent [class~="vJoi89k1UUR_Bs4fH6ZHG"] {
