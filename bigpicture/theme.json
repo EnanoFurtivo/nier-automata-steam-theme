@@ -184,6 +184,9 @@
         "Yes": {
           "css/keyboard.css": [
             "bigpicture"
+          ],
+          "css/deck/keyboard.css": [
+            "bigpicture"
           ]
         },
         "No": {}
