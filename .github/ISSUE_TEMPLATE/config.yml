@@ -1,0 +1,9 @@
+# Issue forms only: they carry the privacy reminder for screenshots.
+blank_issues_enabled: false
+contact_links:
+  - name: Contributing guide
+    url: https://github.com/EnanoFurtivo/nier-automata-steam-theme/blob/main/CONTRIBUTING.md
+    about: How to build, test and open a pull request.
+  - name: CSS Loader documentation
+    url: https://docs.deckthemes.com/
+    about: Installing CSS Loader and themes, and problems with CSS Loader itself.

@@ -1,0 +1,235 @@
+# Checks for pull requests (CONTRIBUTING.md; shared/docs/DEVELOPMENT.md, "Pull requests").
+#
+# Pull requests go to main. A pull request may touch several areas (shared/dev/area_check.py
+# says which area owns each path; .github/CODEOWNERS routes the review by the same areas):
+#
+#   checks  a pull request to main, or to one of the maintainers' area branches (rare): the
+#           areas it touches, as a notice; then combine.yml's checks on the pull request merged
+#           into main: privacy check, offline tests, both package checks, and the rebuild with
+#           DeckThemes' stable.json, where a css/ mismatch fails if a touched area owns the file
+#           and warns otherwise. To an area branch it also runs area_check against main and
+#           merges, locally, into main first, as combine.yml does after the merge.
+#   beta    a pull request to beta-bigpicture or beta-desktop: beta.yml's checks for a push to
+#           that branch, on the pull request merged into it. A beta branch never reaches main
+#           through combine.yml (a maintainer promotes it by hand), so nothing is merged into
+#           main here, and beta.yml's sync job (the bot merging main into the beta branches)
+#           has no counterpart for a pull request.
+#
+# The event is `pull_request`: the pull request's code runs with a read-only token and no
+# secrets, and no step writes to GitHub (no push, no labels).
+name: Pull request checks
+
+on:
+  pull_request:
+    # main, the area branches of combine.yml and the beta branches of beta.yml's sync matrix
+    # (shared/tests/test_pr_workflow.py keeps these equal)
+    branches:
+      [main, bigpicture, desktop, storepages-bigpicture, storepages-desktop, deck, shared, audio,
+       beta-bigpicture, beta-desktop]
+    # edited: a new base branch (Edit, next to the title) runs the checks again
+    types: [opened, synchronize, reopened, edited]
+
+permissions:
+  contents: read
+
+# A new push to (or edit of) the same pull request replaces the run in progress.
+concurrency:
+  group: pr-checks-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Checks
+    if: ${{ !startsWith(github.base_ref, 'beta-') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BASE: ${{ github.base_ref }}
+    steps:
+      - name: Check out the pull request merged into its base branch (full history)
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Install Pillow (gallery tests)
+        id: setup
+        run: python -m pip install --quiet pillow
+
+      # Every check runs even if an earlier one failed, so one push reports all of them (as in
+      # beta.yml); the checks after the merge into main need it.
+      - name: Areas the pull request touches
+        id: areas
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: |
+          # HEAD is the pull request merged into BASE; compared with main, as combine.yml does
+          areas=$(git -c core.quotepath=off diff --name-only --no-renames origin/main...HEAD \
+                  | python shared/dev/area_check.py --owners | cut -f1 | sort -u | paste -sd ' ' -)
+          echo "areas=$areas" >> "$GITHUB_OUTPUT"
+          echo "::notice title=Areas touched::${areas:-none} (review by area: .github/CODEOWNERS)"
+          echo "Areas touched: ${areas:-none}" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: "Area branch only: it changes only its own area"
+        # Rare: pull requests go to main. Against origin/main, as combine.yml checks the branch
+        # after the merge (against the area branch, a pull request started from main would be
+        # charged with every commit of main the area branch has not merged yet).
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' && github.base_ref != 'main' }}
+        run: python shared/dev/area_check.py "$BASE" origin/main
+
+      - name: "Area branch only: merge into main (--no-ff, local only: nothing is pushed)"
+        id: merge
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' && github.base_ref != 'main' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          area_sha=$(git rev-parse HEAD)
+          git checkout -q -B main origin/main
+          if git merge-base --is-ancestor "$area_sha" HEAD; then
+            echo "::notice::$BASE ($area_sha) is already in main: nothing to merge"
+          elif ! git merge --no-ff --no-edit -m "Merge area branch '$BASE' into main" "$area_sha"; then
+            echo "::error::the pull request, merged into $BASE, does not merge into main: merge origin/main into your branch, resolve the conflicts and push again"
+            exit 1
+          fi
+          git log --oneline -1
+
+      - name: "Privacy check (generic patterns only: CI has no local denylist)"
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' && steps.merge.outcome != 'failure' }}
+        run: python -m shared.dev.tools.privacy_check
+
+      - name: "Offline tests (no Steam, no local css_translations.json)"
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' && steps.merge.outcome != 'failure' }}
+        env:
+          # the tests that need the translations skip themselves without the file
+          NIER_TRANSLATIONS: /nonexistent/css_translations.json
+        run: python -m unittest $(ls shared/tests/test_*.py | sed 's#/#.#g; s#\.py$##')
+
+      - name: "Package both themes (store checks, 10 MiB limits)"
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' && steps.merge.outcome != 'failure' }}
+        run: |
+          python shared/dev/package.py --theme bigpicture --check
+          python shared/dev/package.py --theme desktop --check
+
+      - name: "Builds reproduce the committed CSS (DeckThemes stable.json)"
+        # combine.yml's step 3d, with the areas the pull request touches in place of the pushed
+        # branch: a mismatching css/ file is an error if a touched area owns it, a warning
+        # otherwise; class names missing from the translations fail if a touched area builds
+        # part of that theme. No translations (network error): warning, not checked.
+        if: ${{ !cancelled() && steps.areas.outcome == 'success' && steps.merge.outcome != 'failure' }}
+        env:
+          AREAS: ${{ steps.areas.outputs.areas }}
+        run: |
+          touched() { case " $AREAS " in *" $1 "*) return 0 ;; esac; return 1; }
+          stable="$RUNNER_TEMP/stable.json"
+          if ! curl -fsSL --retry 3 --max-time 60 -o "$stable" https://api.deckthemes.com/stable.json; then
+            echo "::warning::could not download DeckThemes stable.json: build reproducibility not checked"
+            exit 0
+          fi
+          export NIER_TRANSLATIONS="$stable"
+          changed="$RUNNER_TEMP/changed.tsv"
+          status=0
+          for theme in bigpicture desktop; do
+            built=ok
+            python "$theme/dev/build.py" || built=failed
+            git -c core.quotepath=off status --porcelain=v1 --untracked-files=all -- "$theme/css" \
+              | cut -c4- | python shared/dev/area_check.py --owners > "$changed"
+            if [ "$built" = ok ] && [ ! -s "$changed" ]; then
+              echo "$theme: css/ matches a fresh build"
+            fi
+            while IFS=$'\t' read -r owner path; do
+              msg="$path does not match a fresh build with DeckThemes stable.json"
+              if touched "$owner"; then
+                echo "::error::$msg: rebuild with python3 $theme/dev/build.py (NIER_TRANSLATIONS=<stable.json> if CSS Loader's copy is older) and push again"
+                status=1
+              else
+                echo "::warning::$msg (area $owner, which this pull request does not touch)"
+              fi
+            done < "$changed"
+            if [ "$built" = failed ]; then
+              msg="$theme/dev/build.py found class names that are not in DeckThemes stable.json (listed above)"
+              builders="$theme storepages-$theme"
+              if [ "$theme" = bigpicture ]; then builders="$builders deck"; fi
+              owns=no
+              for a in $builders; do
+                if touched "$a"; then owns=yes; fi
+              done
+              if [ "$owns" = yes ]; then
+                echo "::error::$msg"
+                status=1
+              else
+                echo "::warning::$msg (this pull request touches none of the areas that build $theme)"
+              fi
+            fi
+            git checkout -q -- "$theme/css"
+            git clean -fdq -- "$theme/css"
+          done
+          exit $status
+
+  beta:
+    name: Beta checks
+    if: startsWith(github.base_ref, 'beta-')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BRANCH: ${{ github.base_ref }}
+      # CSS Loader fetches this file instead of stable.json while the Steam beta is active
+      TRANSLATIONS_URL: https://api.deckthemes.com/beta.json
+    steps:
+      - name: Check out the pull request merged into its base branch (full history)
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Install Pillow (gallery tests)
+        id: setup
+        run: python -m pip install --quiet pillow
+
+      # beta.yml's checks job. Every check runs even if an earlier one failed.
+      - name: "1. The branch only changes its theme's folder"
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: python shared/dev/area_check.py "$BRANCH" origin/main
+
+      - name: "2. Privacy check (generic patterns only: CI has no local denylist)"
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: python -m shared.dev.tools.privacy_check
+
+      - name: "3. Offline tests (no Steam, no local css_translations.json)"
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        env:
+          # the tests that need the translations skip themselves without the file
+          NIER_TRANSLATIONS: /nonexistent/css_translations.json
+        run: python -m unittest $(ls shared/tests/test_*.py | sed 's#/#.#g; s#\.py$##')
+
+      - name: "4. Package the theme (store checks, 10 MiB limits)"
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: python shared/dev/package.py --theme "${BRANCH#beta-}" --check
+
+      - name: "5. The build reproduces the committed CSS (DeckThemes beta.json)"
+        # Same rule as beta.yml: the whole theme's css/ must match a build with the translations
+        # CSS Loader uses on the beta client. No translations (network error): warning.
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: |
+          theme=${BRANCH#beta-}
+          translations="$RUNNER_TEMP/beta.json"
+          if ! curl -fsSL --retry 3 --max-time 60 -o "$translations" "$TRANSLATIONS_URL"; then
+            echo "::warning::could not download $TRANSLATIONS_URL: build reproducibility not checked"
+            exit 0
+          fi
+          export NIER_TRANSLATIONS="$translations"
+          if python "$theme/dev/build.py" && [ -z "$(git status --porcelain -- "$theme/css")" ]; then
+            echo "$theme: css/ matches a fresh build"
+          else
+            git status --short -- "$theme/css"
+            echo "::error::$theme/css does not match a fresh build with DeckThemes beta.json (or it has unknown class names): rebuild with NIER_TRANSLATIONS=<beta.json> python3 $theme/dev/build.py and push again"
+            exit 1
+          fi
