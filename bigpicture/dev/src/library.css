@@ -332,6 +332,40 @@ body { color: var(--nier-ink) !important; }
 ._LLGUZIsx_GameCapsule svg { fill: currentColor !important; }
 ._LLGUZIsx_GameCapsule.gpfocus { background: var(--nier-ink) !important; }
 ._LLGUZIsx_GameCapsule.gpfocus :where(div, span) { color: var(--nier-paper-hi) !important; }
+/* Novedades › "Actualizada recientemente en este dispositivo" (the games that just updated):
+   Steam's white heading (1.6:1 on the paper), white names and translucent white cards with
+   coloured update types. The heading in ink like the other section headings; each card an
+   option bar (a major update the darker strip), its name ink, the update line and sizes in
+   soft ink over a hairline; focused, the ink bar with cream text */
+.recentlycompleted_RecentlyCompleted .recentlycompleted_Header {
+  color: var(--nier-ink) !important;
+  font-size: 15px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.16em !important;
+  text-transform: uppercase;
+}
+.recentlycompleted_RecentlyCompletedItem {
+  background: var(--nier-strip) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.recentlycompleted_RecentlyCompletedItem.recentlycompleted_MajorUpdate { background: var(--nier-strip-hi) !important; }
+.recentlycompleted_RecentlyCompletedItem .recentlycompleted_GameName { color: var(--nier-ink) !important; }
+.recentlycompleted_RecentlyCompletedItem .recentlycompleted_BottomSection {
+  background-color: transparent !important;
+  border-top: 1px solid var(--nier-line);
+}
+.recentlycompleted_RecentlyCompletedItem :is(.recentlycompleted_PatchNotes, .recentlycompleted_DownloadInfo) { color: var(--nier-ink-soft) !important; }
+.recentlycompleted_RecentlyCompletedItem :is(.recentlycompleted_EventType, .recentlycompleted_Bytes) { color: var(--nier-ink) !important; }
+.recentlycompleted_RecentlyCompletedItem.gpfocus {
+  background: var(--nier-ink) !important;
+  box-shadow: var(--nier-shadow) !important;
+  transform: none !important;
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1 !important;
+}
+.recentlycompleted_RecentlyCompletedItem.gpfocus :is(.recentlycompleted_GameName, .recentlycompleted_PatchNotes,
+  .recentlycompleted_DownloadInfo, .recentlycompleted_EventType, .recentlycompleted_Bytes) { color: var(--nier-paper-hi) !important; }
+.recentlycompleted_RecentlyCompletedItem.gpfocus .recentlycompleted_BottomSection { border-top-color: rgba(236, 230, 210, 0.35); }
 /* --- Amigos tab: headings, names and counts in ink, Steam's blue-grey cards become
    option bars, the focused card the ink bar --------------------------------------------- */
 .gamepadhomefriends_LibraryHomeFriends,
