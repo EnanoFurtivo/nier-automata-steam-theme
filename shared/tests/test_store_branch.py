@@ -3,6 +3,7 @@ repo laid out like this one (theme folder with fonts/, art/ and LICENSE symlinke
 copies)."""
 import json
 import os
+import re
 import shutil
 import subprocess
 import tempfile
@@ -41,6 +42,12 @@ class StoreBranchTests(unittest.TestCase):
         for rel in ("theme.json", "NOTICE.txt", "dev/build.py"):
             os.makedirs(os.path.dirname(os.path.join(self.root, rel)), exist_ok=True)
             shutil.copyfile(THEME / rel, os.path.join(self.root, rel))
+        # pin the copy at v1.0.0: the version tests must not depend on the real theme's version
+        manifest = os.path.join(self.root, "theme.json")
+        with open(manifest, encoding="utf-8") as fh:
+            text = fh.read()
+        with open(manifest, "w", encoding="utf-8") as fh:
+            fh.write(re.sub(r'("version"\s*:\s*)"[^"]*"', r'\1"v1.0.0"', text, count=1))
         shutil.copytree(THEME / "css", os.path.join(self.root, "css"))
         for name, target in (("fonts", "../shared/fonts"), ("art", "../shared/art"), ("LICENSE", "../LICENSE")):
             os.symlink(target, os.path.join(self.root, name))

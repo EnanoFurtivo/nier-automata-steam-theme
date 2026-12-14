@@ -1,4 +1,6 @@
 """shared/dev/area_check.py: which branch owns which path, and the diff it checks."""
+import contextlib
+import io
 import os
 import subprocess
 import tempfile
@@ -64,6 +66,10 @@ class DiffTests(unittest.TestCase):
     def git(self, *args):
         subprocess.run(["git", *args], check=True, capture_output=True)
 
+    def check(self, area):
+        with contextlib.redirect_stdout(io.StringIO()):
+            return area_check.main([area, "main"])
+
     def write(self, rel, text):
         os.makedirs(os.path.dirname(rel), exist_ok=True)
         with open(rel, "w", encoding="utf-8") as fh:
@@ -72,13 +78,13 @@ class DiffTests(unittest.TestCase):
     def test_own_change_passes(self):
         self.write("bigpicture/b.css", "c\n")
         self.git("commit", "-q", "-am", "own")
-        self.assertEqual(area_check.main(["bigpicture", "main"]), 0)
+        self.assertEqual(self.check("bigpicture"), 0)
 
     def test_move_out_of_shared_is_caught(self):
         self.git("mv", "shared/a.txt", "bigpicture/a.txt")
         self.git("commit", "-q", "-m", "move")
         self.assertIn("shared/a.txt", area_check.changed_paths("main"))
-        self.assertEqual(area_check.main(["bigpicture", "main"]), 1)
+        self.assertEqual(self.check("bigpicture"), 1)
 
     def test_changes_from_merged_main_are_not_counted(self):
         self.git("checkout", "-q", "main")
@@ -86,7 +92,7 @@ class DiffTests(unittest.TestCase):
         self.git("commit", "-q", "-am", "shared change on main")
         self.git("checkout", "-q", "bigpicture")
         self.git("merge", "-q", "--no-edit", "main")
-        self.assertEqual(area_check.main(["bigpicture", "main"]), 0)
+        self.assertEqual(self.check("bigpicture"), 0)
 
 
 if __name__ == "__main__":
