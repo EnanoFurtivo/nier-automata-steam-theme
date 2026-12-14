@@ -42,10 +42,14 @@
 .gamepadpagedsettings_PagedSettingsDialog_PageListItem {
   position: relative;
   --nier-fh: 36px;
-  height: var(--nier-fh) !important;
+  /* 36px bars; a title longer than the column (Control › Calibración: "Configuraciones de
+     respuesta háptica" in a 20% column, other languages, the Deck's 1280px) wraps onto a
+     second line in a taller bar instead of being cut at the column's edge */
+  height: auto !important;
   min-height: var(--nier-fh) !important;
   margin: 0 0 calc(var(--nier-fh) * 0.22) !important;
-  padding: 0 12px !important;
+  padding: 6px 12px !important;
+  box-sizing: border-box;
   /* a lighter bar than the content rows: the vignette already darkens this column, so it
      lands on NieR's ~#ada693 on screen */
   background: rgba(128, 119, 106, 0.35) !important;
@@ -62,6 +66,8 @@
   transform: none !important;
   padding: 0 !important;
   width: auto !important;
+  min-width: 0;
+  flex: 1 1 auto;
   display: flex;
   align-items: center;
 }
@@ -80,6 +86,10 @@
   font-weight: 400 !important;
   letter-spacing: 0.04em;
   margin: 0 !important;
+  /* Steam's list is nowrap; Propiedades keeps its one-line ellipsis (below) */
+  white-space: normal;
+  min-width: 0;
+  line-height: 1.25;
 }
 /* page you are on, while the focus is in the page on the right: a softer ink bar that
    keeps a faded cursor */
