@@ -3,6 +3,7 @@ import contextlib
 import io
 import json
 import os
+import re
 import tempfile
 import unittest
 from collections import Counter
@@ -58,6 +59,68 @@ BETA = {
 }
 
 
+# A second pair: the stable build still uses the PREVIOUS hash of the menu lists
+# (module 11, the Steam-button menu; the latest hash names module 22), and a news
+# row whose HoversEnabled class Rolldown inlined where the JS uses it, its only
+# rule rewritten with custom properties (no CSS rule to align).
+MENU_ROW_TRANSLATIONS = {
+    "mm_Item": ["_mm_Item", "mainmenu_Item", "_2ItemOld0000000000000b", "_1ItemNew0000000000000d"],
+    "mm_ItemLabel": ["_mm_ItemLabel", "mainmenu_ItemLabel", "_3LabelOld000000000000c",
+                     "_2LabelNew000000000000e"],
+    "mm_Menu": ["_mm_Menu", "mainmenu_Menu", "_1MenuOld0000000000000a"],
+    "row_Container": ["_row_Container", "newsrow_Container", "_1RowContainer00000000f"],
+    "row_HoversEnabled": ["_row_HoversEnabled", "newsrow_HoversEnabled", "_278jFDApipeB4kFsi44_F5"],
+    "row_Image": ["_row_Image", "newsrow_Image", "_1RowImage000000000000g"],
+    "row_Title": ["_row_Title", "newsrow_Title", "_1RowTitle000000000000h"],
+}
+
+MENU_ROW_STABLE = {
+    "library.js": '(()=>{var m={11:(e=>{e.exports={Menu:"_1MenuOld0000000000000a",'
+                  'Item:"_2ItemOld0000000000000b",ItemLabel:"_3LabelOld000000000000c"}}),'
+                  '22:(e=>{e.exports={Item:"_1ItemNew0000000000000d",'
+                  'ItemLabel:"_2LabelNew000000000000e"}}),'
+                  '33:(e=>{e.exports={Container:"_1RowContainer00000000f",'
+                  'HoversEnabled:"_278jFDApipeB4kFsi44_F5",Image:"_1RowImage000000000000g",'
+                  'Title:"_1RowTitle000000000000h"}}),'
+                  '44:((e,t,n)=>{var Ta=n(33),Ia=n.n(Ta);function R(e){const $a=e.drag;'
+                  'return(0,s.jsx)("div",{className:(0,g.A)(Ia().Container,!$a&&Ia().HoversEnabled),'
+                  'children:[(0,s.jsx)("div",{className:Ia().Image}),'
+                  '(0,s.jsx)("div",{className:Ia().Title})]})}})}})();',
+    "css/library.css": "._1MenuOld0000000000000a{width:240px;height:100%}"
+                       "._1MenuOld0000000000000a ._2ItemOld0000000000000b{height:48px;display:flex}"
+                       "._2ItemOld0000000000000b ._3LabelOld000000000000c{font-size:18px;margin-left:16px}"
+                       "._1ItemNew0000000000000d{padding:4px;border-radius:6px}"
+                       "._1ItemNew0000000000000d ._2LabelNew000000000000e{font-size:14px}"
+                       "._1ItemNew0000000000000d:hover{background:red}"
+                       "._1RowContainer00000000f{display:flex;position:relative}"
+                       "._1RowContainer00000000f._278jFDApipeB4kFsi44_F5:hover ._1RowImage000000000000g"
+                       "{transform:scale(.98);filter:blur(3px)}"
+                       "._1RowImage000000000000g{width:100%;transform:none}"
+                       "._1RowTitle000000000000h{font-size:12px;color:#fff}",
+}
+
+MENU_ROW_BETA = {
+    "library.js": 'import"./css/chunk~b.css";import{t as e}from"./chunk~b.js";',
+    "chunk~b.js": "var mm=`betaMenu001-`,io=`betaItemOld-`,lo=`betaLabOld0-`,inw=`betaItemNew-`,"
+                  "lnw=`betaLabNew0-`,hZi=`mWdRow00001-`,img=`imgRow00001-`,ttl=`ttlRow00001-`;"
+                  "function M(){return j(`div`,{className:mm,children:j(`div`,{className:U(io,inw),"
+                  "children:[j(`span`,{className:lo}),j(`span`,{className:lnw})]})})}"
+                  "function R(e){let oe=e.drag;return j(`div`,{className:U(hZi,!oe&&`kf0Hover0001-`),"
+                  "children:[j(`div`,{className:img}),j(`div`,{className:ttl})]})}export{M as m,R as t};",
+    "css/chunk~b.css": ".betaMenu001-{height:100%;width:240px}"
+                       ".betaMenu001- .betaItemOld-{display:flex;height:48px}"
+                       ".betaItemOld- .betaLabOld0-{margin-left:16px;font-size:18px}"
+                       ".betaItemNew-{border-radius:6px;padding:4px}"
+                       ".betaItemNew- .betaLabNew0-{font-size:14px}"
+                       ".betaItemNew-:hover{background:red}"
+                       ".mWdRow00001-{position:relative;display:flex}"
+                       ".mWdRow00001-.kf0Hover0001-:hover{--row-image-transform:scale(.98);"
+                       "--row-image-filter:blur(3px)}"
+                       ".imgRow00001-{width:100%;transform:var(--row-image-transform)}"
+                       ".ttlRow00001-{color:#fff;font-size:12px}",
+}
+
+
 def write_tree(root, files):
     for rel, text in files.items():
         path = os.path.join(root, rel)
@@ -102,6 +165,83 @@ class MatchTests(unittest.TestCase):
         self.assertEqual(out["abc_Gone"], TRANSLATIONS["abc_Gone"])
 
 
+class PreviousAndUsageTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        with tempfile.TemporaryDirectory() as tmp:
+            stable, beta = os.path.join(tmp, "stable"), os.path.join(tmp, "beta")
+            write_tree(stable, MENU_ROW_STABLE)
+            write_tree(beta, MENU_ROW_BETA)
+            cls.result = bm.match(bm.Build(stable), bm.Build(beta), MENU_ROW_TRANSLATIONS)
+
+    def test_previous_hash_the_stable_build_uses_is_mapped(self):
+        report = self.result.report
+        self.assertEqual(report["_2ItemOld0000000000000b"],
+                         {"beta": "betaItemOld-", "via": "css", "previous": True})
+        self.assertEqual(report["_3LabelOld000000000000c"]["beta"], "betaLabOld0-")
+        self.assertEqual(report["_1ItemNew0000000000000d"], {"beta": "betaItemNew-", "via": "css"})
+        self.assertEqual(self.result.stats["previous mapped"], 2)
+
+    def test_previous_hashes_go_to_the_hash_map_not_the_translations(self):
+        self.assertEqual(self.result.mapping["_2ItemOld0000000000000b"], "betaItemOld-")
+        out = bm.extend(MENU_ROW_TRANSLATIONS, self.result.mapping)
+        self.assertEqual(out["mm_Item"], MENU_ROW_TRANSLATIONS["mm_Item"] + ["betaItemNew-"])
+
+    def test_inlined_class_is_mapped_from_its_js_site_and_compound_selector(self):
+        self.assertEqual(self.result.report["_278jFDApipeB4kFsi44_F5"],
+                         {"beta": "kf0Hover0001-", "via": "js+compound", "was": "no rule"})
+        self.assertEqual(self.result.stats["current mapped via"]["js+compound"], 1)
+
+
+class UsageTests(unittest.TestCase):
+    def test_webpack_reads_resolve_the_closest_import(self):
+        js = "var a=r(1),b=r.n(a);f(b().K,a.Q);function g(){var a=r(2);return a.K+a.Z}"
+        modules = {"1": {"K": "hashK1", "Q": "hashQ1"}, "2": {"K": "hashK2"}}
+        reads = bm.webpack_reads(js, modules, lambda h: h.startswith("hash"))
+        self.assertEqual([h for _, _, h in reads], ["hashK1", "hashQ1", "hashK2"])
+
+    def test_esm_reads_inline_strings_and_bound_names(self):
+        js = ("var a=`h1-`,b=\"h2-\",c=`x`;f(a,`h3-`,c,\"h2-\");d.a;export{a as q};"
+              "var e=`h4-`,e=`h5-`;g(e)")
+        reads = bm.esm_reads(js, lambda h: h.startswith("h"))
+        self.assertEqual([h for _, _, h in reads], ["h1-", "h3-", "h2-"])
+
+    @staticmethod
+    def shapes(js, pattern):
+        reads = [(m.start(), m.end(), m.group(1)) for m in re.finditer(pattern, js)]
+        return {(h, side, other): shape for h, side, shape, other in bm.site_relations(js, reads)}
+
+    def test_one_site_has_one_shape_in_webpack_and_rolldown_output(self):
+        stable = self.shapes('return(0,s.jsx)("div",{className:(0,g.A)(Ia().A,!$a&&Ia().B),'
+                             'children:x})', r"Ia\(\)\.(\w+)")
+        beta = self.shapes("return j(`div`,{className:U(hZi,!oe&&`kf0-`),children:x})",
+                           r"(hZi|`kf0-`)")
+        self.assertEqual(stable["A", ">", "B"], beta["hZi", ">", "`kf0-`"])
+
+    def test_context_tells_swapped_branches_apart(self):
+        # the minifier may invert a condition and swap the branches
+        stable = self.shapes("x=c!=1?Ia().A:Ia().B;", r"Ia\(\)\.(\w+)")
+        beta = self.shapes("x=c==1?b:a;", r"\b(a|b)\b(?!=)")
+        self.assertNotEqual(stable["A", ">", "B"], beta["b", ">", "a"])
+
+    def test_compound_index_needs_the_other_classes_known(self):
+        idx = bm.compound_index({".a.b:hover", ".a.c", ".gpfocus.a"},
+                                lambda n: n != "gpfocus", {"a": "A"}.get)
+        self.assertEqual(idx, {".A.?:hover": {"b"}, ".A.?": {"c"}})
+
+    def test_usage_takes_one_named_class_never_a_guess(self):
+        tie = {"beta": None, "why": "tie", "candidates": [["t1", 2, True], ["t2", 2, True]]}
+        self.assertEqual(bm.usage_entry(tie, {"js": Counter({"t2": 3})}),
+                         {"beta": "t2", "via": "js", "was": "tie"})
+        outside = bm.usage_entry(tie, {"js": Counter({"t3": 1})})  # not one of the tied
+        self.assertEqual((outside["beta"], outside["why"], outside["usage"]), (None, "tie", [["t3", 1]]))
+        lost = {"beta": None, "why": "no rule"}
+        self.assertEqual(bm.usage_entry(lost, {"js": Counter({"t": 1}), "compound": Counter({"t": 2})}),
+                         {"beta": "t", "via": "js+compound", "was": "no rule"})
+        split = bm.usage_entry(lost, {"js": Counter({"t": 1}), "compound": Counter({"u": 1})})
+        self.assertEqual((split["beta"], sorted(split["usage"])), (None, [["t", 1], ["u", 1]]))
+
+
 class DecisionTests(unittest.TestCase):
     def test_tie_between_used_copies_is_left_unmapped(self):
         votes = {"s": Counter({"t1": 2, "t2": 2, "dead": 5})}
@@ -143,6 +283,19 @@ class TranslateTests(unittest.TestCase):
                          ".c1eo-{transition:.5s}[class~=\"c1eo-\"]{}"
                          ":is(.c1eo-,[class~='_2w9TpQwxU7vcwaAbf3KGv_']){}.gpfocus{}")
 
+    def test_hash_map_rewrites_quoted_attribute_values(self):
+        mapping = bm.loader_map({"u": ["mainmenu_Item", "_2w9Tp00000000000000a",
+                                       "_1LoZD00000000000000b", "c1eo-"]})
+        hashes = {"_2w9Tp00000000000000a": "K8qC-", "_1LoZD00000000000000b": "c1eo-"}
+        css = (":is(.mainmenu_Item,[class~='_2w9Tp00000000000000a']){}"
+               "[class*=\"_2w9Tp00000000000000a\"]{}[class^='_3Unknown000000000000c']{}"
+               "._2w9Tp00000000000000a{}")
+        self.assertEqual(bm.translate_css(css, mapping, hashes),
+                         ":is(.c1eo-,[class~='K8qC-']){}[class*=\"K8qC-\"]{}"
+                         "[class^='_3Unknown000000000000c']{}.c1eo-{}")
+        # CSS Loader alone leaves the single-quoted fallback as it is
+        self.assertIn("[class~='_2w9Tp00000000000000a']", bm.translate_css(css, mapping))
+
     def test_translate_dir_copies_tree(self):
         with tempfile.TemporaryDirectory() as tmp:
             src, out = os.path.join(tmp, "css"), os.path.join(tmp, "out")
@@ -165,6 +318,26 @@ class TranslateTests(unittest.TestCase):
                 self.assertEqual(bm.main(args), 0)
             with open(out, encoding="utf-8") as fh:
                 self.assertEqual(json.load(fh)["def_Card"][-1], "CardLive000-")
+
+    def test_cli_hash_map_carries_previous_hashes_through_translate(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            def at(name):
+                return os.path.join(tmp, name)
+            write_tree(at("stable"), MENU_ROW_STABLE)
+            write_tree(at("beta"), MENU_ROW_BETA)
+            write_tree(tmp, {"t.json": json.dumps(MENU_ROW_TRANSLATIONS), "css/mainmenu.css":
+                             ":is(.mainmenu_Item,[class~='_2ItemOld0000000000000b']){}"})
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(bm.main(["map", "--stable", at("stable"), "--beta", at("beta"),
+                                          "--translations", at("t.json"), "--out", at("local.json"),
+                                          "--hash-map", at("hashes.json")]), 0)
+                self.assertEqual(bm.main(["translate", "--translations", at("local.json"),
+                                          "--hash-map", at("hashes.json"), "--src", at("css"),
+                                          "--out", at("out")]), 0)
+            with open(at("hashes.json"), encoding="utf-8") as fh:
+                self.assertEqual(json.load(fh)["_2ItemOld0000000000000b"], "betaItemOld-")
+            with open(os.path.join(tmp, "out", "mainmenu.css"), encoding="utf-8") as fh:
+                self.assertEqual(fh.read(), ":is(.betaItemNew-,[class~='betaItemOld-']){}")
 
 
 if __name__ == "__main__":
