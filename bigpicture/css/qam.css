@@ -14,7 +14,7 @@
   background-color: var(--nier-paper) !important;
   background-image: var(--nier-grid-h), var(--nier-grid-v), var(--nier-vignette), var(--nier-deco), var(--nier-pattern) !important;
   background-repeat: repeat, repeat, no-repeat, no-repeat, repeat !important;
-  background-size: auto, auto, var(--nier-qam-screen-w) var(--nier-qam-screen-h), var(--nier-qam-screen-w) var(--nier-qam-screen-h), var(--nier-pattern-size) !important;
+  background-size: var(--nier-qam-screen-w) var(--nier-qam-screen-h), var(--nier-qam-screen-w) var(--nier-qam-screen-h), var(--nier-qam-screen-w) var(--nier-qam-screen-h), var(--nier-qam-screen-w) var(--nier-qam-screen-h), var(--nier-pattern-size) !important;
   background-position: var(--nier-qam-at), var(--nier-qam-at), var(--nier-qam-at), var(--nier-qam-at), var(--nier-qam-at) !important;
   background-attachment: fixed !important;
 }
@@ -26,8 +26,8 @@
   --nier-qam-screen-h: 100vh;
   --nier-qam-top: 0px;
   background:
-    var(--nier-grid-h) calc(400px - 100vh * 16 / 9) 0,
-    var(--nier-grid-v) calc(400px - 100vh * 16 / 9) 0,
+    var(--nier-grid-h) calc(400px - 100vh * 16 / 9) 0 / calc(100vh * 16 / 9) 100vh,
+    var(--nier-grid-v) calc(400px - 100vh * 16 / 9) 0 / calc(100vh * 16 / 9) 100vh,
     var(--nier-vignette) calc(400px - 100vh * 16 / 9) 0 / calc(100vh * 16 / 9) 100vh no-repeat,
     var(--nier-deco) calc(400px - 100vh * 16 / 9) 0 / calc(100vh * 16 / 9) 100vh no-repeat,
     var(--nier-pattern) 0 0 / var(--nier-pattern-size),
@@ -188,7 +188,7 @@
     var(--nier-deco),
     var(--nier-pattern) !important;
   background-repeat: no-repeat, no-repeat, repeat, repeat, no-repeat, no-repeat, repeat !important;
-  background-size: 13px 13px, 100% 6px, auto, auto, var(--nier-qam-screen-w) var(--nier-qam-screen-h), var(--nier-qam-screen-w) var(--nier-qam-screen-h), var(--nier-pattern-size) !important;
+  background-size: 13px 13px, 100% 6px, var(--nier-qam-screen-w) var(--nier-qam-screen-h), var(--nier-qam-screen-w) var(--nier-qam-screen-h), var(--nier-qam-screen-w) var(--nier-qam-screen-h), var(--nier-qam-screen-w) var(--nier-qam-screen-h), var(--nier-pattern-size) !important;
   background-position: 0 calc(12px + 0.65em - 6.5px), 0 100%, var(--nier-qam-at), var(--nier-qam-at), var(--nier-qam-at), var(--nier-qam-at), var(--nier-qam-at) !important;
   background-attachment: scroll, scroll, fixed, fixed, fixed, fixed, fixed !important;
   z-index: 5;
