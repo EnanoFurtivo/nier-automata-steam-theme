@@ -534,7 +534,6 @@ div.appdetailsachievementssection_Achieved:not(.Panel),
 .gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [class~="_3WOeX9PHv29FSw4EKlG77h"][class~="_2enJwIutXoVwW16Bbu6S6O"] { background: var(--nier-salmon) !important; }
 .gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [class~="_3WOeX9PHv29FSw4EKlG77h"]:is([class~="_2E98Z2axaJzx4rToEJq4nU"], [class~="_3eZH1oNlB2EnSOcHMJqoiL"]) { background: var(--nier-strip-hi) !important; }
 .gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [style*="--color-amber-10"] { color: var(--nier-ink) !important; }
-.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) :is([class~="duFFD6JnLWyjjpuQrgjmq"], [class~="e7973cA3wCnzPWJJJJ1Hn"]) { color: var(--nier-ink-soft) !important; }
 .gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [class~="_1DLGHwAfYnbFVIwbZjO2cn"]:is(:focus, :focus-visible, :focus-within, .gpfocus) {
   outline: none !important;
   background: var(--nier-ink) !important;
@@ -629,6 +628,11 @@ div.appdetailsachievementssection_Achieved:not(.Panel),
   box-shadow: var(--nier-shadow) !important;
 }
 .gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [class~="ZjLfk-YYYg2BeAX0wJt3k"]:is(:focus, :focus-visible, :focus-within, .gpfocus) * { color: var(--nier-paper-hi) !important; }
+div[class~="_1BnbXfdEvRubouJucJRU7z"] {
+  --color-achievements-global-progress-common: var(--nier-ink-mute);
+  --color-achievements-global-progress-rare: var(--nier-salmon);
+  --color-rare: var(--nier-ink-soft);
+}
 .applaunchingdetails_ControllerInterstitialAnimationContainer :is(video, img, svg) {
   filter: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='c' color-interpolation-filters='sRGB'%3E%3CfeColorMatrix type='matrix' values='-0.443 0 0.443 0 0.290 -0.326 0 0.326 0 0.278 -0.243 0 0.243 0 0.251 0 0 0 1 0'/%3E%3C/filter%3E%3C/svg%3E#c") !important;
 }

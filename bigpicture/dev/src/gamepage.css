@@ -672,9 +672,8 @@ div.appdetailsachievementssection_Achieved:not(.Panel),
 }
 .gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [class~="_3WOeX9PHv29FSw4EKlG77h"][class~="_2enJwIutXoVwW16Bbu6S6O"] { background: var(--nier-salmon) !important; }
 .gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [class~="_3WOeX9PHv29FSw4EKlG77h"]:is([class~="_2E98Z2axaJzx4rToEJq4nU"], [class~="_3eZH1oNlB2EnSOcHMJqoiL"]) { background: var(--nier-strip-hi) !important; }
-/* Steam's amber: "86 raros", and a rare row's global % with its icon */
+/* Steam's amber: "86 raros" */
 .gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [style*="--color-amber-10"] { color: var(--nier-ink) !important; }
-.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) :is([class~="duFFD6JnLWyjjpuQrgjmq"], [class~="e7973cA3wCnzPWJJJJ1Hn"]) { color: var(--nier-ink-soft) !important; }
 /* "32 amigos juegan este juego": focused, the ink bar (grown by a 4px ink shadow) */
 .gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [class~="_1DLGHwAfYnbFVIwbZjO2cn"]:is(:focus, :focus-visible, :focus-within, .gpfocus) {
   outline: none !important;
@@ -785,6 +784,17 @@ div.appdetailsachievementssection_Achieved:not(.Panel),
   box-shadow: var(--nier-shadow) !important;
 }
 .gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [class~="ZjLfk-YYYg2BeAX0wJt3k"]:is(:focus, :focus-visible, :focus-within, .gpfocus) * { color: var(--nier-paper-hi) !important; }
+
+/* the achievements table, here and in the in-game Logros: Steam colours each row's global %
+   bar from these (blue, amber when rare) and a rare row's % and icon from --color-rare
+   (amber). On the paper: the common bars in the muted ink, the rare ones in salmon, the rare
+   % in the soft ink like every other % (the in-game page's own rule). One hashed selector
+   for all of them; div raises it over Steam's single class. */
+div[class~="_1BnbXfdEvRubouJucJRU7z"] {
+  --color-achievements-global-progress-common: var(--nier-ink-mute);
+  --color-achievements-global-progress-rare: var(--nier-salmon);
+  --color-rare: var(--nier-ink-soft);
+}
 
 /* >>> launch splash · controller drawing (swap this block for the controllers-art redesign) <<<
    Steam plays a looping video of a pad drawn in white lines with the moving buttons in blue.
