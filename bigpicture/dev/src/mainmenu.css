@@ -19,8 +19,10 @@
    heights written in vh use --nier-vh100 and widths in vw --nier-vw100 (viewport units ignore
    zoom). Steam's own vw/vh sizes inside the window go through them too: the in-game page panel
    (Logros, Guías, Notas…: calc(100vw - 44px)) and the "no controllers" drawing (40vh) came out
-   at half size in the top-left quarter of the screen. */
-@media (max-height: 600px) {
+   at half size in the top-left quarter of the screen. The threshold sits between that case
+   (423px tall) and the smallest full-size window: the Steam Deck's own menu window is 372x534
+   at 1.5x with no game running and must stay at full size. */
+@media (max-height: 470px) {
   html { zoom: 0.5; --nier-vh100: 200vh; --nier-vw100: 200vw; }
   ._kVI5IYSD_NoteEditorArea {
     min-height: 150vh !important; max-height: 150vh !important; max-width: 150vw !important;
@@ -109,6 +111,9 @@ html:root {
 
 /* title: a ruled page title like WORKSHOP (square, ghost copy, tick ruler) where Properties
    puts the game name */
+/* Steam sets the window's language on <html lang> (es-419, en…): "MENÚ" in Spanish, "MENU" in
+   any other language */
+html[lang]:not(:lang(es)) .mainmenu_Menu::before { content: "MENU"; }
 .mainmenu_Menu::before {
   content: "MENÚ";
   position: absolute;
