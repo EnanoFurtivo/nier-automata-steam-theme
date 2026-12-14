@@ -427,6 +427,7 @@
 .FriendsListAndChatsSteamDeck .groupName.gpfocus .groupCount { color: var(--nier-paper-hi) !important; }
 .FriendsListAndChatsSteamDeck .groupName.gpfocus hr { background: rgba(236, 230, 210, 0.55) !important; }
 .FriendsListAndChatsSteamDeck .groupName.gpfocus::after { background: rgba(236, 230, 210, 0.55); }
+.FriendsListAndChatsSteamDeck .groupHeaderContainer .SortByRecent.Collapsed { display: none !important; }
 .ChatRoomGroupAvatar {
   background: var(--nier-ink) !important;
   border-radius: 0 !important;
