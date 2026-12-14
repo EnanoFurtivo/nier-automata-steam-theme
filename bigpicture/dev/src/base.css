@@ -253,10 +253,11 @@ a:not([class]),
 /* achievement icons everywhere (Logros page in game and out, game page, friends): Steam's
    rare-achievement rays (the div before the <img>) and its orange glow around the icon are
    off; the icon is a printed tile with an ink hairline and goes through the Carátulas filter
-   like the covers (opt/art.css matches its /images/apps/ source). Matched by structure: the
-   module's class names change between windows. */
-div:has(> div + img[src*="/images/apps/"]) > div:first-child { display: none !important; }
-div:has(> div + img[src*="/images/apps/"]) > img {
+   like the covers (opt/art.css matches its /images/apps/ source; the Steam beta client loads
+   it from /clientassets/achievements/). Matched by structure: the module's class names change
+   between windows. */
+div:has(> div + :is(img[src*="/images/apps/"], img[src*="/clientassets/achievements/"])) > div:first-child { display: none !important; }
+div:has(> div + :is(img[src*="/images/apps/"], img[src*="/clientassets/achievements/"])) > img {
   box-shadow: 0 0 0 1px var(--nier-ink) !important;
   border-radius: 0 !important;
 }
