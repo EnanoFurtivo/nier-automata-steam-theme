@@ -1,5 +1,5 @@
 /* NieR-Automata theme for CSS Loader. Generated from bigpicture/dev/src/opt/icons-steam.css by bigpicture/dev/build.py: edit the source, not this file. */
-:is(.mainmenu_Item,[class~='_2w9TpQwxU7vcwaAbf3KGv_']) :is(.mainmenu_ItemIcon,[class~='_3xZ3ZujYllkNRr5UdDfNmz']) {
+:is(.mainmenu_Item,[class~='_2w9TpQwxU7vcwaAbf3KGv_'],.K8qCeOKfwRI-) :is(.mainmenu_ItemIcon,[class~='_3xZ3ZujYllkNRr5UdDfNmz'],.Ky5f7imkfko-) {
   display: flex !important;
   flex: none;
   align-items: center;
@@ -9,11 +9,11 @@
   margin: 0 7px 0 0 !important;
   color: inherit !important;
 }
-:is(.mainmenu_Item,[class~='_2w9TpQwxU7vcwaAbf3KGv_']) :is(.mainmenu_ItemIcon,[class~='_3xZ3ZujYllkNRr5UdDfNmz']) svg { width: 16px !important; height: 16px !important; }
-:is(.mainmenu_Item,[class~='_2w9TpQwxU7vcwaAbf3KGv_']) :is(.mainmenu_ItemLabel,[class~='_3x-ZK1MiNB1Uvo7Aa6qEBs']) { letter-spacing: 0.02em; }
-:is(.mainmenu_Item,[class~='_2w9TpQwxU7vcwaAbf3KGv_']) :is(.mainmenu_ItemIcon,[class~='_3xZ3ZujYllkNRr5UdDfNmz']) svg,
-:is(.mainmenu_Item,[class~='_2w9TpQwxU7vcwaAbf3KGv_']) :is(.mainmenu_ItemIcon,[class~='_3xZ3ZujYllkNRr5UdDfNmz']) svg path { fill: currentColor !important; }
-.mainmenu_Menu :is(.mainmenu_Item,[class~='_2w9TpQwxU7vcwaAbf3KGv_'])::before { display: none !important; }
+:is(.mainmenu_Item,[class~='_2w9TpQwxU7vcwaAbf3KGv_'],.K8qCeOKfwRI-) :is(.mainmenu_ItemIcon,[class~='_3xZ3ZujYllkNRr5UdDfNmz'],.Ky5f7imkfko-) svg { width: 16px !important; height: 16px !important; }
+:is(.mainmenu_Item,[class~='_2w9TpQwxU7vcwaAbf3KGv_'],.K8qCeOKfwRI-) :is(.mainmenu_ItemLabel,[class~='_3x-ZK1MiNB1Uvo7Aa6qEBs'],.niyvQOS3y0E-) { letter-spacing: 0.02em; }
+:is(.mainmenu_Item,[class~='_2w9TpQwxU7vcwaAbf3KGv_'],.K8qCeOKfwRI-) :is(.mainmenu_ItemIcon,[class~='_3xZ3ZujYllkNRr5UdDfNmz'],.Ky5f7imkfko-) svg,
+:is(.mainmenu_Item,[class~='_2w9TpQwxU7vcwaAbf3KGv_'],.K8qCeOKfwRI-) :is(.mainmenu_ItemIcon,[class~='_3xZ3ZujYllkNRr5UdDfNmz'],.Ky5f7imkfko-) svg path { fill: currentColor !important; }
+.mainmenu_Menu :is(.mainmenu_Item,[class~='_2w9TpQwxU7vcwaAbf3KGv_'],.K8qCeOKfwRI-)::before { display: none !important; }
 .gamepadpagedsettings_PagedSettingsDialog_PageListItem .gamepadpagedsettings_PageListItem_Icon { display: flex !important; margin-right: 12px; color: inherit !important; }
 .gamepadpagedsettings_PageListItem_Icon svg { fill: currentColor !important; }
 .gamepadpagedsettings_PagedSettingsDialog_PageList .gamepadpagedsettings_PagedSettingsDialog_PageListItem::before { display: none !important; }

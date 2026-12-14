@@ -9,6 +9,8 @@ never edit it by hand.
 The names listed in bigpicture/dev/prev_hash_needed.txt also get the previous-hash
 fallback for clients one build behind (see the engine's docstring);
 `--detect-prev-hash [steamui/css dir]` rewrites that list from the Steam client's own CSS.
+The raw class names in bigpicture/dev/aliases.txt (hand-written) are emitted next to their
+friendly names: Steam beta classes that no translations list leads to.
 
 css_translations.json: $NIER_TRANSLATIONS, else next to the repo, else
 ~/homebrew/themes/css_translations.json (CSS Loader's copy).
@@ -24,6 +26,7 @@ REPO = os.path.dirname(THEME)
 SRC = os.path.join(HERE, "src")
 OUT = os.path.join(THEME, "css")
 PREV_NEEDED = os.path.join(HERE, "prev_hash_needed.txt")
+ALIASES = os.path.join(HERE, "aliases.txt")
 
 sys.path.insert(0, os.path.join(REPO, "shared", "dev"))
 import build as shared  # noqa: E402
@@ -34,11 +37,15 @@ HEADER = ("/* NieR-Automata theme for CSS Loader. Generated from bigpicture/dev/
           "by bigpicture/dev/build.py: edit the source, not this file. */\n")
 
 
-def build(src=SRC, out=OUT, translations=TRANSLATIONS, prev_for=None):
-    """prev_for: names that get the fallback; default the tracked list."""
+def build(src=SRC, out=OUT, translations=TRANSLATIONS, prev_for=None, aliases=None):
+    """prev_for: names that get the fallback; default the tracked list.
+    aliases: {name: (raw class, ...)}; default aliases.txt."""
     if prev_for is None:
         prev_for = shared.load_prev_needed(PREV_NEEDED)
-    return shared.build(src, out, translations, prev_for=prev_for, header=HEADER)
+    if aliases is None:
+        aliases = shared.load_aliases(ALIASES)
+    return shared.build(src, out, translations, prev_for=prev_for, header=HEADER,
+                        aliases=aliases)
 
 
 def main(argv=None):

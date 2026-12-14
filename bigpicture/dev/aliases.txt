@@ -1,0 +1,14 @@
+# Raw class names a friendly name also matches (shared/dev/build.py load_aliases):
+#   friendly raw [raw ...]
+# Steam beta client (Vite build, Dec 2026): its main menu items use the main menu module, whose
+# stable hashes are the previous values of these names (see prev_hash_needed.txt), so no
+# translations list leads to them. Read from the beta's main menu code (item component and
+# menu root); on stable these classes do not exist.
+mainmenu_Item K8qCeOKfwRI-
+mainmenu_Active WgvoAYtkUc0-
+mainmenu_ItemOuter kT2EQLNh0vw-
+mainmenu_ActiveDot qoFVlqx8dbI-
+mainmenu_ItemIcon Ky5f7imkfko-
+mainmenu_ItemLabel niyvQOS3y0E-
+mainmenu_Collapsed _1dYGeZbWvl8-
+mainmenu_FooterBoxShadow _6tf-xUSaQ6s-
