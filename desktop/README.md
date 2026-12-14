@@ -1,7 +1,8 @@
 # NieR:Automata for the Steam desktop client
 
 A [CSS Loader](https://docs.deckthemes.com/) theme that dresses the **desktop** Steam client
-(library, game pages, friends and chat, menus, Settings, and the store pages it shows) like
+(library, game pages, downloads, friends and chat, menus, Settings and other dialogs, and the
+store pages it shows) like
 the NieR:Automata menus: beige
 paper with a fine square grid, the backdrop's long diagonals and arcs, ink text, translucent
 option bars, and the game's focus bar (a solid ink bar with cream text, thin rules above and
@@ -9,7 +10,10 @@ below, and the NieR cursor outside it) on hover and on the selected item, with a
 short glitch.
 
 It is the desktop sister of the Big Picture / game mode theme in this repository and uses the
-same palette and tokens.
+same palette and tokens. It leaves alone what the desktop client shares with Big Picture: Big
+Picture itself, its store and toasts, and the in-game overlay keep their own look. The desktop's
+notification toasts keep Steam's look too: each one is a window of its own, and CSS Loader
+reaches a new window about 4 seconds after it opens, near the end of a toast's ~6 seconds.
 
 This is an unofficial fan theme. It is not affiliated with or endorsed by Square Enix,
 PlatinumGames or Valve, and uses no game assets: the typefaces are M PLUS 1p and Zen Kaku
@@ -50,8 +54,14 @@ CSS Loader and Steam looks exactly as before.
 ## How it is built
 
 - `theme.json`: the CSS Loader manifest (version 9): which CSS goes to which desktop window
-  (`desktop` main window, `desktopchat` friends and chat, `desktopcontextmenu` menus,
-  `desktoppopup` dialogs and overlays) and the options.
+  (`desktop` main window, `desktopchat` friends and chat, `menus` the menu windows, `popups`
+  dialogs and find bars, `storepages` the store) and the options. `menus` and
+  `popups` are the theme's own lists instead of CSS Loader's `desktopcontextmenu` and
+  `desktoppopup`, which also reach windows Big Picture shares (its main menu and toasts, the
+  in-game overlay).
+- Big Picture shows the same store pages, marked `html.GamepadMode` (`html.DesktopUI` on the
+  desktop): `dev/build.py` adds a zero-specificity `:where(:root:not(.GamepadMode) …)` guard
+  to every selector of the files injected there.
 - `css/`: what CSS Loader injects. **Generated**: do not edit it by hand.
 - `dev/src/`: the CSS sources, one per area (`base`, `controls`, `shell`, `library`,
   `gamepage`, `friends`, `menus`, `dialogs`, `opt/` for the options and `store/` for the store

@@ -323,6 +323,13 @@ button.TextButton.appdetailsfriendssection_ShowMore:hover { color: var(--nier-in
 .appactivityday_ReviewIconThumbsUpColor,
 .appactivityday_ReviewIconThumbsDownColor { fill: var(--nier-paper-hi) !important; }
 .appactivityday_ReviewIconVoteColor { fill: var(--nier-ink-soft) !important; }
+.appdetailsoverview_RightColumn { --color-dull-9: var(--nier-line); }
+.appdetailsreviewsection_ReviewIcon { border-radius: 0 !important; }
+.appdetailsreviewsection_ReviewIconThumbsUp,
+.appdetailsreviewsection_ReviewIconThumbsDownBox { background: var(--nier-ink) !important; }
+.appdetailsreviewsection_ReviewIconThumbsUpColor,
+.appdetailsreviewsection_ReviewIconThumbsDownColor { fill: var(--nier-paper-hi) !important; }
+.appdetailsreviewsection_ReviewIconVoteColor { fill: var(--nier-ink-soft) !important; }
 .appactivityday_Badge.appactivityday_EmptyCircle,
 .appdetailstradingcardssection_Badge.appdetailstradingcardssection_EmptyCircle {
   border: 1px dashed var(--nier-ink-soft) !important;
