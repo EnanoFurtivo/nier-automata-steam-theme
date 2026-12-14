@@ -76,12 +76,12 @@ instead of the three values. Store help: its [Discord](https://discord.gg/HsU72K
 
 **Target:** System-Wide.
 
-**Description** (the store accepts up to 1000 characters; this one has 920):
+**Description** (the store accepts up to 1000 characters; this one has 984):
 
 ```
 Paper, ink and squares: Steam's game mode dressed as the NieR:Automata menus.
 
-Beige paper with a fine grid, dark ink, option bars with a solid square, the focused option inverted with the NieR cursor, dotted borders, ghosted titles and a short glitch as you move. Covers the main menu, Quick Access (Decky included), home, library, game pages, settings, on-screen keyboard, search, context menus, dialogs and notifications.
+Beige paper with a fine grid, dark ink, option bars with a solid square, the focused option inverted with the NieR cursor, dotted borders, ghosted titles and a short glitch as you move. Covers the main menu, Quick Access (Decky included), home, library, game pages, settings, on-screen keyboard, search, context menus, dialogs and notifications. Steam store pages included. Adapted to the Steam Deck's screen.
 
 Options: background pattern, focus glitch, grid (off / soft / strong), artwork (original / sepia / NieR palette), menu icons (squares or Steam's), on-screen keyboard on/off, typeface (M PLUS 1p / Zen Kaku Gothic / Motiva Sans) and an HDR adjustment.
 

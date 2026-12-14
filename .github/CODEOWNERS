@@ -1,0 +1,39 @@
+# Who reviews a pull request, by area. The paths mirror shared/dev/area_check.py, which says
+# which area owns each path; shared/tests/test_codeowners.py checks that every pattern below
+# falls in the area named in its "# area:" comment. The last matching pattern wins, so the
+# general patterns come first and the store and deck paths after their theme.
+# One maintainer today: every area has the same owner.
+
+# area: shared (shared/** and everything outside the folders below)
+*                           @EnanoFurtivo
+/shared/                    @EnanoFurtivo
+/.github/                   @EnanoFurtivo
+/screenshots/               @EnanoFurtivo
+/README.md                  @EnanoFurtivo
+/CONTRIBUTING.md            @EnanoFurtivo
+/LICENSE                    @EnanoFurtivo
+/.gitignore                 @EnanoFurtivo
+
+# area: audio
+/audio/                     @EnanoFurtivo
+
+# area: bigpicture
+/bigpicture/                @EnanoFurtivo
+
+# area: storepages-bigpicture
+/bigpicture/dev/src/store/  @EnanoFurtivo
+/bigpicture/css/store/      @EnanoFurtivo
+/bigpicture/dev/store/      @EnanoFurtivo
+
+# area: deck
+/bigpicture/dev/src/deck/   @EnanoFurtivo
+/bigpicture/css/deck/       @EnanoFurtivo
+/bigpicture/dev/deck/       @EnanoFurtivo
+
+# area: desktop
+/desktop/                   @EnanoFurtivo
+
+# area: storepages-desktop
+/desktop/dev/src/store/     @EnanoFurtivo
+/desktop/css/store/         @EnanoFurtivo
+/desktop/dev/store/         @EnanoFurtivo
