@@ -12,12 +12,9 @@ from shared.tests.live.desktop import glitch_rules
 
 CSS = sorted((DESKTOP / "css").rglob("*.css"))
 
-# substrings of problems reported 2026-12-13 and pending in the desktop theme; matched in any
-# file, since the store CSS moves to desktop/css/store/
-KNOWN = (
-    ".appactionbutton_PlayButton:hover .appactionbutton_ButtonText",   # dev-desktop
-    ":is(.tab_item, .tab_row_item, .search_result_row):hover",          # dev-store-desktop
-)
+# substrings of problems already reported and still pending in the desktop theme, matched in any
+# file (the store CSS lives in desktop/css/store/); empty: every finding so far is fixed
+KNOWN = ()
 
 
 def findings():

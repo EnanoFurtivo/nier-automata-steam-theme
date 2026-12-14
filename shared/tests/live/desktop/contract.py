@@ -113,7 +113,13 @@ CONTRACT_JS = r"""(() => {
   const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
   const inkSoft = hex(tok('ink-soft')) || [85, 82, 74], cream = hex(tok('paper-hi')) || [236, 230, 210];
   const disabled = e => !!e.closest(':disabled, [aria-disabled="true"], [disabled], [class*="Disabled"], [class*="disabled"]');
-  const name = e => (typeof e.className === 'string' && e.className ? e.className : e.tagName).slice(0, 70);
+  const cls = e => (typeof e.className === 'string' ? e.className : e.className?.baseVal) || '';
+  // an icon is named by its svg's classes and the element that holds it
+  const name = e => {
+    if (!(e instanceof SVGElement)) return (cls(e) || e.tagName).slice(0, 70);
+    const svg = e.ownerSVGElement || e, host = svg.parentElement?.closest('[class]');
+    return (`svg ${cls(svg)}`.trim() + (host ? ` en ${cls(host)}` : '')).slice(0, 110);
+  };
   const W = innerWidth, H = innerHeight;
   // on top at some point of its visible box (not covered by a modal or another layer)
   const shown = (e, r) => { const x0 = Math.max(r.left, 0), x1 = Math.min(r.right, W),
@@ -294,6 +300,26 @@ def remove_privacy():
 
 
 # ------------------------------------------------------------------ the contract
+def blue_pixels(png, images, css_size):
+    """Fraction of Steam-blue pixels outside the image boxes (CSS px), at full resolution.
+    The desktop client draws text with subpixel antialiasing: every ink glyph on paper has a
+    blue fringe one or two device pixels wide. A blue pixel counts only inside a 3x3 block of
+    blue, which a fringe never fills and a blue fill, icon or gradient always does."""
+    import numpy as np
+    from PIL import Image, ImageFilter
+    im = Image.open(png).convert("RGB")
+    rgb = np.asarray(im).astype(np.int16)
+    chroma = rgb.max(axis=2) - rgb.min(axis=2)
+    hue = np.asarray(im.convert("HSV"))[..., 0].astype(np.float32) * (360 / 255)
+    mask = ((hue >= 185) & (hue <= 255) & (chroma >= 24)).astype(np.uint8) * 255
+    solid = np.asarray(Image.fromarray(mask).filter(ImageFilter.MinFilter(3))) > 0
+    keep = np.ones(solid.shape, bool)
+    sx = im.width / css_size[0]
+    for l, t, r, b in images:
+        keep[max(0, int(t * sx) - 1):int(b * sx) + 2, max(0, int(l * sx) - 1):int(r * sx) + 2] = False
+    return float((solid & keep).sum() / max(int(keep.sum()), 1))
+
+
 def inspect(page, shot_name, *, grid=None, paper=0.25, fonts=True, clip=True, soft=True,
             grey=True, outlines=True, settle=0.6, extra_images=()):
     """Scale-1 screenshot of `page` into OUT and the contract checked on it. `grid=None` asks for
@@ -310,6 +336,7 @@ def inspect(page, shot_name, *, grid=None, paper=0.25, fonts=True, clip=True, so
     time.sleep(0.1)
     page.screenshot(str(png))
     stats = pixel_stats(png, data["images"] + list(extra_images), size)
+    stats["blue"] = blue_pixels(png, data["images"] + list(extra_images), size)
     data["pixels"] = stats
     data["shot"] = str(png)
     for key in ("blue", "grey", "font", "faint", "soft", "outline", "clipV"):
@@ -442,6 +469,7 @@ class DesktopCase(unittest.TestCase):
         return data
 
     def state(self, page, friendly, index=0):
+        desktop.settle(page)
         st = page.eval(STATE_JS % (json.dumps(desktop.selector(friendly)), index))
         if st:
             st["kids"] = [readable(k) for k in st["kids"]]

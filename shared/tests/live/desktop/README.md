@@ -73,3 +73,22 @@ Rules the suite keeps:
 - Every window the suite opens is closed again, and the main window returns to its route.
 - Nothing is typed into a chat or sent.
 - No menu item or setting is activated.
+- Store pages are loaded sparingly, because Steam rate-limits store traffic:
+  - one load at a time, at least `NIER_STORE_GAP` seconds apart (15 by default);
+  - at most `NIER_STORE_MAX_LOADS` loads in one run (4 by default);
+  - nothing loads once the shared fetch log (`~/.cache/nier-store-dev/steam-fetch-log.jsonl`)
+    holds 40 loads in the last hour;
+  - the first error page stops every store test for the run.
+  Run the store module only when the session that owns the store budget agrees.
+
+Reading states reliably:
+
+- Steam's windows are rarely the OS's focused window under the debugger. Chromium then matches
+  neither `:focus` nor `:focus-visible`, so keyboard tests use `driver.focused_window()`
+  (CDP focus emulation).
+- Steam fades colours in over 0.2–0.3 s. Every state read waits for running CSS transitions
+  first (`driver.settle()`).
+- CSS Loader injects the theme into a new window a few seconds after it opens. Tests that open
+  a window wait for `driver.THEMED_JS` first.
+- Desktop text uses subpixel antialiasing, which gives every glyph a one-pixel blue fringe.
+  The blue-pixel count only counts blue in 3×3 blocks.

@@ -8,7 +8,7 @@ against the contract (tests/live/contract.py) with a screenshot each, plus the r
   `.groupNameStatusContainer`), never on the row that holds :hover;
 - a chat window: the one already open, or one opened for the test by double-clicking a friend
   row (Steam opens a chat on double-click while `bSingleClickActivate` is off) and closed
-  again with the window's own close button. Chats open as their own popup (`ChatWindow_<n>`)
+  again with the window's own close button. Chats open as their own popup (`chat_ChatWindow_<n>`)
   unless the friends list is docked ("single window"); both are handled.
 
 Read only towards other people: nothing is typed into a chat or into the search field, no
@@ -59,7 +59,7 @@ CHAT_TEXT = ".chatEntry .chatentry_chatTextarea"
 CHAT_POPUP_JS = "!!document.querySelector('.chatWindow') && !document.querySelector('.friendlist')"
 HAS_CHAT_JS = "!!document.querySelector('.chatWindow')"
 CHAT_POPUPS_JS = ("[...g_PopupManager.GetPopups()].map(p => p.m_strName)"
-                  ".filter(n => /^ChatWindow_/.test(n))")
+                  ".filter(n => /(^|_)ChatWindow_/.test(n))")
 # account ids of the friends whose chat has unread messages (opening it would mark them read)
 UNREAD_JS = ("(g_FriendsUIApp.m_ChatStore.FriendChatStore.GetFriendsWithUnreadMessages() || [])"
              ".map(c => c.accountid_partner)")
@@ -199,8 +199,11 @@ class FriendsCase(DesktopCase):
     def tab_from(self, page, start, target, limit=8):
         """Keyboard focus walked with Tab from `start` (focused by script, as a starting point)
         to the first `target`. True when a `target` holds the keyboard focus. The focus is
-        dropped again after the test."""
-        self.addCleanup(lambda: page.eval("document.activeElement?.blur?.(); 1"))
+        dropped again after the test. The window believes it has the OS focus meanwhile
+        (:focus-visible needs it)."""
+        stack = contextlib.ExitStack()
+        stack.enter_context(desktop.focused_window(page))
+        self.addCleanup(stack.close)
         s, t = json.dumps(desktop.selector(start)), json.dumps(desktop.selector(target))
         if not page.eval(f"(() => {{ const e = document.querySelector({s}); if (!e) return false;"
                          " e.focus(); return e.contains(document.activeElement); })()"):
@@ -368,8 +371,12 @@ class FriendsListTest(FriendsCase):
                 except TimeoutError:
                     self.fail("el botón de búsqueda no abrió el campo")
             time.sleep(0.4)
+            stack = contextlib.ExitStack()
+            stack.enter_context(desktop.focused_window(fr))
+            self.addCleanup(stack.close)
             fr.eval(f"(() => {{ const e = document.querySelector({sel});"
                     " if (e && document.activeElement !== e) e.focus(); return 1; })()")
+            desktop.settle(fr)   # Steam fades the field's box-shadow in over 0.32 s
             st = fr.eval(f"""(() => {{ const e = document.querySelector({sel}), cs = getComputedStyle(e);
               return {{focused: document.activeElement === e, bg: cs.backgroundColor, color: cs.color,
                        shadow: cs.boxShadow}}; }})()""")
@@ -456,6 +463,10 @@ class ChatWindowTest(FriendsCase):
                 opened = True
                 chat, docked = self.open_chat(before)
             desktop.wait_for(chat, "!!document.querySelector('.chatEntry')", timeout=6)
+            try:
+                desktop.wait_for(chat, desktop.THEMED_JS, timeout=10)
+            except TimeoutError:
+                self.fail("el tema no llegó a la ventana de chat (CSS Loader no la inyectó en 10 s)")
             time.sleep(0.8)
             self.check_chat(chat, docked)
         finally:
