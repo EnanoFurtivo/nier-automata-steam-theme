@@ -122,6 +122,10 @@ inject the built file directly do not show this; mapping it the same way first d
   purchase card (it holds its items' icons) took the picture frame instead of the ink bar.
   Left: the ProtonDB Badges plugin's badge over the app page (another plugin); one oversized
   first frame in the cart, gone on the next press (not the theme: its glitch only shifts).
+- 2026-12-14, living-room TV, main 44d36cf (83ab264 + 9444224): player and banner framed, bundle
+  cards the ink bar, every discount salmon, calendar media printed, 0 console errors. Fixed after
+  it: a focused calendar day had no frame on screen (computed, but covered): Valve zooms its
+  picture 5% on focus, past the day's edge; the zoom is now clipped to the day.
 - 2026-12-14, Steam Deck (stable), main 7ad3843 (with the CSS Loader fix): bundle discounts
   salmon, banner and player framed, calendar whole. Fixed after it: the Discounts & Events deal
   discounts (React price block, no readable class) had no chip; the player's title and time were
@@ -137,9 +141,9 @@ green chips, blue review texts and pink capsule labels; with it, 2026-12-14, it 
 the Deck's "Includes 2 Achievement Sets" (cream text, its ink bar emptied by the gamepad
 sheet), the wishlist's "Early Access" chip (Steam blue) and the franchise notice (cream on its
 art: a false positive, the art is a sibling). A look at each page found two more: the tag
-page's section subtitle (Steam's half opacity) and its tabs: the open one is unmarked, since
-Steam marks it only by its colour (the container's `--SaleTabActiveColor`). Remapping that
-variable needs the package check to allow it (`shared/dev/package.py`, `STEAM_VAR_PATTERNS`).
+page's section subtitle (Steam's half opacity) and its tabs: the open one was unmarked, since
+Steam marks it only by its colour (the container's `--SaleTabActiveColor`, allowed by the
+package check's `STEAM_VARS`). That colour, remapped to ink, now draws a rule under each tab.
 
 ## Open
 
@@ -147,5 +151,5 @@ variable needs the package check to allow it (`shared/dev/package.py`, `STEAM_VA
 - The d-pad traces on the TV moved only partly (the probe opened a new virtual pad for each
   press); a trace with one pad held open would confirm every focus state live.
 - Not seen live yet: the deal chips, the player overlay, the wishlist chips, the tag page's
-  subtitle, the achievements chip (one batched live look covers them).
-- The tag pages' open tab: unmarked until `--SaleTabActiveColor` may be remapped (above).
+  subtitle and open tab, the achievements chip, the calendar day's frame (one batched live
+  look covers them).
