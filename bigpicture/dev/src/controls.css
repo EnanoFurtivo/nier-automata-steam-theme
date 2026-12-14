@@ -306,6 +306,75 @@ button.DialogButton.gpfocus,
 }
 
 
+/* the design system's drop-down list (Steam stable's newer pages: the achievements page's
+   filter and friend picker): Steam lays a slate list (--color-dull-8) with white focused text
+   over a black veil, but base.css hands the system's text colours to the ink, so the rest of
+   the list read ink on slate. Here it is a context menu's sheet (dialogs.css): paper framed in
+   ink over the modal veil, ink options with the ■ marker, the current one on a deeper strip,
+   the focused one the ink bar (data-focused once the pad moves, :focus as the list opens). */
+[class~="b6REwy0BZ4AsRkjoOYX0G"]:has(> [role="listbox"]) {
+  background: rgba(74, 71, 64, 0.55) !important;
+  backdrop-filter: blur(4px) grayscale(0.8) sepia(0.25) !important;
+}
+[class~="_1PUg8GjnBeN7rBK-dcyQFl"][class~="_1i6AhxSEgz1FAUyiEt1Xsk"][role="listbox"] {
+  background: var(--nier-paper) !important;
+  background-image: var(--nier-grid), var(--nier-pattern) !important;
+  background-size: auto, auto, var(--nier-pattern-size) !important;
+  border: 1px solid var(--nier-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: 0 0 0 4px var(--nier-paper), 0 0 0 5px rgba(74, 71, 64, 0.7) !important;
+  filter: none !important;
+}
+[class~="_1PUg8GjnBeN7rBK-dcyQFl"][class~="_1i6AhxSEgz1FAUyiEt1Xsk"][role="listbox"] [class~="_20oF9tLSfptitLraDOp6X6"][role="option"] {
+  display: flex !important;
+  align-items: center;
+  background: transparent !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+[class~="_1PUg8GjnBeN7rBK-dcyQFl"][class~="_1i6AhxSEgz1FAUyiEt1Xsk"][role="listbox"] [class~="_20oF9tLSfptitLraDOp6X6"][role="option"]::before {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin-right: 12px;
+  background: currentColor;
+}
+[class~="_1PUg8GjnBeN7rBK-dcyQFl"][class~="_1i6AhxSEgz1FAUyiEt1Xsk"][role="listbox"] [class~="_20oF9tLSfptitLraDOp6X6"][role="option"][data-selected="true"] { background: var(--nier-strip-hi) !important; }
+[class~="_1PUg8GjnBeN7rBK-dcyQFl"][class~="_1i6AhxSEgz1FAUyiEt1Xsk"][role="listbox"] [class~="_20oF9tLSfptitLraDOp6X6"][role="option"]:is([data-focused="true"], .gpfocus, :focus) {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+}
+[class~="_1PUg8GjnBeN7rBK-dcyQFl"][class~="_1i6AhxSEgz1FAUyiEt1Xsk"][role="listbox"] [class~="_20oF9tLSfptitLraDOp6X6"][role="option"] * { color: inherit !important; }
+[class~="_1PUg8GjnBeN7rBK-dcyQFl"][class~="_1i6AhxSEgz1FAUyiEt1Xsk"][role="listbox"] [class~="_20oF9tLSfptitLraDOp6X6"][role="option"][aria-disabled="true"] { opacity: 0.5; }
+[class~="_1PUg8GjnBeN7rBK-dcyQFl"][class~="_1i6AhxSEgz1FAUyiEt1Xsk"][role="listbox"] [class~="_2v8lnOhHPKk5DrlAD0yAwc"] { background: var(--nier-line) !important; }
+/* a list of friends to pick (the achievements page's "Compáralo con tus amigos…"): the filter
+   field's rule in ink; each option's checkbox a square ink frame with an ink tick, cream on
+   the ink bar, and no ■ marker beside it (Steam: a dark grey rule, a near-black box with a
+   blue tick) */
+[class~="_1PUg8GjnBeN7rBK-dcyQFl"][class~="_1i6AhxSEgz1FAUyiEt1Xsk"][role="listbox"] [class~="_3xFYpKNlOZ6xjQ529ZgRbr"] { border-color: var(--nier-line) !important; }
+[class~="_1PUg8GjnBeN7rBK-dcyQFl"][class~="_1i6AhxSEgz1FAUyiEt1Xsk"][role="listbox"] [class~="_3babFLLB0YYBf8znrlE7Dt"] {
+  background: transparent !important;
+  border: 1px solid currentColor !important;
+  border-radius: 0 !important;
+  color: inherit !important;
+  outline: none !important;
+}
+[class~="_1PUg8GjnBeN7rBK-dcyQFl"][class~="_1i6AhxSEgz1FAUyiEt1Xsk"][role="listbox"] [class~="_20oF9tLSfptitLraDOp6X6"][role="option"]:has([role="checkbox"])::before { display: none !important; }
+
+/* the design system's avatar (stable's new pages: that friends list): the theme's square ink
+   frame, no shadow, and its presence bar the one in base.css, muted ink, mint when online or
+   in game (Steam: a dark grey frame, a blue, green or violet bar). Not in the border layout,
+   where the bar is drawn as the frame itself. */
+[class~="_1_sHcxv9rQdANehiviVZR4"]:not([data-status-position="border"]) > [class~="_3qaudpkfSKoxlwfA-deQLX"] {
+  border-color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+[class~="_1_sHcxv9rQdANehiviVZR4"] [class~="_3pbKzT087jaL2EeQO1qsaR"] { background: var(--nier-ink-mute) !important; }
+:is([class~="_2-QtgoeBaZrzBPhoKaud5x"], [class~="_2K3Q_r66P06VLgIPo-DYsv"]) [class~="_3pbKzT087jaL2EeQO1qsaR"] { background: var(--nier-mint) !important; }
+
+
 /* --- text inputs ------------------------------------------------------------- */
 .DialogInput,
 .DialogTextInputBase,

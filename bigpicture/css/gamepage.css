@@ -483,6 +483,175 @@ div.appdetailsachievementssection_Achieved:not(.Panel),
   border: 1px solid var(--nier-line);
   box-shadow: var(--nier-shadow);
 }
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [class~="ODpLjkbgMnhnQTcm8ZCMO"] { display: none !important; }
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) :is([class~="_2Cap9kDsIiQhd0jROKcZh1"], [class~="_3yQg8ImDrqj78xIoWem3m5"]) {
+  background: var(--nier-strip) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [class~="_2Cap9kDsIiQhd0jROKcZh1"] [class~="_1i6AhxSEgz1FAUyiEt1Xsk"] {
+  background: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 0 0 1px var(--nier-ink) !important;
+}
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [class~="_3WOeX9PHv29FSw4EKlG77h"] {
+  background: var(--nier-yellow) !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 0 0 1px var(--nier-ink) !important;
+}
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [class~="_3WOeX9PHv29FSw4EKlG77h"][class~="_2enJwIutXoVwW16Bbu6S6O"] { background: var(--nier-salmon) !important; }
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [class~="_3WOeX9PHv29FSw4EKlG77h"]:is([class~="_2E98Z2axaJzx4rToEJq4nU"], [class~="_3eZH1oNlB2EnSOcHMJqoiL"]) { background: var(--nier-strip-hi) !important; }
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [class~="_1GSxIoYhz0hxXOYI0_NNnl"] {
+  background: var(--nier-strip-hi) !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 0 0 1px var(--nier-ink) !important;
+}
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [class~="_1GSxIoYhz0hxXOYI0_NNnl"] [class~="_2Cap9kDsIiQhd0jROKcZh1"] { background: transparent !important; }
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) :is([class~="nnas6EHBDxM1pKWh2CAoy"], [class~="_7xJPj6-wg_uV1l9q3flQe"]) { display: none !important; }
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [class~="_3Gs55Ei71cZRSIZfm38P5r"] svg { box-shadow: none !important; }
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [class~="_3Gs55Ei71cZRSIZfm38P5r"] [class~="_1Uk5tL_x68JUZvD1KbKim0"] { box-shadow: inset 0 0 0 1px var(--nier-ink) !important; }
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [class~="_2PyOu3zwFF5EDrnSlW1Xru"] { color: var(--nier-ink) !important; }
+[class~="_2c-xpzS0W1WUVgT3vTqNDB"] > svg :is(path, rect, circle, ellipse, polygon) { fill: var(--nier-ink) !important; }
+:is([class~="_3k-7tOV7O_0MhjP-JHg-lR"], [class~="_2-RSM47O-vDauDjiXL-VUs"]) { display: none !important; }
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) h1[class~="Ena8Nl7MJg7YAYsWql_jo"] {
+  color: var(--nier-title) !important;
+  font-weight: var(--nier-title-weight) !important;
+  letter-spacing: var(--nier-title-track) !important;
+  text-transform: uppercase;
+  text-shadow: var(--nier-title-ghost) !important;
+}
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) span[style*="--font-weight-heavy"][style*="--color-text-body-description"] {
+  display: flex !important;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  color: var(--nier-ink) !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.24em !important;
+  text-transform: uppercase;
+}
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) span[style*="--font-weight-heavy"][style*="--color-text-body-description"]::before {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  background: var(--nier-ink);
+}
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) span[style*="--font-weight-heavy"][style*="--color-text-body-description"]::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--nier-line);
+}
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [style*="--color-amber-10"] { color: var(--nier-ink) !important; }
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [class~="_1DLGHwAfYnbFVIwbZjO2cn"]:is(:focus, :focus-visible, :focus-within, .gpfocus) {
+  outline: none !important;
+  background: var(--nier-ink) !important;
+  box-shadow: 0 0 0 4px var(--nier-ink), 3px 4px 0 4px rgba(74, 71, 64, 0.25) !important;
+}
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [class~="_1DLGHwAfYnbFVIwbZjO2cn"]:is(:focus, :focus-visible, :focus-within, .gpfocus),
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [class~="_1DLGHwAfYnbFVIwbZjO2cn"]:is(:focus, :focus-visible, :focus-within, .gpfocus) * { color: var(--nier-paper-hi) !important; }
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [class~="_3i_h6xYLxqWT-wquwrB4P8"] {
+  --nier-tg-c: var(--nier-ink);
+  --nier-tg-b: var(--nier-paper);
+  flex: none;
+  width: 68px !important;
+  height: 30px !important;
+  border-radius: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [class~="_3i_h6xYLxqWT-wquwrB4P8"]:is(.gpfocus, :focus) {
+  --nier-tg-c: var(--nier-paper-hi);
+  --nier-tg-b: var(--nier-ink);
+}
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [class~="wCPKWvwCOuo-4mHzhEcBW"] {
+  box-sizing: border-box;
+  inset: 0;
+  width: auto !important;
+  height: auto !important;
+  border: 2px solid var(--nier-tg-c) !important;
+  border-radius: 0 !important;
+  background: var(--nier-tg-b) !important;
+}
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [class~="wCPKWvwCOuo-4mHzhEcBW"]::before { content: none !important; display: none !important; }
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [aria-checked="true"] > [class~="wCPKWvwCOuo-4mHzhEcBW"] { background: var(--nier-tg-c) !important; }
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [class~="_14qr0P2xMoRiEbcekixcZh"] {
+  position: absolute !important;
+  top: 6px !important;
+  left: 6px !important;
+  right: auto !important;
+  width: 18px !important;
+  height: 18px !important;
+  transform: none !important;
+  transition: none !important;
+  border-radius: 0 !important;
+  background: var(--nier-tg-c) !important;
+}
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [aria-checked="true"] > [class~="_14qr0P2xMoRiEbcekixcZh"] {
+  left: auto !important;
+  right: 6px !important;
+  background: var(--nier-tg-b) !important;
+}
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) :has(> [class~="_3i_h6xYLxqWT-wquwrB4P8"]:is(.gpfocus, :focus)) {
+  background: var(--nier-ink) !important;
+  box-shadow: 0 0 0 6px var(--nier-ink), 3px 4px 0 6px rgba(74, 71, 64, 0.25) !important;
+}
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) :has(> [class~="_3i_h6xYLxqWT-wquwrB4P8"]:is(.gpfocus, :focus)) * { color: var(--nier-paper-hi) !important; }
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [role="combobox"] {
+  background: transparent !important;
+  color: var(--nier-ink) !important;
+  border: 0 solid transparent !important;
+  border-bottom: 1px solid currentColor !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [role="combobox"] * { color: inherit !important; }
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [role="combobox"] svg,
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [role="combobox"] svg * { fill: currentColor !important; }
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [role="combobox"]:is(:focus, :focus-visible, :focus-within, .gpfocus) {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  box-shadow: var(--nier-shadow) !important;
+}
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [class~="_2Z-Zr4UW8-jHrU5olM_rpn"] {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border-bottom: 2px solid var(--nier-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [class~="_2Z-Zr4UW8-jHrU5olM_rpn"]:is(:focus, :focus-visible, :focus-within, .gpfocus) {
+  background: var(--nier-strip-hi) !important;
+  box-shadow: inset 0 0 0 2px var(--nier-ink) !important;
+}
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [class~="_2Z-Zr4UW8-jHrU5olM_rpn"] :is(input, svg) { color: var(--nier-ink) !important; caret-color: var(--nier-ink); }
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [class~="_2Z-Zr4UW8-jHrU5olM_rpn"] input::placeholder {
+  color: var(--nier-ink-soft) !important;
+  font-style: normal !important;
+  opacity: 1;
+}
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [class~="ZjLfk-YYYg2BeAX0wJt3k"] { border-bottom-color: var(--nier-line) !important; }
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) img[class~="M5YgSyrfvCXXY_XYhYzcl"] { box-shadow: 0 0 0 1px var(--nier-ink) !important; }
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [class~="ZjLfk-YYYg2BeAX0wJt3k"]:is(:focus, :focus-visible, :focus-within, .gpfocus) {
+  outline: none !important;
+  background: var(--nier-ink) !important;
+  box-shadow: var(--nier-shadow) !important;
+}
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) [class~="ZjLfk-YYYg2BeAX0wJt3k"]:is(:focus, :focus-visible, :focus-within, .gpfocus) * { color: var(--nier-paper-hi) !important; }
+body:has(._3wZikWklEMl4xapKRF27D_ :is(:focus, .gpfocus)) .focusring_FocusRing {
+  outline: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+div[class~="_1BnbXfdEvRubouJucJRU7z"] {
+  --color-achievements-global-progress-common: var(--nier-ink-mute);
+  --color-achievements-global-progress-rare: var(--nier-salmon);
+  --color-rare: var(--nier-ink-soft);
+}
 .applaunchingdetails_ControllerInterstitialAnimationContainer :is(video, img, svg) {
   filter: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='c' color-interpolation-filters='sRGB'%3E%3CfeColorMatrix type='matrix' values='-0.443 0 0.443 0 0.290 -0.326 0 0.326 0 0.278 -0.243 0 0.243 0 0.251 0 0 0 1 0'/%3E%3C/filter%3E%3C/svg%3E#c") !important;
 }
