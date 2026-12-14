@@ -144,6 +144,9 @@ div[style*="background: orange"][style*="border-radius: 50%"] {
 }
 .deckyErrorBoundary :is(button, select):focus { background: var(--nier-ink) !important; color: var(--nier-paper-hi) !important; }
 .deckyErrorBoundary .flex-row { flex-wrap: wrap; gap: 4px; }
+/* the error reference is one long token: it breaks anywhere instead of running past the panel
+   (the stack trace further down keeps its own sideways scroll) */
+.deckyErrorBoundary > pre { white-space: pre-wrap !important; overflow-wrap: anywhere !important; }
 .deckyErrorBoundary .row-item:not(:last-child)::after { background: var(--nier-line) !important; }
 .deckyErrorBoundary .swipe-prompt span { background: transparent !important; }
 .deckyErrorBoundary .swipe-prompt::before,
