@@ -24,8 +24,8 @@
 /* --- title bar ------------------------------------------------------------- */
 .steamdesktop_TopBar {
   background: var(--nier-strip) !important;
-  /* a hairline under the bars, then the 2px rule of NieR's guard */
-  box-shadow: 0 1px 0 var(--nier-line), 0 4px 0 -1px var(--nier-ink) !important;
+  /* the 2px rule of NieR's guard under the bars (a hairline stacked on it made a 3px band) */
+  box-shadow: 0 2px 0 var(--nier-ink) !important;
   position: relative;
   z-index: 2;
 }
@@ -49,30 +49,44 @@
 .rootmenu_Logo svg,
 .rootmenu_Icon svg { fill: currentColor !important; }
 
-/* account, notifications, announcements, Big Picture toggle */
+/* account, notifications, announcements, Big Picture toggle: bare at rest like NieR's top
+   tabs (no frame, no chip), the ink bar on hover */
 .titlebarcontrols_TitleBarControls { color: var(--nier-ink) !important; }
 .titlebarcontrols_Button,
 .titlebarcontrols_AccountMenu {
   background: transparent !important;
   color: var(--nier-ink) !important;
   border-radius: 0 !important;
-  box-shadow: inset 0 0 0 1px var(--nier-line) !important;
+  box-shadow: none !important;
 }
 .titlebarcontrols_Button:hover,
 .titlebarcontrols_AccountMenu:hover {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
 }
-/* the announcements button is solid Steam blue when there is news: a salmon square instead */
-.titlebarcontrols_AnnouncementsButton.titlebarcontrols_HasNew {
-  background: transparent !important;
-  box-shadow: inset 0 0 0 1px var(--nier-ink), inset 4px 0 0 var(--nier-salmon) !important;
+/* news (Steam's solid blue announcements chip, green notifications chip) and Steam's alert
+   chips: a small square in the top right corner instead. Salmon for news and warnings, red for
+   a support alert that needs action. The announcements state is .Active, not .HasNew. */
+.titlebarcontrols_SupportAlertsButton:not(.titlebarcontrols_AckOnlyAlerts) { --nier-tb-mark: var(--nier-red); }
+.titlebarcontrols_AnnouncementsButton:is(.titlebarcontrols_Active, .titlebarcontrols_HasNew),
+.titlebarcontrols_NotificationsButton.titlebarcontrols_HasNew,
+:is(.titlebarcontrols_SupportAlertsButton, .titlebarcontrols_OSEndOfLifeAlertsButton) {
+  background: linear-gradient(var(--nier-tb-mark, var(--nier-salmon)), var(--nier-tb-mark, var(--nier-salmon))) right 3px top 3px / 6px 6px no-repeat !important;
 }
-.titlebarcontrols_TitleBarControls svg,
-.titlebarcontrols_TitleBarControls svg * { fill: currentColor !important; }
+.titlebarcontrols_AnnouncementsButton:is(.titlebarcontrols_Active, .titlebarcontrols_HasNew):hover,
+.titlebarcontrols_NotificationsButton.titlebarcontrols_HasNew:hover,
+:is(.titlebarcontrols_SupportAlertsButton, .titlebarcontrols_OSEndOfLifeAlertsButton):hover {
+  background: linear-gradient(var(--nier-tb-mark, var(--nier-salmon)), var(--nier-tb-mark, var(--nier-salmon))) right 3px top 3px / 6px 6px no-repeat, var(--nier-ink) !important;
+}
+/* icons in ink, cream on the bar (Steam tints them slate, and dims the bell when nothing is
+   new: it is still a button). The announcement waves are a stroked ring: left unfilled. */
+.titlebarcontrols_Icon { color: inherit !important; }
+.titlebarcontrols_TitleBarControls svg:not(.titlebarcontrols_AnnouncementWaveSVG),
+.titlebarcontrols_TitleBarControls svg:not(.titlebarcontrols_AnnouncementWaveSVG) * { fill: currentColor !important; }
 .titlebarcontrols_AccountName,
 .titlebarcontrols_AccountMenu.online .titlebarcontrols_AccountName { color: inherit !important; }
 .titlebarcontrols_WalletBalance { color: var(--nier-ink-soft) !important; }
+.titlebarcontrols_AccountMenu:hover .titlebarcontrols_WalletBalance { color: inherit !important; }
 
 /* window controls (minimise, maximise, close) */
 .steamdesktop_WindowControls .title-bar-actions .title-area-icon,
@@ -128,78 +142,120 @@
 /* --- URL bar (store and community pages) ------------------------------------ */
 /* with web address bars turned off, a 12px navy strip stands in for the bar under the tabs */
 .steamdesktop_URLBarReplacement { background: transparent !important; box-shadow: none !important; }
+/* no box: Steam's slate hairlines on its left, right and bottom go too */
 .steamdesktop_URLBar {
   background: transparent !important;
+  box-shadow: none !important;
   color: var(--nier-ink-soft) !important;
 }
 .steamdesktop_URLBarText,
-.steamdesktop_URL { color: var(--nier-ink-soft) !important; }
+.steamdesktop_URL,
+.steamdesktop_StatusIcon { color: var(--nier-ink-soft) !important; }
 .steamdesktop_URLBar svg,
-.steamdesktop_URLBar svg * { fill: var(--nier-ink-soft) !important; }
+.steamdesktop_URLBar svg * { fill: currentColor !important; }
+/* reload and the address (a click copies it): Steam's near-black rounded pill on hover, which
+   hid the ink-soft text, becomes the ink bar */
+.steamdesktop_URLBar :is(.steamdesktop_URLBarText, .steamdesktop_ReloadButton) { border-radius: 0 !important; }
+.steamdesktop_URLBar :is(.steamdesktop_URLBarText, .steamdesktop_ReloadButton):hover {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+}
+.steamdesktop_URLBarText:hover :is(.steamdesktop_URL, .steamdesktop_StatusIcon) { color: inherit !important; }
+/* a page with a certificate error keeps a warning colour */
+.steamdesktop_URLBar .steamdesktop_CertError { color: var(--nier-red) !important; }
 
 /* --- bottom bar: Add a Game / downloads / Friends & Chat --------------------- */
 .bottombar_BottomBarContainer,
+.bottombar_BottomBar { color: var(--nier-ink) !important; }
+/* one strip, the tone of the top bar: the container (bar + update banner) stays clear, or the
+   two strips stacked into a darker band. Steam's slate hairline on top of the bar goes; the
+   container draws the 2px rule of NieR's guard (a hairline stacked on it made a 3px band) */
 .bottombar_BottomBar {
   background: var(--nier-strip) !important;
-  color: var(--nier-ink) !important;
+  box-shadow: none !important;
 }
-/* Steam's slate hairline on top of the bar itself; the container draws the theme's rules */
-.bottombar_BottomBar { box-shadow: none !important; }
 .bottombar_BottomBarContainer {
-  box-shadow: 0 -1px 0 var(--nier-line), 0 -4px 0 -1px var(--nier-ink) !important;
+  background: transparent !important;
+  box-shadow: 0 -2px 0 var(--nier-ink) !important;
 }
 .bottombar_AddGameButton,
 .bottombar_FriendsButton,
-.bottombar_DownloadStatus {
+.bottombar_DownloadStatus,
+.bottombar_DownloadStatusContent {
   color: var(--nier-ink) !important;
   letter-spacing: var(--nier-track);
   border-radius: 0 !important;
 }
+/* the bar on what takes the click: for downloads that is the content box (the DownloadStatus
+   around it is a drag area as wide as the whole middle of the bar) */
 .bottombar_AddGameButton:hover,
 .bottombar_FriendsButton:hover,
-.bottombar_DownloadStatus:hover {
+.bottombar_DownloadStatusContent:hover {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
 }
 .bottombar_BottomBar svg,
 .bottombar_BottomBar svg * { fill: currentColor !important; }
+/* the game's icon while it downloads: no bevel highlights, no black drop shadow */
 .bottombar_IconBevel { background: transparent !important; box-shadow: none !important; }
-.bottombar_ProgressBarWrapper { background: var(--nier-panel-deep) !important; border-radius: 0 !important; }
-.bottombar_ProgressBar { background: var(--nier-salmon) !important; border-radius: 0 !important; }
+.bottombar_DetailedDownloadProgress .bottombar_Icon { box-shadow: none !important; }
+/* download progress: no box behind the status line. Steam's bar paints its black track on
+   itself and its blue fill on ::after (from its own variables): a faint ink track (cream on
+   the ink bar) and the salmon fill, set on the boxes so the variables stay Steam's */
+.bottombar_ProgressBarWrapper { background: transparent !important; }
+.bottombar_ProgressBar {
+  background-color: rgba(74, 71, 64, 0.2) !important;
+  border-radius: 0 !important;
+}
+.bottombar_ProgressBar::after { background-color: var(--nier-salmon) !important; }
+.bottombar_DownloadStatusContent:hover .bottombar_ProgressBar {
+  background-color: color-mix(in srgb, var(--nier-paper-hi) 25%, transparent) !important;
+}
+/* Steam greys every line of it ("DOWNLOADING" in #8b929a) */
 .bottombar_Text,
+.bottombar_Status,
 .bottombar_StatusLine,
 .bottombar_Percentage { color: inherit !important; }
-/* the icon boxes carry their own slate grey, and "Manage Downloads" a pale blue-grey */
+/* the icon boxes carry their own slate grey (the Manage Downloads one inherited Steam's 80%
+   white from its content box), and "Manage Downloads" a pale blue-grey */
 .bottombar_Icon { color: inherit !important; }
 .bottombar_Queue { color: var(--nier-ink-soft) !important; }
-.bottombar_DownloadStatus:hover .bottombar_Queue { color: inherit !important; }
+.bottombar_DownloadStatusContent:hover .bottombar_Queue { color: inherit !important; }
 
 /* client update banner ("Restart Steam" / "Dismiss"): it slides up over the bottom bar in
    solid Steam blue; an ink bar with cream type, like a system message */
 .updatealert_Alert {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
+  border-radius: 0 !important;
   box-shadow: inset 0 1px 0 var(--nier-paper-hi), inset 0 -1px 0 var(--nier-paper-hi) !important;
 }
-.updatealert_Alert :is(.updatealert_PrimaryMessage, .updatealert_SecondaryMessage) { color: var(--nier-paper-hi) !important; }
+/* every line in cream: while the update downloads Steam writes the percentage in slate and the
+   sizes and time left in 70% white, unreadable on the ink */
+.updatealert_Alert :is(.updatealert_PrimaryMessage, .updatealert_SecondaryMessage, .updatealert_DownloadingLabel,
+  .updatealert_Percentage, .updatealert_ByteProgress, .updatealert_BytesDownloaded, .updatealert_TimeRemaining,
+  .updatealert_PatchNotesLink, .updatealert_FeedbackLink) { color: var(--nier-paper-hi) !important; }
 .updatealert_PrimaryMessage { letter-spacing: 0.14em; text-transform: uppercase; }
 .updatealert_SecondaryMessage { opacity: 0.8; }
+/* its progress: a faint cream track, the salmon fill of downloads (Steam's slate fill vanished) */
+.updatealert_ProgressTrack {
+  background: color-mix(in srgb, var(--nier-paper-hi) 20%, transparent) !important;
+  border-radius: 0 !important;
+}
+.updatealert_Progress { background: var(--nier-salmon) !important; border-radius: 0 !important; }
+/* its buttons: a faint cream strip on the ink, no frame; hover inverts to cream */
 .updatealert_AlertButton {
-  background: transparent !important;
+  background: color-mix(in srgb, var(--nier-paper-hi) 16%, transparent) !important;
   color: var(--nier-paper-hi) !important;
   border-radius: 0 !important;
-  box-shadow: inset 0 0 0 1px var(--nier-paper-hi) !important;
+  box-shadow: none !important;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
-.updatealert_AlertButton:hover {
+.updatealert_AlertButton:not(.updatealert_Disabled):hover {
   background: var(--nier-paper-hi) !important;
   color: var(--nier-ink) !important;
 }
-
-/* the notifications bell is dimmed to slate grey when nothing is new: ink-mute instead */
-.titlebarcontrols_Icon { color: inherit !important; }
-.titlebarcontrols_NotificationsButton.titlebarcontrols_NoNew:not(:hover) { color: var(--nier-ink-mute) !important; }
 
 /* "Scroll To Top" pill floating over the foot of long lists: pale blue on a dark fade. It sits on
    top of covers, so it is a solid ink tag (a translucent strip there can't be read) */
