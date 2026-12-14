@@ -67,6 +67,9 @@
       "QuickAccess",
       "toasts"
     ],
+    "css/store/generated/store-assets.css": [
+      "storepages"
+    ],
     "css/store/store.css": [
       "storepages"
     ]
