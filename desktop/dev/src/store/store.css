@@ -1065,7 +1065,8 @@ html:where(:not(.GamepadMode)) body #appHubAppName { font-size: 24px !important;
 
 /* section titles: the ■ the library's shelves, the dialogs' and the game page's headings carry */
 html:where(:not(.GamepadMode)) body :is(.home_title, .home_section_title, #discounts_and_events_title, div[class~='SaleSectionHeader'],
-  .leftcol :is(h2.gradientbg, .game_area_description > h2:not(.bb_tag), .early_access_announcements h2, .game_page_autocollapse > h2))::before {
+  .leftcol :is(h2.gradientbg, .game_area_description > h2:not(.bb_tag), .early_access_announcements h2, .game_page_autocollapse > h2),
+  .steam_curators_block .block_header h2, [data-featuretarget="appreviews"] h2)::before {
   content: "";
   display: inline-block;
   flex: none;
@@ -1105,4 +1106,15 @@ html:where(:not(.GamepadMode)) body iframe:not([src*="steampowered.com"]):not([s
 html:where(:not(.GamepadMode)) body [class~='ContentHubSalePage'] [class~='SaleCustomCSS'] > div[style*="background-image"][style*="/store_item_assets/"] {
   opacity: 0.22 !important;
   -webkit-mask-image: linear-gradient(#000 45%, transparent);
+}
+
+/* an owned game's page (run 7): "Write a review" heading's rule and the friends block's rules
+   were Steam's navy; headings and rules take the line, as the sections' */
+html:where(:not(.GamepadMode)) body :is(h1, h2, h3, h4) { border-color: var(--nier-line) !important; }
+html:where(:not(.GamepadMode)) body hr { background: var(--nier-line) !important; border-color: var(--nier-line) !important; }
+/* friends who own the game: the avatar's 1px frame by status, as the client's friends list
+   (mint online and in game, soft grey offline), not Steam's blue, green and grey */
+html:where(:not(.GamepadMode)) body .friend_block_holder .friend_block_avatar img { background: var(--nier-ink-mute) !important; }
+html:where(:not(.GamepadMode)) body .friend_block_holder:is(.friend_status_online, .friend_status_in-game) .friend_block_avatar img {
+  background: var(--nier-mint) !important;
 }
