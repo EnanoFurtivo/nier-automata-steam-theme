@@ -177,10 +177,10 @@
   box-shadow: none !important;
   color: var(--nier-title) !important;
   font-size: 21px !important;
-  font-weight: 300 !important;
-  letter-spacing: 0.12em !important;
+  font-weight: var(--nier-title-weight) !important;
+  letter-spacing: var(--nier-title-track) !important;
   line-height: 1.3 !important;
-  text-shadow: -8px 6px 0 rgba(74, 71, 64, 0.18) !important;
+  text-shadow: var(--nier-title-ghost) !important;
   text-transform: uppercase;
   white-space: normal !important;
   overflow: visible !important;
@@ -337,11 +337,11 @@
   padding: var(--nier-th-top) 0 12px 30px !important;
   color: var(--nier-title) !important;
   font-size: 21px !important;
-  font-weight: 300 !important;
+  font-weight: var(--nier-title-weight) !important;
   line-height: 1.3 !important;
   text-transform: uppercase !important;
-  letter-spacing: 0.12em !important;
-  text-shadow: -10px 7px 0 rgba(74, 71, 64, 0.18) !important;
+  letter-spacing: var(--nier-title-track) !important;
+  text-shadow: var(--nier-title-ghost) !important;
   border-bottom: 1px solid var(--nier-ink);
   background:
     linear-gradient(var(--nier-ink), var(--nier-ink)) 0 calc(var(--nier-th-top) + 0.65em - 6.5px) / 13px 13px no-repeat,
@@ -668,7 +668,7 @@
 .quickaccessmenu_Title .quickaccessmenu_Title > div {
   flex: 1 1 auto;
   min-width: 0;
-  padding-left: 6px; 
+  padding-right: 3px; 
 }
 .quickaccessmenu_TabGroupPanel .gamepaddialog_Field:has(.gamepaddialog_FieldChildrenInner > .Panel:not(.remoteplay_InviteFriendGuestButtons) > .DialogButton + .DialogButton) {
   padding-top: 3px !important;
