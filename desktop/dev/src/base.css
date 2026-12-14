@@ -74,6 +74,9 @@
 
   /* rulers: tick marks under titles */
   --nier-ticks: repeating-linear-gradient(90deg, var(--nier-ink) 0 1px, transparent 1px 22px);
+  /* page titles' offset copy, drawn as the game's: right and down, ~40% ink (measured on its
+     start, skills and settings screens); in em so it scales with each title */
+  --nier-title-ghost: 0.14em 0.12em 0 rgba(74, 71, 64, 0.38);
 
   /* one device pixel, for patterns that must land on whole pixels (the Cuadrícula grid);
      known ratios only: elsewhere it is tiny, i.e. no rounding */
