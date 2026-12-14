@@ -51,6 +51,7 @@
   --nier-pattern-size: auto;
   --nier-glitch: none;
   --nier-glitch-text: none;
+  --nier-glitch-shift: none;   
   --nier-glitch-time: 160ms;   
   --nier-fh: 36px;
   --font-family: var(--nier-font), Twemoji, "Motiva Sans", sans-serif;
@@ -116,5 +117,16 @@ a:not([class]) {
   55%  { text-shadow: 1px 0 0 rgba(187, 154, 126, 0.8), -1px 0 0 rgba(111, 179, 154, 0.6); }
   77%  { text-shadow: none; }
   100% { text-shadow: none; }
+}
+@keyframes nier-glitch-shift {
+  0%   { text-indent: -5px; }
+  11%  { text-indent: 4px; }
+  22%  { text-indent: -2px; }
+  33%  { text-indent: 6px; }
+  44%  { text-indent: -3px; }
+  55%  { text-indent: 3px; }
+  66%  { text-indent: -6px; }
+  77%  { text-indent: 2px; }
+  88%, 100% { text-indent: 0; }
 }
 @keyframes nier-blink { 50% { opacity: 0.25; } }
