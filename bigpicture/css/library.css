@@ -743,3 +743,117 @@ body:has(:is(.gamepadhomewhatsnew_LibraryHomeWhatsNew, .homestorecarousel_ItemsC
   text-shadow: none !important;
   letter-spacing: 0.03em;
 }
+._wEPhzApt_BackgroundRecordingListItem,
+._wEPhzApt_BackgroundRecordingListItem ._wEPhzApt_BackgroundRecordingListScaler {
+  background: var(--nier-panel) !important;
+}
+._wEPhzApt_BackgroundRecordingListItem { box-shadow: inset 0 0 0 1px var(--nier-ink); }
+._wEPhzApt_BackgroundRecordingListItem ._wEPhzApt_BackgroundRecordingListItemHeaderContainer { background: var(--nier-panel-deep) !important; }
+._wEPhzApt_BackgroundRecordingListItem ._wEPhzApt_BackgroundRecordingLabel {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+  letter-spacing: var(--nier-track);
+}
+._wEPhzApt_ClipThumbnail { background: var(--nier-ink) !important; }
+._wEPhzApt_DurationText {
+  color: var(--nier-paper-hi) !important;
+  background: var(--nier-ink);
+  padding: 0 6px 0 4px;
+  text-shadow: none !important;
+}
+._wEPhzApt_DurationText svg { filter: none !important; }
+._KkXBfEWQ_VideoPlayerContainer {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.BasicUI ._pVwBTQZa_GameRecordingPlayer { background: transparent !important; }
+._pVwBTQZa_GameRecordingPlayer { box-shadow: none !important; }
+._pVwBTQZa_GameRecordingPlayer._pVwBTQZa_PlayingClippedRegion video { outline-color: var(--nier-ink) !important; }
+._pVwBTQZa_PlayerError { background: transparent !important; }
+._pVwBTQZa_PlayerError :is(._pVwBTQZa_Title, ._pVwBTQZa_Description, a) {
+  text-shadow: none !important;
+  backdrop-filter: none !important;
+  opacity: 1 !important;
+}
+._pVwBTQZa_PlayerError ._pVwBTQZa_Title {
+  color: var(--nier-ink) !important;
+  font-weight: var(--nier-title-weight) !important;
+  letter-spacing: var(--nier-title-track);
+}
+._pVwBTQZa_PlayerError :is(._pVwBTQZa_Description, a) { color: var(--nier-ink-soft) !important; }
+._pVwBTQZa_PlayerError ._pVwBTQZa_Button {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+._pVwBTQZa_PlayerError ._pVwBTQZa_Button.gpfocus {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  box-shadow: var(--nier-shadow) !important;
+}
+._KkXBfEWQ_GamepadTimelineContainer {
+  background: var(--nier-panel) !important;
+  border-top: 2px solid var(--nier-ink);
+  backdrop-filter: none !important;
+  color: var(--nier-ink);
+}
+._r78J7kOl_TimelineRelativeDate { color: rgba(74, 71, 64, 0.3) !important; } 
+._VNe2T9E3_TimelineBacking { background-color: var(--nier-panel-deep) !important; }
+._VNe2T9E3_TickLine { background-color: var(--nier-ink-mute) !important; }
+._VNe2T9E3_TickLine._VNe2T9E3_Major { background-color: var(--nier-ink-soft) !important; }
+._loXwQVs8_RecordingDecorator { background: var(--nier-ink-mute) !important; }
+._loXwQVs8_RecordingDecorator._loXwQVs8_Clip { background: var(--nier-ink-soft) !important; }
+._TVROOsBL_GameModeMarker { box-shadow: none !important; }
+._TVROOsBL_GameModeMarker:is(._TVROOsBL_Playing, ._TVROOsBL_Unspecified) { background: var(--nier-ink-mute) !important; }
+._TVROOsBL_GameModeMarker._TVROOsBL_Staging { background: repeating-linear-gradient(120deg, var(--nier-ink) 0 2px, var(--nier-paper-hi) 2px 4px) !important; }
+._TVROOsBL_GameModeMarker._TVROOsBL_Menus { background: repeating-linear-gradient(120deg, var(--nier-ink) 0 2px, transparent 2px 4px) !important; }
+._WurBDgBB_PlayHeadContainer,
+._WurBDgBB_PlayHeadContainer ._WurBDgBB_PlayHeadContent {
+  color: var(--nier-ink) !important;
+  filter: none !important;
+}
+._WurBDgBB_PlayHeadContainer ._WurBDgBB_PlayHeadCurrentTimeContainer {
+  background-color: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+}
+._JCpz8k8V_GhostPlayhead {
+  color: var(--nier-ink-soft) !important;
+  filter: none !important;
+}
+._2grcJa5A_RangeControl,
+._2grcJa5A_RangeIcon {
+  color: var(--nier-ink) !important;
+  filter: none !important;
+}
+._2grcJa5A_RangeMask {
+  background-color: var(--nier-salmon) !important;
+  backdrop-filter: none !important;
+  opacity: 0.7 !important;
+}
+._ceXRa7sj_PlaybackButton {
+  color: var(--nier-ink-mute) !important;
+  border-radius: 0 !important;
+}
+._ceXRa7sj_PlaybackButton:is(._ceXRa7sj_Enabled, ._ceXRa7sj_ClipMode) { color: var(--nier-ink) !important; }
+._ceXRa7sj_AddMarkerCtn svg { color: var(--nier-ink) !important; }
+:is(._ceXRa7sj_PlaybackButton, ._ceXRa7sj_AddMarkerCtn).gpfocus {
+  background-color: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  border-radius: 0 !important;
+  box-shadow: var(--nier-shadow) !important;
+}
+._ceXRa7sj_AddMarkerCtn.gpfocus svg { color: var(--nier-paper-hi) !important; }
+:is(._ceXRa7sj_CreateClipButton, ._ceXRa7sj_ShareButton, ._Omj09IbP_ShareSaveButton):not(.gpfocus) {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+._Omj09IbP_ShareSaveButton { font-weight: 400 !important; }
+._ceXRa7sj_TimeBar {
+  color: var(--nier-ink-soft) !important;
+  text-shadow: none !important;
+}
+._ceXRa7sj_TimeBar ._ceXRa7sj_TimeDash { color: var(--nier-ink-mute) !important; }
+._ceXRa7sj_TimeBar._ceXRa7sj_RangeSelection { color: var(--nier-ink) !important; }
