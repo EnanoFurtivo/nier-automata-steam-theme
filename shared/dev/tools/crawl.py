@@ -43,7 +43,7 @@ BLOCKLIST = (
     "Conectar", "Olvidar", "Bloquear", "Silenciar", "Quitar", "Mover", "Verificar", "Reportar",
     "Denunciar", "Invitar", "Aplicar", "Guardar", "Canjear", "Vincular", "Desvincular",
     "Emparejar", "Probar", "Iniciar", "Finalizar", "Cancelar descarga", "Limpiar", "Vaciar",
-    "Agregar a favoritos", "Eliminar de favoritos", "Ocultar",
+    "Agregar a favoritos", "Eliminar de favoritos", "Ocultar", "Cambiar de cuenta",
     # Steam in English
     "Shut Down", "Shutdown", "Power Off", "Restart", "Reboot", "Suspend", "Sleep", "Format",
     "Check for Updates", "Sign Out", "Log Out", "Switch to Desktop", "Exit Big Picture",
@@ -53,7 +53,7 @@ BLOCKLIST = (
     "Launch", "Start", "Stop", "Pause", "Resume", "Download", "Disconnect", "Connect", "Forget",
     "Block", "Unblock", "Mute", "Unmute", "Move", "Verify", "Report", "Invite", "Apply", "Save",
     "Redeem", "Unlink", "Pair", "Unpair", "Test", "Finish", "Cancel Download", "Wipe", "Empty",
-    "Add to Favorites", "Remove from Favorites", "Hide",
+    "Add to Favorites", "Remove from Favorites", "Hide", "Change Account", "Switch Account",
 )
 
 # Names of places, not actions, that contain a blocklisted word: removed before matching.

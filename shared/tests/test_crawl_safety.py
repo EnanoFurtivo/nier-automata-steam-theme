@@ -25,7 +25,7 @@ class BlocklistTest(unittest.TestCase):
                      "Desinstalar", "Eliminar de Favoritos", "Restablecer", "Borrar caché",
                      "Reparar carpeta", "Salir del juego", "Instalar", "Actualizar", "Comprar",
                      "Aceptar", "Confirmar", "Enviar", "Activar", "Desactivar", "JUGAR",
-                     "cerrar SESION", "Ver y desinstalar"):
+                     "cerrar SESION", "Ver y desinstalar", "Cambiar de cuenta"):
             for kind in ("button", "dropdown", "nav"):
                 self.assertFalse(crawl.may_activate(kind, text), f"{kind} {text!r}")
 
@@ -37,7 +37,8 @@ class BlocklistTest(unittest.TestCase):
                      "Repair Library Folder", "Exit Game", "Quit", "Install", "Update", "Buy",
                      "Accept", "Confirm", "Send", "Enable", "Disable", "PLAY", "Stop",
                      "Download", "Disconnect", "Forget", "Block", "Mute", "Verify", "Invite",
-                     "Apply", "Save", "Redeem", "Pair", "Launch", "View and uninstall"):
+                     "Apply", "Save", "Redeem", "Pair", "Launch", "View and uninstall",
+                     "Change Account", "Shutdown"):
             for kind in ("button", "dropdown", "nav"):
                 self.assertFalse(crawl.may_activate(kind, text), f"{kind} {text!r}")
 
