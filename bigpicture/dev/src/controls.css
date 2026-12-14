@@ -586,3 +586,26 @@ svg.controllerconfiguratorsummary_OptedOutControllerImg:not(.controllerconfigura
   fill: none !important;
   stroke: var(--nier-row-bg) !important;
 }
+
+/* --- callouts: Steam's attention marks (the remote play tip on a game that isn't installed,
+   pointing at the drop-down beside Instalar). The pulsing rings become square ink frames and
+   the tip an ink label with cream text and the theme's hard shadow (Steam: blue rings, a
+   translucent grey pill, bold white text) */
+.animatedcallout_AnimatedCallout :is(.animatedcallout_Bob, .animatedcallout_Pulse) {
+  border-color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+.animatedcallout_CalloutMessage {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  border-radius: 0 !important;
+  backdrop-filter: none !important;
+  box-shadow: var(--nier-shadow) !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.04em;
+}
+.animatedcallout_CalloutMessage .animatedcallout_Wiggle {
+  border-color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+.appactionbutton_StreamingCalloutMessageContainer { font-weight: 400 !important; }
