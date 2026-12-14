@@ -558,3 +558,61 @@ svg.controllerconfiguratorsummary_OptedOutControllerImg:not(.controllerconfigura
 }
 .cD3sooLYRIw-:focus-within { box-shadow: inset 0 0 0 2px var(--nier-ink) !important; }
 .k9-hKA0sTXo- { color: var(--nier-ink) !important; border-radius: 0 !important; }
+/* drop-down trigger ([role=combobox] on the interactive surface SPBgilcrPoU-: "All
+   Achievements", "Unlock Date"): the design system focuses it for real (no gpfocus) and
+   paints it grey with ink text; here, like the theme's drop-downs, an ink bar with cream text.
+   Steam's floating focus ring would draw a second, white frame around it: none. */
+[role=combobox].SPBgilcrPoU- { border-radius: 0 !important; }
+[role=combobox].SPBgilcrPoU-:is(:focus, :focus-visible, :focus-within, .gpfocus) {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+}
+[role=combobox].SPBgilcrPoU-:is(:focus, :focus-visible, :focus-within, .gpfocus) :is(div, span, svg) { color: inherit !important; }
+body:has([role=combobox].SPBgilcrPoU-:is(:focus, :focus-within)) .focusring_FocusRing {
+  outline: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+/* its open list (listbox _3jpwJsAoUYI-, options _1ogKYNGwSuc-, Steam's dark panel with a
+   white focused option): a sheet of paper framed like the context menus, options in ink, the
+   focused one an ink bar, the current one on the resting strip. The veil behind it (the
+   dialog backdrop a7R7ZlNGFnc-, 80% black) is the modal veil. */
+.a7R7ZlNGFnc- {
+  background: rgba(74, 71, 64, 0.55) !important;
+  backdrop-filter: blur(4px) grayscale(0.8) sepia(0.25) !important;
+}
+._3jpwJsAoUYI- {
+  background: var(--nier-paper) !important;
+  background-image: var(--nier-grid), var(--nier-pattern) !important;
+  background-size: auto, auto, var(--nier-pattern-size) !important;
+  color: var(--nier-ink) !important;
+  border: 1px solid var(--nier-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: 0 0 0 4px var(--nier-paper), 0 0 0 5px rgba(74, 71, 64, 0.7) !important;
+  filter: none !important;
+}
+._3jpwJsAoUYI- .vNNhEahPBA0- { background-color: var(--nier-line) !important; }
+._1ogKYNGwSuc- {
+  background: transparent !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+  transition: none !important;
+}
+._1ogKYNGwSuc- :is(div, span, svg) { color: inherit !important; }
+._1ogKYNGwSuc-[data-selected=true] { background: var(--nier-strip) !important; }
+._1ogKYNGwSuc-[aria-disabled=true] { color: var(--nier-ink-mute) !important; }
+._1ogKYNGwSuc-:is([data-focused=true], :focus, .gpfocus) {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  box-shadow: var(--nier-shadow) !important;
+}
+/* the design system's own focus ring (Qq0VJLggr78-::after on achievement rows, fields and
+   cards): Steam's pulsing white outline becomes the theme's ring, a paper gap and an ink line
+   (as on the library's cards), still */
+.Qq0VJLggr78-:is(:focus, .gpfocus, :has(:is(input, textarea):focus))::after {
+  outline: 2px solid var(--nier-ink) !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 3px var(--nier-paper) !important;
+  animation: none !important;
+}

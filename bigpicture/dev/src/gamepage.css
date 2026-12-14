@@ -356,6 +356,8 @@
 .q4Z2slQyh-4- .F0eRwJLT4Nw- { background: transparent !important; box-shadow: none !important; }
 .hzuF9M5ShnE- .lr16tXpmDlY- { display: none !important; }
 .hzuF9M5ShnE- svg { box-shadow: none !important; filter: var(--nier-ctl-thin) !important; }
+/* the "1 rare" count in the summary card: Steam's amber, here ink like the rest of the card */
+._8bMU-c7g7HI-._8i39kgRalrM- { color: var(--nier-ink) !important; }
 /* downloads: salmon progress */
 .appdetailsplaysection_DownloadProgressBar,
 .downloads_ProgressBar {
