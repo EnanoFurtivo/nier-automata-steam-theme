@@ -239,7 +239,10 @@
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
   border-radius: 0 !important;
-  box-shadow: 0 0 0 1px var(--nier-ink), 0 0 0 3px var(--nier-paper), 0 0 0 4px var(--nier-ink), var(--nier-shadow) !important;
+  border-style: solid !important;
+  border-width: 0 !important;
+  border-image: linear-gradient(var(--nier-ink), var(--nier-ink)) 1 0 / 1px 0 / 3px 0 !important;
+  box-shadow: var(--nier-shadow) !important;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   text-shadow: none !important;
