@@ -7,10 +7,15 @@ from unittest import mock
 from shared.tests.helpers import TRANSLATIONS
 
 # crawl.py resolves its selectors at import, through css_translations.json (absent in CI)
-if not TRANSLATIONS.is_file():
-    raise unittest.SkipTest("css_translations.json de CSS Loader no está instalado")
+if TRANSLATIONS.is_file():
+    from shared.dev.tools import crawl
+else:
+    crawl = None
 
-from shared.dev.tools import crawl  # noqa: E402
+
+def setUpModule():
+    if crawl is None:
+        raise unittest.SkipTest("css_translations.json de CSS Loader no está instalado")
 
 
 class BlocklistTest(unittest.TestCase):
