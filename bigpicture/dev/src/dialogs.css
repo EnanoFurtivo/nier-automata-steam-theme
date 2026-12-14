@@ -236,6 +236,7 @@
   font: inherit !important;
   letter-spacing: inherit !important;
   text-transform: inherit !important;
+  text-shadow: inherit !important; /* the ghost copy, which Steam's span turns off */
 }
 /* "Mostrar avanzado", the centred row under the options (not a radio): an option bar, the ink
    bar when focused (Steam: navy, white when focused) */
