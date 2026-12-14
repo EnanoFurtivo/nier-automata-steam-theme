@@ -34,7 +34,7 @@ from .cdp import CDPError, Page
 # --------------------------------------------------------------------------- safety rules
 
 # Texts of controls that must never be activated (matched as whole words, ignoring case and
-# accents). Extra entries cover immediate actions in Steam's Spanish UI.
+# accents), in Steam's Spanish and English UI.
 BLOCKLIST = (
     "Apagar", "Reiniciar", "Suspender", "Formatear", "Buscar actualizaciones", "Cerrar sesión",
     "Cambiar a Escritorio", "Desinstalar", "Eliminar", "Restablecer", "Borrar", "Reparar",
@@ -43,14 +43,31 @@ BLOCKLIST = (
     "Conectar", "Olvidar", "Bloquear", "Silenciar", "Quitar", "Mover", "Verificar", "Reportar",
     "Denunciar", "Invitar", "Aplicar", "Guardar", "Canjear", "Vincular", "Desvincular",
     "Emparejar", "Probar", "Iniciar", "Finalizar", "Cancelar descarga", "Limpiar", "Vaciar",
-    "Agregar a favoritos", "Eliminar de favoritos", "Ocultar",
+    "Agregar a favoritos", "Eliminar de favoritos", "Ocultar", "Cambiar de cuenta",
+    # Steam in English
+    "Shut Down", "Shutdown", "Power Off", "Restart", "Reboot", "Suspend", "Sleep", "Format",
+    "Check for Updates", "Sign Out", "Log Out", "Switch to Desktop", "Exit Big Picture",
+    "Uninstall", "Delete", "Remove", "Reset", "Clear", "Repair", "Exit", "Quit", "Leave",
+    "Install", "Update", "Buy", "Purchase", "Add to Cart", "Accept", "Confirm", "Send",
+    "Submit", "Enable", "Disable", "Activate", "Deactivate", "Turn On", "Turn Off", "Play",
+    "Launch", "Start", "Stop", "Pause", "Resume", "Download", "Disconnect", "Connect", "Forget",
+    "Block", "Unblock", "Mute", "Unmute", "Move", "Verify", "Report", "Invite", "Apply", "Save",
+    "Redeem", "Unlink", "Pair", "Unpair", "Test", "Finish", "Cancel Download", "Wipe", "Empty",
+    "Add to Favorites", "Remove from Favorites", "Hide", "Change Account", "Switch Account",
 )
+
+# Names of places, not actions, that contain a blocklisted word: removed before matching.
+NOT_ACTIONS = ("Remote Play",)
 
 # Buttons allowed to be pressed: they open a sub-page, a list or a dialog with Cancel.
 SAFE_OPENERS = (
     "Ver", "Mostrar", "Administrar", "Configurar", "Ajustar", "Detalles", "Más información",
     "Abrir", "Personalizar", "Calibrar", "Editar", "Cambiar", "Seleccionar", "Elegir",
     "Agregar", "Añadir", "Propiedades", "Ver perfil", "Opciones", "Explorar",
+    # Steam in English
+    "View", "Show", "Manage", "Configure", "Adjust", "Details", "Learn More", "More Info",
+    "Open", "Customize", "Calibrate", "Edit", "Change", "Select", "Choose", "Add",
+    "Properties", "View Profile", "Options", "Browse", "Explore",
 )
 
 NEVER_ACTIVATE = {"toggle", "slider", "item", "input"}
@@ -68,8 +85,11 @@ def _has_word(text, phrase):
 
 
 def is_blocklisted(text):
-    """True if `text` contains any BLOCKLIST phrase as whole words."""
-    return any(_has_word(text, p) for p in BLOCKLIST)
+    """True if `text` contains any BLOCKLIST phrase as whole words (NOT_ACTIONS aside)."""
+    t = normalize(text)
+    for place in NOT_ACTIONS:
+        t = re.sub(r"(?<!\w)" + re.escape(normalize(place)) + r"(?!\w)", " ", t)
+    return any(_has_word(t, p) for p in BLOCKLIST)
 
 
 def is_safe_opener(text):

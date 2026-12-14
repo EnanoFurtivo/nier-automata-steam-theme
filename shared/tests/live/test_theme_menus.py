@@ -9,7 +9,7 @@ The chat is only opened (never typed into) and closed again; test toasts are loc
 import json
 import time
 
-from shared.dev.tools import steam
+from shared.dev.tools import names, steam
 from shared.tests.live.contract import ThemeCase
 
 TOASTS = "notificationtoasts_uid2"
@@ -49,7 +49,10 @@ class QuickAccessTest(ThemeCase):
         sliver = qam.eval("[...document.querySelectorAll('.SteamDeckChatsHidden')]"
                           ".map(e => e.getBoundingClientRect().width).filter(w => w > 1)")
         self.assertEqual(sliver, [], "la columna de chat oculta asoma al costado de la lista")
-        chat_js = "!!document.querySelector('.chatWindow')"
+        # a chat on screen: Steam keeps the last chat window mounted, 0px wide, inside the hidden
+        # chats column, and that one must not count as an open chat
+        chat_js = ("[...document.querySelectorAll('.chatWindow')].some(e => "
+                   "!e.closest('.SteamDeckChatsHidden') && e.getBoundingClientRect().width > 50)")
         had_chat = qam.eval(chat_js)
         if not had_chat:
             qam.key("right")
@@ -84,7 +87,10 @@ class ToastsTest(ThemeCase):
         if not avail:
             self.skipTest("Steam no expone NotificationStore.Test*")
         toasts = steam.page(TOASTS)
-        plate = "[class*=ShortTemplate], [class*=StandardTemplate], [class*=AchievementNotification]"
+        # the plates toasts.css dresses (Steam's classes are hashed: resolve the names)
+        plate = names.selector(".shorttemplates_ShortTemplate, "
+                               ".standardtemplates_StandardTemplateContainer, "
+                               ".notificationcontent_LowBattery")
         for t in avail:
             with self.subTest(toast=t):
                 shared.eval(f"Promise.resolve(NotificationStore.{t}{tests[t]}).then(() => 1)", await_promise=True)

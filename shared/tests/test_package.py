@@ -120,6 +120,16 @@ class ManifestCheckTests(unittest.TestCase):
         self.assertEqual(len(errs), 1)
         self.assertIn("--paper", errs[0])
 
+    def test_store_palette_overrides_allowed(self):
+        # Valve's store namespaces may be overridden; look-alike names stay errors.
+        ok = ["--gpStoreDarkerGrey", "--gpBackground-Neutral", "--gpColor-Green",
+              "--color-blue-7", "--color-text-light-body", "--color-neutral-10"]
+        bad = ["--gpMine", "--color-mine", "--color-blue-100", "--gpColor-"]
+        for name in ok:
+            self.assertTrue(package.STEAM_VAR_PATTERNS.match(name), name)
+        for name in bad:
+            self.assertFalse(package.STEAM_VAR_PATTERNS.match(name), name)
+
     def test_keyboard_toggle_check(self):
         self.assertEqual(package.check_keyboard_toggle(self.manifest, self.files, ROOT), [])
         m = copy.deepcopy(self.manifest)
