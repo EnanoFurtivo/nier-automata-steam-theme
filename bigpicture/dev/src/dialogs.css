@@ -199,7 +199,8 @@
 /* --- modal dialogs (confirmations, info, pickers) ---------------------------------------- */
 .ModalOverlayContent .gamepaddialog_ModalPosition > .DialogContent,
 .ModalOverlayContent .gamepaddialog_ModalPosition .GenericConfirmDialog,
-.ModalOverlayContent .GenericConfirmDialog {
+.ModalOverlayContent .GenericConfirmDialog,
+.ModalOverlayContent .steamdeckcompatfilter_CompatFilterDialog {
   background: var(--nier-paper) !important;
   background-image: var(--nier-grid), var(--nier-pattern) !important;
   background-size: auto, auto, var(--nier-pattern-size) !important;
@@ -217,6 +218,16 @@
 .ModalOverlayContent .DialogFooter,
 .ModalOverlayContent .DialogTwoColLayout {
   border-color: var(--nier-line) !important;
+}
+
+/* Library › Filtros (F3, the Deck-compatibility filter): the sheet above takes Steam's navy
+   (where its unchosen option cards, strip on navy, could not be read); its lead text and the
+   option descriptions in ink instead of Steam's greys */
+.steamdeckcompatfilter_CompatFilterDialogDescription { color: var(--nier-ink) !important; }
+.steamdeckcompatfilter_CompatFilterDescription { color: var(--nier-ink-soft) !important; }
+.steamdeckcompatfilter_CompatFilterDialogRow.gpfocus .steamdeckcompatfilter_CompatFilterDescription {
+  color: var(--nier-paper-hi) !important;
+  opacity: 0.82;
 }
 
 /* Steam's blue highlights and info icons: ink */
