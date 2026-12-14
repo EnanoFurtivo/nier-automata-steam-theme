@@ -942,6 +942,22 @@ body:has(:is(.gamepadhomewhatsnew_LibraryHomeWhatsNew, .homestorecarousel_ItemsC
   text-shadow: none !important;
 }
 ._wEPhzApt_DurationText svg { filter: none !important; }
+/* the hover card over a tile (game, kind, age, size; Steam: a slate box with white type and a
+   deep black shadow): a paper card ruled in ink, the theme's flat offset shadow */
+._wEPhzApt_ListItemTooltipBase {
+  background-color: var(--nier-paper) !important;
+  color: var(--nier-ink) !important;
+  border: 1px solid var(--nier-ink);
+  border-radius: 0 !important;
+  box-shadow: var(--nier-shadow) !important;
+}
+._wEPhzApt_ListItemTooltipBase ._wEPhzApt_Title {
+  color: var(--nier-ink) !important;
+  font-weight: 400 !important;
+  letter-spacing: var(--nier-track);
+}
+._wEPhzApt_ListItemTooltipBase ._wEPhzApt_ListItemTooltipDetail { color: var(--nier-ink-soft) !important; }
+._wEPhzApt_ListItemTooltipBase ._wEPhzApt_ListItemTooltipDetail._wEPhzApt_Weak { color: var(--nier-ink-mute) !important; }
 
 /* --- Media: clip player and clip editor ---------------------------------------------------- */
 /* the stage: Steam's black box behind the video and its dark inner vignette → the page itself,
@@ -967,6 +983,13 @@ body:has(:is(.gamepadhomewhatsnew_LibraryHomeWhatsNew, .homestorecarousel_ItemsC
   letter-spacing: var(--nier-title-track);
 }
 ._pVwBTQZa_PlayerError :is(._pVwBTQZa_Description, a) { color: var(--nier-ink-soft) !important; }
+/* the FAQ link takes the focus on load: an ink block with cream type, as a focused button */
+._pVwBTQZa_PlayerError a.gpfocus {
+  background: var(--nier-ink);
+  color: var(--nier-paper-hi) !important;
+  box-shadow: 0 0 0 3px var(--nier-ink), 3px 4px 0 3px rgba(74, 71, 64, 0.25);
+  outline: none !important;
+}
 ._pVwBTQZa_PlayerError ._pVwBTQZa_Button {
   background: var(--nier-strip) !important;
   color: var(--nier-ink) !important;
@@ -1053,4 +1076,14 @@ body:has(:is(.gamepadhomewhatsnew_LibraryHomeWhatsNew, .homestorecarousel_ItemsC
   text-shadow: none !important;
 }
 ._ceXRa7sj_TimeBar ._ceXRa7sj_TimeDash { color: var(--nier-ink-mute) !important; }
+._ceXRa7sj_TimeRecordingButton ._ceXRa7sj_TimeTotal { color: var(--nier-ink-soft) !important; }
+/* the previous / next recording arrows (Steam: white at 40%, white block when focused); the
+   unavailable ones keep Steam's half opacity */
+._qleIFXfk_SkipperCtn ._qleIFXfk_ArrowButton > svg { color: var(--nier-ink) !important; }
+._qleIFXfk_SkipperCtn ._qleIFXfk_ArrowButton.gpfocus {
+  background-color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: var(--nier-shadow) !important;
+}
+._qleIFXfk_SkipperCtn ._qleIFXfk_ArrowButton.gpfocus svg { color: var(--nier-paper-hi) !important; }
 ._ceXRa7sj_TimeBar._ceXRa7sj_RangeSelection { color: var(--nier-ink) !important; }
