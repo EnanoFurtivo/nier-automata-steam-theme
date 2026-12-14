@@ -365,6 +365,7 @@ div.appdetailsachievementssection_Achieved:not(.Panel),
   background: var(--nier-ink) !important;
   box-shadow: none !important;
 }
+.appdetailsachievementssection_RemainderContainer.appdetailsachievementssection_Featured { padding-right: 12px !important; }
 .appdetailsachievementssection_RemainderContainer .appdetailsachievementssection_TextSection { min-width: 0 !important; overflow: hidden; }
 .appdetailsachievementssection_RemainderContainer .appdetailsachievementssection_TextSection .appdetailsachievementssection_Desc {
   display: block !important;
