@@ -124,6 +124,21 @@
   z-index: 3 !important; 
 }
 .gamepadcontextmenu_contextMenuContents + .gamepadcontextmenu_contextMenuContents .gamepadcontextmenu_contextMenuItem.gpfocus::after { left: -44px !important; }
+.BasicUI ._Dv9iNtff_ShareSheet ._Dv9iNtff_ContainerGamepad {
+  background: transparent !important;
+  color: var(--nier-ink) !important;
+}
+._Dv9iNtff_ShareSheet ._Dv9iNtff_SectionTitle {
+  color: var(--nier-ink) !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.22em;
+}
+._Dv9iNtff_ShareSheet ._Dv9iNtff_ChatLabel {
+  color: var(--nier-ink-soft) !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.14em;
+}
+.BasicUI ._Dv9iNtff_ShareSheet ._Dv9iNtff_ChatDivider { background-color: var(--nier-line) !important; }
 .gamepadcontextmenu_contextMenuItem.gamepadcontextmenu_Destructive::before,
 .gamepadcontextmenu_contextMenuItem[tone="destructive"]::before { background: var(--nier-red); }
 .gamepadcontextmenu_contextMenuContents:has(> [tone="destructive"] + [tone="destructive"] + [role="separator"] + [tone="destructive"] + [tone="destructive"] + [role="separator"] + [tone="destructive"])
