@@ -62,6 +62,25 @@ class OwnerTests(unittest.TestCase):
         # beta branches keep their whole theme folder, store included
         self.assertEqual(area_check.outside("beta-desktop", store + theme + other), other)
 
+    def test_deck_lane(self):
+        deck = ["bigpicture/dev/src/deck/deck.css", "bigpicture/css/deck/deck.css",
+                "bigpicture/dev/deck/measure.py"]
+        theme = ["bigpicture/theme.json", "bigpicture/css/base.css", "bigpicture/dev/src/decks.css",
+                 "bigpicture/css/deckx/a.css"]
+        store = ["bigpicture/css/store/store.css"]
+        other = ["desktop/css/deck/x.css", "shared/dev/build.py"]
+        for p in deck:
+            self.assertEqual(area_check.owner(p), "deck", p)
+        for p in theme:
+            self.assertEqual(area_check.owner(p), "bigpicture", p)
+        self.assertEqual(area_check.owner(other[0]), "desktop")
+        everything = deck + theme + store + other
+        self.assertEqual(area_check.outside("deck", everything), theme + store + other)
+        self.assertEqual(area_check.outside("bigpicture", everything), deck + store + other)
+        self.assertEqual(area_check.outside("storepages-bigpicture", everything), deck + theme + other)
+        # beta-bigpicture keeps the whole folder, deck and store included
+        self.assertEqual(area_check.outside("beta-bigpicture", everything), other)
+
     def test_owners_cli(self):
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
@@ -164,6 +183,24 @@ class DiffTests(unittest.TestCase):
         self.write("desktop/theme.json", '{"inject": {}}\n')
         self.git("commit", "-q", "-am", "manifest edit")
         self.assertEqual(self.check("storepages-desktop"), 1)
+
+    def test_deck_lane_diff(self):
+        self.git("checkout", "-q", "main")
+        self.write("bigpicture/theme.json", "{}\n")
+        self.write("bigpicture/dev/src/deck/deck.css", "a\n")
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "bigpicture with a deck lane")
+        self.git("checkout", "-q", "-b", "deck")
+        self.write("bigpicture/dev/src/deck/deck.css", "@media (max-width: 1280px) {}\n")
+        self.write("bigpicture/css/deck/deck.css", "b\n")
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "deck work")
+        self.assertEqual(self.check("deck"), 0)
+        self.assertEqual(self.check("bigpicture"), 1)
+        self.assertEqual(self.check("beta-bigpicture"), 0)
+        self.write("bigpicture/theme.json", '{"inject": {}}\n')
+        self.git("commit", "-q", "-am", "manifest edit")
+        self.assertEqual(self.check("deck"), 1)
 
     def beta_branch(self, name):
         """A beta branch cut from main, with a desktop/ file on main to work on."""

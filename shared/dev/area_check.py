@@ -7,11 +7,13 @@ and .github/workflows/beta.yml).
 
 Each long-lived branch owns one area of the repo (shared/docs/DEVELOPMENT.md):
 
-    bigpicture             bigpicture/**, except its store paths
+    bigpicture             bigpicture/**, except its store and deck paths
     desktop                desktop/**, except its store paths
     storepages-bigpicture  bigpicture/dev/src/store/**, bigpicture/css/store/**,
                            bigpicture/dev/store/**
     storepages-desktop     the same three folders under desktop/
+    deck                   bigpicture/dev/src/deck/**, bigpicture/css/deck/**,
+                           bigpicture/dev/deck/** (Steam Deck adaptations of Big Picture)
     audio                  audio/**
     shared                 shared/** and everything outside the folders above
                            (README.md, LICENSE, .gitignore, .github/**, screenshots/, ...)
@@ -30,12 +32,14 @@ import subprocess
 import sys
 
 FOLDERS = {"bigpicture": "bigpicture", "desktop": "desktop", "audio": "audio"}
-# store lanes: their folders inside a theme, carved out of the theme's area
-STORE = {f"storepages-{theme}": (f"{theme}/dev/src/store", f"{theme}/css/store", f"{theme}/dev/store")
-         for theme in ("bigpicture", "desktop")}
+# lanes inside a theme folder (sources, output, tools), carved out of the theme's area: the
+# store pages of each theme, and the Steam Deck adaptations of Big Picture
+SUBAREAS = {f"storepages-{theme}": (f"{theme}/dev/src/store", f"{theme}/css/store",
+                                     f"{theme}/dev/store") for theme in ("bigpicture", "desktop")}
+SUBAREAS["deck"] = ("bigpicture/dev/src/deck", "bigpicture/css/deck", "bigpicture/dev/deck")
 # beta branches: they may change the whole folder of the theme they stand in for
 BETA = {"beta-bigpicture": "bigpicture", "beta-desktop": "desktop"}
-AREAS = tuple(FOLDERS) + tuple(STORE) + ("shared",) + tuple(BETA)
+AREAS = tuple(FOLDERS) + tuple(SUBAREAS) + ("shared",) + tuple(BETA)
 
 
 def _inside(path, folder):
@@ -44,7 +48,7 @@ def _inside(path, folder):
 
 def owner(path):
     """The area that owns `path` (repo-relative, with "/")."""
-    for area, folders in STORE.items():
+    for area, folders in SUBAREAS.items():
         if any(_inside(path, f) for f in folders):
             return area
     for area, folder in FOLDERS.items():

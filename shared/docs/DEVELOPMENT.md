@@ -35,10 +35,11 @@ folder:
 
 | Branch | Owns |
 |---|---|
-| `bigpicture` | `bigpicture/**`, except its store paths (`theme.json` included) |
+| `bigpicture` | `bigpicture/**`, except its store and deck paths (`theme.json` included) |
 | `desktop` | `desktop/**`, except its store paths (`theme.json` included) |
 | `storepages-bigpicture` | `bigpicture/dev/src/store/**`, `bigpicture/css/store/**`, `bigpicture/dev/store/**` |
 | `storepages-desktop` | `desktop/dev/src/store/**`, `desktop/css/store/**`, `desktop/dev/store/**` |
+| `deck` | `bigpicture/dev/src/deck/**`, `bigpicture/css/deck/**`, `bigpicture/dev/deck/**` |
 | `audio` | `audio/**` |
 | `shared` | `shared/**` and everything outside the folders above: `README.md`, `LICENSE`, `.gitignore`, `.github/**`, `screenshots/`, ... |
 
@@ -97,6 +98,31 @@ placeholder) on its `storepages` tab and nothing else there; the desktop theme i
 `base.css` and `controls.css` from its `everywhere` tab.
 
 The beta branches keep their whole theme folder, store paths included.
+
+## Deck lane
+
+The Steam Deck shows Big Picture at 1280×800 (16:10) and has screens of its own. Its
+adaptations are part of the same theme and the same package (no separate DeckThemes entry), but
+their own area, worked on by the deck session on the `deck` branch, which reaches `main`
+through `combine.yml` like any other area branch:
+
+| Branch | Sources | Output | Tools |
+|---|---|---|---|
+| `deck` | `bigpicture/dev/src/deck/` | `bigpicture/css/deck/` | `bigpicture/dev/deck/` |
+
+- `bigpicture/dev/build.py` builds it with the rest (`dev/src/deck/x.css` → `css/deck/x.css`);
+  the `deck` branch commits its own `css/deck/`, and the rebuild check holds only it to that
+  output (and the `bigpicture` branch no longer to it).
+- `theme.json` stays with `bigpicture`: it injects `css/deck/deck.css` on the `everywhere` tab,
+  right after `base.css` and `controls.css`, so Deck rules can override those two. Files
+  injected later (`shell.css`, `library.css`, ...) still win at equal specificity. A new file
+  or another place in the order goes in pieces: the `deck` branch pushes its files, then the
+  `bigpicture` branch changes `theme.json`.
+- **Deck rules apply by viewport, never by device**, so a docked Deck on a TV gets the TV look:
+  every rule under `dev/src/deck/` sits inside an `@media` block whose query the deck session
+  chooses from the Deck's measured viewport. `shared/tests/test_deck_scope.py` fails on any
+  rule outside one; nested `@media` blocks build fine.
+- `beta-bigpicture` keeps the whole `bigpicture/` folder, deck paths included.
 
 ## Beta lane
 

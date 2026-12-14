@@ -1,24 +1,25 @@
 # Combine the area branches into main (shared/docs/DEVELOPMENT.md).
 #
 # Each long-lived branch owns one area: bigpicture -> bigpicture/**, desktop -> desktop/**
-# (each minus its store paths), storepages-bigpicture / storepages-desktop -> that theme's
-# dev/src/store/**, css/store/** and dev/store/**, audio -> audio/**, shared -> shared/** and
-# everything outside those folders (shared/dev/area_check.py). A push to one of them merges it
-# into main here, after checking it stayed inside its area and that the merged tree passes the
-# privacy check, the offline tests and both store packages. Only the last step writes to
-# GitHub: if anything fails before it, main is left as it was and the run fails.
+# (each minus its store paths, and bigpicture minus its deck paths), storepages-bigpicture /
+# storepages-desktop -> that theme's dev/src/store/**, css/store/** and dev/store/**, deck ->
+# bigpicture/dev/src/deck/**, css/deck/** and dev/deck/**, audio -> audio/**, shared ->
+# shared/** and everything outside those folders (shared/dev/area_check.py). A push to one of
+# them merges it into main here, after checking it stayed inside its area and that the merged
+# tree passes the privacy check, the offline tests and both store packages. Only the last step
+# writes to GitHub: if anything fails before it, main is left as it was and the run fails.
 name: Combine areas into main
 
 on:
   push:
-    branches: [bigpicture, desktop, storepages-bigpicture, storepages-desktop, shared, audio]
+    branches: [bigpicture, desktop, storepages-bigpicture, storepages-desktop, deck, shared, audio]
   workflow_dispatch:
     inputs:
       area:
         description: Area branch to merge into main
         required: true
         type: choice
-        options: [bigpicture, desktop, storepages-bigpicture, storepages-desktop, shared, audio]
+        options: [bigpicture, desktop, storepages-bigpicture, storepages-desktop, deck, shared, audio]
 
 permissions:
   contents: write
@@ -86,10 +87,10 @@ jobs:
         # A fresh build with the store's current class translations must match each theme's
         # committed css/. The translations can move ahead of the copy CSS Loader keeps locally,
         # so a branch is only held to the output paths it owns (it is the only one that can
-        # rebuild them: a theme branch its css/ minus css/store/, a store branch css/store/);
-        # a mismatch elsewhere is a warning naming the owner. Class names missing from the
-        # translations fail both branches of that theme. No translations (network error):
-        # warning, not checked.
+        # rebuild them: a theme branch its css/ minus css/store/ and css/deck/, a store branch
+        # css/store/, deck bigpicture/css/deck/); a mismatch elsewhere is a warning naming the
+        # owner. Class names missing from the translations fail every branch that builds part
+        # of that theme. No translations (network error): warning, not checked.
         run: |
           stable="$RUNNER_TEMP/stable.json"
           if ! curl -fsSL --retry 3 --max-time 60 -o "$stable" https://api.deckthemes.com/stable.json; then
@@ -118,7 +119,11 @@ jobs:
             done < "$changed"
             if [ "$built" = failed ]; then
               msg="$theme/dev/build.py found class names that are not in DeckThemes stable.json (listed above)"
-              if [ "$AREA" = "$theme" ] || [ "$AREA" = "storepages-$theme" ]; then
+              case "$theme:$AREA" in
+                "$theme:$theme" | "$theme:storepages-$theme" | bigpicture:deck) owns=yes ;;
+                *) owns=no ;;
+              esac
+              if [ "$owns" = yes ]; then
                 echo "::error::$msg"
                 status=1
               else
