@@ -228,6 +228,9 @@ STEAM_VARS = {
     "--background",
     # store sale pages: the active tag tab's colour
     "--SaleTabActiveColor",
+    # achievements table (library page and in-game): the rows' global % bars and the rare text
+    "--color-achievements-global-progress-common", "--color-achievements-global-progress-rare",
+    "--color-rare",
 }
 # Steam store pages: the theme overrides Valve's own palettes there, the store's gamepad
 # variables (--gp*) and the React design system's colour scale (--color-*). Only these two
