@@ -303,10 +303,7 @@ html body form[role="search"] { background: transparent !important; }
 html body a.home_page_takeunder { filter: var(--nier-art-filter, none); }
 html body a.store_main_capsule { box-shadow: none !important; }
 html body .main_reason_topseller img { filter: brightness(0) opacity(0.7); }
-html body #tab_preview_container video.tab_preview_video {
-  background: transparent !important;
-  filter: var(--nier-art-filter, none);
-}
+html body #tab_preview_container video.tab_preview_video { background: transparent !important; }
 html body #tab_preview_container .tags a {
   text-decoration: none !important;
   box-shadow: inset 0 0 0 1px var(--nier-line) !important;
@@ -470,7 +467,7 @@ html body [role="combobox"] {
 html body [role="combobox"]:hover { background: var(--nier-ink) !important; }
 html body [role="combobox"]:hover * { color: var(--nier-paper-hi) !important; }
 html body button ~ a:not([class*='btn']) { background: var(--nier-strip) !important; }
-html body div:has(> div [role="combobox"]) h2 { letter-spacing: 0.06em !important; }
+html body section div:has(> div [role="combobox"]) > div > h2 { letter-spacing: 0.06em !important; }
 html body a[href*="/login/"] > span:only-child {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
@@ -512,6 +509,7 @@ html body div.padding-left-large.padding-bottom-large:has(> div.margin-bottom-me
   flex-wrap: wrap;
   row-gap: 10px;
   max-width: 100%;
+  font-weight: 400 !important;   
 }
 html body div.padding-left-large.padding-bottom-large:has(> div.margin-bottom-medium + div[style*="align-self: flex-end"]) > div[style*="align-self"] {
   flex: 0 0 auto;
@@ -572,7 +570,6 @@ html body #dlc_show_all_link .pulldown::after {
   background: currentColor !important;
   clip-path: polygon(0 0, 100% 0, 50% 100%);
 }
-html body [data-featuretarget="points-shop"] video { filter: var(--nier-art-filter, none) !important; }
 html body [data-featuretarget="points-shop"] svg:not([class*='SVGIcon_']) {
   filter: grayscale(1) brightness(0.5) sepia(0.3);
 }
@@ -715,3 +712,53 @@ html body .slider_ctn :is(.slider_left, .slider_right):hover > span { filter: gr
 html body [data-featuretarget="appreviews"] * { border-color: var(--nier-line) !important; }
 html body [data-featuretarget="appreviews"] button img { filter: brightness(0) opacity(0.7); }
 html body [data-featuretarget="appreviews"] button:hover img { filter: brightness(0) invert(0.92) sepia(0.2); }
+html body :is(#appHubAppName, div[class~='ContentHubTitle'], [class~='SaleBackground'] h1,
+  [class~='SteamChartsShell'] h1, h2.pageheader) {
+  color: var(--nier-title) !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+  text-shadow: var(--nier-title-ghost, 0.14em 0.12em 0 rgba(74, 71, 64, 0.38)) !important;
+}
+html body :is(#appHubAppName, div[class~='ContentHubTitle'], [class~='SaleBackground'] h1,
+  [class~='SteamChartsShell'] h1, h2.pageheader)::before {
+  content: "";
+  display: inline-block;
+  width: 0.42em;
+  height: 0.42em;
+  margin-right: 0.5em;
+  vertical-align: 0.14em;
+  background: var(--nier-ink) !important;
+}
+html body :is(div[class~='ContentHubTitle'], [class~='SaleBackground'] h1) { font-size: 44px !important; line-height: 1.25 !important; }
+html body :is([class~='SteamChartsShell'] h1, h2.pageheader) { font-size: 30px !important; }
+html body #appHubAppName { font-size: 24px !important; padding-bottom: 0.14em; }
+html body :is(.home_title, .home_section_title, #discounts_and_events_title, div[class~='SaleSectionHeader'],
+  .leftcol :is(h2.gradientbg, .game_area_description > h2:not(.bb_tag), .early_access_announcements h2, .game_page_autocollapse > h2))::before {
+  content: "";
+  display: inline-block;
+  flex: none;
+  align-self: center;   
+  width: 7px;
+  height: 7px;
+  margin: 0 10px 0.14em 0;
+  vertical-align: middle;
+  background: currentColor !important;
+}
+html body .leftcol .early_access_announcements h2 { justify-content: flex-start !important; }
+html body .leftcol .early_access_announcements h2 > a { margin-left: auto !important; }
+html body [class~='WidgetHeaderCtn'] div { font-weight: 400 !important; }
+html body .rightcol :is(.block_title, .glance_tags_label, .block.heading) {
+  font-size: 11px !important;
+  text-transform: uppercase;
+  letter-spacing: 0.14em !important;
+  color: var(--nier-ink-soft) !important;
+}
+html body video,
+html body iframe:not([src*="steampowered.com"]):not([src*="steamcommunity.com"]):not([src*="steamstatic.com"]) {
+  filter: var(--nier-art-filter, none) !important;
+}
+html body [class~='ContentHubSalePage'] [class~='SaleCustomCSS'] > div[style*="background-image"][style*="/store_item_assets/"] {
+  opacity: 0.22 !important;
+  -webkit-mask-image: linear-gradient(#000 45%, transparent);
+}
