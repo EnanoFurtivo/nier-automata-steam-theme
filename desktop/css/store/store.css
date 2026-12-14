@@ -385,9 +385,12 @@ html body [class~="StoreSalePriceWidgetContainer"] [class~="StoreSaleDiscountBox
   color: var(--nier-ink-soft) !important;
 }
 html body :is(.game_area_purchase_game, .bundle_contents_preview) {
-  background: transparent !important;
-  box-shadow: inset 0 0 0 1px var(--nier-line) !important;
+  background: var(--nier-strip) !important;
+  box-shadow: none !important;
   border-radius: 0 !important;
+}
+html body :is(.tab_item, .tab_row_item, .search_result_row, .game_area_dlc_row):not(:hover, .focus, :focus-visible) {
+  background: rgba(177, 170, 151, 0.35) !important;
 }
 html body :is(h2.gradientbg, .early_access_announcements h2) {
   background: linear-gradient(var(--nier-line), var(--nier-line)) left bottom / 100% 1px no-repeat !important;
