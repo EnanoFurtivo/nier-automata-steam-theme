@@ -226,6 +226,8 @@ STEAM_VARS = {
     # desktop client: the design system's blue scale and its meters' inline --background
     "--color-blue-7", "--color-blue-8", "--color-blue-9", "--color-blue-10", "--color-blue-11",
     "--background",
+    # store sale pages: the active tag tab's colour
+    "--SaleTabActiveColor",
 }
 # Steam store pages: the theme overrides Valve's own palettes there, the store's gamepad
 # variables (--gp*) and the React design system's colour scale (--color-*). Only these two
