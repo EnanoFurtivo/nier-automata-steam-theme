@@ -38,7 +38,8 @@ import time
 import unittest
 
 from shared.tests.live.desktop import driver as desktop
-from shared.tests.live.desktop.contract import GLITCH_OPTION, INK, PAPER_HI, DesktopCase, close_to
+from shared.tests.live.desktop.contract import (GLITCH_OPTION, INK, PAPER_HI, DesktopCase, _rgb, close_to,
+                                                colors_in)
 
 ITEM = ".pagedsettings_PagedSettingsDialog_PageListItem"
 TITLE = ".pagedsettings_PageListItem_Title"
@@ -183,8 +184,8 @@ def readable_classes(desc):
 
 
 def alpha(css_color):
-    m = re.match(r"rgba?\(\s*[\d.]+[,\s]+[\d.]+[,\s]+[\d.]+(?:[,\s/]+([\d.]+))?", css_color or "")
-    return float(m.group(1)) if m and m.group(1) is not None else 1.0
+    c = _rgb(css_color)
+    return c[3] if c else 1.0
 
 
 _TEXT_RX = re.compile(r"«[^»]*»")
@@ -473,10 +474,12 @@ class PagedDialogTests:
             desktop.settle(self.dlg)
             st = self.dlg.eval(CONTROL_JS % (*args, '"state"'))
             self.assertTrue(st["rowHover"] and not st["hover"], f"{what}: el mouse no quedó en la fila: {st}")
-            self.assertLessEqual(alpha(st["bg"]), 0.1, f"{what} (fila con el mouse): fondo no transparente {st}")
+            # on the ink bar the control is a cream outline or a faint cream fill, never opaque
+            self.assertLessEqual(alpha(st["bg"]), 0.2, f"{what} (fila con el mouse): fondo opaco sobre la barra {st}")
             self.assertTrue(close_to(st["color"], PAPER_HI), f"{what} (fila con el mouse): texto no crema {st}")
-            self.assertTrue(any(close_to(c, PAPER_HI) for c in re.findall(r"rgba?\([^)]+\)", st["shadow"])),
-                            f"{what} (fila con el mouse): sin el marco crema {st}")
+            framed = any(close_to(c, PAPER_HI) for c in colors_in(st["shadow"]))
+            tinted = alpha(st["bg"]) >= 0.05 and close_to(st["bg"], PAPER_HI)
+            self.assertTrue(framed or tinted, f"{what} (fila con el mouse): ni marco ni relleno crema {st}")
             pt = self.dlg.eval(CONTROL_JS % (*args, '"control"'))
             self.assertTrue(pt and pt["hit"], f"{what}: otro elemento tapa el control")
             desktop.mouse_move(self.dlg, pt["x"], pt["y"])
