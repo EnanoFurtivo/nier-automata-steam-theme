@@ -31,6 +31,8 @@ html.friendsui-container body {
 .friendGroup.offlineFriends {
   background: transparent !important;
 }
+/* Steam's navy inset frame around the header (avatar, name, status) */
+.friendListHeaderContainer { box-shadow: none !important; }
 /* Steam's dark fades at the top/bottom of every scroller and the glow behind the persona */
 .insetshadow_FriendListInsetShadowTop,
 .insetshadow_FriendListInsetShadowBottom,
@@ -51,6 +53,7 @@ html.friendsui-container body {
 }
 .chatTitleBar .windowControlButton svg,
 .chatTitleBar .windowControlButton svg * { fill: currentColor !important; stroke: currentColor !important; }
+.chatTitleBar .windowControlButton svg :is(rect, polyline) { fill: none !important; }   /* outlined squares, as in the other windows */
 
 /* --- persona header ------------------------------------------------------------ */
 .currentUserContainer .personanameandstatus_playerName {
@@ -125,6 +128,11 @@ html.friendsui-container body {
 }
 .friendsTabButtonsContainer :is(.searchIconButton, .friendRequestButton, .friendListButton):hover {
   background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+}
+/* the requests view is open: the button stays pressed, a quieter bar than hover */
+.friendsTabButtonsContainer .friendRequestButton.friendRequestViewActive:not(:hover) {
+  background: var(--nier-active) !important;
   color: var(--nier-paper-hi) !important;
 }
 /* Steam paints these icons through `color` on their parts (head, body, plus): all ink */
@@ -236,6 +244,9 @@ html.friendsui-container body {
 .labelHolder,
 .personanameandstatus_statusAndName,
 .personanameandstatus_playerName { color: var(--nier-ink) !important; }
+/* the Steam Deck / phone mark after an online name is painted Steam's online blue: it follows the name */
+.personastatusicons_PersonaStatusIcon svg,
+.personastatusicons_PersonaStatusIcon svg * { fill: currentColor !important; }
 .personanameandstatus_richPresenceContainer,
 .personanameandstatus_richPresenceContainer *,
 .personanameandstatus_richPresenceLabel { color: var(--nier-ink-soft) !important; }
@@ -280,6 +291,7 @@ html.friendsui-container body {
 }
 /* new group chat: a speech bubble with a plus cut out of it (Steam strokes the plus in
    the bar's colour): ink bubble, cream plus; reversed on the ink bar */
+.friendsListSectionTitle [class~="SVGIcon_NewChatGroup"] { fill: currentColor !important; }
 .friendsListSectionTitle [class~="SVGIcon_NewChatGroup"] .Bubble { fill: currentColor !important; stroke: none !important; }
 .friendsListSectionTitle [class~="SVGIcon_NewChatGroup"] line { stroke: var(--nier-paper-hi) !important; }
 .friendsListSectionTitle .createChatRoomButton:hover [class~="SVGIcon_NewChatGroup"] line { stroke: var(--nier-ink) !important; }
@@ -288,6 +300,8 @@ html.friendsui-container body {
 /* group avatars: an ink tile with cream initials, square */
 .ChatRoomGroupAvatar {
   background: var(--nier-ink) !important;
+  /* Steam's slate-blue frame round the tile */
+  border-color: var(--nier-ink) !important;
   border-radius: 0 !important;
 }
 .ChatRoomGroupAvatar_initials {
