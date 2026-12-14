@@ -1,4 +1,4 @@
 /* NieR-Automata Desktop theme for CSS Loader. Generated from desktop/dev/src/opt/grid-strong.css by desktop/dev/build.py: edit the source, not this file. */
-:root {
+:root:where(:root:not(.GamepadMode), :root:not(.GamepadMode) *) {
   --nier-scan-alpha: 0.09;
 }
