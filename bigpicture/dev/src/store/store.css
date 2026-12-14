@@ -1043,9 +1043,16 @@ html.GamepadMode body .tab_filter_control_label.gpfocus { filter: grayscale(1) b
 html body :is([data-featuretarget="personal-calendar-home"], [data-featuretarget="discounts-and-events"], [data-featuretarget="discovery-queue-home"]) div.Panel > img[src*="/store_item_assets/"][alt=""] {
   opacity: 1 !important;
 }
-/* a focused calendar day zooms its picture by 5% (Valve's transform on the inner frame): the
-   picture then reached past the day and covered the paper gap and ink frame drawn around it.
-   The zoom stays inside the day */
+/* Valve's focus can land on a plain link (Focusable, no hashed class that could set its display)
+   that wraps a block picture: the calendar's days, the app page's recommendation and creator
+   capsules. A link is inline, so the frame went around the two empty bits of line before and
+   after the picture (two ticks at its left corners) and none around the picture. As a block it
+   frames the picture (the layout is the same: the picture already broke the line). A link that
+   holds just a picture (the creator's avatar) is as wide as it */
+html.GamepadMode body a[class~='Focusable']:not([class*='-']):has(> div):has(img, video, picture, [style*="background-image"]) { display: block !important; }
+html.GamepadMode body a[class~='Focusable']:not([class*='-']):has(> img:only-child) { display: block !important; width: fit-content !important; }
+/* a focused calendar day zooms its picture by 5% (Valve's transform on the inner frame), past
+   the frame: the zoom stays inside it */
 html.GamepadMode body [data-featuretarget="personal-calendar-home"] .gpfocus:has(img, video) { overflow: hidden !important; }
 /* trailers and micro-trailers (capsules on focus, the app page's player) print like the art,
    with the Carátulas option's filter (none when it is off); so does whatever the calendar swaps
@@ -1069,6 +1076,11 @@ html.GamepadMode body [data-featuretarget="purchase-options"] .gpfocus:not(butto
   background-color: transparent !important;
 }
 html.GamepadMode body [data-featuretarget="purchase-options"] .gpfocus:not(button):not(#nier-none) :is(svg, svg path) { fill: var(--nier-paper-hi) !important; }
+/* its discount keeps the salmon chip with the ink figure, as on the focused list rows (layer 2) */
+html.GamepadMode body [data-featuretarget="purchase-options"] .gpfocus:not(button):not(#nier-none) [class~='StoreSalePriceWidgetContainer'] > span:first-child:not(:only-child) {
+  background-color: var(--nier-salmon) !important;
+  color: var(--nier-ink) !important;
+}
 
 /* the React sections' price block (home: Discounts & Events): a role=link whose aria-label reads
    the deal, holding the discount and then the two prices. The discount has no readable class
@@ -1131,6 +1143,18 @@ html body [data-featuretarget="gamehighlight-gamepadcarousel"] video ~ div :is(d
   text-shadow: 0 0 3px rgba(74, 71, 64, 0.9), 0 1px 2px rgba(74, 71, 64, 0.9) !important;
 }
 html body [data-featuretarget="gamehighlight-gamepadcarousel"] video ~ div :is(svg, path) { fill: var(--nier-paper-hi) !important; }
+/* the same on the sale and category pages' trailer (AppVideoCtn, an old client name too, so
+   by attribute): its label ("Trailer Preview |
+   Dota 2") lies before the video, the player's controls after it. Ink read on the sepia preview,
+   not on the full trailer that replaces it once the focus moves (black until it plays) */
+html body [class~='AppVideoCtn'] .Panel:has(> video) > :is(div:has(+ video), video ~ div),
+html body [class~='AppVideoCtn'] .Panel:has(> video) > :is(div:has(+ video), video ~ div) :is(div, span, a, p) {
+  color: var(--nier-paper-hi) !important;
+  text-shadow: 0 0 3px rgba(74, 71, 64, 0.9), 0 1px 2px rgba(74, 71, 64, 0.9) !important;
+}
+/* the gamepad app page's section headings: Valve draws a rule over each from its
+   --section-divider (Steam blue); here the theme's line */
+html.GamepadMode body [data-featuretarget] h2 { border-top-color: var(--nier-line) !important; }
 
 /* Valve's own focus marks that would show through: outline rings and the white :focus face.
    On the React pages the ring is an empty div the nav script moves over the focused element

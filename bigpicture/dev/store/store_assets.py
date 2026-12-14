@@ -125,17 +125,38 @@ def render():
     return "".join(parts)
 
 
+def loader_mapped_names():
+    """The class names CSS Loader rewrites in `.name` (every value of a uid in
+    css_translations.json but its latest, as css_inject.py builds CLASS_MAPPINGS), from the
+    file the build reads; empty when there is none."""
+    sys.path.insert(0, os.path.dirname(THEME))
+    try:
+        from shared.dev.build import DEFAULT_TRANSLATIONS
+        import json
+        with open(DEFAULT_TRANSLATIONS, encoding="utf-8") as fh:
+            data = json.load(fh)
+    except (ImportError, OSError, ValueError):
+        return set()
+    finally:
+        sys.path.pop(0)
+    return {old for values in data.values() if isinstance(values, list) for old in values[:-1]}
+
+
 def loader_unsafe(path=STORE_CSS):
     """Lines of the store source that CSS Loader's injection would alter (css_inject.py:
     it maps `.name` and `[class<op>="name"]` through css_translations.json, and doubles
-    backslashes). Store pages use the web site's names, so neither may apply to them; `.name`
-    can't be told apart without that file, the other two can. Comments are left out, as the
-    build drops them."""
+    backslashes). Store pages use the web site's names, so none may apply to them. A `.name`
+    is checked against css_translations.json when it is there (store pages share names such
+    as AppVideoCtn with the client); the other two need no file. Comments are left out, as
+    the build drops them."""
     with open(path, encoding="utf-8") as fh:
         css = re.sub(r"/\*.*?\*/", lambda m: re.sub(r"[^\n]", " ", m.group(0)), fh.read(), flags=re.S)
+    mapped = loader_mapped_names()
     out = []
     for no, line in enumerate(css.split("\n"), 1):
-        if re.search(r'\[class[*^|~$]?="', line) or "\\" in line:
+        names = re.findall(r"\.([_a-zA-Z]+[_a-zA-Z0-9-]*)", line)   # as css_inject.py, strings too
+        if (re.search(r'\[class[*^|~$]?="', line) or "\\" in line
+                or any(n in mapped for n in names)):
             out.append(f"{os.path.relpath(path, THEME)}:{no}: {line.strip()[:100]}")
     return out
 
@@ -145,8 +166,8 @@ def main():
     if "--check" in sys.argv[1:]:
         unsafe = loader_unsafe()
         if unsafe:
-            print("CSS Loader would rewrite these store lines (use [class~='Name'] and literal "
-                  "characters, no backslash escapes):")
+            print("CSS Loader would rewrite these store lines (use [class~='Name'] for class "
+                  "names, literal characters, no backslash escapes):")
             print("\n".join("  " + u for u in unsafe))
             return 1
         try:
