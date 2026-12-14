@@ -128,6 +128,10 @@ the same way first does.
   cards the ink bar, every discount salmon, calendar media printed, 0 console errors. Fixed after
   it: a focused calendar day had no frame on screen (computed, but covered): Valve zooms its
   picture 5% on focus, past the day's edge; the zoom is now clipped to the day.
+- 2026-12-14, Steam Deck (stable), main 3c80770 (61bed62), 0 off-palette: one ring or ink
+  bar at each step of the app page's walk (both columns) and of the home calendar. From the
+  report button on, div#FeatureTarget_points-shop-items keeps .gpfocus and draws nothing (box
+  shadow none, no background). The home calendar's root did not take .gpfocus in that walk.
 - 2026-12-14, Steam Deck (stable), main ae21886 (f9438ec), 0 off-palette: the closed section
   tabs' faint ink rule (pixels 184,179,159, no grey) and the open tab's ink one following A;
   the hairlines to the row's end (home and category); About This Game framed while the d-pad
@@ -224,6 +228,5 @@ labels are faint on bright art. The recommendation carousels' tag lines are loos
 - The ProtonDB plugin's badge floats over the app page: another plugin's, left alone.
 - The d-pad traces on the TV moved only partly (the probe opened a new virtual pad for each
   press); a trace with one pad held open would confirm every focus state live.
-- Not seen live yet: one frame only in the app page's right column (the section roots left
-  out), the tag page's subtitle (the RPG category has none), Steam's 5% zoom on a focused
+- Not seen live yet: the tag page's subtitle (the RPG category has none), Steam's 5% zoom on a focused
   day (not seen to fire), the app page's recommendation and creator links framed.
