@@ -619,8 +619,10 @@ html body tbody tr:has(a[href*="/app/"]):is(:hover, :focus-within) > td:first-ch
 }
 html body :is(.notice_box_content, h2 .note, h2 > a[role="button"],
   .gamehighlight_desktopcarousel div:has(> svg) + div > div:only-child:empty) { border-radius: 0 !important; }
-html body [class~="SaleSectionTabContainer"] { --SaleTabActiveColor: var(--nier-ink) !important; }
-html body [class~="SaleSectionTabContainer"] [role="button"]::after { border-radius: 0 !important; }
+html body [class~="SaleSectionTabContainer"] [role="button"]::after {
+  filter: brightness(0) opacity(0.72);
+  border-radius: 0 !important;
+}
 html body [class~="SaleSectionTabContainer"] [role="button"]:hover { background: var(--nier-ink) !important; }
 html body [class~="SaleSectionTabContainer"] [role="button"]:hover * { color: var(--nier-paper-hi) !important; }
 html body [class~="AppVideoCtn"] div:has(> video) > div:has(> span),
