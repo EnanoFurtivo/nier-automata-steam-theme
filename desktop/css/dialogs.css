@@ -706,6 +706,36 @@ html:not(.ModalDialogPopup) .ModalPosition_Content > .DialogContent {
 :is(.PopupFullWindow, .ModalPosition) div[role="combobox"] * { color: inherit !important; }
 :is(.PopupFullWindow, .ModalPosition) div[role="combobox"] svg,
 :is(.PopupFullWindow, .ModalPosition) div[role="combobox"] svg * { fill: currentColor !important; }
+:is(.PopupFullWindow, .ModalPosition) [role="listbox"] {
+  background:
+    var(--nier-grid),
+    var(--nier-pattern) 0 0 / var(--nier-pattern-size),
+    var(--nier-paper) !important;
+  color: var(--nier-ink) !important;
+  border: 1px solid var(--nier-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: var(--nier-shadow) !important;
+}
+:is(.PopupFullWindow, .ModalPosition) [role="listbox"] [role="option"] {
+  background: transparent !important;
+  color: var(--nier-ink) !important;
+}
+:is(.PopupFullWindow, .ModalPosition) [role="listbox"] [role="option"] * { color: inherit !important; }
+:is(.PopupFullWindow, .ModalPosition) [role="listbox"] [role="option"] span ~ span { opacity: 0.75; }
+:is(.PopupFullWindow, .ModalPosition) [role="listbox"] [role="option"][aria-disabled="true"] { opacity: 0.55; }
+:is(.PopupFullWindow, .ModalPosition) [role="listbox"] [role="option"]:not([aria-disabled="true"]):is(:hover, [aria-selected="true"]) {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+}
+:is(.PopupFullWindow, .ModalPosition) [role="listbox"] [role="checkbox"] > div {
+  background: var(--nier-paper-lt) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 0 0 1px currentColor !important;
+}
+:is(.PopupFullWindow, .ModalPosition) [role="listbox"] [role="checkbox"][aria-checked="true"] > div { background: currentColor !important; }
+:is(.PopupFullWindow, .ModalPosition) [role="listbox"] [role="checkbox"] svg,
+:is(.PopupFullWindow, .ModalPosition) [role="listbox"] [role="checkbox"] svg * { fill: var(--nier-paper-hi) !important; }
 ._mP9RJOCZ_TopList ._mP9RJOCZ_StickyHeader {
   background: var(--nier-grid), var(--nier-paper) !important;
   backdrop-filter: none !important;
@@ -739,3 +769,8 @@ html:not(.ModalDialogPopup) .ModalPosition_Content > .DialogContent {
   box-shadow: var(--nier-shadow) !important;
 }
 ._mP9RJOCZ_ButtonBox._mP9RJOCZ_Disabled { background: var(--nier-strip) !important; opacity: 0.45 !important; }
+._mP9RJOCZ_DesktopBottomGlass {
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}

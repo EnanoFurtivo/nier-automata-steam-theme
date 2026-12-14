@@ -42,3 +42,12 @@
 .avatarHolder:where(:root:not(.GamepadMode), :root:not(.GamepadMode) *) .avatarStatus { background: var(--nier-ink-mute) !important; }
 .avatarHolder:is(.online, .ingame):where(:root:not(.GamepadMode), :root:not(.GamepadMode) *) .avatarStatus { background: var(--nier-mint) !important; }
 .avatarHolder.awayOrSnooze:where(:root:not(.GamepadMode), :root:not(.GamepadMode) *) .avatarStatus { opacity: 0.5; }
+.tooltip_TextToolTip:where(:root:not(.GamepadMode), :root:not(.GamepadMode) *) {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  border-radius: 0 !important;
+  box-shadow: var(--nier-shadow) !important;
+  text-shadow: none !important;
+  letter-spacing: 0.04em;
+}
+.tooltip_TextToolTip:where(:root:not(.GamepadMode), :root:not(.GamepadMode) *) * { color: inherit !important; }
