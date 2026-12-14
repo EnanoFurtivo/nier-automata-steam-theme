@@ -58,6 +58,18 @@ FOCUS_JS = """(() => {
 })()"""
 
 
+# The focused setting row (the focused control or one of its few nearest ancestors, while
+# they stay row-sized) shows the "F4 for more info" hint.
+OFFERS_F4_JS = r"""(() => {
+  for (let e = document.querySelector('.gpfocus'), i = 0; e && i < 5; e = e.parentElement, i++) {
+    const t = e.innerText || '';
+    if (t.length > 300) break;
+    if (/\bF4\b/.test(t)) return true;
+  }
+  return false;
+})()"""
+
+
 def first_installed_appid():
     appid = steam.page(steam.SHARED).eval(
         "collectionStore.localGamesCollection.allApps[0]?.appid ?? null")
@@ -210,7 +222,16 @@ class ScreensTest(ScreenCase):
     def test_info_dialog(self):
         steam.navigate("/settings/display")
         time.sleep(2)
-        self.bp_press("right", "down", "down", "down", "down")
+        # Walk down to the first row that offers "F4 for more info": the Display page's rows
+        # differ between a TV and a Steam Deck (on the Deck, four rows down is a toggle with no
+        # info dialog, so F4 opened nothing).
+        self.bp_press("right")
+        for _ in range(10):
+            if self.bp.eval(OFFERS_F4_JS):
+                break
+            self.bp_press("down")
+        else:
+            self.fail("ninguna fila de Pantalla ofrece F4 (más información)")
         self.bp_press("f4", wait=1.5)
         self.check_screen(self.bp, ".gamepaddialog_GamepadDialogContent")
 
