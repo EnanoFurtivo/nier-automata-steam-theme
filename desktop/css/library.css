@@ -349,6 +349,10 @@
   border-radius: 0 !important;
 }
 .libraryhomenewupdates_EventOptions:hover > div { background-color: var(--nier-ink) !important; }
+.libraryhomenewupdates_EventOptions > div::after {
+  background-color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
 :is(:is(.libraryhomenewupdates_HoversEnabled,.kf0RX4OzpYw-):hover, .gpfocus > :is(.libraryhomenewupdates_HoversEnabled,.kf0RX4OzpYw-)) .libraryhomenewupdates_EventSummaryContainer {
   background-color: color-mix(in srgb, var(--nier-panel) 90%, transparent) !important;
 }
