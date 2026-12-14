@@ -941,8 +941,13 @@ html:root {
    shows a picture without holding one: the wide banner under the carousel (its art is a class
    background) and the app page's player, whose focused control layer lies over the <video>.
    And the app page's About This Game, a long text that the d-pad scrolls while it keeps the
-   focus: as the ink bar it was one ink block the height of the page, all cream text. */
-html.GamepadMode body .gpfocus:not(:has(img, video, picture, [style*="background-image"])):not([style*="background-image"]):not(:is(.tab_item, .tab_row_item, .search_result_row, .wishlist_row, .home_page_takeunder, [data-featuretarget="gamehighlight-gamepadcarousel"] *, [data-featuretarget="about-this-game"] > div > *)) {
+   focus: as the ink bar it was one ink block the height of the page, all cream text.
+   Never on a React section's root (div#FeatureTarget_..., data-react-nav-root): the page's
+   older navigation marks it .gpfocus when the focus leaves that section for one of its own
+   controls and never takes the class back, so it was a second frame beside the real focus
+   (the app page's right column, the home calendar). The marked control inside a section
+   carries its own .gpfocus. */
+html.GamepadMode body .gpfocus:where(:not([data-react-nav-root])):not(:has(img, video, picture, [style*="background-image"])):not([style*="background-image"]):not(:is(.tab_item, .tab_row_item, .search_result_row, .wishlist_row, .home_page_takeunder, [data-featuretarget="gamehighlight-gamepadcarousel"] *, [data-featuretarget="about-this-game"] > div > *)) {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
   outline: none !important;
@@ -951,14 +956,14 @@ html.GamepadMode body .gpfocus:not(:has(img, video, picture, [style*="background
   text-shadow: none !important;
   animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1 !important;
 }
-html.GamepadMode body .gpfocus:not(:has(img, video, picture, [style*="background-image"])):not([style*="background-image"]):not(:is(.tab_item, .tab_row_item, .search_result_row, .wishlist_row, .home_page_takeunder, [data-featuretarget="gamehighlight-gamepadcarousel"] *, [data-featuretarget="about-this-game"] > div > *)) :where(*:not(svg, svg *)) {
+html.GamepadMode body .gpfocus:where(:not([data-react-nav-root])):not(:has(img, video, picture, [style*="background-image"])):not([style*="background-image"]):not(:is(.tab_item, .tab_row_item, .search_result_row, .wishlist_row, .home_page_takeunder, [data-featuretarget="gamehighlight-gamepadcarousel"] *, [data-featuretarget="about-this-game"] > div > *)) :where(*:not(svg, svg *)) {
   color: var(--nier-paper-hi) !important;
   background-color: transparent !important;
 }
-html.GamepadMode body .gpfocus:not(:has(img, video, picture, [style*="background-image"])):not(:is(.home_page_takeunder, [data-featuretarget="gamehighlight-gamepadcarousel"] *, [data-featuretarget="about-this-game"] > div > *)) :is(svg, svg path) { fill: var(--nier-paper-hi) !important; }
+html.GamepadMode body .gpfocus:where(:not([data-react-nav-root])):not(:has(img, video, picture, [style*="background-image"])):not(:is(.home_page_takeunder, [data-featuretarget="gamehighlight-gamepadcarousel"] *, [data-featuretarget="about-this-game"] > div > *)) :is(svg, svg path) { fill: var(--nier-paper-hi) !important; }
 html.GamepadMode body .gpfocus::placeholder { color: var(--nier-paper-hi) !important; opacity: 0.7; }
 
-html.GamepadMode body .gpfocus:is(:has(img, video, picture, [style*="background-image"]), [style*="background-image"], .home_page_takeunder, [data-featuretarget="gamehighlight-gamepadcarousel"] *, [data-featuretarget="about-this-game"] > div > *):not(:is(.tab_item, .tab_row_item, .search_result_row, .wishlist_row)) {
+html.GamepadMode body .gpfocus:where(:not([data-react-nav-root])):is(:has(img, video, picture, [style*="background-image"]), [style*="background-image"], .home_page_takeunder, [data-featuretarget="gamehighlight-gamepadcarousel"] *, [data-featuretarget="about-this-game"] > div > *):not(:is(.tab_item, .tab_row_item, .search_result_row, .wishlist_row)) {
   outline: none !important;
   border-color: transparent !important;
   border-radius: 0 !important;
@@ -993,14 +998,14 @@ html.GamepadMode body a:is(:has(img, video, picture), [style*="background-image"
 html body :is(.steam_deck_compat, .ds_steam_deck_compat) {
   filter: grayscale(1) brightness(0.45) sepia(0.3);
 }
-html.GamepadMode body .gpfocus :is(.steam_deck_compat, .ds_steam_deck_compat) {
+html.GamepadMode body .gpfocus:where(:not([data-react-nav-root])) :is(.steam_deck_compat, .ds_steam_deck_compat) {
   filter: grayscale(1) brightness(2.2) sepia(0.25);
 }
 /* the React pages draw the verified tick as an inline SVG in Steam blue, its colour from a hashed
    class: matched by its outline (a circle with a tick, the same path on capsules, rows and the
    app page), in ink, cream on the focused bar */
 html body svg:has(> path[d^="M10 19C14.9706 19 19 14.9706 19 10C19"]) { color: var(--nier-ink) !important; }
-html.GamepadMode body .gpfocus svg:has(> path[d^="M10 19C14.9706 19 19 14.9706 19 10C19"]) { color: var(--nier-paper-hi) !important; }
+html.GamepadMode body .gpfocus:where(:not([data-react-nav-root])) svg:has(> path[d^="M10 19C14.9706 19 19 14.9706 19 10C19"]) { color: var(--nier-paper-hi) !important; }
 
 /* Valve's focused classic buttons (.btn_* / .btnv6_*, .recommendation_btn) get a white face,
    black text and blackened icons, with selectors of up to six classes and !important. On the
@@ -1058,7 +1063,7 @@ html.GamepadMode body a[class~='Focusable']:not([class*='-']):has(> div):has(img
 html.GamepadMode body a[class~='Focusable']:not([class*='-']):has(> img:only-child) { display: block !important; width: fit-content !important; }
 /* a focused calendar day zooms its picture by 5% (Valve's transform on the inner frame), past
    the frame: the zoom stays inside it */
-html.GamepadMode body [data-featuretarget="personal-calendar-home"] .gpfocus:has(img, video) { overflow: hidden !important; }
+html.GamepadMode body [data-featuretarget="personal-calendar-home"] .gpfocus:where(:not([data-react-nav-root])):has(img, video) { overflow: hidden !important; }
 /* trailers and micro-trailers (capsules on focus, the app page's player) print like the art,
    with the Carátulas option's filter (none when it is off); so does whatever the calendar swaps
    in on a focused day (a trailer or a screenshot, from hosts the option's list may not know) */
@@ -1069,20 +1074,20 @@ html body [data-featuretarget="personal-calendar-home"] :is(img, canvas, [style*
 
 /* purchase options: a bundle's card holds its items' small icons, which would make it a picture
    (frame only) while the single editions take the ink bar; every option takes the ink bar */
-html.GamepadMode body [data-featuretarget="purchase-options"] .gpfocus:not(button):not(#nier-none) {
+html.GamepadMode body [data-featuretarget="purchase-options"] .gpfocus:where(:not([data-react-nav-root])):not(button):not(#nier-none) {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
   box-shadow: var(--nier-shadow) !important;
   outline: none !important;
   border-radius: 0 !important;
 }
-html.GamepadMode body [data-featuretarget="purchase-options"] .gpfocus:not(button):not(#nier-none) :where(*:not(svg, svg *, img)) {
+html.GamepadMode body [data-featuretarget="purchase-options"] .gpfocus:where(:not([data-react-nav-root])):not(button):not(#nier-none) :where(*:not(svg, svg *, img)) {
   color: var(--nier-paper-hi) !important;
   background-color: transparent !important;
 }
-html.GamepadMode body [data-featuretarget="purchase-options"] .gpfocus:not(button):not(#nier-none) :is(svg, svg path) { fill: var(--nier-paper-hi) !important; }
+html.GamepadMode body [data-featuretarget="purchase-options"] .gpfocus:where(:not([data-react-nav-root])):not(button):not(#nier-none) :is(svg, svg path) { fill: var(--nier-paper-hi) !important; }
 /* its discount keeps the salmon chip with the ink figure, as on the focused list rows (layer 2) */
-html.GamepadMode body [data-featuretarget="purchase-options"] .gpfocus:not(button):not(#nier-none) [class~='StoreSalePriceWidgetContainer'] > span:first-child:not(:only-child) {
+html.GamepadMode body [data-featuretarget="purchase-options"] .gpfocus:where(:not([data-react-nav-root])):not(button):not(#nier-none) [class~='StoreSalePriceWidgetContainer'] > span:first-child:not(:only-child) {
   background-color: var(--nier-salmon) !important;
   color: var(--nier-ink) !important;
 }
