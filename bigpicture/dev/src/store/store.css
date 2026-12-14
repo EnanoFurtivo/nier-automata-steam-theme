@@ -872,7 +872,8 @@ html:root {
    from the page (1-2) through fills (3-5), rules (6-7) and solid accents (8-10) to text
    (11-12), dark to light, often through inline --background / --text-color. On paper the
    steps run the other way: fills are strips, accents and text ink. Only the hues the store
-   paints with are remapped: blue (the root accent: links, chips, primary buttons),
+   paints with are remapped: blue (the root accent: links, chips, primary buttons), purple
+   (a DLC page's "Downloadable Content" notice),
    storegreen (buy, and the green ticks of "Is this game relevant to you?"), greyneutral (the
    dull tone of secondary buttons), the gold and bronze text of awards, and the status texts. */
 html:root {
@@ -888,6 +889,18 @@ html:root {
   --color-blue-10: var(--nier-ink-soft);
   --color-blue-11: var(--nier-ink-soft);
   --color-blue-12: var(--nier-ink);
+  --color-purple-1: var(--nier-paper);
+  --color-purple-2: var(--nier-paper-lt);
+  --color-purple-3: var(--nier-strip);
+  --color-purple-4: var(--nier-strip);
+  --color-purple-5: var(--nier-strip);
+  --color-purple-6: var(--nier-strip-hi);
+  --color-purple-7: var(--nier-line);
+  --color-purple-8: var(--nier-ink);
+  --color-purple-9: var(--nier-ink);
+  --color-purple-10: var(--nier-ink-soft);
+  --color-purple-11: var(--nier-ink-soft);
+  --color-purple-12: var(--nier-ink);
   --color-storegreen-1: var(--nier-paper);
   --color-storegreen-2: var(--nier-paper-lt);
   --color-storegreen-3: var(--nier-strip);
@@ -1179,15 +1192,16 @@ html.GamepadMode body [data-featuretarget] h2 { border-top-color: var(--nier-lin
    Steam draws them in four styles (sentence case at 600, caps at
    0.14em, 18px medium, 26px bold). React headings are found by their role; SaleSectionHeader
    is an old client name, so by attribute; the calendar's (no role) by its place above its
-   subtitle */
-html.GamepadMode body :is(.home_title, .home_section_title, [class~='SaleSectionHeader'], [data-featuretarget] [role="heading"], [data-featuretarget="personal-calendar-home"] > div > div:last-child > div > div:first-child > div:only-child > div:first-child:not(:only-child)) {
+   subtitle; an event capsule section's (a link, on the specials hub) by its place in the
+   section */
+html.GamepadMode body :is(.home_title, .home_section_title, [class~='SaleSectionHeader'], [data-featuretarget] [role="heading"], [data-featuretarget="personal-calendar-home"] > div > div:last-child > div > div:first-child > div:only-child > div:first-child:not(:only-child), [class~='SaleSectionForCustomCSS'] > div:nth-child(2) > div:first-child > div:only-child > a[class~='Focusable']:only-child) {
   color: var(--nier-ink) !important;
   font-weight: 400 !important;
   text-transform: uppercase !important;
   letter-spacing: 0.16em !important;
   text-shadow: none !important;
 }
-html.GamepadMode body :is(.home_title, .home_section_title, [class~='SaleSectionHeader'], [data-featuretarget] [role="heading"], [data-featuretarget="personal-calendar-home"] > div > div:last-child > div > div:first-child > div:only-child > div:first-child:not(:only-child))::before {
+html.GamepadMode body :is(.home_title, .home_section_title, [class~='SaleSectionHeader'], [data-featuretarget] [role="heading"], [data-featuretarget="personal-calendar-home"] > div > div:last-child > div > div:first-child > div:only-child > div:first-child:not(:only-child), [class~='SaleSectionForCustomCSS'] > div:nth-child(2) > div:first-child > div:only-child > a[class~='Focusable']:only-child)::before {
   content: "" !important;
   display: inline-block;
   flex: none;
@@ -1198,11 +1212,11 @@ html.GamepadMode body :is(.home_title, .home_section_title, [class~='SaleSection
   vertical-align: 0.12em;
   background: var(--nier-ink) !important;
 }
-html.GamepadMode body :is(.home_title, .home_section_title, [class~='SaleSectionHeader'], [data-featuretarget] [role="heading"], [data-featuretarget="personal-calendar-home"] > div > div:last-child > div > div:first-child > div:only-child > div:first-child:not(:only-child)) {
+html.GamepadMode body :is(.home_title, .home_section_title, [class~='SaleSectionHeader'], [data-featuretarget] [role="heading"], [data-featuretarget="personal-calendar-home"] > div > div:last-child > div > div:first-child > div:only-child > div:first-child:not(:only-child), [class~='SaleSectionForCustomCSS'] > div:nth-child(2) > div:first-child > div:only-child > a[class~='Focusable']:only-child) {
   display: flex !important;
   align-items: center !important;
 }
-html.GamepadMode body :is(.home_title, .home_section_title, [class~='SaleSectionHeader'], [data-featuretarget] [role="heading"], [data-featuretarget="personal-calendar-home"] > div > div:last-child > div > div:first-child > div:only-child > div:first-child:not(:only-child))::after {
+html.GamepadMode body :is(.home_title, .home_section_title, [class~='SaleSectionHeader'], [data-featuretarget] [role="heading"], [data-featuretarget="personal-calendar-home"] > div > div:last-child > div > div:first-child > div:only-child > div:first-child:not(:only-child), [class~='SaleSectionForCustomCSS'] > div:nth-child(2) > div:first-child > div:only-child > a[class~='Focusable']:only-child)::after {
   content: "" !important;
   flex: 1;
   align-self: center;
@@ -1214,9 +1228,11 @@ html.GamepadMode body :is(.home_title, [data-featuretarget="discounts-and-events
 html.GamepadMode body [class~='SaleSectionLabelCtn'] > div:first-child:has(> [class~='SaleSectionHeader']) { flex: 1 1 auto !important; }
 html.GamepadMode body .title_grid:has(> .home_section_title) { grid-template-columns: minmax(0, 1fr) auto !important; }
 html.GamepadMode body [data-featuretarget="personal-calendar-home"] > div > div:last-child > div > div:first-child > div:only-child:has(> div:first-child:not(:only-child)) { flex: 1 1 auto !important; }
-/* page titles (a tag's or category's hub, the app's name in its summary): the client's title,
+html.GamepadMode body [class~='SaleSectionForCustomCSS'] > div:nth-child(2) > div:first-child > div:only-child > a[class~='Focusable']:only-child { font-size: 18px !important; }
+/* page titles (a tag's or category's hub, the specials hub's h1, the app's name in its summary): the client's title,
    in its colour and weight, tracked, with the ghost copy right and down */
 html.GamepadMode body [class~='ContentHubTitle'],
+html.GamepadMode body [class~='SaleBackground'] > div > h1,
 html.GamepadMode body [data-featuretarget="gamehighlight-gamepadcarousel"] [role="button"]:first-child > div:only-child > div:nth-child(2):last-child > div:first-child > span:only-child {
   color: var(--nier-title) !important;
   font-weight: var(--nier-title-weight) !important;
@@ -1258,6 +1274,43 @@ html.GamepadMode body [data-featuretarget="features-section"] :is(summary, detai
 html.GamepadMode body [class~='WidgetHeaderCtn'] {
   background: linear-gradient(77deg, var(--nier-paper) 0% 45%, color-mix(in srgb, var(--nier-paper) 80%, transparent) 65%, transparent 88%) !important;
 }
+
+/* --- pages first seen in Big Picture on 2026-12-14 (specials, sub, bundle, DLC, sale, creator
+   hub, charts, points shop; NOTES "Coverage") -------------------------------------------------
+   A notice filled with step 7 of a hue (a DLC page's "Downloadable Content", purple-7): step 7
+   is the hue's rule colour, the ink line here, too dark under its ink text: a strip */
+html body :is([style*="--background: var(--color-purple-7)"], [style*="--background: var(--color-blue-7)"]) { --background: var(--nier-strip) !important; }
+/* a creator or publisher hub's background group: Steam fills it black under a picture it never
+   set (url("undefined")), a black band behind the header and the first sections: the paper */
+html body [style*='url("undefined")'] { background-color: transparent !important; background-image: none !important; }
+/* buy, add to cart and follow (sub, bundle and creator pages): the ink bar at rest on the
+   desktop, but ink marks the focus on a pad, and they sit beside the focused item: a strip with
+   the NieR rules at rest, the ink bar when focused (the [class*='btn_'] focus rule). The strip
+   laid on paper, so it reads the same on a creator's header art */
+html.GamepadMode body :is(.btn_green_steamui, .btn_green_white_innerfade, .btn_blue_steamui):not(.gpfocus) {
+  background: linear-gradient(var(--nier-strip), var(--nier-strip)) var(--nier-paper) !important;
+  color: var(--nier-ink) !important;
+}
+html.GamepadMode body :is(.btn_green_steamui, .btn_green_white_innerfade, .btn_blue_steamui):not(.gpfocus) * { color: var(--nier-ink) !important; }
+/* a creator or publisher hub's header: its art (the creator's picture, black where it has no
+   figures) runs under the name, the links and the follow controls, ink on black. A paper fade
+   under them, over the art (behind the text: the header is its own stacking context), as
+   under the discovery queue's title; the follower count's strip laid on paper too, and the
+   social and link marks (white) printed in ink */
+html.GamepadMode body .curator_header_ctn { position: relative; isolation: isolate; }
+html.GamepadMode body .curator_header_ctn::before {
+  content: "" !important;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: linear-gradient(90deg, var(--nier-paper) 0% 38%, color-mix(in srgb, var(--nier-paper) 80%, transparent) 52%, transparent 72%) !important;
+}
+html.GamepadMode body .curator_header_ctn :is(svg, svg path) { fill: var(--nier-ink) !important; }
+html.GamepadMode body .curator_header_ctn img.ext { filter: brightness(0) opacity(0.7) !important; }
+html.GamepadMode body .curator_header_ctn .follow_controls > :not([class*='btn_']) { background: linear-gradient(var(--nier-strip), var(--nier-strip)) var(--nier-paper) !important; }
+/* the game features' icons (Steam's white PNGs on the DLC, sub and bundle pages), printed in ink */
+html.GamepadMode body img[src*="/public/images/v6/ico/"] { filter: brightness(0) opacity(0.7) !important; }
 
 /* Valve's own focus marks that would show through: outline rings and the white :focus face.
    On the React pages the ring is an empty div the nav script moves over the focused element
