@@ -45,6 +45,15 @@
   letter-spacing: 0.14em !important;
   font-weight: 400 !important;
 }
+/* and the hairline that runs on from the title to the column's edge: ■ TITLE ───── */
+.appdetailssectionheader_SectionHeader { align-items: center !important; }
+.appdetailssectionheader_SectionHeader::after {
+  content: "";
+  flex: 1 1 auto;
+  height: 1px;
+  margin-left: 12px;
+  background: var(--nier-line);
+}
 /* a ■ before section titles, as the dialogs' and Big Picture's headings */
 .appdetailssectionheader_LabelText::before {
   content: "";
