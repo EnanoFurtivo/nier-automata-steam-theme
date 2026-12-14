@@ -67,6 +67,9 @@
       "QuickAccess",
       "toasts"
     ],
+    "css/store/generated/store-assets.css": [
+      "storepages"
+    ],
     "css/store/store.css": [
       "storepages"
     ]
@@ -78,7 +81,8 @@
       "values": {
         "Yes": {
           "css/opt/pattern.css": [
-            "everywhere"
+            "everywhere",
+            "storepages"
           ]
         },
         "No": {}
@@ -90,7 +94,8 @@
       "values": {
         "Yes": {
           "css/opt/glitch.css": [
-            "everywhere"
+            "everywhere",
+            "storepages"
           ]
         },
         "No": {}
@@ -103,7 +108,8 @@
         "No": {},
         "Suaves": {
           "css/opt/scanlines-bigpicture.css": [
-            "bigpicture"
+            "bigpicture",
+            "storepages"
           ],
           "css/opt/scanlines-menus.css": [
             "menus",
@@ -112,7 +118,8 @@
         },
         "Marcadas": {
           "css/opt/scanlines-bigpicture.css": [
-            "bigpicture"
+            "bigpicture",
+            "storepages"
           ],
           "css/opt/scanlines-menus.css": [
             "menus",
@@ -121,7 +128,8 @@
           "css/opt/scanlines-strong.css": [
             "bigpicture",
             "menus",
-            "toasts"
+            "toasts",
+            "storepages"
           ]
         }
       }
@@ -133,18 +141,22 @@
         "Color original": {},
         "Sepia": {
           "css/opt/art.css": [
-            "everywhere"
+            "everywhere",
+            "storepages"
           ],
           "css/opt/art-sepia.css": [
-            "everywhere"
+            "everywhere",
+            "storepages"
           ]
         },
         "Paleta NieR": {
           "css/opt/art.css": [
-            "everywhere"
+            "everywhere",
+            "storepages"
           ],
           "css/opt/art-palette.css": [
-            "everywhere"
+            "everywhere",
+            "storepages"
           ]
         }
       }
@@ -181,12 +193,14 @@
         "M PLUS 1p": {},
         "Zen Kaku Gothic": {
           "css/opt/font-zen.css": [
-            "everywhere"
+            "everywhere",
+            "storepages"
           ]
         },
         "Steam (Motiva Sans)": {
           "css/opt/font-steam.css": [
-            "everywhere"
+            "everywhere",
+            "storepages"
           ]
         }
       }
@@ -198,17 +212,20 @@
         "No": {},
         "Suave": {
           "css/opt/hdr-suave.css": [
-            "everywhere"
+            "everywhere",
+            "storepages"
           ]
         },
         "Medio": {
           "css/opt/hdr-medio.css": [
-            "everywhere"
+            "everywhere",
+            "storepages"
           ]
         },
         "Fuerte": {
           "css/opt/hdr-fuerte.css": [
-            "everywhere"
+            "everywhere",
+            "storepages"
           ]
         }
       }
