@@ -2,7 +2,7 @@
   "name": "NieR-Automata Desktop",
   "display_name": "NieR:Automata Desktop",
   "author": "EnanoFurtivo",
-  "version": "v0.1",
+  "version": "v1.0.0",
   "description": "Paper, ink and squares: the Steam desktop client dressed as the NieR:Automata menus. Unofficial fan theme, not affiliated with or endorsed by Square Enix, PlatinumGames or Valve; no game assets. Fonts under SIL OFL 1.1.",
   "target": "Desktop",
   "manifest_version": 9,
