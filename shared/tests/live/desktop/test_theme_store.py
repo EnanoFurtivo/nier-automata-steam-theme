@@ -36,7 +36,7 @@ import unittest
 from pathlib import Path
 
 from shared.tests.live.desktop import driver as desktop
-from shared.tests.live.desktop.contract import DesktopCase, INK, INK_SOFT, PAPER_HI, close_to
+from shared.tests.live.desktop.contract import DesktopCase, INK, INK_SOFT, PAPER_HI, _rgb, close_to
 
 SALMON = "#bb9a7e"                                     # --nier-salmon: the discount chip
 
@@ -92,8 +92,35 @@ SPRITE_ICONS = (                                       # Steam's pictures used a
     "#category_block .game_area_details_specs_ctn .icon img, "
     ".game_area_purchase_platform .platform_img")
 # search
+HOME_TAB_CLOSED_JS = r"""((sel) => [...document.querySelectorAll(sel)]
+  .filter(e => e.checkVisibility() && !e.classList.contains('active')).map(e => {
+    const t = [e, ...e.querySelectorAll('*')].filter(x => [...x.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())).pop() || e;
+    let o = 1; for (let x = e; x && x !== document.body; x = x.parentElement) o *= +getComputedStyle(x).opacity;
+    return [(e.textContent || '').trim().slice(0, 30), getComputedStyle(t).color, +o.toFixed(2)]; }))(%s)"""
+PURCHASE_ACTION = classes("game_purchase_action")
+# what of a purchase box pokes out of it (price, buttons): store.css keeps them inside the strip
+PURCHASE_INSIDE_JS = r"""((box, parts) => [...document.querySelectorAll(box)].filter(b => b.checkVisibility()).flatMap(b => {
+  const r = b.getBoundingClientRect();
+  return [...b.querySelectorAll(parts)].filter(x => x.checkVisibility()).map(x => [x.className.toString().slice(0, 40), x.getBoundingClientRect()])
+    .filter(([, q]) => q.bottom > r.bottom + 1 || q.top < r.top - 1 || q.right > r.right + 1)
+    .map(([c, q]) => [c, Math.round(q.bottom - r.bottom)]); }))(%s, %s)"""
+DETAIL_LINK = f"{classes('details_block')} a{classes('linkbar')}"
+STRIP = "rgba(128, 119, 106, 0.4)"                    # base.css --nier-strip: a resting strip
 SEARCH_ROWS = "#search_resultsRows"
 SEARCH_ROW = classes("search_result_row")
+COLLAPSED_HEADER = f"{classes('search_collapse_block')}{classes('collapsed')} {classes('block_header')}"
+FILTER_ROW = classes("tab_filter_control_row")
+FILTER_LABEL = classes("tab_filter_control_label")
+HUB_URL = f"{STORE_URL}tags/en/RPG/"                   # a content hub: hero, tab row, sale capsules
+HUB_TABS = classes("SaleSectionTabContainer")
+HUB_TAB = f"{HUB_TABS} [role=\"button\"]"
+HUB_TAB_LIST = f"{classes('SaleSectionTabListContainer')} > div:has(> {HUB_TABS})"
+SALE_DISCOUNT = classes("StoreSaleDiscountBox")
+# the hub tab that carries Steam's underline (its ::after drawn), store.css turns it to ink
+HUB_OPEN_JS = r"""((sel) => [...document.querySelectorAll(sel)].filter(e => e.checkVisibility()).map(e => {
+  const a = getComputedStyle(e, '::after');
+  return [(e.textContent || '').trim().slice(0, 24), a.content !== 'none' && parseFloat(a.height) > 0 &&
+          !/rgba\(.*, 0\)$/.test(a.backgroundColor) ? a.filter : null]; }))(%s)"""
 
 # index (as contract.STATE_JS counts: visible matches, in the viewport or not) of the match
 # that holds the element at a point / the keyboard focus
@@ -153,13 +180,21 @@ def alpha(rgb):
 
 def scroll_to(page, css, top=80):
     """Scroll the page so the first visible match starts `top` px below the viewport's top;
-    False when there is none."""
-    ok = page.eval(f"""(() => {{
+    False when there is none. Scrolls again while lazy images above it push it away."""
+    js = f"""(() => {{
       const e = [...document.querySelectorAll({json.dumps(css)})].find(x => x.checkVisibility());
-      if (!e) return false;
-      scrollTo(0, Math.max(0, scrollY + e.getBoundingClientRect().top - {top})); return true; }})()""")
-    time.sleep(0.6)                                    # lazy images and the store's scroll handlers
-    return ok
+      if (!e) return null;
+      const d = e.getBoundingClientRect().top - {top};
+      if (Math.abs(d) > 4) scrollTo(0, Math.max(0, scrollY + d));
+      return Math.abs(d); }})()"""
+    for _ in range(4):
+        drift = page.eval(js)
+        if drift is None:
+            return False
+        time.sleep(0.6)                                # lazy images and the store's scroll handlers
+        if drift <= 40:
+            break
+    return True
 
 
 NAV_GAP = float(os.environ.get("NIER_STORE_GAP", "15"))   # seconds between store page loads
@@ -172,6 +207,7 @@ _loads = []             # the loads of this run
 _stopped = []           # the reason store loads stopped for this run (an error page)
 # what the module found, put back by tearDownModule: the main window's route, the store's URL
 _initial = {"route": None, "href": None}
+_landed = {}                                           # class name -> URL its page redirected to
 
 
 def _log_times():
@@ -323,12 +359,18 @@ class StoreCase(DesktopCase):
             self._scroll = 0
         if not self.store.eval("getComputedStyle(document.documentElement).getPropertyValue('--nier-paper').trim()"):
             self.fail("el tema no está inyectado en la tienda (pestaña storepages de CSS Loader)")
-        if self.url and not self.store.eval(AT_JS % json.dumps(self.url)):
+        landed = _landed.get(type(self).__name__)          # where this class's URL redirected to
+        if self.url and not any(self.store.eval(AT_JS % json.dumps(u)) for u in filter(None, (self.url, landed))):
             goto(self.store, self.url, self.ready)
+            _landed[type(self).__name__] = self.store.eval("location.origin + location.pathname")
             if self.store.eval("location.pathname.startsWith('/agecheck')"):
                 self.skipTest(f"la tienda pide verificar la edad en {self.url}")
         else:
-            desktop.wait_for(self.store, self.ready, 15)
+            try:
+                desktop.wait_for(self.store, f"!!({self.ready})", 15)
+            except TimeoutError:                       # say what the page is showing instead
+                where = self.store.eval("[location.href, document.readyState, document.visibilityState, document.title]")
+                raise TimeoutError(f"la página no está lista ({self.ready[:70]}): {where}") from None
         desktop.park_mouse(self.store)
 
     def tearDown(self):
@@ -481,6 +523,11 @@ class StoreHomeTest(StoreCase):
               .filter(e => e.checkVisibility()).findIndex(e => e.matches('.active'))""")
             self.assertGreaterEqual(i, 0, "ninguna pestaña de sección está abierta")
             self.assertRowBar(TAB_BUTTON, i, "pestaña de sección abierta")
+        with self.subTest(check="cerradas"):
+            closed = self.store.eval(HOME_TAB_CLOSED_JS % json.dumps(TAB_BUTTON)) or []
+            self.assertTrue(closed, "no se encontraron pestañas de sección cerradas")
+            bad = [c for c in closed if not close_to(c[1], INK_SOFT) or c[2] < 0.99]
+            self.assertEqual(bad, [], f"pestañas cerradas que no son ink-soft o están desvanecidas: {bad}")
         with self.subTest(check="mouse"):
             closed = f"{TAB_BUTTON}:not({classes('active')})"
             i = self.hover_row(closed, "pestaña de sección (mouse)")
@@ -547,6 +594,30 @@ class StoreAppPageTest(StoreCase):
         self.assertTrue(scroll_to(self.store, PURCHASE), "no se encontró el área de compra")
         self.assertRowBar(BUY_BUTTON, 0, "botón del área de compra")
 
+    def test_purchase_strip(self):
+        """Price and buttons sit inside each purchase box's strip: nothing hangs below it."""
+        self.assertTrue(scroll_to(self.store, PURCHASE), "no se encontró el área de compra")
+        parts = f"{PURCHASE_ACTION}, {PURCHASE_ACTION} *"
+        out = self.store.eval(PURCHASE_INSIDE_JS % (json.dumps(PURCHASE), json.dumps(parts)))
+        self.assertEqual(out, [], f"partes del área de compra fuera de la franja (px por debajo): {out[:6]}")
+
+    def test_detail_links(self):
+        """The details links (website, social, news...) are strips: the resting strip colour,
+        ink text, and the ink bar with cream text under the mouse."""
+        self.assertTrue(scroll_to(self.store, DETAIL_LINK, top=200), "no se encontraron los enlaces de detalles")
+        st = self.state(self.store, DETAIL_LINK, 0)
+        self.assertIsNotNone(st, "enlace de detalles: no hay uno visible")
+        bg, strip = _rgb(st["bg"]), _rgb(STRIP)
+        self.assertTrue(bg and all(abs(bg[k] - strip[k]) <= 6 for k in range(3)) and abs(bg[3] - strip[3]) < 0.1,
+                        f"enlace de detalles: no es la franja en reposo: {st['bg']}")
+        self.assertTrue(close_to(st["color"], INK) or close_to(st["color"], INK_SOFT),
+                        f"enlace de detalles: texto que no es tinta: {st['color']}")
+        i = self.hover_row(DETAIL_LINK, "enlace de detalles (mouse)")
+        try:
+            self.assertRowBar(DETAIL_LINK, i, "enlace de detalles (mouse)")
+        finally:
+            desktop.park_mouse(self.store)
+
     def test_secondary_text(self):
         """Secondary text (dates, developer labels, review counts...) is ink-soft or ink on
         the whole page, not Steam's pale blue-grey."""
@@ -601,14 +672,77 @@ class StoreSearchTest(StoreCase):
         i = self.tab_onto(SEARCH_ROW, "resultado (teclado)", start=0)
         self.row_checks(SEARCH_ROW, i, "resultado (teclado)", glitch=self.glitch_on())
 
+    def test_collapsed_filter_blocks(self):
+        """A collapsed filter block shows the ▸ of store.css after its header."""
+        arrows = self.store.eval(f"""[...document.querySelectorAll({json.dumps(COLLAPSED_HEADER)})]
+          .map(h => getComputedStyle(h, '::after').content)""") or []
+        if not arrows:
+            self.skipTest("la búsqueda no tiene bloques de filtros plegados")
+        self.assertEqual([a for a in arrows if a != '"▸"'], [], f"bloques plegados sin ▸: {arrows}")
+
+    def test_filter_row_hover(self):
+        """Mouse over a filter row (tags, types...): the ink bar, cream label."""
+        self.assertTrue(scroll_to(self.store, FILTER_ROW, top=300), "no se encontraron filas de filtros")
+        i = self.hover_row(FILTER_ROW, "fila de filtro (mouse)")
+        try:
+            st = self.state(self.store, FILTER_ROW, i)
+            self.assertTrue(close_to(st["bg"], INK), f"fila de filtro (mouse): no es la barra de tinta: {st['bg']}")
+            label = self.store.eval(f"""(() => {{ const r = document.querySelector({json.dumps(FILTER_ROW + ':hover')});
+              const l = r && r.querySelector({json.dumps(FILTER_LABEL)}); return l && getComputedStyle(l).color; }})()""")
+            self.assertTrue(label and close_to(label, PAPER_HI), f"fila de filtro (mouse): etiqueta no crema: {label}")
+        finally:
+            desktop.park_mouse(self.store)
+
+
+class StoreHubTest(StoreCase):
+    url = HUB_URL
+    ready = f"document.querySelector({json.dumps(HUB_TABS)})"
+
+    def test_top_screenful(self):
+        """The hub's hero and first capsules keep the contract (the hero's sale collage is
+        sepia and faded on purpose: no paper minimum)."""
+        self.store.eval("scrollTo(0, 0); 1")
+        time.sleep(0.4)
+        self.surface("hub arriba", paper=0)
+
+    def test_tab_row(self):
+        """The tab row sits on the paper grid, the open tab keeps its underline turned to ink
+        (store.css filters Steam's colour), a closed tab under the mouse is the ink bar."""
+        self.assertTrue(scroll_to(self.store, HUB_TAB_LIST, top=200), "no se encontró la fila de pestañas del hub")
+        with self.subTest(check="fondo"):
+            bg = self.store.eval(f"""(e => e && [getComputedStyle(e).backgroundColor, getComputedStyle(e).backgroundImage])
+              (document.querySelector({json.dumps(HUB_TAB_LIST)}))""")
+            self.assertTrue(bg and not re.search(r"rgba\(.*, 0\)$", bg[0]), f"fila de pestañas transparente: {bg}")
+        with self.subTest(check="abierta"):
+            tabs = self.store.eval(HUB_OPEN_JS % json.dumps(HUB_TAB)) or []
+            lined = [t for t in tabs if t[1]]
+            self.assertEqual(len(lined), 1, f"pestañas con subrayado (se espera una): {tabs}")
+            self.assertIn("brightness(0)", lined[0][1], f"el subrayado no pasa a tinta: {lined}")
+        with self.subTest(check="mouse"):
+            i = self.hover_row(HUB_TAB, "pestaña del hub (mouse)", 1)
+            try:
+                st = self.state(self.store, HUB_TAB, i)
+                self.assertTrue(close_to(st["bg"], INK), f"pestaña del hub (mouse): no es la barra de tinta: {st['bg']}")
+            finally:
+                desktop.park_mouse(self.store)
+
+    def test_sale_discounts(self):
+        """Every sale capsule's discount box is the salmon chip."""
+        scroll_to(self.store, SALE_DISCOUNT, top=300)
+        found = self.store.eval(f"""[...document.querySelectorAll({json.dumps(SALE_DISCOUNT)})]
+          .filter(e => e.checkVisibility()).map(e => getComputedStyle(e).backgroundColor)""") or []
+        if not found:
+            self.skipTest("el hub no muestra cajas de descuento")
+        self.assertEqual([b for b in found if not close_to(b, SALMON)], [], "cajas de descuento que no son salmón")
+
 
 
 
 def load_tests(loader, tests, pattern):
-    """Home first (the page the store web view opens on), then the app page and the search:
-    one load each, so a run stays within RUN_BUDGET."""
+    """Home first, then the app page, the search and a content hub: one load each, so a run
+    stays within RUN_BUDGET."""
     suite = unittest.TestSuite()
-    for case in (StoreHomeTest, StoreAppPageTest, StoreSearchTest):
+    for case in (StoreHomeTest, StoreAppPageTest, StoreSearchTest, StoreHubTest):
         suite.addTests(loader.loadTestsFromTestCase(case))
     return suite
 
