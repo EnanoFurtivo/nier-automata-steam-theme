@@ -7,15 +7,16 @@ still load), at the device's CSS viewport and pixel ratio: the Deck's Big Pictur
 854x534 CSS px at devicePixelRatio 1.5.
 
 The theme in the snapshot is the CSS Loader <style> elements Steam had when it was captured.
---strip-theme removes them, --css adds files (each as a <style> at the end of <head>), so a
-new build can be compared with the old one on the same DOM. Class names in the snapshot are the
-client's hashes: build the theme with the translations of that client (the beta needs
-shared/dev/tools/beta_map.py translate first).
+--strip-theme removes them, --css adds files (each as a <style> at the end of <head>) and
+--replace puts a file in place of one of them, so a new build can be compared with the old one
+on the same DOM. Class names in the snapshot are the client's hashes, as CSS Loader wrote them:
+the files given are translated the same way first, with --translations (default: CSS Loader's
+css_translations.json; a beta client needs the beta_map output).
 
 Usage:
     python3 bigpicture/dev/deck/render.py SNAP.mhtml OUT.png [--size 854x534] [--dpr 1.5]
         [--strip-theme] [--css FILE ...] [--replace INDEX:FILE ...] [--eval JS]
-        [--width-out 1280]
+        [--translations JSON] [--width-out 1280]
 """
 import argparse
 import base64
@@ -31,7 +32,7 @@ import urllib.request
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 sys.path.insert(0, ROOT)
-from shared.dev.tools import cdp  # noqa: E402
+from shared.dev.tools import beta_map, cdp  # noqa: E402
 
 # CSS Loader marks every style it injects with this id prefix.
 THEME_STYLE_SELECTOR = 'style[id^="css-loader-"], style.css-loader-style'
@@ -95,9 +96,29 @@ class Browser:
         shutil.rmtree(self.profile, ignore_errors=True)
 
 
+def default_translations():
+    sys.path.insert(0, os.path.join(ROOT, "shared", "dev"))
+    import build  # noqa: E402  (shared/dev/build.py)
+    return build.DEFAULT_TRANSLATIONS
+
+
+_MAPS = {}
+
+
+def loader_text(path, translations):
+    """The file's CSS with class names rewritten as CSS Loader rewrites them on injection."""
+    with open(path, encoding="utf-8") as fh:
+        text = fh.read()
+    if translations not in _MAPS:
+        with open(translations, encoding="utf-8") as fh:
+            _MAPS[translations] = beta_map.loader_map(json.load(fh))
+    return beta_map.translate_css(text, _MAPS[translations])
+
+
 def render(snapshot, out, size=(854, 534), dpr=1.5, strip_theme=False, css=(), js=None,
-           width_out=None, settle=0.5, browser=None, replace=()):
+           width_out=None, settle=0.5, browser=None, replace=(), translations=None):
     """Render `snapshot` to `out` (PNG); returns the value of `js` if given."""
+    translations = translations or default_translations()
     own = browser is None
     b = browser or Browser()
     try:
@@ -115,16 +136,14 @@ def render(snapshot, out, size=(854, 534), dpr=1.5, strip_theme=False, css=(), j
         for index, path in replace:
             # the snapshot keeps every <style> as a <link> to a part of the archive, in the
             # document's order: CSS Loader's files first, in theme.json's injection order
-            with open(path, encoding="utf-8") as fh:
-                text = fh.read()
+            text = loader_text(path, translations)
             b.eval("(() => { const old = document.styleSheets[%d].ownerNode;"
                    " const s = document.createElement('style');"
                    " s.dataset.nierDeck = %s; s.textContent = %s;"
                    " old.replaceWith(s); })()"
                    % (index, json.dumps(os.path.basename(path)), json.dumps(text)))
         for path in css:
-            with open(path, encoding="utf-8") as fh:
-                text = fh.read()
+            text = loader_text(path, translations)
             b.eval("(() => { const s = document.createElement('style');"
                    f" s.dataset.nierDeck = {json.dumps(os.path.basename(path))};"
                    f" s.textContent = {json.dumps(text)};"
@@ -162,11 +181,13 @@ def main(argv=None):
                          "MainMenu windows (after base.css and controls.css)")
     ap.add_argument("--eval", dest="js", help="JS to evaluate after styling; prints the value")
     ap.add_argument("--width-out", type=int, help="downscale the PNG to this width")
+    ap.add_argument("--translations", help="translations JSON for the files given "
+                                           "(default: CSS Loader's css_translations.json)")
     a = ap.parse_args(argv)
     w, h = (int(v) for v in a.size.lower().split("x"))
     replace = [(int(i), f) for i, f in (r.split(":", 1) for r in a.replace)]
     value = render(a.snapshot, a.out, (w, h), a.dpr, a.strip_theme, a.css, a.js, a.width_out,
-                   replace=replace)
+                   replace=replace, translations=a.translations)
     if a.js:
         print(json.dumps(value, indent=1, ensure_ascii=False))
 
