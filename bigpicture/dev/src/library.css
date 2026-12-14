@@ -123,6 +123,41 @@ body { color: var(--nier-ink) !important; }
 .libraryassetimage_GreyBackground { background-color: var(--nier-panel) !important; }
 .libraryassetimage_Image { border-radius: 0 !important; }
 
+/* games without library art: Steam falls back to a navy gradient image and writes the name
+   over it in white (the Title span, rendered only on top of that fallback, so it marks the
+   case). Here an archive card, as in search: the recess with an ink hairline, a small ink
+   square at top left and the name in ink with tracking, below the square. Wherever Steam
+   draws capsules: library grids, Home (recent games, Friends › playing now), collections.
+   Its own selector weight (three classes) keeps the name ink inside a focused ink card (Home
+   › Friends turns everything in a focused card cream). */
+.libraryassetimage_Container:has(> .libraryassetimage_Title) {
+  background: var(--nier-panel-deep) !important;
+  box-shadow: inset 0 0 0 1px rgba(74, 71, 64, 0.35);
+}
+.libraryassetimage_Container:has(> .libraryassetimage_Title) > img { opacity: 0 !important; }
+.libraryassetimage_Container:has(> .libraryassetimage_Title)::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  width: 7px;
+  height: 7px;
+  background: var(--nier-ink);
+  z-index: 1;
+}
+.libraryassetimage_Container:has(> .libraryassetimage_Title) > .libraryassetimage_Title {
+  color: var(--nier-ink) !important;
+  text-shadow: none !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.08em;
+  line-height: 1.25;
+}
+/* Steam starts the name 10% down, through the square on a small capsule; a demo's name sits
+   lower, under its banner (ShowDemoBanner, not in CSS Loader's list), and keeps Steam's place */
+.libraryassetimage_Container:not([class~="_2Sp4M-a2AepmhsSr80AUq7"]):has(> .libraryassetimage_Title) > .libraryassetimage_Title {
+  top: max(10%, 22px) !important;
+}
+
 /* the art itself follows the "Carátulas" option: see opt/art.css */
 
 /* focused capsule: paper gap + ink frame, target brackets, glitch */
@@ -162,6 +197,10 @@ body { color: var(--nier-ink) !important; }
 /* Steam's own glow and gloss layers on focus */
 .appportrait_LibraryItemBox .appportrait_LibraryItemOverlayOuterArea { border-radius: 0 !important; }
 .appportrait_Draggable { border-radius: 0 !important; }
+/* library grids (every tab, collections, Favorites): behind the focused capsule Steam lays a
+   copy of its cover, saturated and blurred 50px, which spilled a coloured halo outside the
+   brackets. Off, like the carousel's glow on Home: the ink frame is the only mark */
+.appgrid_LibraryImageBackgroundGlow { display: none !important; }
 
 /* name strip under capsules in the grid ("En la biblioteca" etc.) */
 .appportrait_PortraitMessage,
@@ -192,7 +231,7 @@ body { color: var(--nier-ink) !important; }
   clip-path: inset(58px 0 0 0);
 }
 .gamepadtabbedpage_IsUnderHeader > .gamepadtabbedpage_TabHeaderRowWrapper.gamepadtabbedpage_ScrolledDown ~ * .gamepadtabbedpage_TabContentsScroll:not(.gamepadtabbedpage_TabContentsScroll .gamepadtabbedpage_TabContentsScroll) {
-  clip-path: inset(calc(var(--basicui-header-height, 68px) + 58px) 0 0 0);
+  clip-path: inset(calc(var(--basicui-header-height, var(--nier-chrome-top)) + 58px) 0 0 0);
 }
 /* the pager squares of an update's event strip: NieR squares in ink */
 .libraryhomemajorupdates_TopBarTabs .libraryhomemajorupdates_TopBarTab { background-color: rgba(74, 71, 64, 0.25) !important; border-radius: 0 !important; }
@@ -321,6 +360,25 @@ body { color: var(--nier-ink) !important; }
 .gamepadhomefriends_LibraryHomeFriends .steamavatar_avatar { box-shadow: none !important; }
 .gamepadhomefriends_LibraryHomeFriends .appactivityday_Rule { background: var(--nier-line) !important; }
 .gamepadhomefriends_LibraryHomeFriends .appactivityday_CarouselThumb { background: var(--nier-ink) !important; }
+/* Favorites (206 x 62 cards): the status under the name ("Last online 6 days ago", the game
+   being played) was cut to "Last online 6 …" ("Última conexi…" in Spanish). Steam keeps 24px
+   free at its right for a fade mask that is off in these cards, 10px after the label and a
+   fixed 36px height: all given back, and a status that still does not fit takes a second
+   line (only when it is the one line under the name, so a third rich-presence line never
+   pushes the card taller) */
+.gamepadhomefriends_FavoriteFriend .appdetailsfriendssection_AvatarAndLabel {
+  height: auto !important;
+  margin-inline-end: 0 !important;
+  padding-block: 2px !important;
+}
+.gamepadhomefriends_FavoriteFriend .personanameandstatus_richPresenceLabel { padding-inline-end: 0 !important; }
+.gamepadhomefriends_FavoriteFriend .personanameandstatus_richPresenceContainer > .personanameandstatus_richPresenceLabel:only-child {
+  display: -webkit-box !important;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  white-space: normal !important;
+  line-height: 15px !important;
+}
 
 /* the steel-blue band Steam lays behind a recommended carousel */
 ._V4hIzfTZ_AppCarouselPosition { background: transparent !important; }
@@ -488,7 +546,14 @@ img[src*="steamstatic.com/"] + div:empty {
   box-shadow: none !important;
   color: var(--nier-ink) !important;
 }
-._o3QomEE0_TopSection { border-bottom: 1px solid var(--nier-line); }
+/* the band's foot: a hairline over the content's width only (the section headings' 24px
+   inset on the left, their 16px on the right), not edge to edge */
+._o3QomEE0_TopSection {
+  border-bottom: none !important;
+  background: linear-gradient(var(--nier-line), var(--nier-line)) 24px 100% / calc(100% - 40px) 1px no-repeat !important;
+}
+/* the device chip sat 10px from the screen edge: it starts where the ■ of the headings below does */
+._o3QomEE0_RemoteClientManagementRow { margin-left: 24px !important; }
 /* "Administración de descargas para ESTE DISPOSITIVO": an ink chip with cream text instead of
    Steam's dark plate with a white label and a blue device name */
 ._o3QomEE0_RemoteClientManagementBackground {
@@ -619,6 +684,23 @@ img[src*="steamstatic.com/"] + div:empty {
   animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1 !important;
 }
 ._mP9RJOCZ_ButtonBox * { color: inherit !important; }
+/* screenshot / clip thumbnails: focused, Steam turns their 2px border white and lays a copy of
+   the picture behind them, saturated and blurred 50px (the violet halo). The halo is off; the
+   focus is the capsules' frame: the border stays clear as the paper gap, an ink ring outside it.
+   Selected in select mode: an ink border instead of the white one, no glow, no brightening. */
+._wEPhzApt_BackgroundImageGlow { display: none !important; }
+._wEPhzApt_ListItem { border-radius: 0 !important; }
+._wEPhzApt_ListItem.gpfocus {
+  border-color: transparent !important;
+  box-shadow: 0 0 0 1px var(--nier-paper), 0 0 0 3px var(--nier-ink) !important;
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1 !important;
+}
+._wEPhzApt_ListItem._wEPhzApt_Selected {
+  border-color: var(--nier-ink) !important;
+  filter: none !important;
+  box-shadow: none !important;
+}
+._wEPhzApt_ListItem._wEPhzApt_Selected.gpfocus { box-shadow: 0 0 0 1px var(--nier-paper), 0 0 0 3px var(--nier-ink) !important; }
 
 /* --- collection tiles (library › Collections, game page) ----------------------------- */
 /* no Steam blue, no white focus frame: the art keeps the "Carátulas" print, focused or not */
@@ -735,6 +817,18 @@ body:has(:is(.gamepadhomewhatsnew_LibraryHomeWhatsNew, .homestorecarousel_ItemsC
   height: 7px;
   background: var(--nier-ink);
   z-index: 1;
+}
+/* Steam boxes the name 10px inside the card and centres it, so a three-line name (Tools: most
+   dedicated servers) ran over the square and touched the sides. The box starts under the
+   square (8 + 7px) with the same room below, and 14px at the sides; a name taller than the box
+   starts at its top instead of rising over the square (safe centring), lines a little tighter */
+.gamepadsearch_LibraryImageWithName:has(img[src^="data:image/svg+xml"]) > .gamepadsearch_Title {
+  inset: 18px 14px !important;
+  align-items: safe center !important;
+}
+.gamepadsearch_LibraryImageWithName:has(img[src^="data:image/svg+xml"]) > .gamepadsearch_Title span {
+  line-height: 1.25 !important;
+  letter-spacing: 0.05em !important;
 }
 .gamepadsearch_Title {
   color: var(--nier-ink) !important;

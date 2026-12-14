@@ -66,11 +66,11 @@ html:root {
   justify-content: flex-start !important;
   box-sizing: border-box;
   /* the list starts under the title block (screen y 176) */
-  padding: calc(176px - var(--nier-mm-top)) 0 24px !important;
+  padding: calc(var(--nier-list-top) - var(--nier-mm-top)) 0 24px !important;
   /* rails in the band between the guards (screen 68 + 22 to 844 - 80 - 22), then the page's
      layers placed against the screen's corner, not the column's */
   background:
-    var(--nier-rail) 16px calc(90px - var(--nier-mm-top)) / 15px calc(var(--nier-vh100, 100vh) - 90px - 102px) no-repeat,
+    var(--nier-rail) 16px calc(var(--nier-band-top) - var(--nier-mm-top)) / 15px calc(var(--nier-vh100, 100vh) - var(--nier-band-top) - var(--nier-band-bottom)) no-repeat,
     var(--nier-grid-h) 0 calc(0px - var(--nier-mm-top)),
     var(--nier-grid-v) 0 calc(0px - var(--nier-mm-top)),
     var(--nier-vignette) 0 calc(0px - var(--nier-mm-top)) / var(--nier-screen) no-repeat,
@@ -79,7 +79,7 @@ html:root {
     var(--nier-paper) !important;
   /* only the band between the guards: Big Picture's top bar, guards and help strip show
      above and below (the window is screen-tall) */
-  clip-path: inset(calc(68px - var(--nier-mm-top)) 0 80px 0);
+  clip-path: inset(calc(var(--nier-chrome-top) - var(--nier-mm-top)) 0 var(--nier-chrome-bottom) 0);
   border: none !important;
   box-shadow: none !important;
   overflow: visible !important;
@@ -95,9 +95,9 @@ html:root {
   display: block !important;
   position: absolute !important;
   left: 354px !important;
-  top: calc(90px - var(--nier-mm-top)) !important;
+  top: calc(var(--nier-band-top) - var(--nier-mm-top)) !important;
   width: 15px !important;
-  height: calc(var(--nier-vh100, 100vh) - 90px - 102px) !important;
+  height: calc(var(--nier-vh100, 100vh) - var(--nier-band-top) - var(--nier-band-bottom)) !important;
   margin: 0 !important;
   transform: none !important;
   opacity: 1 !important;
@@ -111,13 +111,14 @@ html:root {
 
 /* title: a ruled page title like WORKSHOP (square, ghost copy, tick ruler) where Properties
    puts the game name */
-/* Steam sets the window's language on <html lang> (es-419, en…): "MENÚ" in Spanish, "MENU" in
-   any other language */
-html[lang]:not(:lang(es)) .mainmenu_Menu::before { content: "MENU"; }
+/* "MENÚ" in Spanish, "MENU" in any other language, keyed on the menu's own localized
+   aria-label (Steam's #MainMenu_Title: "Menú principal" in both Spanish variants, "Main Menu"…):
+   <html lang> is empty in the menu windows of the Deck and the beta client */
+.mainmenu_Menu[aria-label^="Menú"]::before { content: "MENÚ"; }
 .mainmenu_Menu::before {
-  content: "MENÚ";
+  content: "MENU";
   position: absolute;
-  top: calc(92px - var(--nier-mm-top));
+  top: calc(var(--nier-title-top) - var(--nier-mm-top));
   left: 52px;
   width: 272px;
   box-sizing: border-box;
@@ -187,6 +188,10 @@ html[lang]:not(:lang(es)) .mainmenu_Menu::before { content: "MENU"; }
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  /* the label is Steam's marquee box, capped at 160px: a long name (the running game's) faded
+     out mid-bar with room left. It takes the bar's free width; the marquee measures it and
+     fades (and scrolls, focused) only a name that still does not fit */
+  max-width: none !important;
 }
 .mainmenu_ItemLabel * { color: inherit !important; }
 
@@ -244,6 +249,8 @@ html[lang]:not(:lang(es)) .mainmenu_Menu::before { content: "MENU"; }
   margin-top: -3.5px;
   background: var(--nier-mint);
 }
+/* the game's name ends 10px before the mint square (right 10px, 7px wide) */
+.mainmenu_ItemOuter:has(+ .mainmenu_RunnningAppSeparator) .mainmenu_Item { padding-right: 27px !important; }
 /* focused, ::after is the cursor pod: the mint square is painted as a background */
 .mainmenu_ItemOuter:has(+ .mainmenu_RunnningAppSeparator) .mainmenu_Item.gpfocus {
   background-image: linear-gradient(var(--nier-mint), var(--nier-mint)) !important;
@@ -268,7 +275,7 @@ html[lang]:not(:lang(es)) .mainmenu_Menu::before { content: "MENU"; }
 }
 .mainmenu_Menu.mainmenu_Collapsed > .mainmenu_ItemOuter { visibility: hidden !important; }
 ._xfZ18oWU_AppRunningControls._xfZ18oWU_Collapsed > ._xfZ18oWU_NavigationColumn {
-  background: var(--nier-rail) 12px 50px / 15px calc(var(--nier-vh100, 100vh) - 90px - 102px) no-repeat !important;
+  background: var(--nier-rail) 12px 50px / 15px calc(var(--nier-vh100, 100vh) - var(--nier-band-top) - var(--nier-band-bottom)) no-repeat !important;
 }
 ._xfZ18oWU_ScrollMask { background: transparent !important; }
 /* with the first column open (focus on the game entry) Steam lays the second column and the
@@ -404,11 +411,24 @@ html body img._xfZ18oWU_CurrentGameLogo {
    sheets go, rows become option bars, text is ink (cream on the focused ink bar). Logros,
    Guías and Notas are newer Steam modules with no names in CSS Loader's list, so their few
    surfaces are matched by Steam's class hash ([class~=…]); after a Steam update that renames
-   them they simply fall back to Steam's look. Buttons and toggles come from controls.css. */
+   them they simply fall back to Steam's look. Buttons come from controls.css; Logros' toggles
+   (a design-system switch) are drawn below. */
 ._xfZ18oWU_AppColumnContent > .gamepadpage_GamepadPage {
   box-sizing: border-box !important;
   padding-top: 28px !important;
   padding-bottom: 40px !important;
+}
+/* the page itself lies on paper. Only the scrolled panels (below) painted it, so what sits
+   outside them was straight on the game: Logros' header (game name, achievements and playtime
+   line, the toggles and the search field above the table), and any edge of Guías, Notas or
+   Grabación the panel does not cover. The page's layers, fixed to the screen like every fill in
+   this window (see --nier-onpage), on its content box only: the padding above keeps clear of
+   the top guard and the one below of the bottom guard and the help strip (the page spans the
+   window's 40px header to 40px above its bottom), so it is the band between the guards, as the
+   first column. Only the four pages (flexed): the controller summary is a GamepadPage too. */
+._xfZ18oWU_AppColumnContent > .gamepadpage_GamepadPage.gamepadpage_Flexed {
+  background: var(--nier-onpage) !important;
+  background-clip: content-box !important;
 }
 ._xfZ18oWU_AppColumnContent * { color: var(--nier-ink) !important; }
 ._xfZ18oWU_AppColumnContent .gpfocus,
@@ -444,10 +464,84 @@ html body img._xfZ18oWU_CurrentGameLogo {
   background: var(--nier-ink) !important;
   box-shadow: var(--nier-shadow) !important;
 }
-/* Logros: the toggles' rail and knob, the global % in ink instead of Steam's yellow */
-._xfZ18oWU_AppColumnContent [class~="wCPKWvwCOuo-4mHzhEcBW"] { background: var(--nier-ink-mute) !important; }
-._xfZ18oWU_AppColumnContent [class~="_14qr0P2xMoRiEbcekixcZh"] { background: var(--nier-paper-hi) !important; }
+/* Logros: the global % in ink instead of Steam's yellow */
 ._xfZ18oWU_AppColumnContent [class~="e7973cA3wCnzPWJJJJ1Hn"] { color: var(--nier-ink-soft) !important; }
+/* Logros › "Mostrar estadísticas globales", "Fijar logros": the design system's switch (Root
+   role=switch with a Track and a Handle; Steam: a pill with a round white knob and a white
+   outline ring when focused) drawn as the theme's toggle (controls.css): a square 68x30 rail
+   with a 2px rule and an 18px block, off = paper rail + ink block on the left, on = ink rail +
+   paper block on the right. Its label is a sibling in the same row: focused, that row is the
+   ink bar (grown by a 6px ink shadow, so nothing moves) and the toggle inverts on it. */
+._xfZ18oWU_AppColumnContent [class~="_3i_h6xYLxqWT-wquwrB4P8"] {
+  --nier-tg-c: var(--nier-ink);
+  --nier-tg-b: var(--nier-paper);
+  flex: none;
+  width: 68px !important;
+  height: 30px !important;
+  border-radius: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+._xfZ18oWU_AppColumnContent [class~="_3i_h6xYLxqWT-wquwrB4P8"]:is(.gpfocus, :focus) {
+  --nier-tg-c: var(--nier-paper-hi);
+  --nier-tg-b: var(--nier-ink);
+}
+._xfZ18oWU_AppColumnContent [class~="wCPKWvwCOuo-4mHzhEcBW"] {
+  box-sizing: border-box;
+  inset: 0;
+  width: auto !important;
+  height: auto !important;
+  border: 2px solid var(--nier-tg-c) !important;
+  border-radius: 0 !important;
+  background: var(--nier-tg-b) !important;
+}
+._xfZ18oWU_AppColumnContent [class~="wCPKWvwCOuo-4mHzhEcBW"]::before { content: none !important; display: none !important; }
+._xfZ18oWU_AppColumnContent [aria-checked="true"] > [class~="wCPKWvwCOuo-4mHzhEcBW"] { background: var(--nier-tg-c) !important; }
+._xfZ18oWU_AppColumnContent [class~="_14qr0P2xMoRiEbcekixcZh"] {
+  position: absolute !important;
+  top: 6px !important;
+  left: 6px !important;
+  right: auto !important;
+  width: 18px !important;
+  height: 18px !important;
+  transform: none !important;
+  transition: none !important;
+  border-radius: 0 !important;
+  background: var(--nier-tg-c) !important;
+}
+._xfZ18oWU_AppColumnContent [aria-checked="true"] > [class~="_14qr0P2xMoRiEbcekixcZh"] {
+  left: auto !important;
+  right: 6px !important;
+  background: var(--nier-tg-b) !important;
+}
+._xfZ18oWU_AppColumnContent :has(> [class~="_3i_h6xYLxqWT-wquwrB4P8"]:is(.gpfocus, :focus)) {
+  background: var(--nier-ink) !important;
+  box-shadow: 0 0 0 6px var(--nier-ink), 3px 4px 0 6px rgba(74, 71, 64, 0.25) !important;
+}
+._xfZ18oWU_AppColumnContent :has(> [class~="_3i_h6xYLxqWT-wquwrB4P8"]:is(.gpfocus, :focus)) * { color: var(--nier-paper-hi) !important; }
+/* Logros › search field (the design system's TextEntry in an "inset" box): Steam's light grey
+   placeholder (#afafaf) went nearly white on the paper. Resting: soft-ink placeholder, ink
+   text, no blue outline once it has a value. Focused: the theme's focus, an ink field with
+   cream text, caret and placeholder, like the modal text fields (dialogs.css) */
+._xfZ18oWU_AppColumnContent [class~="_1vE-LsK6l_D_5yjbywZV1p"] { caret-color: var(--nier-ink); }
+._xfZ18oWU_AppColumnContent :is(input, textarea)[class~="_1vE-LsK6l_D_5yjbywZV1p"] { color: var(--nier-ink) !important; }
+._xfZ18oWU_AppColumnContent [class~="_1vE-LsK6l_D_5yjbywZV1p"]::placeholder {
+  color: var(--nier-ink-soft) !important;
+  font-style: normal !important;
+  opacity: 1;
+}
+._xfZ18oWU_AppColumnContent [class~="_1cd-wdIp5lIWsydAxII-vY"] { outline-color: var(--nier-ink) !important; }
+._xfZ18oWU_AppColumnContent [class~="_1cd-wdIp5lIWsydAxII-vY"]:has([class~="_1vE-LsK6l_D_5yjbywZV1p"]):is(.gpfocus, .gpfocuswithin, :focus-within) {
+  background: var(--nier-ink) !important;
+  box-shadow: var(--nier-shadow) !important;
+}
+._xfZ18oWU_AppColumnContent [class~="_1cd-wdIp5lIWsydAxII-vY"]:has([class~="_1vE-LsK6l_D_5yjbywZV1p"]):is(.gpfocus, .gpfocuswithin, :focus-within) :is(*, input) {
+  color: var(--nier-paper-hi) !important;
+  caret-color: var(--nier-paper-hi) !important;
+}
+._xfZ18oWU_AppColumnContent [class~="_1cd-wdIp5lIWsydAxII-vY"]:has([class~="_1vE-LsK6l_D_5yjbywZV1p"]):is(.gpfocus, .gpfocuswithin, :focus-within) [class~="_1vE-LsK6l_D_5yjbywZV1p"]::placeholder {
+  color: color-mix(in srgb, var(--nier-paper-hi) 60%, transparent) !important;
+}
 
 /* the game logo and the option bars share one centre axis */
 ._xfZ18oWU_NavigationColumn > ._hZCRXDi9_Container {

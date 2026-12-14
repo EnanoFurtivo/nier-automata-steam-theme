@@ -285,7 +285,7 @@
   height: 100vh !important;
   max-width: none !important;
   max-height: none !important;
-  background: var(--nier-rail) 16px 90px / 15px calc(100vh - 90px - 102px) no-repeat !important;
+  background: var(--nier-rail) 16px var(--nier-band-top) / 15px calc(100vh - var(--nier-band-top) - var(--nier-band-bottom)) no-repeat !important;
 }
 /* the top guard, where Big Picture's bar puts it */
 .gamepadcontextmenu_BasicContextMenuModal:has(> .gamepadcontextmenu_BasicContextMenuContainer > .gamepadcontextmenu_contextMenuContents > [tone="destructive"] + [tone="destructive"] + [role="separator"] + [tone="destructive"] + [tone="destructive"])::before {
@@ -300,7 +300,7 @@
 }
 .gamepadcontextmenu_BasicContextMenuModal:has(> .gamepadcontextmenu_BasicContextMenuContainer > .gamepadcontextmenu_contextMenuContents > [tone="destructive"] + [tone="destructive"] + [role="separator"] + [tone="destructive"] + [tone="destructive"]) > .gamepadcontextmenu_BasicContextMenuHeader {
   position: absolute !important;
-  top: 92px;
+  top: var(--nier-title-top);
   left: 52px;
   width: max-content !important;
   min-width: 272px;
@@ -325,7 +325,7 @@
 }
 .gamepadcontextmenu_BasicContextMenuModal:has(> .gamepadcontextmenu_BasicContextMenuContainer > .gamepadcontextmenu_contextMenuContents > [tone="destructive"] + [tone="destructive"] + [role="separator"] + [tone="destructive"] + [tone="destructive"]) > .gamepadcontextmenu_BasicContextMenuContainer {
   position: absolute !important;
-  top: 176px;
+  top: var(--nier-list-top);
   left: 0;
   width: 340px !important;
   margin: 0 !important;
