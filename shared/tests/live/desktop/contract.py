@@ -92,8 +92,18 @@ CONTRACT_JS = r"""(() => {
   const lum = c => { const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
     return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
   const paper = hex(tok('paper')) || [210, 204, 181];
+  // a bar an element paints with ::before/::after under its text (the menus' focus bar, the
+  // open sub menu's parent): opaque and covering the element's box, it is that text's background
+  const bar = x => { const r = x.getBoundingClientRect();
+    for (const p of ['::before', '::after']) { const s = getComputedStyle(x, p);
+      if (s.content === 'none' || s.content === 'normal' || s.display === 'none') continue;
+      const c = rgba(s.backgroundColor);
+      if (c && c[3] >= 0.9 && parseFloat(s.width) >= r.width * 0.8 && parseFloat(s.height) >= r.height * 0.6) return c; }
+    return null; };
   const under = e => { const stack = []; let base = paper;
     for (let x = e; x && x !== document.documentElement; x = x.parentElement) {
+      const b = bar(x);
+      if (b) { base = b; break; }
       const c = rgba(getComputedStyle(x).backgroundColor);
       if (!c || c[3] === 0) continue;
       if (c[3] >= 0.9) { base = c; break; }
