@@ -878,12 +878,12 @@ html.GamepadMode body h2#steam_curators_home_suggested_curators > span.right {
   order: 1;
   margin-left: 16px;
 }
-html.GamepadMode body :is(.page_header_ctn h2.pageheader, .giftcard_content > .giftcard_title) {
+html.GamepadMode body :is(.page_header_ctn h2.pageheader, .recommended_home .page_content > h2.pageheader, .giftcard_content > .giftcard_title) {
   font-size: 26px !important;
   text-transform: uppercase !important;
 }
 html.GamepadMode body .recommendation_mainsection > h2.pageheader { font-size: 18px !important; }
-html.GamepadMode body :is(.page_header_ctn h2.pageheader, .giftcard_content > .giftcard_title),
+html.GamepadMode body :is(.page_header_ctn h2.pageheader, .recommended_home .page_content > h2.pageheader, .giftcard_content > .giftcard_title),
 html.GamepadMode body [class~='ContentHubTitle'],
 html.GamepadMode body [class~='SaleBackground'] > div > h1,
 html.GamepadMode body [data-featuretarget="gamehighlight-gamepadcarousel"] [role="button"]:first-child > div:only-child > div:nth-child(2):last-child > div:first-child > span:only-child {
@@ -955,6 +955,9 @@ html.GamepadMode body .recommendation_highlight::after { border-color: transpare
 html body :is([class~='playerAvatar'], [class~='appHubIconHolder']):is([class~='online'], [class~='in-game']) img,
 html body :is(.friend_status_online, .friend_status_in-game) .friend_block_avatar img,
 html body :is(.avatar_block_status_online, .avatar_block_status_in-game) img { background: var(--nier-mint) !important; }
+html body :is([class~='playerAvatar'], [class~='appHubIconHolder'])[class~='offline'] img,
+html body .friend_status_offline .friend_block_avatar img,
+html body .avatar_block_status_offline img { background: var(--nier-ink-mute) !important; }
 html.GamepadMode body :is(.about_greeting_header .steam_logo, .logo_steamworks, .installer_list .platform_icon) img,
 html.GamepadMode body .giftcard_title > img.steamlogo_image { filter: brightness(0) opacity(0.7) !important; }
 html.GamepadMode body .about_cta .cta_hero img { filter: var(--nier-art-filter) !important; }
