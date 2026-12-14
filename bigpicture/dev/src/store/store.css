@@ -1261,6 +1261,12 @@ html.GamepadMode body [class~='SaleSectionForCustomCSS'] > div:nth-child(2) > di
 /* the curators' heading sets its first word in bold: in the flex row the space after it is
    lost, so it is the bold word's margin */
 html.GamepadMode body h2#steam_curators_home_suggested_curators > b:first-child { margin-right: 0.45em; }
+/* its More button (in a span.right) sat against the heading, the hairline after it: the
+   hairline runs from the heading, the button at the row's end */
+html.GamepadMode body h2#steam_curators_home_suggested_curators > span.right {
+  order: 1;
+  margin-left: 16px;
+}
 /* page titles (a tag's or category's hub, the specials hub's h1, a classic page's header as
    New Releases' or the curators', the app's name in its summary): the client's title, in its
    colour and weight, tracked, with the ghost copy right and down */

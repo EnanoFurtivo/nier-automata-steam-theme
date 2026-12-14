@@ -861,6 +861,10 @@ html.GamepadMode body .title_grid:has(> .home_section_title) { grid-template-col
 html.GamepadMode body [data-featuretarget="personal-calendar-home"] > div > div:last-child > div > div:first-child > div:only-child:has(> div:first-child:not(:only-child)) { flex: 1 1 auto !important; }
 html.GamepadMode body [class~='SaleSectionForCustomCSS'] > div:nth-child(2) > div:first-child > div:only-child > a[class~='Focusable']:only-child { font-size: 18px !important; }
 html.GamepadMode body h2#steam_curators_home_suggested_curators > b:first-child { margin-right: 0.45em; }
+html.GamepadMode body h2#steam_curators_home_suggested_curators > span.right {
+  order: 1;
+  margin-left: 16px;
+}
 html.GamepadMode body h2.pageheader {
   font-size: 26px !important;
   text-transform: uppercase !important;
