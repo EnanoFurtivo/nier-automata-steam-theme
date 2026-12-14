@@ -46,6 +46,25 @@
   :root .mainmenu_Menu:has(.mainmenu_RunnningAppSeparator) > :is(.mainmenu_ItemOuter,[class~='_1BbM8Qq8OL5N8gL4PYH397']) { --nier-fh: 30px; }
   :root ._xfZ18oWU_NavigationMenuItem { --nier-fh: 30px; font-size: 15px !important; }
   :root img._xfZ18oWU_CurrentGameLogo { height: 56px !important; margin: 6px 20px !important; }
+  :root ._xfZ18oWU_AppColumnContent > .gamepadpage_GamepadPage {
+    padding-top: calc(var(--nier-chrome-top) - 40px) !important;
+    padding-bottom: calc(var(--nier-chrome-bottom) - 40px) !important;
+  }
+  :root ._xfZ18oWU_AppRunningControls._xfZ18oWU_Collapsed > ._xfZ18oWU_NavigationColumn {
+    background-position: 12px calc(var(--nier-band-top) - 40px) !important;
+  }
+  :root .quickaccessmenu_HeaderAndFooterVisible .quickaccessmenu_Tabs > ._2zh9IsDz_TabList {
+    min-height: 0 !important;
+  }
+  :root .quickaccessmenu_HeaderAndFooterVisible .quickaccessmenu_KeyboardButton {
+    flex-shrink: 0 !important;
+    margin-bottom: 26px !important;
+  }
+  :root .footer_QuickAccessFooter.footer_BasicFooter { left: 0 !important; }
+  :root .footer_QuickAccessFooter.footer_BasicFooter::before {
+    height: 16px;
+    bottom: calc(100% + 2px);
+  }
   :root :is(.mainmenu_Item,[class~='_2w9TpQwxU7vcwaAbf3KGv_'])::before,
   :root .gamepadpagedsettings_PagedSettingsDialog_PageListItem::before,
   :root .gamepadcontextmenu_contextMenuItem::before {
