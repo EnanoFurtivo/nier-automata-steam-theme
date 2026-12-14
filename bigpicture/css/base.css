@@ -12,6 +12,14 @@
 @font-face { font-family: "NieR Zen"; ascent-override: 107.4%; descent-override: 37.4%; line-gap-override: 0%; font-weight: 450 1000; font-display: block;
   src: url("/themes_custom/NieR-Automata/fonts/ZenKakuGothicNew-Medium.woff2") format("woff2"); }
 :root {
+  --nier-chrome-top: 68px;      
+  --nier-chrome-bottom: 80px;   
+  --nier-chrome-h: calc(var(--nier-chrome-top) + var(--nier-chrome-bottom));   
+  --nier-band-inset: 22px;      
+  --nier-band-top: calc(var(--nier-chrome-top) + var(--nier-band-inset));      
+  --nier-band-bottom: calc(var(--nier-chrome-bottom) + var(--nier-band-inset)); 
+  --nier-title-top: 92px;       
+  --nier-list-top: 176px;       
   --nier-paper: #d2ccb5;        
   --nier-paper-hi: #ece6d2;     
   --nier-paper-lt: #e0dac1;     
