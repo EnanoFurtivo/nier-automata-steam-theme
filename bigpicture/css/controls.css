@@ -22,7 +22,11 @@
 .gamepaddialog_FieldIcon svg { fill: currentColor !important; }
 .gamepaddialog_FieldIcon { color: inherit !important; }
 .gamepaddialog_Field { --nier-fh: 54px; }
-.gamepaddialog_Field + .gamepaddialog_Field { margin-top: calc(var(--nier-fh) * 0.22) !important; }
+.gamepaddialog_Field + .gamepaddialog_Field,
+.gamepaddialog_Field + div:not([class]):empty + .gamepaddialog_Field { margin-top: calc(var(--nier-fh) * 0.22) !important; }
+.gamepaddialog_Field:not(.gamepaddialog_ChildrenWidthGrow, .gamepaddialog_WithChildrenBelow) > ._EifR99lo_FieldRightColumn:has(.DialogDropDown, [role="combobox"]) {
+  max-width: 60% !important;
+}
 .gamepaddialog_Field.gamepaddialog_WithBottomSeparatorStandard::after,
 .gamepaddialog_Field.gamepaddialog_WithBottomSeparatorThick::after {
   background-color: var(--nier-line) !important;
@@ -95,6 +99,7 @@
   width: 68px !important;
   height: 30px !important;
   flex: none;
+  margin-inline-end: 0 !important;
 }
 .gamepaddialog_ToggleRail {
   box-sizing: border-box;
@@ -469,3 +474,21 @@ svg.controllerconfiguratorsummary_OptedOutControllerImg:not(.controllerconfigura
   fill: none !important;
   stroke: var(--nier-row-bg) !important;
 }
+.animatedcallout_AnimatedCallout :is(.animatedcallout_Bob, .animatedcallout_Pulse) {
+  border-color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+.animatedcallout_CalloutMessage {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  border-radius: 0 !important;
+  backdrop-filter: none !important;
+  box-shadow: var(--nier-shadow) !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.04em;
+}
+.animatedcallout_CalloutMessage .animatedcallout_Wiggle {
+  border-color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+.appactionbutton_StreamingCalloutMessageContainer { font-weight: 400 !important; }

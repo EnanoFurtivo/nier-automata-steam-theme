@@ -195,8 +195,11 @@
     #000 calc(var(--basicui-header-height, 40px) + var(--nier-band-inset))) !important;
 }
 .gamepadui_Content .gamepadpagedsettings_PagedSettingsDialog_PageContent {
-  scroll-padding-bottom: calc(var(--gamepadui-current-footer-height, 40px) + 28px) !important;
   padding-bottom: calc(var(--gamepadui-current-footer-height, 40px) + 28px) !important;
+}
+.gamepadui_Content .gamepadpagedsettings_PagedSettingsDialog_PageContent,
+.gamepadpagedsettings_PagedSettingsDialog_PageList {
+  scroll-padding-bottom: calc(var(--gamepadui-current-footer-height, 40px) + var(--nier-band-inset) + 12px) !important;
 }
 .gamepaddialog_Field.gpfocuswithin:has(> ._EifR99lo_FieldLeftColumn:empty):has(.DialogButton.gpfocus)::before { content: none !important; }
 .gamepaddialog_Field:has(> ._EifR99lo_FieldLeftColumn:empty) .DialogButton.gpfocus::before {

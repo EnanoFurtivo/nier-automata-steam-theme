@@ -141,3 +141,7 @@
   background: linear-gradient(var(--nier-line), var(--nier-line)) center / 1px 60% no-repeat !important;
   box-shadow: none !important;
 }
+
+/* the trackpad pointers Steam draws over the keys once a pad is connected or removed with the
+   keyboard open: ink dots instead of Steam's blue */
+.virtualkeyboard_TouchpadPointer :is(circle, path) { fill: var(--nier-ink) !important; stroke: var(--nier-ink) !important; }

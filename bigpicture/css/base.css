@@ -138,6 +138,7 @@ img[src*="steaminputglyphs/ps_color_button_triangle"] { content: url("/steaminpu
 ::-webkit-scrollbar-track { background: transparent !important; }
 .avatarHolder .avatarStatus { background: var(--nier-ink-mute) !important; }
 .avatarHolder:is(.online, .ingame) .avatarStatus { background: var(--nier-mint) !important; }
+.steamavatar_avatar { box-shadow: none !important; }
 .friend,
 .personanameandstatus_statusAndName,
 .personanameandstatus_playerName { color: var(--nier-ink) !important; }

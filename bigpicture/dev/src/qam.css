@@ -263,10 +263,13 @@
   font-size: 21px !important;
   font-weight: var(--nier-title-weight) !important;
   letter-spacing: var(--nier-title-track) !important;
-  line-height: 1.3 !important;
+  /* a long title (CONFIGURACIONES RÁPIDAS) takes two lines: balanced, and far enough apart
+     that line 1's ghost (0.12em down) clears line 2's accents */
+  line-height: 1.4 !important;
   text-shadow: var(--nier-title-ghost) !important;
   text-transform: uppercase;
   white-space: normal !important;
+  text-wrap: balance;
   overflow: visible !important;
   position: relative;
   padding-left: 30px !important;
@@ -289,7 +292,7 @@
     var(--nier-pattern) !important;
   background-repeat: no-repeat, no-repeat, repeat, repeat, no-repeat, no-repeat, repeat !important;
   background-size: 13px 13px, 100% 6px, var(--nier-qam-screen-w) var(--nier-qam-screen-h), var(--nier-qam-screen-w) var(--nier-qam-screen-h), var(--nier-qam-screen-w) var(--nier-qam-screen-h), var(--nier-qam-screen-w) var(--nier-qam-screen-h), var(--nier-pattern-size) !important;
-  background-position: 0 calc(12px + 0.65em - 6.5px), 0 100%, var(--nier-qam-at), var(--nier-qam-at), var(--nier-qam-at), var(--nier-qam-at), var(--nier-qam-at) !important;
+  background-position: 0 calc(12px + 0.7em - 6.5px), 0 100%, var(--nier-qam-at), var(--nier-qam-at), var(--nier-qam-at), var(--nier-qam-at), var(--nier-qam-at) !important;
   background-attachment: scroll, scroll, fixed, fixed, fixed, fixed, fixed !important;
   z-index: 5;
 }
@@ -850,6 +853,30 @@
 }
 .quickaccessmenu_TabGroupPanel .gamepaddialog_FieldChildrenInner > .DialogButton:has(> svg:only-child) > svg { transform: none !important; }
 .quickaccessmenu_TabGroupPanel .gamepaddialog_FieldChildrenInner:has(> .DialogButton > svg:only-child) { display: flex !important; }
+
+/* CSS Loader: a theme's options chevron sat alone on a row of its own under the theme, a strip
+   box beside an empty row that read as an empty drop-down. It becomes a small handle tucked
+   under the theme's toggle, as wide as the toggle, level with the version line; the row is
+   lifted by the space it no longer needs (--nier-cl-lift: chip top 8px under the toggle). */
+.quickaccessmenu_TabGroupPanel div[class~="CSSLoader_QAM_CollapseButton_Container"] {
+  --nier-cl-lift: 34px;
+  position: relative;
+  z-index: 1;
+  margin-top: calc(-1 * var(--nier-cl-lift)) !important;
+  pointer-events: none;
+}
+.quickaccessmenu_TabGroupPanel div[class~="CSSLoader_QAM_CollapseButton_Container"] .gamepaddialog_FieldChildrenInner > .DialogButton:has(> svg:only-child) {
+  width: 68px !important;
+  height: 22px !important;
+  min-height: 0 !important;
+  pointer-events: auto;
+}
+/* while the theme's own row is focused (ink bar), the handle shows as a cream outline on it */
+.quickaccessmenu_TabGroupPanel .quickaccesscontrols_PanelSectionRow:has(.gpfocus, .gpfocuswithin) + div[class~="CSSLoader_QAM_CollapseButton_Container"] .DialogButton:not(.gpfocus) {
+  background: transparent !important;
+  color: var(--nier-paper-hi) !important;
+  box-shadow: inset 0 0 0 1px var(--nier-paper-hi) !important;
+}
 
 /* a plugin that draws its own title inside Decky's (CSS Loader: name + two buttons):
    one line, one rule (the outer one), no second ruler, no fixed width */

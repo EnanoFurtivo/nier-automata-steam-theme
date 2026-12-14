@@ -10,9 +10,18 @@
     "everywhere": [
       "desktop",
       "desktopchat",
-      "desktoppopup",
-      "desktopcontextmenu",
+      "popups",
+      "menus",
       "storepages"
+    ],
+    "popups": [
+      "SteamBrowser_Find",
+      "!ModalDialogPopup",
+      "!FullModalOverlay"
+    ],
+    "menus": [
+      "(?!MainMenu).*Menu",
+      ".*Supernav"
     ],
     "storepages": [
       "~https://store.steampowered.com~"
@@ -38,12 +47,12 @@
       "desktopchat"
     ],
     "css/menus.css": [
-      "desktopcontextmenu",
+      "menus",
       "desktop",
       "desktopchat"
     ],
     "css/dialogs.css": [
-      "desktoppopup",
+      "popups",
       "desktop"
     ],
     "css/store/generated/store-assets.css": [

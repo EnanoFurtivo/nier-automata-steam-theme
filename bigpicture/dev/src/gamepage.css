@@ -645,10 +645,11 @@ div.appdetailsachievementssection_Achieved:not(.Panel),
 [class~="_2c-xpzS0W1WUVgT3vTqNDB"] > svg :is(path, rect, circle, ellipse, polygon) { fill: var(--nier-ink) !important; }
 :is([class~="_3k-7tOV7O_0MhjP-JHg-lR"], [class~="_2-RSM47O-vDauDjiXL-VUs"]) { display: none !important; }
 
-/* the page title (the game's name, Steam's largest heading): a NieR page title like Settings
-   and Properties, uppercase, light, tracked, with its ghost copy (Steam: mixed case, medium
-   weight, no tracking) */
-.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) h1[class~="Ena8Nl7MJg7YAYsWql_jo"] {
+/* the page title (the game's name): a NieR page title like Settings and Properties,
+   uppercase, light, tracked, with its ghost copy (Steam: mixed case, bold, no tracking). Its
+   heading size follows the screen (size 7 on the TV, 5 on the Deck), so it is told apart as
+   the one heading outside the achievement rows. */
+.gamepadpage_GamepadPage[class~="_3wZikWklEMl4xapKRF27D_"]:not(._xfZ18oWU_AppColumnContent > *) h1:not([class~="ZjLfk-YYYg2BeAX0wJt3k"] h1) {
   color: var(--nier-title) !important;
   font-weight: var(--nier-title-weight) !important;
   letter-spacing: var(--nier-title-track) !important;
@@ -832,3 +833,6 @@ div[class~="_1BnbXfdEvRubouJucJRU7z"] {
   filter: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='c' color-interpolation-filters='sRGB'%3E%3CfeColorMatrix type='matrix' values='-0.443 0 0.443 0 0.290 -0.326 0 0.326 0 0.278 -0.243 0 0.243 0 0.251 0 0 0 1 0'/%3E%3C/filter%3E%3C/svg%3E#c") !important;
 }
 /* <<< end launch splash · controller drawing >>> */
+
+/* an achievement icon that fails to load shows Steam's slate gradient (its ::after): strip */
+img[class~="M5YgSyrfvCXXY_XYhYzcl"]::after { background: var(--nier-strip) !important; }
