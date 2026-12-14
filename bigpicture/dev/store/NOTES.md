@@ -134,6 +134,9 @@ the same way first does.
   cards the ink bar, every discount salmon, calendar media printed, 0 console errors. Fixed after
   it: a focused calendar day had no frame on screen (computed, but covered): Valve zooms its
   picture 5% on focus, past the day's edge; the zoom is now clipped to the day.
+- 2026-12-14, Steam Deck (stable), main ec9d594: Portal 2's DLC (app 104600) shows the
+  features' icons printed in ink and one mark per step, but no "Downloadable Content" notice
+  (it names no base game); the creator hub's Follow focused is the ink bar with cream text.
 - 2026-12-14, Steam Deck (stable), main ed7b823 (a8289bf, the coverage pages), 0 off-palette
   and one mark per step on /specials/, /developer/valve and /points/shop: the specials title
   with the ghost copy, its headings and opaque subtitles; the creator header on paper with ink
@@ -259,8 +262,24 @@ themed offline:
 - `sale/thegameawards2026`: the hero, the tabs and the custom headings fine; the deferred
   sections below did not load in the snapshot.
 
-Not seen in Big Picture yet: explore/new, a genre page, search with its filters, news,
-curators, the Steam Deck hub, recommended, the discovery queue page, labs, gift cards, vr,
+A second set, the same way (7 loads), with Portal 2's soundtrack (app 323180) as a DLC that
+names its base game and is not behind the age check:
+
+- `app/323180`: its "Downloadable Soundtrack" notice is crimson-7: each kind of item has its
+  hue, so the notice rule takes step 7 of any hue as a strip.
+- `explore/new`, `curators` (classic pages): the page header (`h2.pageheader`) takes the
+  client's title, in caps; New Releases' bucket and list headings and the curators' section
+  heading take the group heading (the curators' bold first word keeps its space).
+- `search/?...` with its filters open (the page's local menu, a side panel): the clear
+  backgrounds let the results show through it: paper with an ink rule on its edge, the page
+  under it washed with paper.
+- `steamdeck`: the spec tables' faint white rules are the line. The hero video and the
+  marketing art are Valve's.
+- `genre/Free to Play`: fine (the trailer's poster did not load offline).
+- `news`: fine, but for the "See all upcoming" count badge, a slate box Steam paints by hashed
+  classes only (left as is). Sign In there is dimmed because it is disabled when signed out.
+
+Not seen in Big Picture yet: recommended, the discovery queue page, labs, gift cards, vr,
 about, login.
 
 ## Open
@@ -268,7 +287,8 @@ about, login.
 - The ProtonDB plugin's badge floats over the app page: another plugin's, left alone.
 - The d-pad traces on the TV moved only partly (the probe opened a new virtual pad for each
   press); a trace with one pad held open would confirm every focus state live.
-- Not seen live yet: a DLC page's notice and features' icons, the bundle and sub pages (NieR's
-  are behind the age check: Portal 2's DLC, app 104600, is not), the charts and sale pages,
+- Not seen live yet: a DLC page's "Downloadable Content" notice (NieR's DLC is behind the age
+  check and Portal 2's names no base game: a DLC that names one, such as a soundtrack), the
+  bundle and sub pages' Add to Cart (the same rule as Follow, seen), the charts and sale pages,
   the tag page's subtitle (the RPG category has none), Steam's 5% zoom on a focused
   day (not seen to fire), the app page's recommendation and creator links framed.

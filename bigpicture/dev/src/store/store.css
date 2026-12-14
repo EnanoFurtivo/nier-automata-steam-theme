@@ -1193,15 +1193,16 @@ html.GamepadMode body [data-featuretarget] h2 { border-top-color: var(--nier-lin
    0.14em, 18px medium, 26px bold). React headings are found by their role; SaleSectionHeader
    is an old client name, so by attribute; the calendar's (no role) by its place above its
    subtitle; an event capsule section's (a link, on the specials hub) by its place in the
-   section */
-html.GamepadMode body :is(.home_title, .home_section_title, [class~='SaleSectionHeader'], [data-featuretarget] [role="heading"], [data-featuretarget="personal-calendar-home"] > div > div:last-child > div > div:first-child > div:only-child > div:first-child:not(:only-child), [class~='SaleSectionForCustomCSS'] > div:nth-child(2) > div:first-child > div:only-child > a[class~='Focusable']:only-child) {
+   section; the classic pages' (New Releases' buckets and lists, the curators' home) by
+   their place */
+html.GamepadMode body :is(.home_title, .home_section_title, [class~='SaleSectionHeader'], [data-featuretarget] [role="heading"], [data-featuretarget="personal-calendar-home"] > div > div:last-child > div > div:first-child > div:only-child > div:first-child:not(:only-child), [class~='SaleSectionForCustomCSS'] > div:nth-child(2) > div:first-child > div:only-child > a[class~='Focusable']:only-child, .newonsteam_buckets .bucket > h2, .home_tabs_content > h2.tab_content_title, h2#steam_curators_home_suggested_curators) {
   color: var(--nier-ink) !important;
   font-weight: 400 !important;
   text-transform: uppercase !important;
   letter-spacing: 0.16em !important;
   text-shadow: none !important;
 }
-html.GamepadMode body :is(.home_title, .home_section_title, [class~='SaleSectionHeader'], [data-featuretarget] [role="heading"], [data-featuretarget="personal-calendar-home"] > div > div:last-child > div > div:first-child > div:only-child > div:first-child:not(:only-child), [class~='SaleSectionForCustomCSS'] > div:nth-child(2) > div:first-child > div:only-child > a[class~='Focusable']:only-child)::before {
+html.GamepadMode body :is(.home_title, .home_section_title, [class~='SaleSectionHeader'], [data-featuretarget] [role="heading"], [data-featuretarget="personal-calendar-home"] > div > div:last-child > div > div:first-child > div:only-child > div:first-child:not(:only-child), [class~='SaleSectionForCustomCSS'] > div:nth-child(2) > div:first-child > div:only-child > a[class~='Focusable']:only-child, .newonsteam_buckets .bucket > h2, .home_tabs_content > h2.tab_content_title, h2#steam_curators_home_suggested_curators)::before {
   content: "" !important;
   display: inline-block;
   flex: none;
@@ -1212,11 +1213,11 @@ html.GamepadMode body :is(.home_title, .home_section_title, [class~='SaleSection
   vertical-align: 0.12em;
   background: var(--nier-ink) !important;
 }
-html.GamepadMode body :is(.home_title, .home_section_title, [class~='SaleSectionHeader'], [data-featuretarget] [role="heading"], [data-featuretarget="personal-calendar-home"] > div > div:last-child > div > div:first-child > div:only-child > div:first-child:not(:only-child), [class~='SaleSectionForCustomCSS'] > div:nth-child(2) > div:first-child > div:only-child > a[class~='Focusable']:only-child) {
+html.GamepadMode body :is(.home_title, .home_section_title, [class~='SaleSectionHeader'], [data-featuretarget] [role="heading"], [data-featuretarget="personal-calendar-home"] > div > div:last-child > div > div:first-child > div:only-child > div:first-child:not(:only-child), [class~='SaleSectionForCustomCSS'] > div:nth-child(2) > div:first-child > div:only-child > a[class~='Focusable']:only-child, .newonsteam_buckets .bucket > h2, .home_tabs_content > h2.tab_content_title, h2#steam_curators_home_suggested_curators) {
   display: flex !important;
   align-items: center !important;
 }
-html.GamepadMode body :is(.home_title, .home_section_title, [class~='SaleSectionHeader'], [data-featuretarget] [role="heading"], [data-featuretarget="personal-calendar-home"] > div > div:last-child > div > div:first-child > div:only-child > div:first-child:not(:only-child), [class~='SaleSectionForCustomCSS'] > div:nth-child(2) > div:first-child > div:only-child > a[class~='Focusable']:only-child)::after {
+html.GamepadMode body :is(.home_title, .home_section_title, [class~='SaleSectionHeader'], [data-featuretarget] [role="heading"], [data-featuretarget="personal-calendar-home"] > div > div:last-child > div > div:first-child > div:only-child > div:first-child:not(:only-child), [class~='SaleSectionForCustomCSS'] > div:nth-child(2) > div:first-child > div:only-child > a[class~='Focusable']:only-child, .newonsteam_buckets .bucket > h2, .home_tabs_content > h2.tab_content_title, h2#steam_curators_home_suggested_curators)::after {
   content: "" !important;
   flex: 1;
   align-self: center;
@@ -1239,8 +1240,17 @@ html.GamepadMode body [class~='SaleSectionLabelCtn'] > div:first-child:has(> [cl
 html.GamepadMode body .title_grid:has(> .home_section_title) { grid-template-columns: minmax(0, 1fr) auto !important; }
 html.GamepadMode body [data-featuretarget="personal-calendar-home"] > div > div:last-child > div > div:first-child > div:only-child:has(> div:first-child:not(:only-child)) { flex: 1 1 auto !important; }
 html.GamepadMode body [class~='SaleSectionForCustomCSS'] > div:nth-child(2) > div:first-child > div:only-child > a[class~='Focusable']:only-child { font-size: 18px !important; }
-/* page titles (a tag's or category's hub, the specials hub's h1, the app's name in its summary): the client's title,
-   in its colour and weight, tracked, with the ghost copy right and down */
+/* the curators' heading sets its first word in bold: in the flex row the space after it is
+   lost, so it is the bold word's margin */
+html.GamepadMode body h2#steam_curators_home_suggested_curators > b:first-child { margin-right: 0.45em; }
+/* page titles (a tag's or category's hub, the specials hub's h1, a classic page's header as
+   New Releases' or the curators', the app's name in its summary): the client's title, in its
+   colour and weight, tracked, with the ghost copy right and down */
+html.GamepadMode body h2.pageheader {
+  font-size: 26px !important;
+  text-transform: uppercase !important;
+}
+html.GamepadMode body h2.pageheader,
 html.GamepadMode body [class~='ContentHubTitle'],
 html.GamepadMode body [class~='SaleBackground'] > div > h1,
 html.GamepadMode body [data-featuretarget="gamehighlight-gamepadcarousel"] [role="button"]:first-child > div:only-child > div:nth-child(2):last-child > div:first-child > span:only-child {
@@ -1287,9 +1297,11 @@ html.GamepadMode body [class~='WidgetHeaderCtn'] {
 
 /* --- pages first seen in Big Picture on 2026-12-14 (specials, sub, bundle, DLC, sale, creator
    hub, charts, points shop; NOTES "Coverage") -------------------------------------------------
-   A notice filled with step 7 of a hue (a DLC page's "Downloadable Content", purple-7): step 7
-   is the hue's rule colour, the ink line here, too dark under its ink text: a strip */
-html body :is([style*="--background: var(--color-purple-7)"], [style*="--background: var(--color-blue-7)"]) { --background: var(--nier-strip) !important; }
+   A notice filled with step 7 of a hue: a DLC page's "Downloadable Content" (purple-7), a
+   soundtrack's "Downloadable Soundtrack" (crimson-7), one hue per kind of item, most of them
+   hues the palette above leaves alone. Step 7 is a hue's rule colour (the ink line here), too
+   dark under the ink text: whatever the hue, a strip */
+html body [style*="--background: var(--color-"][style*="-7)"] { --background: var(--nier-strip) !important; }
 /* a creator or publisher hub's background group: Steam fills it black under a picture it never
    set (url("undefined")), a black band behind the header and the first sections: the paper */
 html body [style*='url("undefined")'] { background-color: transparent !important; background-image: none !important; }
@@ -1321,6 +1333,21 @@ html.GamepadMode body .curator_header_ctn img.ext { filter: brightness(0) opacit
 html.GamepadMode body .curator_header_ctn .follow_controls > :not([class*='btn_']) { background: linear-gradient(var(--nier-strip), var(--nier-strip)) var(--nier-paper) !important; }
 /* the game features' icons (Steam's white PNGs on the DLC, sub and bundle pages), printed in ink */
 html.GamepadMode body img[src*="/public/images/v6/ico/"] { filter: brightness(0) opacity(0.7) !important; }
+
+/* --- pages first seen in Big Picture on 2026-12-14, second set (New Releases, a genre,
+   search with its filters, news, curators, the Steam Deck hub; NOTES "Coverage") --------------
+   A page's local menu (search's filters, a side panel): Steam paints it its darker grey over
+   black and dims the page under it; the theme's clear backgrounds let the results show through
+   it. Paper, an ink rule on its edge and a soft shadow; the page under it washed with paper */
+html.GamepadMode body .responsive_page_frame .responsive_page_menu_ctn.localmenu {
+  background: var(--nier-paper) !important;
+  box-shadow: inset 2px 0 0 var(--nier-ink), -6px 0 18px rgba(74, 71, 64, 0.25) !important;
+}
+html.GamepadMode body .responsive_page_frame.localmenu_active .responsive_page_content_overlay {
+  background: rgba(210, 204, 181, 0.7) !important;
+}
+/* the hubs' spec tables (the Steam Deck hub's models): Steam's faint white rules, the line */
+html.GamepadMode body [class~='BB_Table'] :is(tr, th, td) { border-color: var(--nier-line) !important; }
 
 /* Valve's own focus marks that would show through: outline rings and the white :focus face.
    On the React pages the ring is an empty div the nav script moves over the focused element
