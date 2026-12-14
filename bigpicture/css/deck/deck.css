@@ -32,9 +32,8 @@
   }
   :root .mainbrowser_MainBrowserContainer { bottom: 25px !important; }
   :root .gamepadtoasts_GamepadToastPlaceholder:not(.gamepadtoasts_PositionTop) { bottom: 62px !important; }
-  :root .quickaccessmenu_QuickAccessMenu:not(.quickaccessmenu_HeaderAndFooterVisible) :is(.quickaccessmenu_Title, .remoteplay_QuickAccessTitle) {
+  :root .quickaccessmenu_QuickAccessMenu:not(.quickaccessmenu_HeaderAndFooterVisible) {
     --nier-qam-screen-w: calc(var(--nier-qam-screen-h) * 16 / 10);
-    --nier-qam-at: calc(400px - var(--nier-qam-screen-h) * 16 / 10) calc(0px - var(--nier-qam-top));
   }
 }
 @media (min-height: 471px) and (max-height: 600px) {
@@ -50,13 +49,13 @@
       repeating-linear-gradient(90deg, rgba(74, 71, 64, 0.55) 0 1px, transparent 1px 22px) left bottom / 100% 6px no-repeat;
   }
   :root :is(.mainmenu_ItemOuter,[class~='_1BbM8Qq8OL5N8gL4PYH397']) { --nier-fh: 32px; }
+  :root .quickaccessmenu_QuickAccessMenu.quickaccessmenu_HeaderAndFooterVisible {
+    --nier-qam-screen-w: calc(100vh * 16 / 10);
+    background-size: auto, auto, calc(100vh * 16 / 10) 100vh, calc(100vh * 16 / 10) 100vh, var(--nier-pattern-size) !important;
+  }
   :root .quickaccessmenu_QuickAccessMenu.quickaccessmenu_HeaderAndFooterVisible:not(.QAMFriendExpanded *) {
-    background:
-      var(--nier-grid-h) calc(400px - 100vh * 16 / 10) 0,
-      var(--nier-grid-v) calc(400px - 100vh * 16 / 10) 0,
-      var(--nier-vignette) calc(400px - 100vh * 16 / 10) 0 / calc(100vh * 16 / 10) 100vh no-repeat,
-      var(--nier-deco) calc(400px - 100vh * 16 / 10) 0 / calc(100vh * 16 / 10) 100vh no-repeat,
-      var(--nier-pattern) 0 0 / var(--nier-pattern-size),
-      var(--nier-paper) !important;
+    background-position:
+      calc(400px - 100vh * 16 / 10) 0, calc(400px - 100vh * 16 / 10) 0,
+      calc(400px - 100vh * 16 / 10) 0, calc(400px - 100vh * 16 / 10) 0, 0 0 !important;
   }
 }

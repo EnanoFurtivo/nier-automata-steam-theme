@@ -714,6 +714,7 @@ html.GamepadMode body :is([class*='btn_'], [class*='btnv6_'], .recommendation_bt
 html.GamepadMode body :is(.responsive_block_header, .block_title.vrsupport, .details_block.vrsupport, #LanguagesHeader, .responsive_apppage_details_right.heading, .early_access_announcements h2, #franchise_block h2, #recommended_block h2, #app_reviews_hash h2, .package_group, #gameAreaDLCSection h2, .referring_curator_ctn h2, .game_area_purchase h2, .block_header h4, .game_area_description h2, #aboutThisGame h2, .game_area_purchase h1, .purchase_options_banners, .DRM_notice a):not(.gpfocus) {
   color: var(--nier-ink) !important;
 }
+html body :is([style*="--background: var(--color-blue-8)"], [style*="--background: var(--color-blue-9)"], [style*="--background: var(--color-blue-10)"], [style*="--background: var(--color-storegreen-8)"], [style*="--background: var(--color-storegreen-9)"], [style*="--background: var(--color-storegreen-10)"], [style*="--background: var(--color-accent-8)"], [style*="--background: var(--color-accent-9)"], [style*="--background: var(--color-accent-10)"]) { background: var(--background) !important; border-radius: 0 !important; }
 html body :is([style*="--background: var(--color-blue-8)"], [style*="--background: var(--color-blue-9)"], [style*="--background: var(--color-blue-10)"], [style*="--background: var(--color-storegreen-8)"], [style*="--background: var(--color-storegreen-9)"], [style*="--background: var(--color-storegreen-10)"], [style*="--background: var(--color-accent-8)"], [style*="--background: var(--color-accent-9)"], [style*="--background: var(--color-accent-10)"]),
 html body :is([style*="--background: var(--color-blue-8)"], [style*="--background: var(--color-blue-9)"], [style*="--background: var(--color-blue-10)"], [style*="--background: var(--color-storegreen-8)"], [style*="--background: var(--color-storegreen-9)"], [style*="--background: var(--color-storegreen-10)"], [style*="--background: var(--color-accent-8)"], [style*="--background: var(--color-accent-9)"], [style*="--background: var(--color-accent-10)"]) :is(*, svg) {
   color: var(--nier-paper-hi) !important;
@@ -740,16 +741,40 @@ html.GamepadMode body [data-featuretarget="purchase-options"] .gpfocus:not(butto
   background-color: transparent !important;
 }
 html.GamepadMode body [data-featuretarget="purchase-options"] .gpfocus:not(button):not(#nier-none) :is(svg, svg path) { fill: var(--nier-paper-hi) !important; }
+html body div[role="link"][aria-label]:has(> div:first-child + div:last-child > div + div:last-child) > div:first-child > div:only-child,
+html body [data-featuretarget="discounts-and-events"] a > div:first-child + div:last-child > div:only-child:not([role]):not(:has(*)) {
+  background: var(--nier-salmon) !important;
+  color: var(--nier-ink) !important;
+  padding: 0 4px;
+}
+html body [class~='SaleSectionSubtitle'] { opacity: 1 !important; color: var(--nier-ink-soft) !important; }
+html body div:has(> span svg):has(+ div > span + button) > span:not(:has(*)) {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  border-radius: 0 !important;
+}
+html body div:has(> span svg):has(+ div > span + button) > a[role="button"]:not(.gpfocus):not(#nier-none) {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+  padding: 4px 6px;
+}
 html body [data-featuretarget="summary-bar-top"] tbody td > div[class*='Focusable'] > span { box-shadow: none !important; }
 html body [data-featuretarget="purchase-options-dlc"] a > div > span:first-child:not(:only-child) {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
 }
 html body [data-featuretarget="recommendation-reasons"] svg { color: inherit !important; }
+html body [data-featuretarget="franchise-notice"] :is(a, a > div) { border-radius: 0 !important; }
 html body [data-featuretarget="franchise-notice"] a > div:not([style*="background-image"]) {
   color: var(--nier-paper-hi) !important;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7) !important;
 }
+html body [data-featuretarget="gamehighlight-gamepadcarousel"] video ~ div :is(div, span, a, p) {
+  color: var(--nier-paper-hi) !important;
+  text-shadow: 0 0 3px rgba(74, 71, 64, 0.9), 0 1px 2px rgba(74, 71, 64, 0.9) !important;
+}
+html body [data-featuretarget="gamehighlight-gamepadcarousel"] video ~ div :is(svg, path) { fill: var(--nier-paper-hi) !important; }
 html.GamepadMode body :focus { outline: none !important; }
 html.GamepadMode body div:empty[style*="left:"][style*="top:"][style*="width:"][style*="height:"] {
   outline: none !important;
