@@ -8,11 +8,17 @@
    inline (style="background-image: url(...)") or as <img>. Text is ink,
    buttons are translucent option strips that turn into the ink bar on hover.
    Fonts and the backdrop come inlined from generated/store-assets.css.
+
+   The same tab is the store Big Picture shows, where the site marks <html> with
+   GamepadMode: this theme must stay out of it. So every selector carries a
+   guard that adds no specificity: html:where(:not(.GamepadMode)) when it starts
+   with html, a :where(html:not(.GamepadMode)) prefix otherwise. A new rule needs
+   it too: `store_shots.py classes` fails on a selector without it.
    ========================================================================== */
 
 /* the paper is laid on the canvas once (html), not on every section */
-html,
-body {
+html:where(:not(.GamepadMode)),
+:where(html:not(.GamepadMode)) body {
   background:
     var(--nier-grid),
     var(--nier-vignette) 0 0 / 100vw 100vh no-repeat fixed,
@@ -20,16 +26,16 @@ body {
     var(--nier-paper) !important;
   color: var(--nier-ink) !important;
 }
-body { background: transparent !important; }
+:where(html:not(.GamepadMode)) body { background: transparent !important; }
 
 /* Steam's panels, bands and gradients: gone; inline image backgrounds are kept. KEEP lists the
    few pictures Steam sets from a class that are content, not decoration (inside :where(), so
    the list adds no specificity to this rule). */
-body div:not([style*="background"]):not(:where(#game_area_metascore .logo)),
-body section:not([style*="background"]),
-body header,
-body footer,
-body nav {
+:where(html:not(.GamepadMode)) body div:not([style*="background"]):not(:where(#game_area_metascore .logo)),
+:where(html:not(.GamepadMode)) body section:not([style*="background"]),
+:where(html:not(.GamepadMode)) body header,
+:where(html:not(.GamepadMode)) body footer,
+:where(html:not(.GamepadMode)) body nav {
   background-color: transparent !important;
   background-image: none !important;
   box-shadow: none !important;
@@ -37,45 +43,45 @@ body nav {
 }
 /* glass panels (backdrop blur + darkening) only darken the paper under them: none, inline-styled
    ones included (the Points Shop's cards) */
-body :is(div, section, a, span, nav, header) { backdrop-filter: none !important; }
+:where(html:not(.GamepadMode)) body :is(div, section, a, span, nav, header) { backdrop-filter: none !important; }
 /* the same for inline gradients (sale and content-hub sections, navy page fills set in style=):
    decoration, unlike inline url() art, which stays */
-body :is(div, section, a, span)[style*="gradient"]:not([style*="url("]) {
+:where(html:not(.GamepadMode)) body :is(div, section, a, span)[style*="gradient"]:not([style*="url("]) {
   background-image: none !important;
   background-color: transparent !important;
 }
 /* and inline solid fills (the Points Shop's brown item cards, navy event panels): the paper */
-body :is(div, section, a, span):is([style*="background-color"], [style*="background: rgb"]):not([style*="url("]) {
+:where(html:not(.GamepadMode)) body :is(div, section, a, span):is([style*="background-color"], [style*="background: rgb"]):not([style*="url("]) {
   background-color: transparent !important;
 }
 /* text painted with its background (background-clip: text) would be empty once the background
    goes: it is painted with its colour */
-body :is(div, span, a, p, h1, h2, h3, h4) { -webkit-text-fill-color: currentColor !important; }
+:where(html:not(.GamepadMode)) body :is(div, span, a, p, h1, h2, h3, h4) { -webkit-text-fill-color: currentColor !important; }
 /* decorative shapes drawn in pseudo-elements (the dark band behind the specials carousel) */
-body div:not([style*="background"])::before,
-body div:not([style*="background"]):not(:where([class~='SaleSectionTabContainer'] [role="button"]))::after {
+:where(html:not(.GamepadMode)) body div:not([style*="background"])::before,
+:where(html:not(.GamepadMode)) body div:not([style*="background"]):not(:where([class~='SaleSectionTabContainer'] [role="button"]))::after {
   background-color: transparent !important;
   background-image: none !important;
 }
-.responsive_page_content_overlay { display: none !important; }
+:where(html:not(.GamepadMode)) .responsive_page_content_overlay { display: none !important; }
 
 /* text: ink, secondary text soft */
-body :is(div, span, a, p, h1, h2, h3, h4, h5, li, td, th, label, b, strong) {
+:where(html:not(.GamepadMode)) body :is(div, span, a, p, h1, h2, h3, h4, h5, li, td, th, label, b, strong) {
   color: var(--nier-ink) !important;
   text-shadow: none !important;
 }
-body :is(.desc, .date, .release_date, .tab_item_details, .search_released, .responsive_secondrow,
+:where(html:not(.GamepadMode)) body :is(.desc, .date, .release_date, .tab_item_details, .search_released, .responsive_secondrow,
   .game_review_summary.not_enough_reviews, .user_reviews_count, .grid_label, [class~='subtitle']) {
   color: var(--nier-ink-soft) !important;
 }
-body :is(i, em) { color: var(--nier-ink-soft) !important; }
-a:hover { color: var(--nier-ink) !important; text-decoration: underline 1px var(--nier-ink) !important; }
+:where(html:not(.GamepadMode)) body :is(i, em) { color: var(--nier-ink-soft) !important; }
+:where(html:not(.GamepadMode)) a:hover { color: var(--nier-ink) !important; text-decoration: underline 1px var(--nier-ink) !important; }
 /* list rows are links too: the ink bar marks them, not an underline under every line */
-html body a:is(.tab_item, .tab_row_item, .search_result_row, .wishlist_row, .game_area_dlc_row):hover,
-html body a:is(.tab_item, .tab_row_item, .search_result_row, .wishlist_row, .game_area_dlc_row):hover * { text-decoration: none !important; }
+html:where(:not(.GamepadMode)) body a:is(.tab_item, .tab_row_item, .search_result_row, .wishlist_row, .game_area_dlc_row):hover,
+html:where(:not(.GamepadMode)) body a:is(.tab_item, .tab_row_item, .search_result_row, .wishlist_row, .game_area_dlc_row):hover * { text-decoration: none !important; }
 
 /* headings: NieR caps */
-body :is(h2, .home_section_title, .home_page_content > h2, .page_content > h2) {
+:where(html:not(.GamepadMode)) body :is(h2, .home_section_title, .home_page_content > h2, .page_content > h2) {
   text-transform: uppercase;
   letter-spacing: 0.14em !important;
   font-weight: 400 !important;
@@ -83,19 +89,19 @@ body :is(h2, .home_section_title, .home_page_content > h2, .page_content > h2) {
 
 /* app page section headings (About this game, System requirements, curators) are underlined
    with a blue gradient picture: a plain rule instead */
-html body :is(.game_page_autocollapse, .game_area_description, .block_header) h2 {
+html:where(:not(.GamepadMode)) body :is(.game_page_autocollapse, .game_area_description, .block_header) h2 {
   background: linear-gradient(var(--nier-line), var(--nier-line)) left bottom / 100% 1px no-repeat !important;
 }
 
 /* review scores: no Steam blue / orange / red, a small ink square for positive */
-.game_review_summary.positive,
-.game_review_summary.mixed,
-.game_review_summary.negative { color: var(--nier-ink) !important; }
+:where(html:not(.GamepadMode)) .game_review_summary.positive,
+:where(html:not(.GamepadMode)) .game_review_summary.mixed,
+:where(html:not(.GamepadMode)) .game_review_summary.negative { color: var(--nier-ink) !important; }
 
 /* --- buttons -------------------------------------------------------------- */
-body :is(a, button, div, span)[class*='btn_'],
-body :is(a, button, div, span)[class*='btnv6_'],
-body button {
+:where(html:not(.GamepadMode)) body :is(a, button, div, span)[class*='btn_'],
+:where(html:not(.GamepadMode)) body :is(a, button, div, span)[class*='btnv6_'],
+:where(html:not(.GamepadMode)) body button {
   background: var(--nier-strip) !important;
   color: var(--nier-ink) !important;
   border: 0 !important;
@@ -103,24 +109,24 @@ body button {
   box-shadow: none !important;
   text-shadow: none !important;
 }
-body :is(a, button, div, span)[class*='btn_'] > span:not([class*='btn']),
-body :is(a, button, div, span)[class*='btnv6_'] > span:not([class*='btn']) {
+:where(html:not(.GamepadMode)) body :is(a, button, div, span)[class*='btn_'] > span:not([class*='btn']),
+:where(html:not(.GamepadMode)) body :is(a, button, div, span)[class*='btnv6_'] > span:not([class*='btn']) {
   background: transparent !important;
   color: inherit !important;
   border-radius: 0 !important;
 }
-body :is(a, button, div, span)[class*='btn_']:hover,
-body :is(a, button, div, span)[class*='btnv6_']:hover,
-body button:hover {
+:where(html:not(.GamepadMode)) body :is(a, button, div, span)[class*='btn_']:hover,
+:where(html:not(.GamepadMode)) body :is(a, button, div, span)[class*='btnv6_']:hover,
+:where(html:not(.GamepadMode)) body button:hover {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
 }
-body :is(a, button, div, span)[class*='btn_']:hover *,
-body :is(a, button, div, span)[class*='btnv6_']:hover *,
-body button:hover * { color: var(--nier-paper-hi) !important; }
+:where(html:not(.GamepadMode)) body :is(a, button, div, span)[class*='btn_']:hover *,
+:where(html:not(.GamepadMode)) body :is(a, button, div, span)[class*='btnv6_']:hover *,
+:where(html:not(.GamepadMode)) body button:hover * { color: var(--nier-paper-hi) !important; }
 /* the cart's "Continue to payment" (a link to checkout, whatever its hashed classes): the ink bar;
    Steam dims it while the cart is empty */
-html body a[href*="/checkout/"] {
+html:where(:not(.GamepadMode)) body a[href*="/checkout/"] {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
   border-radius: 0 !important;
@@ -128,58 +134,58 @@ html body a[href*="/checkout/"] {
   border-width: 0 !important;
   border-image: linear-gradient(var(--nier-ink), var(--nier-ink)) 1 0 / 1px 0 / 3px 0 !important;
 }
-html body a[href*="/checkout/"] * { color: var(--nier-paper-hi) !important; background: transparent !important; }
+html:where(:not(.GamepadMode)) body a[href*="/checkout/"] * { color: var(--nier-paper-hi) !important; background: transparent !important; }
 /* the cart's picture of a computer (Steam blue and purple) */
-html body img[src*="/images/checkout/"] { filter: var(--nier-art-filter, none); }
+html:where(:not(.GamepadMode)) body img[src*="/images/checkout/"] { filter: var(--nier-art-filter, none); }
 
 /* React buttons (wishlist, cart) paint their face on an inner span: Steam green and blue
    gradients; the button is the strip */
-body button span:not([style*="background"]) {
+:where(html:not(.GamepadMode)) body button span:not([style*="background"]) {
   background-color: transparent !important;
   background-image: none !important;
 }
 /* icons inside buttons take the button's ink (the wishlist's red "remove" X) */
-body button svg:not([class*='Spinner']),
-body button svg:not([class*='Spinner']) :is(g, path) { fill: currentColor !important; }
+:where(html:not(.GamepadMode)) body button svg:not([class*='Spinner']),
+:where(html:not(.GamepadMode)) body button svg:not([class*='Spinner']) :is(g, path) { fill: currentColor !important; }
 /* drag handles and other small icons sent as inline PNGs, in blue-grey */
-body img[src^="data:image/png"] { filter: grayscale(1) brightness(0.45) sepia(0.3); }
+:where(html:not(.GamepadMode)) body img[src^="data:image/png"] { filter: grayscale(1) brightness(0.45) sepia(0.3); }
 /* buy / add to cart / play: the ink bar at rest, with the NieR rules (html raises it above the
    generic [class*='btn_'] strip; .btn_addtocart is only the wrapper, so it stays clear) */
-html body :is(.btn_green_steamui, .btn_green_white_innerfade, .btn_blue_steamui) {
+html:where(:not(.GamepadMode)) body :is(.btn_green_steamui, .btn_green_white_innerfade, .btn_blue_steamui) {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
   border-style: solid !important;
   border-width: 0 !important;
   border-image: linear-gradient(var(--nier-ink), var(--nier-ink)) 1 0 / 1px 0 / 3px 0 !important;
 }
-html body :is(.btn_green_steamui, .btn_green_white_innerfade, .btn_blue_steamui) * {
+html:where(:not(.GamepadMode)) body :is(.btn_green_steamui, .btn_green_white_innerfade, .btn_blue_steamui) * {
   color: var(--nier-paper-hi) !important;
   letter-spacing: 0.1em;
 }
 
 /* --- prices and discounts ------------------------------------------------- */
-html body :is(.discount_pct, [class*='discount_pct']) {
+html:where(:not(.GamepadMode)) body :is(.discount_pct, [class*='discount_pct']) {
   background: var(--nier-salmon) !important;
   color: var(--nier-ink) !important;
 }
-body :is(.discount_prices, .discount_final_price, .game_purchase_price, .price) {
+:where(html:not(.GamepadMode)) body :is(.discount_prices, .discount_final_price, .game_purchase_price, .price) {
   background: transparent !important;
   color: var(--nier-ink) !important;
 }
-body .discount_original_price { color: var(--nier-ink-soft) !important; }
+:where(html:not(.GamepadMode)) body .discount_original_price { color: var(--nier-ink-soft) !important; }
 
 /* --- inputs ---------------------------------------------------------------- */
-body :is(input[type="text"], input[type="search"], input:not([type]), textarea, select) {
+:where(html:not(.GamepadMode)) body :is(input[type="text"], input[type="search"], input:not([type]), textarea, select) {
   background: var(--nier-paper-lt) !important;
   color: var(--nier-ink) !important;
   border: 0 !important;
   border-radius: 0 !important;
   box-shadow: inset 0 0 0 1px var(--nier-line) !important;
 }
-body :is(input, textarea)::placeholder { color: var(--nier-ink-mute) !important; }
+:where(html:not(.GamepadMode)) body :is(input, textarea)::placeholder { color: var(--nier-ink-mute) !important; }
 
 /* tags, pills and tabs: thin ink frames */
-body :is(.app_tag, .top_tag) {
+:where(html:not(.GamepadMode)) body :is(.app_tag, .top_tag) {
   background: transparent !important;
   box-shadow: inset 0 0 0 1px var(--nier-line) !important;
   border-radius: 0 !important;
@@ -187,36 +193,36 @@ body :is(.app_tag, .top_tag) {
 }
 
 /* a row's tags are a comma list, not pills */
-body :is(.tab_item_top_tags, .tab_item_tags) span { background: transparent !important; box-shadow: none !important; }
+:where(html:not(.GamepadMode)) body :is(.tab_item_top_tags, .tab_item_tags) span { background: transparent !important; box-shadow: none !important; }
 
 /* svg icons in ink */
-body svg:not([class*='Spinner']) { fill: currentColor; }
+:where(html:not(.GamepadMode)) body svg:not([class*='Spinner']) { fill: currentColor; }
 
 /* game art keeps the Carátulas filter (opt/art.css); inline-background capsules too */
-body [style*="background-image"][style*="store_item_assets"] {
+:where(html:not(.GamepadMode)) body [style*="background-image"][style*="store_item_assets"] {
   filter: var(--nier-art-filter, none);
 }
 
 /* --- lists: the NieR focus bar on the hovered / previewed row --------------- */
-html body :is(.tab_item, .tab_row_item, .search_result_row, .game_area_dlc_row, .wishlist_row, .home_tabs_row a) {
+html:where(:not(.GamepadMode)) body :is(.tab_item, .tab_row_item, .search_result_row, .game_area_dlc_row, .wishlist_row, .home_tabs_row a) {
   background: transparent !important;
   border-radius: 0 !important;
   position: relative;
   overflow: visible !important;   /* Steam clips the row, and with it the cursor in the margin */
 }
-html body :is(.tab_item, .tab_row_item, .search_result_row, .game_area_dlc_row):is(:hover, .focus, :focus-visible) {
+html:where(:not(.GamepadMode)) body :is(.tab_item, .tab_row_item, .search_result_row, .game_area_dlc_row):is(:hover, .focus, :focus-visible) {
   background: var(--nier-ink) !important;
   border-style: solid !important;
   border-width: 0 !important;
   border-image: linear-gradient(var(--nier-ink), var(--nier-ink)) 1 0 / 1px 0 / 3px 0 !important;
 }
 /* the bar is the focus mark: no browser ring on top of it */
-html body :is(.tab_item, .tab_row_item, .search_result_row, .game_area_dlc_row):focus-visible { outline: none !important; }
-html body :is(.tab_item, .tab_row_item, .search_result_row, .game_area_dlc_row):is(:hover, .focus, :focus-visible) :is(div, span, a, p, b, strong) {
+html:where(:not(.GamepadMode)) body :is(.tab_item, .tab_row_item, .search_result_row, .game_area_dlc_row):focus-visible { outline: none !important; }
+html:where(:not(.GamepadMode)) body :is(.tab_item, .tab_row_item, .search_result_row, .game_area_dlc_row):is(:hover, .focus, :focus-visible) :is(div, span, a, p, b, strong) {
   color: var(--nier-paper-hi) !important;
 }
 /* the cursor, in the page margin left of the row */
-html body :is(.tab_item, .tab_row_item, .search_result_row, .game_area_dlc_row):is(:hover, .focus, :focus-visible)::before {
+html:where(:not(.GamepadMode)) body :is(.tab_item, .tab_row_item, .search_result_row, .game_area_dlc_row):is(:hover, .focus, :focus-visible)::before {
   content: "" !important;
   position: absolute;
   left: -30px;
@@ -229,95 +235,95 @@ html body :is(.tab_item, .tab_row_item, .search_result_row, .game_area_dlc_row):
 }
 /* the tear runs on the row's text, never on the row that holds :hover; the tab preview's
    .focus (arrow keys) and keyboard focus tear it too */
-html body :is(.tab_item, .tab_row_item, .search_result_row, .game_area_dlc_row):is(:hover, .focus, :focus-visible) :is(.tab_item_name, .tab_item_title, .game_area_dlc_name, .title, [class*='name']) {
+html:where(:not(.GamepadMode)) body :is(.tab_item, .tab_row_item, .search_result_row, .game_area_dlc_row):is(:hover, .focus, :focus-visible) :is(.tab_item_name, .tab_item_title, .game_area_dlc_name, .title, [class*='name']) {
   animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1, var(--nier-glitch-text) var(--nier-glitch-time) steps(1, end) 1;
 }
 
 /* section tabs (Popular New Releases / Top Sellers ...): the open one is the ink bar */
-html body .home_tab_button,
-html body .home_tabs_row .tab {
+html:where(:not(.GamepadMode)) body .home_tab_button,
+html:where(:not(.GamepadMode)) body .home_tabs_row .tab {
   border: 0 !important;
   border-radius: 0 !important;
   padding: 2px 10px !important;
 }
-html body .home_tab_button.active,
-html body .home_tab_button:hover {
+html:where(:not(.GamepadMode)) body .home_tab_button.active,
+html:where(:not(.GamepadMode)) body .home_tab_button:hover {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
 }
-html body .home_tab_button.active *,
-html body .home_tab_button:hover * { color: var(--nier-paper-hi) !important; }
-html body .home_tab_button::after,
-html body .home_tab_button.active::after { display: none !important; }
+html:where(:not(.GamepadMode)) body .home_tab_button.active *,
+html:where(:not(.GamepadMode)) body .home_tab_button:hover * { color: var(--nier-paper-hi) !important; }
+html:where(:not(.GamepadMode)) body .home_tab_button::after,
+html:where(:not(.GamepadMode)) body .home_tab_button.active::after { display: none !important; }
 
-html body .btn_addtocart { background: transparent !important; }
-html body :is(.btn_green_steamui, .btn_green_white_innerfade, .btn_blue_steamui):hover { background: var(--nier-ink-soft) !important; }
+html:where(:not(.GamepadMode)) body .btn_addtocart { background: transparent !important; }
+html:where(:not(.GamepadMode)) body :is(.btn_green_steamui, .btn_green_white_innerfade, .btn_blue_steamui):hover { background: var(--nier-ink-soft) !important; }
 
 /* an app page lays the game's own art, blurred, behind its header and description: text then sits
    on a busy picture, so the paper stays bare */
-html body .game_page_background_ctn img { display: none !important; }
+html:where(:not(.GamepadMode)) body .game_page_background_ctn img { display: none !important; }
 
 /* the gift card link (a blue gradient picture) */
-html body .home_gift_card_link {
+html:where(:not(.GamepadMode)) body .home_gift_card_link {
   background: var(--nier-strip) !important;
   border-radius: 0 !important;
 }
-html body .home_gift_card_link img { filter: grayscale(1) brightness(0.45); }
+html:where(:not(.GamepadMode)) body .home_gift_card_link img { filter: grayscale(1) brightness(0.45); }
 
 /* links that Steam paints as cards or pills (event cards, the Steam Deck "Learn more"):
    no dark gradient, no blue; cards become option strips */
 /* (:where() keeps this rule light, so every later link rule of the theme wins over it) */
-html body a:where(:not([class*='btn']):not([style*="background"]):not(.tab_item, .tab_row_item, .search_result_row, .wishlist_row, .home_tab_button, [href*="/checkout/"], .home_page_takeunder)) {
+html:where(:not(.GamepadMode)) body a:where(:not([class*='btn']):not([style*="background"]):not(.tab_item, .tab_row_item, .search_result_row, .wishlist_row, .home_tab_button, [href*="/checkout/"], .home_page_takeunder)) {
   background-color: transparent !important;
   background-image: none !important;
 }
-html body a[class*='EventCtn'] {
+html:where(:not(.GamepadMode)) body a[class*='EventCtn'] {
   background: var(--nier-strip) !important;
   box-shadow: none !important;
   border-radius: 0 !important;
 }
-html body a[class*='EventCtn']:hover { background: var(--nier-strip-hi) !important; }
+html:where(:not(.GamepadMode)) body a[class*='EventCtn']:hover { background: var(--nier-strip-hi) !important; }
 
 /* Steam's sprite icons inside buttons (thumbs up / down, wishlist heart ...): printed in ink,
    cream on the hovered bar */
-html body :is([class*='btn_'], [class*='btnv6_']) :is(i, img, [class*='ico_']) {
+html:where(:not(.GamepadMode)) body :is([class*='btn_'], [class*='btnv6_']) :is(i, img, [class*='ico_']) {
   filter: grayscale(1) brightness(0.42) sepia(0.3);
 }
-html body :is([class*='btn_'], [class*='btnv6_']):hover :is(i, img, [class*='ico_']) {
+html:where(:not(.GamepadMode)) body :is([class*='btn_'], [class*='btnv6_']):hover :is(i, img, [class*='ico_']) {
   filter: grayscale(1) brightness(2.2) sepia(0.25);
 }
 /* search results: the review thumb (a blue sprite) and the platform marks (white svgs) in ink,
    cream on the hovered row */
-html body :is(.search_review_summary, .tab_filter_control_exclude) {
+html:where(:not(.GamepadMode)) body :is(.search_review_summary, .tab_filter_control_exclude) {
   filter: grayscale(1) brightness(0.42) sepia(0.3);
 }
-html body .platform_img { filter: brightness(0.3) sepia(0.3); opacity: 0.8 !important; }
-html body .search_result_row:is(:hover, :focus-visible) :is(.search_review_summary, .platform_img) {
+html:where(:not(.GamepadMode)) body .platform_img { filter: brightness(0.3) sepia(0.3); opacity: 0.8 !important; }
+html:where(:not(.GamepadMode)) body .search_result_row:is(:hover, :focus-visible) :is(.search_review_summary, .platform_img) {
   filter: grayscale(1) brightness(2.2) sepia(0.25);
 }
-html body .search_result_row:is(:hover, :focus-visible) .platform_img { filter: sepia(0.25); }
+html:where(:not(.GamepadMode)) body .search_result_row:is(:hover, :focus-visible) .platform_img { filter: sepia(0.25); }
 
 /* filter checkboxes (a blue sprite): an ink-ruled square, filled ink with a cream gap when on */
-html body .tab_filter_control_checkbox {
+html:where(:not(.GamepadMode)) body .tab_filter_control_checkbox {
   background: transparent !important;
   box-shadow: inset 0 0 0 1px var(--nier-ink) !important;
   border-radius: 0 !important;
 }
-html body .tab_filter_control.checked .tab_filter_control_checkbox {
+html:where(:not(.GamepadMode)) body .tab_filter_control.checked .tab_filter_control_checkbox {
   background: var(--nier-ink) !important;
   box-shadow: inset 0 0 0 1px var(--nier-ink), inset 0 0 0 4px var(--nier-paper-lt) !important;
 }
-html body .tab_filter_control:hover .tab_filter_control_label { text-decoration: underline 1px var(--nier-ink); }
+html:where(:not(.GamepadMode)) body .tab_filter_control:hover .tab_filter_control_label { text-decoration: underline 1px var(--nier-ink); }
 
 /* the price slider: Steam blue track and white knob; a thin ink rule and a square ink knob */
-html body input.range_input { -webkit-appearance: none !important; appearance: none !important; background: transparent !important; }
-html body input.range_input::-webkit-slider-runnable-track {
+html:where(:not(.GamepadMode)) body input.range_input { -webkit-appearance: none !important; appearance: none !important; background: transparent !important; }
+html:where(:not(.GamepadMode)) body input.range_input::-webkit-slider-runnable-track {
   height: 1px;
   background: var(--nier-ink) !important;
   border: 0 !important;
   box-shadow: none !important;
 }
-html body input.range_input::-webkit-slider-thumb {
+html:where(:not(.GamepadMode)) body input.range_input::-webkit-slider-thumb {
   -webkit-appearance: none !important;
   width: 10px;
   height: 10px;
@@ -330,60 +336,60 @@ html body input.range_input::-webkit-slider-thumb {
 
 /* the game card that pops up beside a hovered result (screenshots, reviews, tags, friends): it
    floats over the page, so it is the library's ink card with a double rule, cream type */
-html body .game_hover_box {
+html:where(:not(.GamepadMode)) body .game_hover_box {
   background: var(--nier-ink) !important;
   border-radius: 0 !important;
   box-shadow: 0 0 0 1px var(--nier-ink), 0 0 0 4px var(--nier-paper), 0 0 0 5px var(--nier-ink), var(--nier-shadow) !important;
 }
-html body #global_hover :is(div, span, a, p, h4, b, strong) { color: var(--nier-paper-hi) !important; }
-html body #global_hover .hover_title { letter-spacing: 0.14em; text-transform: uppercase; font-weight: 400 !important; }
-html body #global_hover :is(.hover_release, .tags_title, .hover_body_block, .hover_details_block_full) { opacity: 0.8; }
-html body #global_hover .app_tag {
+html:where(:not(.GamepadMode)) body #global_hover :is(div, span, a, p, h4, b, strong) { color: var(--nier-paper-hi) !important; }
+html:where(:not(.GamepadMode)) body #global_hover .hover_title { letter-spacing: 0.14em; text-transform: uppercase; font-weight: 400 !important; }
+html:where(:not(.GamepadMode)) body #global_hover :is(.hover_release, .tags_title, .hover_body_block, .hover_details_block_full) { opacity: 0.8; }
+html:where(:not(.GamepadMode)) body #global_hover .app_tag {
   box-shadow: inset 0 0 0 1px rgba(236, 230, 210, 0.55) !important;
   background: transparent !important;
 }
-html body #global_hover .rule { border-color: rgba(236, 230, 210, 0.35) !important; }
-html body #global_hover .hover_arrow_left,
-html body #global_hover .hover_arrow_right { display: none !important; }
-html body #global_hover img:not([src*="avatar"]) { filter: grayscale(1) brightness(2) sepia(0.25); }
+html:where(:not(.GamepadMode)) body #global_hover .rule { border-color: rgba(236, 230, 210, 0.35) !important; }
+html:where(:not(.GamepadMode)) body #global_hover .hover_arrow_left,
+html:where(:not(.GamepadMode)) body #global_hover .hover_arrow_right { display: none !important; }
+html:where(:not(.GamepadMode)) body #global_hover img:not([src*="avatar"]) { filter: grayscale(1) brightness(2) sepia(0.25); }
 
 /* small status icons (green ticks, the yellow Steam Deck badge) in the palette */
-html body :is(.game_area_details_specs_ctn .icon img, [class*='ResultIcon'], [class*='CheckIcon']) {
+html:where(:not(.GamepadMode)) body :is(.game_area_details_specs_ctn .icon img, [class*='ResultIcon'], [class*='CheckIcon']) {
   filter: grayscale(1) brightness(0.5) sepia(0.3);
 }
 
 /* a discount on the hovered row: the salmon chip keeps its ink figure (cream on salmon is 2:1) */
-html body :is(.tab_item, .tab_row_item, .search_result_row, .game_area_dlc_row):is(:hover, .focus, :focus-visible) :is(.discount_pct, [class*='discount_pct']) {
+html:where(:not(.GamepadMode)) body :is(.tab_item, .tab_row_item, .search_result_row, .game_area_dlc_row):is(:hover, .focus, :focus-visible) :is(.discount_pct, [class*='discount_pct']) {
   color: var(--nier-ink) !important;
 }
 
 /* carousel page markers: small strips, the current one ink */
-html body .carousel_thumbs > * {
+html:where(:not(.GamepadMode)) body .carousel_thumbs > * {
   background: var(--nier-strip) !important;
   border-radius: 0 !important;
 }
-html body .carousel_thumbs > :is(.focus, :hover) { background: var(--nier-ink) !important; }
+html:where(:not(.GamepadMode)) body .carousel_thumbs > :is(.focus, :hover) { background: var(--nier-ink) !important; }
 
 /* carousel arrows: Steam's blue chevron picture is gone with every other background; NieR's
    triangle instead, ink on a strip */
-html body .carousel_container .arrow {
+html:where(:not(.GamepadMode)) body .carousel_container .arrow {
   background: var(--nier-strip) !important;
   border-radius: 0 !important;
 }
-html body .carousel_container .arrow:hover { background: var(--nier-ink) !important; }
-html body .carousel_container .arrow { opacity: 1 !important; }
-html body .carousel_container .arrow > div {
+html:where(:not(.GamepadMode)) body .carousel_container .arrow:hover { background: var(--nier-ink) !important; }
+html:where(:not(.GamepadMode)) body .carousel_container .arrow { opacity: 1 !important; }
+html:where(:not(.GamepadMode)) body .carousel_container .arrow > div {
   background: var(--nier-ink) !important;
   clip-path: polygon(20% 12%, 85% 50%, 20% 88%);
 }
-html body .carousel_container .arrow.left > div {
+html:where(:not(.GamepadMode)) body .carousel_container .arrow.left > div {
   transform: none !important;
   clip-path: polygon(80% 12%, 15% 50%, 80% 88%);
 }
-html body .carousel_container .arrow:hover > div { background: var(--nier-paper-hi) !important; }
+html:where(:not(.GamepadMode)) body .carousel_container .arrow:hover > div { background: var(--nier-paper-hi) !important; }
 
 /* the footer's Valve and Steam marks (white pictures): ink */
-html body #footer :is(img, svg) { filter: brightness(0) opacity(0.7); }
+html:where(:not(.GamepadMode)) body #footer :is(img, svg) { filter: brightness(0) opacity(0.7); }
 
 /* ==========================================================================
    home
@@ -391,11 +397,11 @@ html body #footer :is(img, svg) { filter: brightness(0) opacity(0.7); }
 
 /* the store menu bar (React; only its data-featuretarget is stable): Steam fades its buttons to
    45%, and once it sticks to the top its panel is a blur over the page: paper there instead */
-html body :is([data-featuretarget="store-menu-v7"], [role="navigation"]) button { opacity: 1 !important; }
-html body [role="navigation"] button svg,
-html body [role="navigation"] button svg path { fill: currentColor !important; }
+html:where(:not(.GamepadMode)) body :is([data-featuretarget="store-menu-v7"], [role="navigation"]) button { opacity: 1 !important; }
+html:where(:not(.GamepadMode)) body [role="navigation"] button svg,
+html:where(:not(.GamepadMode)) body [role="navigation"] button svg path { fill: currentColor !important; }
 /* (pages of another build, such as /specials, have no data-featuretarget: found by structure) */
-html body :is([data-featuretarget="store-menu-v7"] > div > div > div > .Panel,
+html:where(:not(.GamepadMode)) body :is([data-featuretarget="store-menu-v7"] > div > div > div > .Panel,
               .Panel:has(> .Panel[role="navigation"])) {
   /* the page's own layers, fixed, so the bar lines up with the paper around it */
   background: var(--nier-grid),
@@ -406,29 +412,29 @@ html body :is([data-featuretarget="store-menu-v7"] > div > div > div > .Panel,
   backdrop-filter: none !important;
   box-shadow: 0 1px 0 var(--nier-line) !important;
 }
-html body :is([data-featuretarget="store-menu-v7"], [role="navigation"]) form,
-html body form[role="search"] { background: transparent !important; }
+html:where(:not(.GamepadMode)) body :is([data-featuretarget="store-menu-v7"], [role="navigation"]) form,
+html:where(:not(.GamepadMode)) body form[role="search"] { background: transparent !important; }
 
 /* the wide banner under the main carousel is art the page sets on the link's class */
-html body a.home_page_takeunder { filter: var(--nier-art-filter, none); }
-html body a.store_main_capsule { box-shadow: none !important; }
+html:where(:not(.GamepadMode)) body a.home_page_takeunder { filter: var(--nier-art-filter, none); }
+html:where(:not(.GamepadMode)) body a.store_main_capsule { box-shadow: none !important; }
 
 /* "Lo más vendido" rank mark (a green and white picture): ink */
-html body .main_reason_topseller img { filter: brightness(0) opacity(0.7); }
+html:where(:not(.GamepadMode)) body .main_reason_topseller img { filter: brightness(0) opacity(0.7); }
 
 /* the tab section's preview: the video is game art, tags are frames like .app_tag */
-html body #tab_preview_container video.tab_preview_video { background: transparent !important; }
-html body #tab_preview_container .tags a {
+html:where(:not(.GamepadMode)) body #tab_preview_container video.tab_preview_video { background: transparent !important; }
+html:where(:not(.GamepadMode)) body #tab_preview_container .tags a {
   text-decoration: none !important;
   box-shadow: inset 0 0 0 1px var(--nier-line) !important;
   padding: 0 6px;
 }
 
 /* "Explorar por categoría": art tiles with an ink label instead of white chips */
-html body .content_hub_capsule_ctn,
-html body .content_hub_capsule_ctn img { border-radius: 0 !important; box-shadow: none !important; }
-html body .content_hub_capsule_ctn img { filter: var(--nier-art-filter, none) !important; }
-html body .content_hub_capsule_ctn .label {
+html:where(:not(.GamepadMode)) body .content_hub_capsule_ctn,
+html:where(:not(.GamepadMode)) body .content_hub_capsule_ctn img { border-radius: 0 !important; box-shadow: none !important; }
+html:where(:not(.GamepadMode)) body .content_hub_capsule_ctn img { filter: var(--nier-art-filter, none) !important; }
+html:where(:not(.GamepadMode)) body .content_hub_capsule_ctn .label {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
   border-radius: 0 !important;
@@ -437,10 +443,10 @@ html body .content_hub_capsule_ctn .label {
 
 /* the discovery queue banner: a paper fade keeps its text off the screenshots, and its
    button (a div that took Steam blue from a class) is the ink bar */
-html body [data-featuretarget="discovery-queue-home"] [class~='WidgetHeaderCtn'] {
+html:where(:not(.GamepadMode)) body [data-featuretarget="discovery-queue-home"] [class~='WidgetHeaderCtn'] {
   background: linear-gradient(90deg, var(--nier-paper) 0 40%, transparent 62%) !important;
 }
-html body [data-featuretarget="discovery-queue-home"] [class~='WidgetHeaderCtn'] > div:last-child {
+html:where(:not(.GamepadMode)) body [data-featuretarget="discovery-queue-home"] [class~='WidgetHeaderCtn'] > div:last-child {
   display: inline-block;
   cursor: pointer;
   background: var(--nier-ink) !important;
@@ -451,10 +457,10 @@ html body [data-featuretarget="discovery-queue-home"] [class~='WidgetHeaderCtn']
 }
 
 /* page dots of the React carousels (pure-react-carousel, stable names): square strips */
-html body .carousel__dot rect { fill: var(--nier-strip-hi) !important; rx: 0; }
-html body .carousel__dot span { background: transparent !important; }
-html body .carousel__dot--selected { background: var(--nier-ink) !important; }
-html body .carousel__dot--selected rect { fill: var(--nier-ink) !important; }
+html:where(:not(.GamepadMode)) body .carousel__dot rect { fill: var(--nier-strip-hi) !important; rx: 0; }
+html:where(:not(.GamepadMode)) body .carousel__dot span { background: transparent !important; }
+html:where(:not(.GamepadMode)) body .carousel__dot--selected { background: var(--nier-ink) !important; }
+html:where(:not(.GamepadMode)) body .carousel__dot--selected rect { fill: var(--nier-ink) !important; }
 
 /* ==========================================================================
    search
@@ -462,33 +468,33 @@ html body .carousel__dot--selected rect { fill: var(--nier-ink) !important; }
 
 /* the search button and the sort dropdown: Steam dims them to 45% (light text on navy reads at
    that; ink on a strip does not) */
-html body :is(.searchbar_left button, #sort_by_trigger) { opacity: 1 !important; }
+html:where(:not(.GamepadMode)) body :is(.searchbar_left button, #sort_by_trigger) { opacity: 1 !important; }
 
 /* filter blocks: each header is a strip with a mark, so the collapsed ones read as buttons */
-html body .search_collapse_block .block_header {
+html:where(:not(.GamepadMode)) body .search_collapse_block .block_header {
   background: var(--nier-strip) !important;
   padding: 3px 8px !important;
   cursor: pointer;
 }
-html body .search_collapse_block .block_header:hover {
+html:where(:not(.GamepadMode)) body .search_collapse_block .block_header:hover {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
 }
-html body .search_collapse_block .block_header:hover * { color: var(--nier-paper-hi) !important; }
-html body .search_collapse_block.collapsed .block_header::after { content: "▸"; }
-html body .search_collapse_block .block_header { display: flex; align-items: center; justify-content: space-between; }
-html body #deck_compatibility_search_filter .block_header { background: var(--nier-strip) !important; padding: 0 6px; }
+html:where(:not(.GamepadMode)) body .search_collapse_block .block_header:hover * { color: var(--nier-paper-hi) !important; }
+html:where(:not(.GamepadMode)) body .search_collapse_block.collapsed .block_header::after { content: "▸"; }
+html:where(:not(.GamepadMode)) body .search_collapse_block .block_header { display: flex; align-items: center; justify-content: space-between; }
+html:where(:not(.GamepadMode)) body #deck_compatibility_search_filter .block_header { background: var(--nier-strip) !important; padding: 0 6px; }
 
 /* the results-settings tab (Steam's gear picture is gone with the backgrounds): a strip with
    three ink rules */
-html body .search_results_filtered_warning .settings_tab {
+html:where(:not(.GamepadMode)) body .search_results_filtered_warning .settings_tab {
   background:
     linear-gradient(var(--nier-ink), var(--nier-ink)) center 36% / 16px 2px no-repeat,
     linear-gradient(var(--nier-ink), var(--nier-ink)) center 50% / 16px 2px no-repeat,
     linear-gradient(var(--nier-ink), var(--nier-ink)) center 64% / 16px 2px no-repeat,
     var(--nier-strip) !important;
 }
-html body .search_results_filtered_warning .settings_tab:hover {
+html:where(:not(.GamepadMode)) body .search_results_filtered_warning .settings_tab:hover {
   background:
     linear-gradient(var(--nier-paper-hi), var(--nier-paper-hi)) center 36% / 16px 2px no-repeat,
     linear-gradient(var(--nier-paper-hi), var(--nier-paper-hi)) center 50% / 16px 2px no-repeat,
@@ -497,7 +503,7 @@ html body .search_results_filtered_warning .settings_tab:hover {
 }
 
 /* the tag filter's "exclude" mark (a blue picture) */
-html body .tab_filter_control_not img { filter: grayscale(1) brightness(0.42) sepia(0.3); }
+html:where(:not(.GamepadMode)) body .tab_filter_control_not img { filter: grayscale(1) brightness(0.42) sepia(0.3); }
 
 /* ==========================================================================
    React content hubs and sales (/category, /genre, /specials, /sale, tag pages)
@@ -509,14 +515,14 @@ html body .tab_filter_control_not img { filter: grayscale(1) brightness(0.42) se
    purpose (inline images are art): the navy fills and section gradients go here. Only
    gradient styles are matched, so capsule art set with url() keeps its picture.
    ========================================================================== */
-html body :is(.react_landing_background, [class~='SaleBackground']) { background-color: transparent !important; }
-html body [class~='SaleSectionCtn'] div[style*="linear-gradient"] {
+html:where(:not(.GamepadMode)) body :is(.react_landing_background, [class~='SaleBackground']) { background-color: transparent !important; }
+html:where(:not(.GamepadMode)) body [class~='SaleSectionCtn'] div[style*="linear-gradient"] {
   background-image: none !important;
   background-color: transparent !important;
   box-shadow: inset 0 0 0 1px var(--nier-line) !important;
 }
 /* the sticky section tab row: paper under it (Steam blurs the page through it) */
-html body [class~='SaleSectionTabListContainer'] > div:has(> [class~='SaleSectionTabContainer']) {
+html:where(:not(.GamepadMode)) body [class~='SaleSectionTabListContainer'] > div:has(> [class~='SaleSectionTabContainer']) {
   background: var(--nier-grid),
     var(--nier-vignette) 0 0 / 100vw 100vh no-repeat fixed,
     var(--nier-deco) 0 0 / 100vw 100vh no-repeat fixed,
@@ -528,21 +534,21 @@ html body [class~='SaleSectionTabListContainer'] > div:has(> [class~='SaleSectio
 
 /* a capsule's reason banner (Última oportunidad, Más popular...): the ink label, salmon rule
    instead of Steam's pink / green / orange */
-html body [class~='CapsuleDecorators'] > span {
+html:where(:not(.GamepadMode)) body [class~='CapsuleDecorators'] > span {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
   border-color: var(--nier-salmon) !important;
   box-shadow: none !important;
   border-radius: 0 !important;
 }
-html body [class~='CapsuleDecorators'] > span * { color: var(--nier-paper-hi) !important; }
+html:where(:not(.GamepadMode)) body [class~='CapsuleDecorators'] > span * { color: var(--nier-paper-hi) !important; }
 
 /* the React price widget: the discount is the salmon chip, as on the old pages */
-html body [class~='StoreSaleDiscountBox'] {
+html:where(:not(.GamepadMode)) body [class~='StoreSaleDiscountBox'] {
   background: var(--nier-salmon) !important;
   color: var(--nier-ink) !important;
 }
-html body [class~='StoreSalePriceWidgetContainer'] [class~='StoreSaleDiscountBox'] + div > div:first-child {
+html:where(:not(.GamepadMode)) body [class~='StoreSalePriceWidgetContainer'] [class~='StoreSaleDiscountBox'] + div > div:first-child {
   color: var(--nier-ink-soft) !important;
 }
 
@@ -551,155 +557,155 @@ html body [class~='StoreSalePriceWidgetContainer'] [class~='StoreSaleDiscountBox
    ========================================================================== */
 
 /* the purchase boxes: a strip, so the title, price and buttons read as one block */
-html body :is(.game_area_purchase_game, .bundle_contents_preview) {
+html:where(:not(.GamepadMode)) body :is(.game_area_purchase_game, .bundle_contents_preview) {
   background: var(--nier-strip) !important;
   box-shadow: none !important;
   border-radius: 0 !important;
 }
 /* list rows rest on a faint strip (the bars colour), the ink bar when focused or hovered */
-html body :is(.tab_item, .tab_row_item, .search_result_row, .game_area_dlc_row):not(:hover, .focus, :focus-visible) {
+html:where(:not(.GamepadMode)) body :is(.tab_item, .tab_row_item, .search_result_row, .game_area_dlc_row):not(:hover, .focus, :focus-visible) {
   background: rgba(177, 170, 151, 0.35) !important;
 }
 
 /* section rules: every h2 Steam underlines with its blue gradient picture */
-html body :is(h2.gradientbg, .early_access_announcements h2) {
+html:where(:not(.GamepadMode)) body :is(h2.gradientbg, .early_access_announcements h2) {
   background: linear-gradient(var(--nier-line), var(--nier-line)) left bottom / 100% 1px no-repeat !important;
 }
-html body :is(h2.gradientbg span.note, h2 a) { border-color: var(--nier-line) !important; }
+html:where(:not(.GamepadMode)) body :is(h2.gradientbg span.note, h2 a) { border-color: var(--nier-line) !important; }
 
 /* "Leer más": the fade picture is gone, so the cut text fades out by a mask; the bar is a strip */
-html body .game_page_autocollapse_ctn.collapsed .game_page_autocollapse {
+html:where(:not(.GamepadMode)) body .game_page_autocollapse_ctn.collapsed .game_page_autocollapse {
   -webkit-mask-image: linear-gradient(#000 calc(100% - 70px), transparent);
 }
-html body .game_page_autocollapse_readmore { background: var(--nier-strip) !important; letter-spacing: 0.14em; }
-html body .game_page_autocollapse_readmore:hover { background: var(--nier-ink) !important; color: var(--nier-paper-hi) !important; }
+html:where(:not(.GamepadMode)) body .game_page_autocollapse_readmore { background: var(--nier-strip) !important; letter-spacing: 0.14em; }
+html:where(:not(.GamepadMode)) body .game_page_autocollapse_readmore:hover { background: var(--nier-ink) !important; color: var(--nier-paper-hi) !important; }
 
 /* system requirements tabs: the open one is the ink bar */
-html body .sysreq_tab { background: var(--nier-strip) !important; border-radius: 0 !important; padding: 2px 10px; }
-html body .sysreq_tab:is(.active, :hover) { background: var(--nier-ink) !important; color: var(--nier-paper-hi) !important; }
-html body .sysreq_tab:is(.active, :hover) * { color: var(--nier-paper-hi) !important; }
+html:where(:not(.GamepadMode)) body .sysreq_tab { background: var(--nier-strip) !important; border-radius: 0 !important; padding: 2px 10px; }
+html:where(:not(.GamepadMode)) body .sysreq_tab:is(.active, :hover) { background: var(--nier-ink) !important; color: var(--nier-paper-hi) !important; }
+html:where(:not(.GamepadMode)) body .sysreq_tab:is(.active, :hover) * { color: var(--nier-paper-hi) !important; }
 
 /* tags: the hovered one is the ink bar; the "+" keeps its frame */
-html body .glance_tags .app_tag:hover {
+html:where(:not(.GamepadMode)) body .glance_tags .app_tag:hover {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
   text-decoration: none !important;
 }
-html body .app_tag.add_button { box-shadow: inset 0 0 0 1px var(--nier-line) !important; }
+html:where(:not(.GamepadMode)) body .app_tag.add_button { box-shadow: inset 0 0 0 1px var(--nier-line) !important; }
 
 /* features list and pre-purchase label: their spans keep Steam's blue tint */
-html body :is(.game_area_features_list_ctn, [class~='StoreSalePrepurchaseLabel']) span:not([style*="background"]) {
+html:where(:not(.GamepadMode)) body :is(.game_area_features_list_ctn, [class~='StoreSalePrepurchaseLabel']) span:not([style*="background"]) {
   background-color: transparent !important;
   box-shadow: none !important;
 }
 
 /* the queue / "sign in to add to your wishlist" bar: a strip band over the content column */
-html body .queue_ctn { background: var(--nier-strip) !important; }
+html:where(:not(.GamepadMode)) body .queue_ctn { background: var(--nier-strip) !important; }
 
 /* event cards: Steam lays a blurred, darkened copy of the event art under the title */
-html body a[class*='EventCtn'] > div[style*="background-image"] { display: none !important; }
+html:where(:not(.GamepadMode)) body a[class*='EventCtn'] > div[style*="background-image"] { display: none !important; }
 
 /* a franchise's banner (Dota): its art fades in from the right, the text sits on the strip */
-html body .franchise_notice { box-shadow: none !important; background: var(--nier-strip) !important; }
-html body .franchise_notice .background_image {
+html:where(:not(.GamepadMode)) body .franchise_notice { box-shadow: none !important; background: var(--nier-strip) !important; }
+html:where(:not(.GamepadMode)) body .franchise_notice .background_image {
   filter: var(--nier-art-filter, none);
   -webkit-mask-image: linear-gradient(90deg, transparent 35%, #000 75%);
 }
-html body .franchise_notice .franchise_highlight { box-shadow: none !important; }
+html:where(:not(.GamepadMode)) body .franchise_notice .franchise_highlight { box-shadow: none !important; }
 
 /* Steam Awards chips and pictures */
-html body :is(.steamawards2022_app_banner_winner, .steamawards2021_app_banner_winner) {
+html:where(:not(.GamepadMode)) body :is(.steamawards2022_app_banner_winner, .steamawards2021_app_banner_winner) {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
 }
-html body a[class*='_app_square_ctn'] { border-color: var(--nier-line) !important; }
-html body :is(.steamawards_app_banner_right img, #AwardsDefault img, .communitylink_points_shop_item img) {
+html:where(:not(.GamepadMode)) body a[class*='_app_square_ctn'] { border-color: var(--nier-line) !important; }
+html:where(:not(.GamepadMode)) body :is(.steamawards_app_banner_right img, #AwardsDefault img, .communitylink_points_shop_item img) {
   filter: var(--nier-art-filter, none);
 }
 /* the Metacritic mark (kept by the blanket rule's KEEP list), in ink */
-html body #game_area_metascore .logo { filter: grayscale(1) brightness(0.4); }
+html:where(:not(.GamepadMode)) body #game_area_metascore .logo { filter: grayscale(1) brightness(0.4); }
 
 /* the highlight player (React, only its feature target is stable): Steam's controls over the
    film in cream on an ink fade, the selected thumbnail framed in ink, movie marks as ink chips */
-html body .gamehighlight_desktopcarousel video ~ div :is(div, span) { color: var(--nier-paper-hi) !important; }
-html body .gamehighlight_desktopcarousel video ~ div :is(svg, path) { fill: var(--nier-paper-hi) !important; }
-html body .gamehighlight_desktopcarousel div:has(> div[aria-label]) {
+html:where(:not(.GamepadMode)) body .gamehighlight_desktopcarousel video ~ div :is(div, span) { color: var(--nier-paper-hi) !important; }
+html:where(:not(.GamepadMode)) body .gamehighlight_desktopcarousel video ~ div :is(svg, path) { fill: var(--nier-paper-hi) !important; }
+html:where(:not(.GamepadMode)) body .gamehighlight_desktopcarousel div:has(> div[aria-label]) {
   background: linear-gradient(transparent, rgba(74, 71, 64, 0.85)) !important;
 }
-html body .gamehighlight_desktopcarousel div[aria-label] > div > div:first-child { background: var(--nier-paper-hi) !important; }
-html body .gamehighlight_desktopcarousel img + div:has(> svg) {
+html:where(:not(.GamepadMode)) body .gamehighlight_desktopcarousel div[aria-label] > div > div:first-child { background: var(--nier-paper-hi) !important; }
+html:where(:not(.GamepadMode)) body .gamehighlight_desktopcarousel img + div:has(> svg) {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
   border-radius: 0 !important;
 }
-html body .gamehighlight_desktopcarousel div::after { border-color: var(--nier-ink) !important; border-radius: 0 !important; }
-html body .gamehighlight_desktopcarousel div:has(> svg) + div > div:only-child:empty {
+html:where(:not(.GamepadMode)) body .gamehighlight_desktopcarousel div::after { border-color: var(--nier-ink) !important; border-radius: 0 !important; }
+html:where(:not(.GamepadMode)) body .gamehighlight_desktopcarousel div:has(> svg) + div > div:only-child:empty {
   background: var(--nier-strip-hi) !important;
   box-shadow: inset 0 0 0 1px var(--nier-ink) !important;
 }
 
 /* React carousels ("Más como esto"...): the side and bottom buttons are clear until hovered,
    their scrollbar thumb is ink */
-html body :is(.carousel__back-button, .carousel__next-button) { background: transparent !important; }
-html body :is(.carousel__back-button, .carousel__next-button):hover { background: var(--nier-strip) !important; }
-html body div[style*="inset-inline"]:empty { background: var(--nier-ink) !important; }
+html:where(:not(.GamepadMode)) body :is(.carousel__back-button, .carousel__next-button) { background: transparent !important; }
+html:where(:not(.GamepadMode)) body :is(.carousel__back-button, .carousel__next-button):hover { background: var(--nier-strip) !important; }
+html:where(:not(.GamepadMode)) body div[style*="inset-inline"]:empty { background: var(--nier-ink) !important; }
 
 /* the age gate: date pickers as fields, "Cancelar" a strip, the heading less spaced */
-html body [role="combobox"] {
+html:where(:not(.GamepadMode)) body [role="combobox"] {
   background: var(--nier-paper-lt) !important;
   box-shadow: inset 0 0 0 1px var(--nier-line) !important;
   border-radius: 0 !important;
 }
-html body [role="combobox"]:hover { background: var(--nier-ink) !important; }
-html body [role="combobox"]:hover * { color: var(--nier-paper-hi) !important; }
-html body button ~ a:not([class*='btn']) { background: var(--nier-strip) !important; }
+html:where(:not(.GamepadMode)) body [role="combobox"]:hover { background: var(--nier-ink) !important; }
+html:where(:not(.GamepadMode)) body [role="combobox"]:hover * { color: var(--nier-paper-hi) !important; }
+html:where(:not(.GamepadMode)) body button ~ a:not([class*='btn']) { background: var(--nier-strip) !important; }
 /* (only the gate's own heading, the sibling of the date pickers' row: a looser match took the
    tracking off every app-page section heading) */
-html body section div:has(> div [role="combobox"]) > div > h2 { letter-spacing: 0.06em !important; }
+html:where(:not(.GamepadMode)) body section div:has(> div [role="combobox"]) > div > h2 { letter-spacing: 0.06em !important; }
 
 /* ==========================================================================
    cart, wishlist, Points Shop, charts, explore, sale pages
    ========================================================================== */
 
 /* sign-in links Steam draws as a blue button (a span inside the link) */
-html body a[href*="/login/"] > span:only-child {
+html:where(:not(.GamepadMode)) body a[href*="/login/"] > span:only-child {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
   border-style: solid !important;
   border-width: 0 !important;
   border-image: linear-gradient(var(--nier-ink), var(--nier-ink)) 1 0 / 1px 0 / 3px 0 !important;
 }
-html body a[href*="/login/"]:hover > span:only-child { background: var(--nier-ink-soft) !important; }
+html:where(:not(.GamepadMode)) body a[href*="/login/"]:hover > span:only-child { background: var(--nier-ink-soft) !important; }
 
 /* React buttons that are links (data-accent-color: "Seguir comprando"...): a strip */
-html body a[data-accent-color] { background: var(--nier-strip) !important; }
-html body a[data-accent-color]:hover {
+html:where(:not(.GamepadMode)) body a[data-accent-color] { background: var(--nier-strip) !important; }
+html:where(:not(.GamepadMode)) body a[data-accent-color]:hover {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
   text-decoration: none !important;
 }
 
 /* "Ver todos" pills of the Points Shop and the content hubs: a frame, full ink */
-html body a > button { opacity: 1 !important; background: transparent !important; box-shadow: inset 0 0 0 1px var(--nier-line) !important; }
-html body a > button:hover { background: var(--nier-ink) !important; color: var(--nier-paper-hi) !important; }
+html:where(:not(.GamepadMode)) body a > button { opacity: 1 !important; background: transparent !important; box-shadow: inset 0 0 0 1px var(--nier-line) !important; }
+html:where(:not(.GamepadMode)) body a > button:hover { background: var(--nier-ink) !important; color: var(--nier-paper-hi) !important; }
 
 /* the React price widget: the two-figure discount (a span) and the struck price's rule */
-html body [class~='StoreSalePriceWidgetContainer'] > span:first-child {
+html:where(:not(.GamepadMode)) body [class~='StoreSalePriceWidgetContainer'] > span:first-child {
   background: var(--nier-salmon) !important;
   color: var(--nier-ink) !important;
 }
-html body [class~='StoreSalePriceWidgetContainer'] div::before { border-color: var(--nier-ink-soft) !important; box-shadow: none !important; }
+html:where(:not(.GamepadMode)) body [class~='StoreSalePriceWidgetContainer'] div::before { border-color: var(--nier-ink-soft) !important; box-shadow: none !important; }
 
 /* Points Shop: featured sections (sale items, game profiles) lay the item's art, darkened and
    blurred, under their text and cards: gone (the cards show the item). Only that backdrop: the
    cards of chat effects draw their own art the same way.
    Steam's UI pictures (points coin, mascots) in the art filter; the header's icon pattern quieter */
-html body div[style*="/community_assets/images/items/"]:has(~ div.margin-bottom-medium) { display: none !important; }
-html body div[style*="/community_assets/images/items/"] { filter: var(--nier-art-filter, none); }
+html:where(:not(.GamepadMode)) body div[style*="/community_assets/images/items/"]:has(~ div.margin-bottom-medium) { display: none !important; }
+html:where(:not(.GamepadMode)) body div[style*="/community_assets/images/items/"] { filter: var(--nier-art-filter, none); }
 /* with the backdrop gone (game profiles: a hero picture, gone with the decoration below), the
    heading and its "See all" take the left column Steam kept for the art, beside the cards; on a
    narrow window the cards wrap below */
-html body div.padding-left-large.padding-bottom-large:has(> div.margin-bottom-medium + div[style*="align-self: flex-end"]) {
+html:where(:not(.GamepadMode)) body div.padding-left-large.padding-bottom-large:has(> div.margin-bottom-medium + div[style*="align-self: flex-end"]) {
   flex-direction: row !important;
   flex-wrap: wrap !important;
   align-items: flex-start !important;
@@ -707,61 +713,61 @@ html body div.padding-left-large.padding-bottom-large:has(> div.margin-bottom-me
   box-shadow: none !important;   /* the game profiles' raised card frame */
   border-radius: 0 !important;
 }
-html body div.padding-left-large.padding-bottom-large:has(> div.margin-bottom-medium + div[style*="align-self: flex-end"]) > div.margin-bottom-medium {
+html:where(:not(.GamepadMode)) body div.padding-left-large.padding-bottom-large:has(> div.margin-bottom-medium + div[style*="align-self: flex-end"]) > div.margin-bottom-medium {
   flex: 1 1 200px;
   min-width: 0;
   flex-direction: column !important;
   align-items: flex-start !important;
 }
-html body div.padding-left-large.padding-bottom-large:has(> div.margin-bottom-medium + div[style*="align-self: flex-end"]) > div.margin-bottom-medium div {
+html:where(:not(.GamepadMode)) body div.padding-left-large.padding-bottom-large:has(> div.margin-bottom-medium + div[style*="align-self: flex-end"]) > div.margin-bottom-medium div {
   flex-wrap: wrap;
   row-gap: 10px;
   max-width: 100%;
   font-weight: 400 !important;   /* Steam's 800: titles are light, as in the game */
 }
-html body div.padding-left-large.padding-bottom-large:has(> div.margin-bottom-medium + div[style*="align-self: flex-end"]) > div[style*="align-self"] {
+html:where(:not(.GamepadMode)) body div.padding-left-large.padding-bottom-large:has(> div.margin-bottom-medium + div[style*="align-self: flex-end"]) > div[style*="align-self"] {
   flex: 0 0 auto;
   margin-top: 0 !important;
 }
-html body img[src*="/images/applications/store/"] { filter: var(--nier-art-filter, none); }
+html:where(:not(.GamepadMode)) body img[src*="/images/applications/store/"] { filter: var(--nier-art-filter, none); }
 /* the Points Shop's own patterns laid behind the page and its sections (dots, a navy icon tile):
    decoration, gone */
-html body div[style*="/images/applications/store/"] { background-image: none !important; }
+html:where(:not(.GamepadMode)) body div[style*="/images/applications/store/"] { background-image: none !important; }
 
 /* charts: the hero art faint under the title, rows on paper, the hovered row the ink bar */
-html body div.Panel > img[src*="/store_item_assets/"][alt=""] { opacity: 0.22 !important; }
-html body tbody tr:has(a[href*="/app/"]) { background: rgba(210, 204, 181, 0.78) !important; }
-html body tbody tr:has(a[href*="/app/"]):is(:hover, :focus-within) { background: var(--nier-ink) !important; }
-html body tbody tr:has(a[href*="/app/"]):is(:hover, :focus-within) :is(td, div, span, a) { color: var(--nier-paper-hi) !important; }
-html body tbody td > div[class*='Focusable'] > span {
+html:where(:not(.GamepadMode)) body div.Panel > img[src*="/store_item_assets/"][alt=""] { opacity: 0.22 !important; }
+html:where(:not(.GamepadMode)) body tbody tr:has(a[href*="/app/"]) { background: rgba(210, 204, 181, 0.78) !important; }
+html:where(:not(.GamepadMode)) body tbody tr:has(a[href*="/app/"]):is(:hover, :focus-within) { background: var(--nier-ink) !important; }
+html:where(:not(.GamepadMode)) body tbody tr:has(a[href*="/app/"]):is(:hover, :focus-within) :is(td, div, span, a) { color: var(--nier-paper-hi) !important; }
+html:where(:not(.GamepadMode)) body tbody td > div[class*='Focusable'] > span {
   background: transparent !important;
   box-shadow: inset 0 0 0 1px currentColor !important;
 }
 
 /* /explore/new/: capsules without Steam's black shadow, the open section tab, the live badge,
    the slider arrows */
-html body a:is(.newonsteam_headercap, .store_capsule) { box-shadow: none !important; }
-html body .home_tabs_row .home_tab.active { background: var(--nier-ink) !important; }
-html body .home_tabs_row .home_tab.active * { color: var(--nier-paper-hi) !important; }
-html body .store_capsule [class*='broadcast_live_stream'] {
+html:where(:not(.GamepadMode)) body a:is(.newonsteam_headercap, .store_capsule) { box-shadow: none !important; }
+html:where(:not(.GamepadMode)) body .home_tabs_row .home_tab.active { background: var(--nier-ink) !important; }
+html:where(:not(.GamepadMode)) body .home_tabs_row .home_tab.active * { color: var(--nier-paper-hi) !important; }
+html:where(:not(.GamepadMode)) body .store_capsule [class*='broadcast_live_stream'] {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
   padding: 0 4px;
 }
-html body :is(.slider_left, .slider_right) > span { filter: grayscale(1) brightness(0.42) sepia(0.3); }
+html:where(:not(.GamepadMode)) body :is(.slider_left, .slider_right) > span { filter: grayscale(1) brightness(0.42) sepia(0.3); }
 
 /* sale and event pages: the event's page-wide art printed in the palette and half faded; jump
    links as strips (the event's own CSS forces a navy colour on them) */
-html body [class~='SaleBackground'] [style*="background-image"][style*="/images/"] {
+html:where(:not(.GamepadMode)) body [class~='SaleBackground'] [style*="background-image"][style*="/images/"] {
   filter: var(--nier-art-filter) !important;
   opacity: 0.5;
 }
-html body div.SaleCustomCSS .jumplinkbuttons a.LinkButton {
+html:where(:not(.GamepadMode)) body div.SaleCustomCSS .jumplinkbuttons a.LinkButton {
   background: var(--nier-strip) !important;
   color: var(--nier-ink) !important;
   padding: 4px 10px;
 }
-html body div.SaleCustomCSS .jumplinkbuttons a.LinkButton:hover {
+html:where(:not(.GamepadMode)) body div.SaleCustomCSS .jumplinkbuttons a.LinkButton:hover {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
 }
@@ -769,16 +775,16 @@ html body div.SaleCustomCSS .jumplinkbuttons a.LinkButton:hover {
 /* Steam's named SVG icons (platforms, calendar, help, share) and the icons in buttons (review
    votes: blue thumbs, yellow awards) set their own colour and fill: they follow the text, ink,
    cream on an ink bar */
-html body :is(svg[class*='SVGIcon_'], svg.SocialShareIcon, th svg, button svg) { color: inherit !important; }
-html body :is(svg[class*='SVGIcon_'], svg.SocialShareIcon, th svg),
-html body :is(svg[class*='SVGIcon_'], svg.SocialShareIcon, th svg) :is(path, g, rect, circle),
-html body button svg :is(path, g, rect, circle, polygon) {
+html:where(:not(.GamepadMode)) body :is(svg[class*='SVGIcon_'], svg.SocialShareIcon, th svg, button svg) { color: inherit !important; }
+html:where(:not(.GamepadMode)) body :is(svg[class*='SVGIcon_'], svg.SocialShareIcon, th svg),
+html:where(:not(.GamepadMode)) body :is(svg[class*='SVGIcon_'], svg.SocialShareIcon, th svg) :is(path, g, rect, circle),
+html:where(:not(.GamepadMode)) body button svg :is(path, g, rect, circle, polygon) {
   fill: currentColor !important;
 }
 
 /* game and item art that the theme's art filter list (opt/art.css) does not reach: profile
    items of the Points Shop, embedded trailers */
-html body :is(img[src*="/economy/"], img[src*="/items/"], iframe[src*="youtube"]) {
+html:where(:not(.GamepadMode)) body :is(img[src*="/economy/"], img[src*="/items/"], iframe[src*="youtube"]) {
   filter: var(--nier-art-filter, none) !important;
 }
 
@@ -788,18 +794,18 @@ html body :is(img[src*="/economy/"], img[src*="/items/"], iframe[src*="youtube"]
 
 /* class-less links that wrap a capsule (art, price blocks): base.css underlines plain text
    links, and the underline would run under every price inside */
-html body a:not([class]):has(img, div),
-html body a:not([class]):has(img, div):hover { text-decoration: none !important; }
+html:where(:not(.GamepadMode)) body a:not([class]):has(img, div),
+html:where(:not(.GamepadMode)) body a:not([class]):has(img, div):hover { text-decoration: none !important; }
 
 /* "Is this game relevant to you?" (signed in): Steam's green tick, red cross and yellow mark
    in front of each reason, in ink */
-html body p.reason::before { filter: grayscale(1) brightness(0.35); }
+html:where(:not(.GamepadMode)) body p.reason::before { filter: grayscale(1) brightness(0.35); }
 
 /* "already in your library" (signed in): the band Steam paints green, as a strip */
-html body .game_area_already_owned { background: var(--nier-strip) !important; }
+html:where(:not(.GamepadMode)) body .game_area_already_owned { background: var(--nier-strip) !important; }
 
 /* the DLC list's "see all" arrow (a picture, gone with the blanket rule): a small ink triangle */
-html body #dlc_show_all_link .pulldown::after {
+html:where(:not(.GamepadMode)) body #dlc_show_all_link .pulldown::after {
   content: "";
   display: inline-block;
   width: 7px;
@@ -812,15 +818,15 @@ html body #dlc_show_all_link .pulldown::after {
 
 /* Points Shop: the points coin by every price is a blue-grey SVG with its own fills: printed in
    the palette, keeping its shape */
-html body [data-featuretarget="points-shop"] svg:not([class*='SVGIcon_']) {
+html:where(:not(.GamepadMode)) body [data-featuretarget="points-shop"] svg:not([class*='SVGIcon_']) {
   filter: grayscale(1) brightness(0.5) sepia(0.3);
 }
 
 /* reviews (React, its feature target is stable): the blue and red thumbs, award marks and the
    rules under its links follow the ink */
-html body [data-featuretarget="appreviews"] svg { color: inherit !important; fill: currentColor !important; }
-html body [data-featuretarget="appreviews"] svg :is(path, g, polygon, circle, rect) { fill: currentColor !important; }
-html body [data-featuretarget="appreviews"] a { border-color: var(--nier-line) !important; }
+html:where(:not(.GamepadMode)) body [data-featuretarget="appreviews"] svg { color: inherit !important; fill: currentColor !important; }
+html:where(:not(.GamepadMode)) body [data-featuretarget="appreviews"] svg :is(path, g, polygon, circle, rect) { fill: currentColor !important; }
+html:where(:not(.GamepadMode)) body [data-featuretarget="appreviews"] a { border-color: var(--nier-line) !important; }
 
 /* ==========================================================================
    polish, round 2 (app pages, cart, charts)
@@ -828,33 +834,33 @@ html body [data-featuretarget="appreviews"] a { border-color: var(--nier-line) !
 
 /* reviews: Steam dims the filter bar (45 %) and the review details (60 %) while its script
    loads; full ink. Flyouts ([popover]) stay as they are; logged-out vote buttons stay dimmed */
-html body [data-featuretarget="appreviews"] :is(button, a, div):not([popover], [popover] *, .Disabled) { opacity: 1 !important; }
-html body [data-featuretarget="appreviews"] button.Disabled { opacity: 0.7 !important; }
-html body [data-featuretarget="appreviews"] img[src*="/loyalty/reactions/"] { filter: grayscale(1) brightness(0.5) sepia(0.3); }
+html:where(:not(.GamepadMode)) body [data-featuretarget="appreviews"] :is(button, a, div):not([popover], [popover] *, .Disabled) { opacity: 1 !important; }
+html:where(:not(.GamepadMode)) body [data-featuretarget="appreviews"] button.Disabled { opacity: 0.7 !important; }
+html:where(:not(.GamepadMode)) body [data-featuretarget="appreviews"] img[src*="/loyalty/reactions/"] { filter: grayscale(1) brightness(0.5) sepia(0.3); }
 
 /* purchase boxes: Steam hangs the price and buttons 17 px below the box (a tab under its dark
    chip); on a strip they sit inside it */
-html body .game_area_purchase_game { padding-bottom: 60px !important; }
-html body .game_area_purchase_game .game_purchase_action { bottom: 12px !important; }
+html:where(:not(.GamepadMode)) body .game_area_purchase_game { padding-bottom: 60px !important; }
+html:where(:not(.GamepadMode)) body .game_area_purchase_game .game_purchase_action { bottom: 12px !important; }
 
 /* buy buttons: the hover is a lighter ink with the tear; keyboard focus a square ink ring and the
    same tear */
-html body :is(.btn_green_steamui, .btn_blue_steamui):hover { background: var(--nier-active) !important; }
-html body :is(.btn_green_steamui, .btn_blue_steamui):is(:hover, :focus-visible) > span {
+html:where(:not(.GamepadMode)) body :is(.btn_green_steamui, .btn_blue_steamui):hover { background: var(--nier-active) !important; }
+html:where(:not(.GamepadMode)) body :is(.btn_green_steamui, .btn_blue_steamui):is(:hover, :focus-visible) > span {
   animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1;
 }
-html body :is(.btn_green_steamui, .btn_blue_steamui, [class*='btn_']):focus-visible {
+html:where(:not(.GamepadMode)) body :is(.btn_green_steamui, .btn_blue_steamui, [class*='btn_']):focus-visible {
   outline: 1px solid var(--nier-ink) !important;
   outline-offset: 2px;
 }
 /* one ink bar per row: "package info" next to "add to cart" is a strip */
-html body .btn_packageinfo:not(.btn_addtoaccount) .btn_blue_steamui { background: var(--nier-strip) !important; border-image: none !important; }
-html body .btn_packageinfo:not(.btn_addtoaccount) .btn_blue_steamui * { color: var(--nier-ink) !important; }
-html body .btn_packageinfo:not(.btn_addtoaccount) .btn_blue_steamui:hover { background: var(--nier-ink) !important; }
-html body .btn_packageinfo:not(.btn_addtoaccount) .btn_blue_steamui:hover * { color: var(--nier-paper-hi) !important; }
+html:where(:not(.GamepadMode)) body .btn_packageinfo:not(.btn_addtoaccount) .btn_blue_steamui { background: var(--nier-strip) !important; border-image: none !important; }
+html:where(:not(.GamepadMode)) body .btn_packageinfo:not(.btn_addtoaccount) .btn_blue_steamui * { color: var(--nier-ink) !important; }
+html:where(:not(.GamepadMode)) body .btn_packageinfo:not(.btn_addtoaccount) .btn_blue_steamui:hover { background: var(--nier-ink) !important; }
+html:where(:not(.GamepadMode)) body .btn_packageinfo:not(.btn_addtoaccount) .btn_blue_steamui:hover * { color: var(--nier-paper-hi) !important; }
 
 /* the details block's links (web site, social, discussions): option strips */
-html body .details_block a.linkbar {
+html:where(:not(.GamepadMode)) body .details_block a.linkbar {
   display: block;
   background: var(--nier-strip) !important;
   margin-bottom: 2px;
@@ -862,49 +868,49 @@ html body .details_block a.linkbar {
   text-decoration: none !important;
   font-weight: 400 !important;   /* Steam's 300 reads too faint on the strip */
 }
-html body .details_block a.linkbar:hover { background: var(--nier-ink) !important; color: var(--nier-paper-hi) !important; }
-html body .details_block a.linkbar:hover * { color: var(--nier-paper-hi) !important; }
-html body .details_block a.linkbar img { filter: grayscale(1) brightness(0.42) sepia(0.3); }
+html:where(:not(.GamepadMode)) body .details_block a.linkbar:hover { background: var(--nier-ink) !important; color: var(--nier-paper-hi) !important; }
+html:where(:not(.GamepadMode)) body .details_block a.linkbar:hover * { color: var(--nier-paper-hi) !important; }
+html:where(:not(.GamepadMode)) body .details_block a.linkbar img { filter: grayscale(1) brightness(0.42) sepia(0.3); }
 
 /* the DLC / soundtrack notice band, with a salmon edge like Steam's coloured one */
-html body .game_area_bubble {
+html:where(:not(.GamepadMode)) body .game_area_bubble {
   background: var(--nier-strip) !important;
   box-shadow: inset 3px 0 0 var(--nier-salmon) !important;
 }
 
 /* event cross-promo ("... is part of an event"): Steam smears the event art blurred and
    saturated under it: gone, the panel is a strip */
-html body [data-featuretarget="store-sale-crosspromo"] div[style*="background-image"]:empty { display: none !important; }
-html body [data-featuretarget="store-sale-crosspromo"] [class~='SaleSectionForCustomCSS'] {
+html:where(:not(.GamepadMode)) body [data-featuretarget="store-sale-crosspromo"] div[style*="background-image"]:empty { display: none !important; }
+html:where(:not(.GamepadMode)) body [data-featuretarget="store-sale-crosspromo"] [class~='SaleSectionForCustomCSS'] {
   background: var(--nier-strip) !important;
   border-radius: 0 !important;
 }
 /* "More from <creator>": Steam blurs a large copy of the avatar into a glow; the art filter
    would replace the blur and leave a sharp blotch */
-html body [data-featuretarget="creatorhome-carousel"] img[src*="avatars"]:not(a img) { display: none !important; }
+html:where(:not(.GamepadMode)) body [data-featuretarget="creatorhome-carousel"] img[src*="avatars"]:not(a img) { display: none !important; }
 
 /* design-system tiles coloured by an inline custom property (achievements "see all") */
-html body :is(div, a, span)[style*="--background:"]:not([style*="url("]) { background: var(--nier-strip) !important; }
+html:where(:not(.GamepadMode)) body :is(div, a, span)[style*="--background:"]:not([style*="url("]) { background: var(--nier-strip) !important; }
 
 /* React buttons that lost their face: Follow, "see all", "explore the event" */
-html body :is([data-featuretarget="creatorhome-carousel"], [data-featuretarget="storeitems-carousel"]) :is([class~='FollowButton'], a[style*="--min-width"]),
-html body [data-featuretarget="store-sale-crosspromo"] a[tabindex="0"] {
+html:where(:not(.GamepadMode)) body :is([data-featuretarget="creatorhome-carousel"], [data-featuretarget="storeitems-carousel"]) :is([class~='FollowButton'], a[style*="--min-width"]),
+html:where(:not(.GamepadMode)) body [data-featuretarget="store-sale-crosspromo"] a[tabindex="0"] {
   background: var(--nier-strip) !important;
   color: var(--nier-ink) !important;
   border-radius: 0 !important;
   padding: 4px 12px;
 }
-html body :is([data-featuretarget="creatorhome-carousel"], [data-featuretarget="storeitems-carousel"]) :is([class~='FollowButton'], a[style*="--min-width"]):hover,
-html body [data-featuretarget="store-sale-crosspromo"] a[tabindex="0"]:hover {
+html:where(:not(.GamepadMode)) body :is([data-featuretarget="creatorhome-carousel"], [data-featuretarget="storeitems-carousel"]) :is([class~='FollowButton'], a[style*="--min-width"]):hover,
+html:where(:not(.GamepadMode)) body [data-featuretarget="store-sale-crosspromo"] a[tabindex="0"]:hover {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
   text-decoration: none !important;
 }
-html body :is([data-featuretarget="creatorhome-carousel"], [data-featuretarget="storeitems-carousel"]) [class~='FollowButton']:hover * { color: var(--nier-paper-hi) !important; }
+html:where(:not(.GamepadMode)) body :is([data-featuretarget="creatorhome-carousel"], [data-featuretarget="storeitems-carousel"]) [class~='FollowButton']:hover * { color: var(--nier-paper-hi) !important; }
 
 /* charts: the hovered row gets the pod cursor in the margin, as every other list */
-html body tbody tr:has(a[href*="/app/"]) > td:first-child { position: relative; }
-html body tbody tr:has(a[href*="/app/"]):is(:hover, :focus-within) > td:first-child::before {
+html:where(:not(.GamepadMode)) body tbody tr:has(a[href*="/app/"]) > td:first-child { position: relative; }
+html:where(:not(.GamepadMode)) body tbody tr:has(a[href*="/app/"]):is(:hover, :focus-within) > td:first-child::before {
   content: "";
   position: absolute;
   left: -30px;
@@ -916,7 +922,7 @@ html body tbody tr:has(a[href*="/app/"]):is(:hover, :focus-within) > td:first-ch
 }
 
 /* square corners everywhere */
-html body :is(.notice_box_content, h2 .note, h2 > a[role="button"],
+html:where(:not(.GamepadMode)) body :is(.notice_box_content, h2 .note, h2 > a[role="button"],
   .gamehighlight_desktopcarousel div:has(> svg) + div > div:only-child:empty) { border-radius: 0 !important; }
 
 /* ==========================================================================
@@ -926,103 +932,103 @@ html body :is(.notice_box_content, h2 .note, h2 > a[role="button"],
 /* content-hub tab row: the open tab keeps Steam's underline, in ink; the hovered one is the bar */
 /* (Steam paints the open tab's underline with its own colour variable, the others clear:
    the filter turns whatever it paints to ink) */
-html body [class~='SaleSectionTabContainer'] [role="button"]::after {
+html:where(:not(.GamepadMode)) body [class~='SaleSectionTabContainer'] [role="button"]::after {
   filter: brightness(0) opacity(0.72);
   border-radius: 0 !important;
 }
-html body [class~='SaleSectionTabContainer'] [role="button"]:hover { background: var(--nier-ink) !important; }
-html body [class~='SaleSectionTabContainer'] [role="button"]:hover * { color: var(--nier-paper-hi) !important; }
+html:where(:not(.GamepadMode)) body [class~='SaleSectionTabContainer'] [role="button"]:hover { background: var(--nier-ink) !important; }
+html:where(:not(.GamepadMode)) body [class~='SaleSectionTabContainer'] [role="button"]:hover * { color: var(--nier-paper-hi) !important; }
 
 /* content-hub hero: the trailer's title over the dark video in cream; page dots (Steam fades
    the others, so all in ink reads "current ink, others faint"); the auto-advance bar; arrows */
-html body [class~='AppVideoCtn'] div:has(> video) > div:has(> span),
-html body [class~='AppVideoCtn'] div:has(> video) > div:has(> span) * { color: var(--nier-paper-hi) !important; }
-html body [class~='contenthubmaincarousel'] > div > .Panel:not([role]) > div { background: var(--nier-ink) !important; border-radius: 0 !important; }
-html body [style*="--auto-advance-ratio"] {
+html:where(:not(.GamepadMode)) body [class~='AppVideoCtn'] div:has(> video) > div:has(> span),
+html:where(:not(.GamepadMode)) body [class~='AppVideoCtn'] div:has(> video) > div:has(> span) * { color: var(--nier-paper-hi) !important; }
+html:where(:not(.GamepadMode)) body [class~='contenthubmaincarousel'] > div > .Panel:not([role]) > div { background: var(--nier-ink) !important; border-radius: 0 !important; }
+html:where(:not(.GamepadMode)) body [style*="--auto-advance-ratio"] {
   background: linear-gradient(90deg, var(--nier-ink) var(--auto-advance-ratio), var(--nier-strip) var(--auto-advance-ratio)) !important;
 }
-html body [class~='contenthubmaincarousel'] button:has(> svg[class~='SVGIcon_CutArrow']) { opacity: 1 !important; background: transparent !important; }
-html body [class~='contenthubmaincarousel'] button:has(> svg[class~='SVGIcon_CutArrow']):hover { background: var(--nier-strip) !important; }
-html body [class~='contenthubmaincarousel'] img { box-shadow: none !important; }
+html:where(:not(.GamepadMode)) body [class~='contenthubmaincarousel'] button:has(> svg[class~='SVGIcon_CutArrow']) { opacity: 1 !important; background: transparent !important; }
+html:where(:not(.GamepadMode)) body [class~='contenthubmaincarousel'] button:has(> svg[class~='SVGIcon_CutArrow']):hover { background: var(--nier-strip) !important; }
+html:where(:not(.GamepadMode)) body [class~='contenthubmaincarousel'] img { box-shadow: none !important; }
 /* stroke-drawn SVG icons (the check box tick) stay open; their stroke follows the text */
-html body :is(div, span, button, a, th) svg :is(path, circle, ellipse, rect, polygon, polyline, line)[fill="none"] { fill: none !important; }
-html body svg[class*='SVGIcon_'] [stroke^="url"] { stroke: currentColor !important; }
+html:where(:not(.GamepadMode)) body :is(div, span, button, a, th) svg :is(path, circle, ellipse, rect, polygon, polyline, line)[fill="none"] { fill: none !important; }
+html:where(:not(.GamepadMode)) body svg[class*='SVGIcon_'] [stroke^="url"] { stroke: currentColor !important; }
 /* white-stroked arrows (the reviews' "Show graph" chevrons: polylines stroked #ffffff) */
-html body svg :is(path, circle, ellipse, rect, polygon, polyline, line):is([stroke="#ffffff" i], [stroke="#fff" i], [stroke="white" i]) {
+html:where(:not(.GamepadMode)) body svg :is(path, circle, ellipse, rect, polygon, polyline, line):is([stroke="#ffffff" i], [stroke="#fff" i], [stroke="white" i]) {
   stroke: currentColor !important;
 }
-html body div:has(> [class~='DialogCheckbox_Container']) { opacity: 1 !important; }
+html:where(:not(.GamepadMode)) body div:has(> [class~='DialogCheckbox_Container']) { opacity: 1 !important; }
 
 /* React carousels: the side buttons' chevrons were at 10 %: visible, full on hover */
-html body :is(.carousel__back-button, .carousel__next-button) { opacity: 1 !important; }
-html body :is(.carousel__back-button, .carousel__next-button) > svg { opacity: 0.55 !important; }
-html body :is(.carousel__back-button, .carousel__next-button):hover > svg { opacity: 1 !important; }
+html:where(:not(.GamepadMode)) body :is(.carousel__back-button, .carousel__next-button) { opacity: 1 !important; }
+html:where(:not(.GamepadMode)) body :is(.carousel__back-button, .carousel__next-button) > svg { opacity: 0.55 !important; }
+html:where(:not(.GamepadMode)) body :is(.carousel__back-button, .carousel__next-button):hover > svg { opacity: 1 !important; }
 
 /* home "Descuentos y eventos": the capsule labels as ink chips, the discount as the salmon chip */
-html body [data-featuretarget="discounts-and-events"] div:has(> img) > img + div {
+html:where(:not(.GamepadMode)) body [data-featuretarget="discounts-and-events"] div:has(> img) > img + div {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
   border-color: var(--nier-salmon) !important;
 }
-html body [data-featuretarget="discounts-and-events"] [role="link"][aria-label] > div:first-child:has(+ div) {
+html:where(:not(.GamepadMode)) body [data-featuretarget="discounts-and-events"] [role="link"][aria-label] > div:first-child:has(+ div) {
   background: var(--nier-salmon) !important;
   padding: 0 4px !important;
 }
 
 /* item browser (tag, category, genre hubs): the sidebar field fits its column; counts and
    "Mostrar más" readable; the list/grid toggle without the strip blob; item tags framed */
-html body [class~='SaleSectionCtn'] .DialogInput_Wrapper > input.DialogInput { width: 100% !important; box-sizing: border-box !important; }
-html body [class~='SaleSectionCtn'] a[style*="color"] + div,
-html body [class~='SaleSectionCtn'] div:has(> a[style*="color"]) ~ div:last-child { opacity: 1 !important; color: var(--nier-ink-soft) !important; }
-html body button[aria-pressed]:has(> svg) { background: transparent !important; }
-html body button[aria-pressed]:has(> svg) > svg { opacity: 1 !important; }
-html body button[aria-pressed="true"]:has(> svg) { background: var(--nier-ink) !important; color: var(--nier-paper-hi) !important; }
-html body [class~='TagBox'] [class~='WidgetTag'] { box-shadow: inset 0 0 0 1px var(--nier-line) !important; padding: 0 4px !important; }
-html body .bundle_base_discount { background: transparent !important; color: var(--nier-ink-soft) !important; }
+html:where(:not(.GamepadMode)) body [class~='SaleSectionCtn'] .DialogInput_Wrapper > input.DialogInput { width: 100% !important; box-sizing: border-box !important; }
+html:where(:not(.GamepadMode)) body [class~='SaleSectionCtn'] a[style*="color"] + div,
+html:where(:not(.GamepadMode)) body [class~='SaleSectionCtn'] div:has(> a[style*="color"]) ~ div:last-child { opacity: 1 !important; color: var(--nier-ink-soft) !important; }
+html:where(:not(.GamepadMode)) body button[aria-pressed]:has(> svg) { background: transparent !important; }
+html:where(:not(.GamepadMode)) body button[aria-pressed]:has(> svg) > svg { opacity: 1 !important; }
+html:where(:not(.GamepadMode)) body button[aria-pressed="true"]:has(> svg) { background: var(--nier-ink) !important; color: var(--nier-paper-hi) !important; }
+html:where(:not(.GamepadMode)) body [class~='TagBox'] [class~='WidgetTag'] { box-shadow: inset 0 0 0 1px var(--nier-line) !important; padding: 0 4px !important; }
+html:where(:not(.GamepadMode)) body .bundle_base_discount { background: transparent !important; color: var(--nier-ink-soft) !important; }
 
 /* home tab row: inactive tabs in ink-soft, not faded */
-html body .home_tab_button { opacity: 1 !important; }
-html body .home_tab_button:not(.active):not(:hover),
-html body .home_tab_button:not(.active):not(:hover) * { color: var(--nier-ink-soft) !important; }
+html:where(:not(.GamepadMode)) body .home_tab_button { opacity: 1 !important; }
+html:where(:not(.GamepadMode)) body .home_tab_button:not(.active):not(:hover),
+html:where(:not(.GamepadMode)) body .home_tab_button:not(.active):not(:hover) * { color: var(--nier-ink-soft) !important; }
 
 /* section titles: one style, caps-tracked over a thin rule, as in the library */
-html body :is(.home_title, .home_section_title, #discounts_and_events_title, [class~='SaleSectionHeader']) {
+html:where(:not(.GamepadMode)) body :is(.home_title, .home_section_title, #discounts_and_events_title, [class~='SaleSectionHeader']) {
   text-transform: uppercase !important;
   letter-spacing: 0.14em !important;
   font-weight: 400 !important;
 }
-html body :is(.home_title_ctn, .home_section_title, #discounts_and_events_title) {
+html:where(:not(.GamepadMode)) body :is(.home_title_ctn, .home_section_title, #discounts_and_events_title) {
   background: linear-gradient(var(--nier-line), var(--nier-line)) left bottom / 100% 1px no-repeat !important;
   padding-bottom: 4px !important;
 }
-html body [class~='SaleSectionSubtitle'] { opacity: 1 !important; color: var(--nier-ink-soft) !important; }
+html:where(:not(.GamepadMode)) body [class~='SaleSectionSubtitle'] { opacity: 1 !important; color: var(--nier-ink-soft) !important; }
 
 /* store menu: ink words on the paper, the ink bar on the hovered one (no half-width strip) */
-html body [role="navigation"] button:not(:hover):not(form button) { background: transparent !important; }
+html:where(:not(.GamepadMode)) body [role="navigation"] button:not(:hover):not(form button) { background: transparent !important; }
 
 /* search: the sort picker's arrow in ink (cream on the bar) */
-html body #sort_by_trigger::after { filter: brightness(0) opacity(0.7); }
-html body #sort_by_trigger:hover::after { filter: none; }
+html:where(:not(.GamepadMode)) body #sort_by_trigger::after { filter: brightness(0) opacity(0.7); }
+html:where(:not(.GamepadMode)) body #sort_by_trigger:hover::after { filter: none; }
 
 /* search filter rows: the "exclude" squares visible, the hovered row the ink bar */
-html body .tab_filter_control_not img { opacity: 0.5 !important; }
-html body .tab_filter_control_row:hover { background: var(--nier-ink) !important; }
-html body .tab_filter_control_row:hover :is(span, a) { color: var(--nier-paper-hi) !important; text-decoration: none !important; }
-html body .tab_filter_control_row:hover .tab_filter_control_checkbox { box-shadow: inset 0 0 0 1px var(--nier-paper-hi) !important; }
-html body .tab_filter_control_row:hover .tab_filter_control_not img { opacity: 1 !important; filter: grayscale(1) brightness(2.2) sepia(0.25) !important; }
+html:where(:not(.GamepadMode)) body .tab_filter_control_not img { opacity: 0.5 !important; }
+html:where(:not(.GamepadMode)) body .tab_filter_control_row:hover { background: var(--nier-ink) !important; }
+html:where(:not(.GamepadMode)) body .tab_filter_control_row:hover :is(span, a) { color: var(--nier-paper-hi) !important; text-decoration: none !important; }
+html:where(:not(.GamepadMode)) body .tab_filter_control_row:hover .tab_filter_control_checkbox { box-shadow: inset 0 0 0 1px var(--nier-paper-hi) !important; }
+html:where(:not(.GamepadMode)) body .tab_filter_control_row:hover .tab_filter_control_not img { opacity: 1 !important; filter: grayscale(1) brightness(2.2) sepia(0.25) !important; }
 
 /* /explore/new/: the capsule slider's track, handle and end buttons */
-html body .slider_ctn .slider { background: linear-gradient(var(--nier-line), var(--nier-line)) center / 100% 1px no-repeat !important; }
-html body .slider_ctn .handle { background: var(--nier-ink) !important; }
-html body .slider_ctn :is(.slider_left, .slider_right) { background: var(--nier-strip) !important; }
-html body .slider_ctn :is(.slider_left, .slider_right):hover { background: var(--nier-ink) !important; }
-html body .slider_ctn :is(.slider_left, .slider_right):hover > span { filter: grayscale(1) brightness(2.2) sepia(0.25) !important; }
+html:where(:not(.GamepadMode)) body .slider_ctn .slider { background: linear-gradient(var(--nier-line), var(--nier-line)) center / 100% 1px no-repeat !important; }
+html:where(:not(.GamepadMode)) body .slider_ctn .handle { background: var(--nier-ink) !important; }
+html:where(:not(.GamepadMode)) body .slider_ctn :is(.slider_left, .slider_right) { background: var(--nier-strip) !important; }
+html:where(:not(.GamepadMode)) body .slider_ctn :is(.slider_left, .slider_right):hover { background: var(--nier-ink) !important; }
+html:where(:not(.GamepadMode)) body .slider_ctn :is(.slider_left, .slider_right):hover > span { filter: grayscale(1) brightness(2.2) sepia(0.25) !important; }
 
 /* reviews: Steam's grey rules between cards, and the small picture icons in the vote buttons
    (white in the client), in ink; cream on the hovered button */
-html body [data-featuretarget="appreviews"] * { border-color: var(--nier-line) !important; }
-html body [data-featuretarget="appreviews"] button img { filter: brightness(0) opacity(0.7); }
-html body [data-featuretarget="appreviews"] button:hover img { filter: brightness(0) invert(0.92) sepia(0.2); }
+html:where(:not(.GamepadMode)) body [data-featuretarget="appreviews"] * { border-color: var(--nier-line) !important; }
+html:where(:not(.GamepadMode)) body [data-featuretarget="appreviews"] button img { filter: brightness(0) opacity(0.7); }
+html:where(:not(.GamepadMode)) body [data-featuretarget="appreviews"] button:hover img { filter: brightness(0) invert(0.92) sepia(0.2); }
 
 /* ==========================================================================
    design pass: titles as in the game (the client's pass 3), film as art
@@ -1031,7 +1037,7 @@ html body [data-featuretarget="appreviews"] button:hover img { filter: brightnes
 /* page titles, as the client's (collections, Settings, dialogs): ■ TITLE in light caps with the
    game's ghost copy (right and down, ~40 % ink). One per page: the app's name, a content hub's
    name, the specials and charts headings, the old pages' header (/explore/new) */
-html body :is(#appHubAppName, div[class~='ContentHubTitle'], [class~='SaleBackground'] h1,
+html:where(:not(.GamepadMode)) body :is(#appHubAppName, div[class~='ContentHubTitle'], [class~='SaleBackground'] h1,
   [class~='SteamChartsShell'] h1, h2.pageheader) {
   color: var(--nier-title) !important;
   font-weight: 400 !important;
@@ -1039,7 +1045,7 @@ html body :is(#appHubAppName, div[class~='ContentHubTitle'], [class~='SaleBackgr
   text-transform: uppercase !important;
   text-shadow: var(--nier-title-ghost, 0.14em 0.12em 0 rgba(74, 71, 64, 0.38)) !important;
 }
-html body :is(#appHubAppName, div[class~='ContentHubTitle'], [class~='SaleBackground'] h1,
+html:where(:not(.GamepadMode)) body :is(#appHubAppName, div[class~='ContentHubTitle'], [class~='SaleBackground'] h1,
   [class~='SteamChartsShell'] h1, h2.pageheader)::before {
   content: "";
   display: inline-block;
@@ -1050,12 +1056,12 @@ html body :is(#appHubAppName, div[class~='ContentHubTitle'], [class~='SaleBackgr
   background: var(--nier-ink) !important;
 }
 /* Steam's 800-weight posters, at a size light caps carry */
-html body :is(div[class~='ContentHubTitle'], [class~='SaleBackground'] h1) { font-size: 44px !important; line-height: 1.25 !important; }
-html body :is([class~='SteamChartsShell'] h1, h2.pageheader) { font-size: 30px !important; }
-html body #appHubAppName { font-size: 24px !important; padding-bottom: 0.14em; }
+html:where(:not(.GamepadMode)) body :is(div[class~='ContentHubTitle'], [class~='SaleBackground'] h1) { font-size: 44px !important; line-height: 1.25 !important; }
+html:where(:not(.GamepadMode)) body :is([class~='SteamChartsShell'] h1, h2.pageheader) { font-size: 30px !important; }
+html:where(:not(.GamepadMode)) body #appHubAppName { font-size: 24px !important; padding-bottom: 0.14em; }
 
 /* section titles: the ■ the library's shelves, the dialogs' and the game page's headings carry */
-html body :is(.home_title, .home_section_title, #discounts_and_events_title, div[class~='SaleSectionHeader'],
+html:where(:not(.GamepadMode)) body :is(.home_title, .home_section_title, #discounts_and_events_title, div[class~='SaleSectionHeader'],
   .leftcol :is(h2.gradientbg, .game_area_description > h2:not(.bb_tag), .early_access_announcements h2, .game_page_autocollapse > h2))::before {
   content: "";
   display: inline-block;
@@ -1069,14 +1075,14 @@ html body :is(.home_title, .home_section_title, #discounts_and_events_title, div
 }
 /* the events heading spreads its parts (space-between): the ■ and the title stay together on the
    left, "See all" keeps the right */
-html body .leftcol .early_access_announcements h2 { justify-content: flex-start !important; }
-html body .leftcol .early_access_announcements h2 > a { margin-left: auto !important; }
+html:where(:not(.GamepadMode)) body .leftcol .early_access_announcements h2 { justify-content: flex-start !important; }
+html:where(:not(.GamepadMode)) body .leftcol .early_access_announcements h2 > a { margin-left: auto !important; }
 /* "Explora tu lista de descubrimientos" and the like: light, as every title */
-html body [class~='WidgetHeaderCtn'] div { font-weight: 400 !important; }
+html:where(:not(.GamepadMode)) body [class~='WidgetHeaderCtn'] div { font-weight: 400 !important; }
 
 /* app page, right column: its block names (Languages, Awards, Points Shop items, popular tags,
    "You may also like") as quiet captions, as the review rows' labels above them */
-html body .rightcol :is(.block_title, .glance_tags_label, .block.heading) {
+html:where(:not(.GamepadMode)) body .rightcol :is(.block_title, .glance_tags_label, .block.heading) {
   font-size: 11px !important;
   text-transform: uppercase;
   letter-spacing: 0.14em !important;
@@ -1086,14 +1092,14 @@ html body .rightcol :is(.block_title, .glance_tags_label, .block.heading) {
 /* film is game art too: the art filter, as on pictures (the app page's trailer and the animated
    pictures in descriptions, content-hub trailers, the tab preview, Points movies) and the players
    events embed (YouTube); Steam's own frames (sign-in) stay as they are */
-html body video,
-html body iframe:not([src*="steampowered.com"]):not([src*="steamcommunity.com"]):not([src*="steamstatic.com"]) {
+html:where(:not(.GamepadMode)) body video,
+html:where(:not(.GamepadMode)) body iframe:not([src*="steampowered.com"]):not([src*="steamcommunity.com"]):not([src*="steamstatic.com"]) {
   filter: var(--nier-art-filter, none) !important;
 }
 
 /* content hubs: the featured game's art behind the title, faint as the charts' hero and fading
    at its foot, so the title and the tabs sit on the paper */
-html body [class~='ContentHubSalePage'] [class~='SaleCustomCSS'] > div[style*="background-image"][style*="/store_item_assets/"] {
+html:where(:not(.GamepadMode)) body [class~='ContentHubSalePage'] [class~='SaleCustomCSS'] > div[style*="background-image"][style*="/store_item_assets/"] {
   opacity: 0.22 !important;
   -webkit-mask-image: linear-gradient(#000 45%, transparent);
 }
