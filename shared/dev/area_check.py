@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Check that an area branch only changes its own folder (run by .github/workflows/combine.yml).
+"""Check that an area branch only changes its own folder (run by .github/workflows/combine.yml
+and .github/workflows/beta.yml).
 
     python3 shared/dev/area_check.py AREA [BASE]     # BASE defaults to origin/main
 
@@ -11,6 +12,11 @@ Each long-lived branch owns one area of the repo (shared/docs/DEVELOPMENT.md):
     shared      shared/** and everything outside the three folders above
                 (README.md, LICENSE, .gitignore, .github/**, screenshots/, ...)
 
+The beta lane (.github/workflows/beta.yml) has two more branches, each limited to its theme:
+
+    beta-bigpicture  bigpicture/**
+    beta-desktop     desktop/**
+
 It lists `git diff --name-only --no-renames BASE...HEAD` (what HEAD changed since it last met
 BASE; --no-renames so a move lists both its old and its new path) and exits 1 naming every
 path outside AREA, 0 when there is none.
@@ -19,7 +25,9 @@ import subprocess
 import sys
 
 FOLDERS = {"bigpicture": "bigpicture", "desktop": "desktop", "audio": "audio"}
-AREAS = tuple(FOLDERS) + ("shared",)
+# beta branches: they may only change the folder of the area they stand in for
+BETA = {"beta-bigpicture": "bigpicture", "beta-desktop": "desktop"}
+AREAS = tuple(FOLDERS) + ("shared",) + tuple(BETA)
 
 
 def owner(path):
@@ -34,7 +42,8 @@ def outside(area, paths):
     """The paths among `paths` that `area` does not own."""
     if area not in AREAS:
         raise ValueError(f"unknown area {area!r} (expected one of {', '.join(AREAS)})")
-    return [p for p in paths if owner(p) != area]
+    own = BETA.get(area, area)
+    return [p for p in paths if owner(p) != own]
 
 
 def changed_paths(base, head="HEAD"):

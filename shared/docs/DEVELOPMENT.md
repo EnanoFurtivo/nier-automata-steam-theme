@@ -40,7 +40,8 @@ folder:
 | `audio` | `audio/**` |
 | `shared` | `shared/**` and everything outside the three folders above: `README.md`, `LICENSE`, `.gitignore`, `.github/**`, `screenshots/`, ... |
 
-Nobody pushes `main`. A push to an area branch runs `.github/workflows/combine.yml`, which:
+Nobody pushes `main` (the one exception is the coordinator promoting a beta branch, below). A
+push to an area branch runs `.github/workflows/combine.yml`, which:
 
 1. fails if the branch changed paths outside its area (`shared/dev/area_check.py`:
    `git diff --name-only --no-renames origin/main...HEAD`);
@@ -68,3 +69,33 @@ runs is the copy in the pushed branch, so keep area branches merged with `origin
 Before every push, locally, still mandatory: rebuild the theme you touched, run the offline
 tests, and `python3 -m shared.dev.tools.privacy_check` (CI cannot check your personal data:
 the denylist only exists on your machine).
+
+## Beta lane
+
+The Steam beta client moved Steam's UI from webpack to Vite and every class hash changed, so
+the fixes it needs live apart from `main`, on two more long-lived branches:
+
+| Branch | Pushed by | May change |
+|---|---|---|
+| `beta-bigpicture` | the Big Picture beta session | `bigpicture/**` |
+| `beta-desktop` | the desktop beta session | `desktop/**` |
+
+`.github/workflows/beta.yml` does two things and never merges anything into `main`:
+
+- **main flows into beta automatically.** Whenever `main` moves (a push to `main`, or
+  `combine.yml` finishing a merge), it merges `origin/main` into each beta branch with `--no-ff`
+  as `github-actions[bot]` and pushes it. On a conflict that branch is left untouched and its
+  run fails with the conflicting files in the run summary; the beta session resolves it by
+  merging `origin/main` itself (a generated `css/` file: take either side, then rebuild). The
+  other beta branch is merged regardless. Pull before you push: the bot may have added a merge.
+- **A push to a beta branch is checked:** it may only change its theme's folder
+  (`area_check.py beta-<theme>`, merges from `main` don't count), plus the privacy check, the
+  offline tests, `package.py --check` for that theme, and a rebuild with DeckThemes'
+  `beta.json` (the translations CSS Loader uses on the beta client) that must match the
+  committed `css/`. The bot's merges are pushed with the workflow token, which starts no
+  checks: the next session push checks the merged branch.
+
+Promotion into `main` is manual, by the coordinator only (merge the beta branch into `main` and
+push). A fix that is known to be safe on the stable client too doesn't have to wait for that:
+push it to the normal area branch (`bigpicture` or `desktop`) and it reaches `main` now, and
+the beta branches with the next sync.

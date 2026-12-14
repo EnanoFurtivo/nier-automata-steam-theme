@@ -1,0 +1,176 @@
+# The beta lane (shared/docs/DEVELOPMENT.md, "Beta lane").
+#
+# beta-bigpicture and beta-desktop are long-lived branches: main plus the fixes one theme needs
+# for the Steam beta client. Two jobs, never a merge into main (the coordinator promotes a beta
+# branch into main by hand):
+#
+#   sync    main moved (a push to main, or combine.yml finished merging an area branch, since
+#           its push with GITHUB_TOKEN starts no push workflows) or a manual run: merge
+#           origin/main into each beta branch (--no-ff) and push it. A conflict leaves that
+#           branch untouched and fails only its own matrix leg, with the conflicting files in
+#           the run summary.
+#   checks  a push to a beta branch: it only changes its theme's folder, plus the privacy
+#           check, the offline tests, that theme's store package and its build reproducibility.
+name: Beta lane
+
+on:
+  push:
+    branches: [main, "beta-*"]
+  workflow_run:
+    workflows: [Combine areas into main]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Syncs go one at a time (group beta-sync): an in-progress run is never cancelled
+# (cancel-in-progress defaults to false) and `queue: max` keeps up to 100 waiting in order
+# instead of replacing the pending one. Checks queue the same way, per beta branch.
+concurrency:
+  group: ${{ github.event_name == 'push' && startsWith(github.ref_name, 'beta-') && format('beta-checks-{0}', github.ref_name) || 'beta-sync' }}
+  queue: max
+
+jobs:
+  sync:
+    name: Merge main into ${{ matrix.branch }}
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'push' && github.ref_name == 'main') ||
+      (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false   # a conflict on one beta branch does not stop the other
+      matrix:
+        branch: [beta-bigpicture, beta-desktop]
+    env:
+      BRANCH: ${{ matrix.branch }}
+    steps:
+      - name: Check out (full history)
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Merge origin/main into the beta branch (--no-ff) and push it
+        # Never forced. If the branch moves between the fetch and the push (a session pushed),
+        # the push is refused and the merge is redone on the new tip, up to three times.
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            if ! git fetch -q origin "+refs/heads/main:refs/remotes/origin/main" \
+                                     "+refs/heads/$BRANCH:refs/remotes/origin/$BRANCH"; then
+              echo "::error::could not fetch main and $BRANCH (does the branch exist?)"
+              exit 1
+            fi
+            main=$(git rev-parse --short origin/main)
+            tip=$(git rev-parse --short "origin/$BRANCH")
+            git checkout -q -B "$BRANCH" "origin/$BRANCH"
+            if git merge-base --is-ancestor origin/main HEAD; then
+              echo "::notice::$BRANCH ($tip) already contains main ($main): nothing to merge"
+              exit 0
+            fi
+            if ! git merge -q --no-ff --no-edit -m "Merge main ($main) into $BRANCH" origin/main; then
+              conflicts=$(git diff --name-only --diff-filter=U)
+              git merge --abort 2>/dev/null || git reset -q --hard
+              {
+                echo "### $BRANCH: merging main ($main) failed"
+                echo
+                echo "Nothing was pushed: \`$BRANCH\` stays at \`$tip\`."
+                if [ -n "$conflicts" ]; then
+                  echo "Conflicting files:"
+                  echo
+                  printf '%s\n' "$conflicts" | sed 's/.*/- `&`/'
+                fi
+                echo
+                echo "Resolve it by hand on the beta branch (a generated css/ file: take either side, then rebuild):"
+                echo
+                echo '```sh'
+                echo "git fetch origin && git switch $BRANCH && git pull --ff-only"
+                echo "git merge origin/main      # fix the files, rebuild the theme, run the checks"
+                echo "git commit && git push origin $BRANCH"
+                echo '```'
+              } >> "$GITHUB_STEP_SUMMARY"
+              if [ -n "$conflicts" ]; then
+                echo "::error title=$BRANCH conflicts with main::main ($main) does not merge into $BRANCH ($tip), branch left untouched. Conflicting files: $(printf '%s\n' "$conflicts" | paste -sd ' ')"
+              else
+                echo "::error title=$BRANCH: merge failed::main ($main) could not be merged into $BRANCH ($tip), branch left untouched"
+              fi
+              exit 1
+            fi
+            if git push origin "HEAD:refs/heads/$BRANCH"; then
+              echo "::notice::merged main ($main) into $BRANCH ($tip -> $(git rev-parse --short HEAD))"
+              exit 0
+            fi
+            echo "::warning::push of $BRANCH refused (attempt $attempt): the branch moved, merging again"
+          done
+          echo "::error::$BRANCH kept moving: main ($main) not merged after 3 attempts, run the workflow again"
+          exit 1
+
+  checks:
+    name: Checks on ${{ github.ref_name }}
+    if: github.event_name == 'push' && startsWith(github.ref_name, 'beta-')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BRANCH: ${{ github.ref_name }}
+      # CSS Loader fetches this file instead of stable.json while the Steam beta is active
+      TRANSLATIONS_URL: https://api.deckthemes.com/beta.json
+    steps:
+      - name: Check out the pushed commit (full history)
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Install Pillow (gallery tests)
+        id: setup
+        run: python -m pip install --quiet pillow
+
+      # Every check runs even if an earlier one failed, so one push reports all of them.
+      - name: "1. The branch only changes its theme's folder"
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: python shared/dev/area_check.py "$BRANCH" origin/main
+
+      - name: "2. Privacy check (generic patterns only: CI has no local denylist)"
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: python -m shared.dev.tools.privacy_check
+
+      - name: "3. Offline tests (no Steam, no local css_translations.json)"
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        env:
+          # the tests that need the translations skip themselves without the file
+          NIER_TRANSLATIONS: /nonexistent/css_translations.json
+        run: python -m unittest $(ls shared/tests/test_*.py | sed 's#/#.#g; s#\.py$##')
+
+      - name: "4. Package the theme (store checks, 10 MiB limits)"
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: python shared/dev/package.py --theme "${BRANCH#beta-}" --check
+
+      - name: "5. The build reproduces the committed CSS (DeckThemes beta.json)"
+        # Same rule as combine.yml for the branch that owns the theme, with the translations
+        # CSS Loader uses on the beta client. No translations (network error): warning, not checked.
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: |
+          theme=${BRANCH#beta-}
+          translations="$RUNNER_TEMP/beta.json"
+          if ! curl -fsSL --retry 3 --max-time 60 -o "$translations" "$TRANSLATIONS_URL"; then
+            echo "::warning::could not download $TRANSLATIONS_URL: build reproducibility not checked"
+            exit 0
+          fi
+          export NIER_TRANSLATIONS="$translations"
+          if python "$theme/dev/build.py" && [ -z "$(git status --porcelain -- "$theme/css")" ]; then
+            echo "$theme: css/ matches a fresh build"
+          else
+            git status --short -- "$theme/css"
+            echo "::error::$theme/css does not match a fresh build with DeckThemes beta.json (or it has unknown class names): rebuild with NIER_TRANSLATIONS=<beta.json> python3 $theme/dev/build.py and push again"
+            exit 1
+          fi
