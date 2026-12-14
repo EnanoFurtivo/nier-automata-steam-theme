@@ -47,15 +47,18 @@ CSS Loader and Steam looks exactly as before.
   `desktoppopup` dialogs and overlays) and the options.
 - `css/`: what CSS Loader injects. **Generated**: do not edit it by hand.
 - `dev/src/`: the CSS sources, one per area (`base`, `controls`, `shell`, `library`,
-  `gamepage`, `friends`, `menus`, `dialogs`, and `opt/` for the options), written with CSS
-  Loader's readable class names (`steamdesktop_TitleBar`, `gamelistentry_Selected`, ...).
+  `gamepage`, `friends`, `menus`, `dialogs`, `opt/` for the options and `store/` for the store
+  pages), written with CSS Loader's readable class names (`steamdesktop_TitleBar`,
+  `gamelistentry_Selected`, ...).
 - `fonts/`, `art/`, `LICENSE`: committed symlinks to the repository's `shared/fonts`,
   `shared/art` and root `LICENSE`, so the folder works on its own as
   `/themes_custom/NieR-Automata%20Desktop/…`; the store package holds the real files.
 - `dev/build.py`: checks every class name against CSS Loader's `css_translations.json` and
   writes `css/`, through the repository's shared engine (`shared/dev/build.py`).
-- `dev/store_fonts.py`: inlines Latin subsets of the fonts and the backdrop art for the store
-  pages (`dev/src/generated/store-assets.css`).
+- `dev/store/store_fonts.py`: inlines Latin subsets of the fonts and the backdrop art for the
+  store pages (`dev/src/store/generated/store-assets.css`). The store's sources
+  (`dev/src/store/`), output (`css/store/`) and tools (`dev/store/`) belong to the
+  `storepages-desktop` branch.
 
 From the repository root:
 

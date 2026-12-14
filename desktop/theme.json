@@ -46,10 +46,10 @@
       "desktoppopup",
       "desktop"
     ],
-    "css/generated/store-assets.css": [
+    "css/store/generated/store-assets.css": [
       "storepages"
     ],
-    "css/store.css": [
+    "css/store/store.css": [
       "storepages"
     ]
   },

@@ -1,23 +1,24 @@
 # Combine the area branches into main (shared/docs/DEVELOPMENT.md).
 #
-# Each long-lived branch owns one area: bigpicture -> bigpicture/**, desktop -> desktop/**,
-# audio -> audio/**, shared -> shared/** and everything outside those three folders. A push to
-# one of them merges it into main here, after checking it stayed inside its area and that the
-# merged tree passes the privacy check, the offline tests and both store packages. Only the
-# last step writes to GitHub: if anything fails before it, main is left as it was and the run
-# fails.
+# Each long-lived branch owns one area: bigpicture -> bigpicture/**, desktop -> desktop/**
+# (each minus its store paths), storepages-bigpicture / storepages-desktop -> that theme's
+# dev/src/store/**, css/store/** and dev/store/**, audio -> audio/**, shared -> shared/** and
+# everything outside those folders (shared/dev/area_check.py). A push to one of them merges it
+# into main here, after checking it stayed inside its area and that the merged tree passes the
+# privacy check, the offline tests and both store packages. Only the last step writes to
+# GitHub: if anything fails before it, main is left as it was and the run fails.
 name: Combine areas into main
 
 on:
   push:
-    branches: [bigpicture, desktop, shared, audio]
+    branches: [bigpicture, desktop, storepages-bigpicture, storepages-desktop, shared, audio]
   workflow_dispatch:
     inputs:
       area:
         description: Area branch to merge into main
         required: true
         type: choice
-        options: [bigpicture, desktop, shared, audio]
+        options: [bigpicture, desktop, storepages-bigpicture, storepages-desktop, shared, audio]
 
 permissions:
   contents: write
@@ -84,9 +85,11 @@ jobs:
       - name: "3d. Builds reproduce the committed CSS (DeckThemes stable.json)"
         # A fresh build with the store's current class translations must match each theme's
         # committed css/. The translations can move ahead of the copy CSS Loader keeps locally,
-        # so only the branch that owns the theme is held to it (it is the only one that can
-        # rebuild that css/); for the other areas a mismatch is a warning. No translations
-        # (network error): warning, not checked.
+        # so a branch is only held to the output paths it owns (it is the only one that can
+        # rebuild them: a theme branch its css/ minus css/store/, a store branch css/store/);
+        # a mismatch elsewhere is a warning naming the owner. Class names missing from the
+        # translations fail both branches of that theme. No translations (network error):
+        # warning, not checked.
         run: |
           stable="$RUNNER_TEMP/stable.json"
           if ! curl -fsSL --retry 3 --max-time 60 -o "$stable" https://api.deckthemes.com/stable.json; then
@@ -94,18 +97,32 @@ jobs:
             exit 0
           fi
           export NIER_TRANSLATIONS="$stable"
+          changed="$RUNNER_TEMP/changed.tsv"
           status=0
           for theme in bigpicture desktop; do
-            if python "$theme/dev/build.py" && [ -z "$(git status --porcelain -- "$theme/css")" ]; then
+            built=ok
+            python "$theme/dev/build.py" || built=failed
+            git -c core.quotepath=off status --porcelain=v1 --untracked-files=all -- "$theme/css" \
+              | cut -c4- | python shared/dev/area_check.py --owners > "$changed"
+            if [ "$built" = ok ] && [ ! -s "$changed" ]; then
               echo "$theme: css/ matches a fresh build"
-            else
-              git status --short -- "$theme/css"
-              msg="$theme/css does not match a fresh build with DeckThemes stable.json (or it has unknown class names)"
-              if [ "$theme" = "$AREA" ]; then
+            fi
+            while IFS=$'\t' read -r owner path; do
+              msg="$path does not match a fresh build with DeckThemes stable.json"
+              if [ "$owner" = "$AREA" ]; then
                 echo "::error::$msg: rebuild with python3 $theme/dev/build.py (NIER_TRANSLATIONS=<stable.json> if CSS Loader's copy is older) and push again"
                 status=1
               else
-                echo "::warning::$msg: the $theme branch has to rebuild"
+                echo "::warning::$msg: the $owner branch has to rebuild"
+              fi
+            done < "$changed"
+            if [ "$built" = failed ]; then
+              msg="$theme/dev/build.py found class names that are not in DeckThemes stable.json (listed above)"
+              if [ "$AREA" = "$theme" ] || [ "$AREA" = "storepages-$theme" ]; then
+                echo "::error::$msg"
+                status=1
+              else
+                echo "::warning::$msg: the $theme branches have to fix them"
               fi
             fi
             git checkout -q -- "$theme/css"
