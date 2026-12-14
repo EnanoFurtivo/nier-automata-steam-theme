@@ -72,6 +72,16 @@
 }
 .appactionbutton_PlayButton::after,
 .appactionbutton_PlayButton.gpfocus::after { content: none !important; display: none !important; }
+.appactionbutton_ShutdownAppButton {
+  background: var(--nier-strip) !important;
+  border-radius: 0 !important;
+}
+.appactionbutton_ShutdownAppButton svg { fill: var(--nier-ink) !important; color: var(--nier-ink) !important; }
+.appactionbutton_ShutdownAppButton svg :is(circle, polyline) { stroke: var(--nier-ink) !important; }
+.appactionbutton_ShutdownAppButton.gpfocus { background: var(--nier-ink) !important; box-shadow: var(--nier-shadow) !important; }
+.appactionbutton_ShutdownAppButton.gpfocus.appactionbutton_ForceShutdownButton { background: var(--nier-red) !important; }
+.appactionbutton_ShutdownAppButton.gpfocus svg { fill: var(--nier-paper-hi) !important; color: var(--nier-paper-hi) !important; }
+.appactionbutton_ShutdownAppButton.gpfocus svg :is(circle, polyline) { stroke: var(--nier-paper-hi) !important; }
 .appdetailsplaysection_PlayBarLabel {
   color: var(--nier-ink-soft) !important;
   font-size: 12px !important;
