@@ -77,6 +77,8 @@
 .gamelistentry_Container.gamelistentry_Uninstalled { color: var(--nier-ink-soft) !important; }
 .gamelistentry_Container.gamelistentry_Uninstalled .gamelistentry_GameListEntryName { opacity: 0.72; }
 .gamelistentry_Container.gamelistentry_Uninstalled:is(:hover, .gamelistentry_Selected) .gamelistentry_GameListEntryName { opacity: 1; }
+._WUhuT09I_GameListEntryLabels,
+._WUhuT09I_GameListEntryLabels * { font-weight: 400 !important; }
 .gamelistentry_DownloadProgress { color: var(--nier-salmon-ink) !important; }
 .gamelistentry_Container:is(:hover, .gamelistentry_Selected, .gpfocus, .gamelistentry_HasContextMenuOpen) .gamelistentry_DownloadProgress { color: var(--nier-salmon) !important; }
 .gamelistentry_Running .gamelistentry_GameListEntryName::after {

@@ -95,6 +95,9 @@
 .gamelistentry_Container.gamelistentry_Uninstalled { color: var(--nier-ink-soft) !important; }
 .gamelistentry_Container.gamelistentry_Uninstalled .gamelistentry_GameListEntryName { opacity: 0.72; }
 .gamelistentry_Container.gamelistentry_Uninstalled:is(:hover, .gamelistentry_Selected) .gamelistentry_GameListEntryName { opacity: 1; }
+/* a row with a download status drops to weight 300 and reads paler than its neighbours */
+._WUhuT09I_GameListEntryLabels,
+._WUhuT09I_GameListEntryLabels * { font-weight: 400 !important; }
 /* "Update Queued" / "Update Paused": salmon text on the paper can't be read, so a deep salmon;
    the light one only on the ink bar */
 .gamelistentry_DownloadProgress { color: var(--nier-salmon-ink) !important; }
