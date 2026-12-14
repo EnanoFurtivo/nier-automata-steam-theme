@@ -1,0 +1,49 @@
+name: Feature request
+description: A screen, plugin or option the themes should cover or do differently.
+labels: [enhancement]
+body:
+  - type: dropdown
+    id: theme
+    attributes:
+      label: Theme
+      options:
+        - NieR:Automata (game mode / Big Picture)
+        - NieR:Automata Desktop (desktop client)
+        - Both
+    validations:
+      required: true
+
+  - type: input
+    id: where
+    attributes:
+      label: Screen or element
+      placeholder: e.g. the Downloads page, a Decky plugin's panel, the store's wishlist
+    validations:
+      required: true
+
+  - type: textarea
+    id: idea
+    attributes:
+      label: What you would like
+      description: >-
+        How it looks now and how it should look. References to the NieR:Automata menus are
+        welcome; the themes recreate them in CSS and never ship game assets.
+    validations:
+      required: true
+
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: >-
+        Optional. Before you upload, crop or cover any personal data: account and persona
+        names, avatars, friends' names, Steam IDs, e-mail addresses, and paths or host names
+        that contain your user name.
+
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: My screenshots and text show no personal data.
+          required: true
