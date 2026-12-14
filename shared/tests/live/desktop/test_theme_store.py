@@ -38,6 +38,8 @@ from pathlib import Path
 from shared.tests.live.desktop import driver as desktop
 from shared.tests.live.desktop.contract import DesktopCase, INK, INK_SOFT, PAPER_HI, close_to
 
+SALMON = "#bb9a7e"                                     # --nier-salmon: the discount chip
+
 PAPER_LT = "#e0dac1"                                   # base.css --nier-paper-lt: input fields
 
 cdp = desktop.cdp
@@ -121,8 +123,11 @@ ROW_TEXT_JS = r"""((sel, i) => {
   const row = els[i]; if (!row) return null;
   return [row, ...row.querySelectorAll('*')].filter(e => e.checkVisibility({opacityProperty: true}) &&
       [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()))
-    .map(e => [(typeof e.className === 'string' && e.className ? e.className : e.tagName).slice(0, 50),
-               getComputedStyle(e).color]);
+    .map(e => { let b = e, bg = null;                // the chip the text sits on, if any, inside the row
+      while (b && b !== row) { const c = getComputedStyle(b).backgroundColor;
+        if (!/rgba\(.*, 0\)$|^transparent$/.test(c)) { bg = c; break; } b = b.parentElement; }
+      return [(typeof e.className === 'string' && e.className ? e.className : e.tagName).slice(0, 50),
+              getComputedStyle(e).color, bg]; });
 })(%s, %d)"""
 # computed colour of every visible element matching a selector (anywhere on the page)
 COLOURS_JS = r"""((sel) => [...document.querySelectorAll(sel)]
@@ -301,16 +306,19 @@ class StoreCase(DesktopCase):
 
     def show_store(self):
         """The store shown in the main window, on this class's page."""
+        if self.store.exists() and not desktop.visible(self.store):
+            desktop.navigate("/browser/", wait=1.0)    # alive but hidden: shown again, no load
         if self.store.exists() and desktop.visible(self.store):
             self._href = self.store.eval("location.href")
             self._scroll = self.store.eval("scrollY")
         else:
-            if self.store.exists():                    # alive but hidden: back to this URL after
-                self._href = self.store.eval("location.href")
-            with store_load():
-                desktop.open_store()
-                desktop.wait_for(self.store, "document.readyState === 'complete' && document.visibilityState === 'visible'", 20)
+            with store_load():                         # straight to this class's page: one load
+                desktop.open_store(self.url or STORE_URL)
+                desktop.wait_for(self.store, "document.readyState === 'complete'", 30)
                 check_status(self.store)
+            if not desktop.visible(self.store):        # loaded behind the library: show it
+                desktop.navigate("/browser/", wait=1.0)
+            desktop.wait_for(self.store, "document.visibilityState === 'visible'", 10)
             self._href = self._href or self.store.eval("location.href")
             self._scroll = 0
         if not self.store.eval("getComputedStyle(document.documentElement).getPropertyValue('--nier-paper').trim()"):
@@ -358,8 +366,14 @@ class StoreCase(DesktopCase):
         self.assertIsNotNone(st, f"{what}: no hay un elemento visible")
         self.assertTrue(close_to(st["bg"], INK), f"{what}: la fila no es la barra de tinta: {st}")
         texts = self.store.eval(ROW_TEXT_JS % (json.dumps(sel), index)) or []
-        pale = [t for t in texts if not close_to(t[1], PAPER_HI)]
+        # on the bar the text is cream; on a chip of its own it is the salmon discount chip with
+        # its ink figure (store.css keeps it: cream on salmon is 2:1)
+        on_bar = [t for t in texts if not t[2] or close_to(t[2], INK)]
+        on_chip = [t for t in texts if t[2] and not close_to(t[2], INK)]
+        pale = [t[:2] for t in on_bar if not close_to(t[1], PAPER_HI)]
         self.assertEqual(pale, [], f"{what}: texto que no es crema sobre la barra: {pale[:6]}")
+        chips = [t for t in on_chip if not (close_to(t[2], SALMON) and close_to(t[1], INK))]
+        self.assertEqual(chips, [], f"{what}: chip sobre la barra que no es salmón con tinta: {chips[:6]}")
         return st
 
     def hover_row(self, sel, what, index=0):
