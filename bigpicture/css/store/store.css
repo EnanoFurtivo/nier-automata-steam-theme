@@ -724,7 +724,22 @@ html.GamepadMode body .tab_filter_control_label.gpfocus { filter: grayscale(1) b
 html body :is([data-featuretarget="personal-calendar-home"], [data-featuretarget="discounts-and-events"], [data-featuretarget="discovery-queue-home"]) div.Panel > img[src*="/store_item_assets/"][alt=""] {
   opacity: 1 !important;
 }
-html body video { filter: var(--nier-art-filter, none) !important; }
+html body video,
+html body [data-featuretarget="personal-calendar-home"] :is(img, canvas, [style*="background-image"]) {
+  filter: var(--nier-art-filter, none) !important;
+}
+html.GamepadMode body [data-featuretarget="purchase-options"] .gpfocus:not(button):not(#nier-none) {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  box-shadow: var(--nier-shadow) !important;
+  outline: none !important;
+  border-radius: 0 !important;
+}
+html.GamepadMode body [data-featuretarget="purchase-options"] .gpfocus:not(button):not(#nier-none) :where(*:not(svg, svg *, img)) {
+  color: var(--nier-paper-hi) !important;
+  background-color: transparent !important;
+}
+html.GamepadMode body [data-featuretarget="purchase-options"] .gpfocus:not(button):not(#nier-none) :is(svg, svg path) { fill: var(--nier-paper-hi) !important; }
 html body [data-featuretarget="summary-bar-top"] tbody td > div[class*='Focusable'] > span { box-shadow: none !important; }
 html body [data-featuretarget="purchase-options-dlc"] a > div > span:first-child:not(:only-child) {
   background: var(--nier-ink) !important;
