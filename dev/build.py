@@ -35,9 +35,24 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 THEME = os.path.dirname(HERE)
 SRC = os.path.join(HERE, "src")
 OUT = os.path.join(THEME, "css")
-DEFAULT_TRANSLATIONS = os.path.join(os.path.dirname(THEME), "css_translations.json")
 PREV_NEEDED = os.path.join(HERE, "prev_hash_needed.txt")
 STEAMUI_CSS = os.path.expanduser("~/.local/share/Steam/steamui/css")
+
+
+
+def _default_translations():
+    """css_translations.json: $NIER_TRANSLATIONS, else next to the repo (a checkout inside
+    ~/homebrew/themes), else CSS Loader's own copy in ~/homebrew/themes."""
+    env = os.environ.get("NIER_TRANSLATIONS")
+    if env:
+        return env
+    beside = os.path.join(os.path.dirname(THEME), "css_translations.json")
+    if os.path.isfile(beside):
+        return beside
+    return os.path.expanduser("~/homebrew/themes/css_translations.json")
+
+
+DEFAULT_TRANSLATIONS = _default_translations()
 
 BuildResult = namedtuple("BuildResult", "files used unknown")
 
