@@ -84,6 +84,12 @@
   border-radius: 0 !important;
   box-shadow: var(--nier-shadow) !important;
 }
+.gamelistsearchbar_AdvancedSearchPane .DialogHeader {
+  color: var(--nier-title) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.14em !important;
+  font-weight: 400 !important;
+}
 .gamelistsearchbar_AdvancedSearchPaneContainer::before { background: transparent !important; }
 .appfilterpane_Container { color: var(--nier-ink) !important; }
 .appfilterpane_FilterBucketLabel,
