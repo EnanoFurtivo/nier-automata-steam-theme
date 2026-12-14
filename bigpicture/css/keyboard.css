@@ -34,7 +34,7 @@
   text-transform: uppercase;
   white-space: nowrap;
 }
-.virtualkeyboard_KeyboardKey.virtualkeyboard_KeyboardMetaKeySize { background: var(--nier-strip-hi) !important; }
+.virtualkeyboard_KeyboardMetaKeySize > .virtualkeyboard_KeyboardKey { background: var(--nier-strip-hi) !important; }
 .virtualkeyboard_KeyboardSpacebar {
   position: relative;
   background: var(--nier-strip-hi) !important;
