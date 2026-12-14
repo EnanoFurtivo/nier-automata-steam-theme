@@ -346,6 +346,10 @@ class Tab:
                   deviceScaleFactor=1, mobile=False)
         self.call("Network.enable")
         self.call("Page.enable")
+        # a headless tab never has window focus, so :focus-visible and :focus-within would
+        # never match: pretend it has
+        with contextlib.suppress(cdp.CDPError):
+            self.call("Emulation.setFocusEmulationEnabled", enabled=True)
 
     def offline(self):
         """Nothing leaves this tab: the network is off. (No URL blocking on top: it would also
@@ -746,7 +750,13 @@ def cmd_lint(args):
 
 
 def cmd_classes(args):
-    """Store class names that CSS Loader would rewrite to a client hash."""
+    """What CSS Loader's injection (css_inject.py) would break in the store CSS:
+    - `.Name` anywhere outside comments, Name a client class name: rewritten to a client hash
+      (in a selector it stops matching; in a url() it breaks the address);
+    - `[class~="Name"]` (any of ~= *= ^= |=) in DOUBLE quotes: rewritten the same way when Name is a
+      client name; single quotes are left alone, so every class attribute selector uses them;
+    - any backslash: doubled on the way in, so CSS escapes (content: "\\25B8") break: write the
+      character itself."""
     path = os.environ.get("NIER_TRANSLATIONS",
                           os.path.expanduser("~/homebrew/themes/css_translations.json"))
     with open(path, encoding="utf-8") as fh:
@@ -755,17 +765,25 @@ def cmd_classes(args):
     for v in tr.values():
         names.update(v if isinstance(v, list) else [v])
     bad = 0
+
+    def report(msg):
+        nonlocal bad
+        bad += 1
+        print(msg)
+
     for name, text in theme_css(THEMES[args.theme]):
         if "store" not in name:
             continue
         text = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
-        text = re.sub(r"url\([^)]*\)", "", text)
-        sels = "".join(re.findall(r"([^{};]*)\{", text))
-        for c in sorted(set(re.findall(r"\.(-?[A-Za-z_][\w-]*)", sels))):
+        for c in sorted(set(re.findall(r"\.([_a-zA-Z][\w-]*)", text))):
             if c in names:
-                bad += 1
-                print(f"{name}: .{c} is a CSS Loader name: write [class~=\"{c}\"]")
-    print("no clashes" if not bad else f"{bad} clashes")
+                report(f"{name}: .{c} is a CSS Loader name: write [class~='{c}']")
+        for c in sorted(set(re.findall(r'\[class[*^|~]?="([^"\]]*)"\]', text))):
+            report(f"{name}: [class...=\"{c}\"] in double quotes: use single quotes")
+        for n, line in enumerate(text.splitlines(), 1):
+            if "\\" in line:
+                report(f"{name}: a backslash (CSS Loader doubles it): {line.strip()[:70]}")
+    print("no clashes" if not bad else f"{bad} problems")
     return 1 if bad else 0
 
 
