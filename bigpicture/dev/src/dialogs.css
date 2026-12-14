@@ -149,6 +149,24 @@
 /* a sub menu opens as a second list inside the same frame: its cursor stays in the gap
    between the two lists (the rail outside belongs to the first) */
 .gamepadcontextmenu_contextMenuContents + .gamepadcontextmenu_contextMenuContents .gamepadcontextmenu_contextMenuItem.gpfocus::after { left: -44px !important; }
+/* the Share sheet (a clip or a screenshot › Share): Steam lays a slate panel under its options
+   (ink text unreadable on it), a blue SHARE heading and navy rules. The options sit on the
+   menu's paper like any other menu; heading and "Share to a chat" in ink, rules hairlines */
+.BasicUI ._Dv9iNtff_ShareSheet ._Dv9iNtff_ContainerGamepad {
+  background: transparent !important;
+  color: var(--nier-ink) !important;
+}
+._Dv9iNtff_ShareSheet ._Dv9iNtff_SectionTitle {
+  color: var(--nier-ink) !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.22em;
+}
+._Dv9iNtff_ShareSheet ._Dv9iNtff_ChatLabel {
+  color: var(--nier-ink-soft) !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.14em;
+}
+.BasicUI ._Dv9iNtff_ShareSheet ._Dv9iNtff_ChatDivider { background-color: var(--nier-line) !important; }
 /* destructive options: ink text like the rest (red text on a strip is unreadable); the red
    stays in the small square, and the focused bar is the usual ink one */
 .gamepadcontextmenu_contextMenuItem.gamepadcontextmenu_Destructive::before,
