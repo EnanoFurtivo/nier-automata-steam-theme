@@ -152,17 +152,17 @@ html body :is(.tab_item, .tab_row_item, .search_result_row, .game_area_dlc_row, 
   position: relative;
   overflow: visible !important;   
 }
-html body :is(.tab_item, .tab_row_item, .search_result_row, .game_area_dlc_row):is(:is(:hover, .gpfocus), .focus, :focus-visible) {
+html body :is(.tab_item, .tab_row_item, .search_result_row, .game_area_dlc_row):is(:is(:hover, .gpfocus), .focus:not(.GamepadMode *), :focus-visible) {
   background: var(--nier-ink) !important;
   border-style: solid !important;
   border-width: 0 !important;
   border-image: linear-gradient(var(--nier-ink), var(--nier-ink)) 1 0 / 1px 0 / 3px 0 !important;
 }
 html body :is(.tab_item, .tab_row_item, .search_result_row, .game_area_dlc_row):focus-visible { outline: none !important; }
-html body :is(.tab_item, .tab_row_item, .search_result_row, .game_area_dlc_row):is(:is(:hover, .gpfocus), .focus, :focus-visible) :is(div, span, a, p, b, strong) {
+html body :is(.tab_item, .tab_row_item, .search_result_row, .game_area_dlc_row):is(:is(:hover, .gpfocus), .focus:not(.GamepadMode *), :focus-visible) :is(div, span, a, p, b, strong) {
   color: var(--nier-paper-hi) !important;
 }
-html body :is(.tab_item, .tab_row_item, .search_result_row, .game_area_dlc_row):is(:is(:hover, .gpfocus), .focus, :focus-visible)::before {
+html body :is(.tab_item, .tab_row_item, .search_result_row, .game_area_dlc_row):is(:is(:hover, .gpfocus), .focus:not(.GamepadMode *), :focus-visible)::before {
   content: "" !important;
   position: absolute;
   left: -30px;
@@ -173,7 +173,7 @@ html body :is(.tab_item, .tab_row_item, .search_result_row, .game_area_dlc_row):
   background: var(--nier-cursor) center / 22px 12px no-repeat !important;
   pointer-events: none;
 }
-html body :is(.tab_item, .tab_row_item, .search_result_row, .game_area_dlc_row):is(:is(:hover, .gpfocus), .focus, :focus-visible) :is(.tab_item_name, .tab_item_title, .game_area_dlc_name, .title, [class*='name']) {
+html body :is(.tab_item, .tab_row_item, .search_result_row, .game_area_dlc_row):is(:is(:hover, .gpfocus), .focus:not(.GamepadMode *), :focus-visible) :is(.tab_item_name, .tab_item_title, .game_area_dlc_name, .title, [class*='name']) {
   animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1, var(--nier-glitch-text) var(--nier-glitch-time) steps(1, end) 1;
 }
 html body .home_tab_button,
@@ -268,7 +268,7 @@ html body #global_hover img:not([src*="avatar"]) { filter: grayscale(1) brightne
 html body :is(.game_area_details_specs_ctn .icon img, [class*='ResultIcon'], [class*='CheckIcon']) {
   filter: grayscale(1) brightness(0.5) sepia(0.3);
 }
-html body :is(.tab_item, .tab_row_item, .search_result_row, .game_area_dlc_row):is(:is(:hover, .gpfocus), .focus, :focus-visible) :is(.discount_pct, [class*='discount_pct']) {
+html body :is(.tab_item, .tab_row_item, .search_result_row, .game_area_dlc_row):is(:is(:hover, .gpfocus), .focus:not(.GamepadMode *), :focus-visible) :is(.discount_pct, [class*='discount_pct']) {
   color: var(--nier-ink) !important;
 }
 html body .carousel_thumbs > * {
@@ -398,7 +398,7 @@ html body :is(.game_area_purchase_game, .bundle_contents_preview) {
   box-shadow: none !important;
   border-radius: 0 !important;
 }
-html body :is(.tab_item, .tab_row_item, .search_result_row, .game_area_dlc_row):not(:is(:hover, .gpfocus), .focus, :focus-visible) {
+html body :is(.tab_item, .tab_row_item, .search_result_row, .game_area_dlc_row):not(:is(:hover, .gpfocus), .focus:not(.GamepadMode *), :focus-visible) {
   background: rgba(177, 170, 151, 0.35) !important;
 }
 html body :is(h2.gradientbg, .early_access_announcements h2) {
@@ -793,6 +793,64 @@ html body [class~='AppVideoCtn'] .Panel:has(> video) > :is(div:has(+ video), vid
   text-shadow: 0 0 3px rgba(74, 71, 64, 0.9), 0 1px 2px rgba(74, 71, 64, 0.9) !important;
 }
 html.GamepadMode body [data-featuretarget] h2 { border-top-color: var(--nier-line) !important; }
+html.GamepadMode body :is(.home_title, .home_section_title, [class~='SaleSectionHeader'], [data-featuretarget] [role="heading"], [data-featuretarget="personal-calendar-home"] > div > div:last-child > div > div:first-child > div:only-child > div:first-child:not(:only-child)) {
+  color: var(--nier-ink) !important;
+  font-weight: 400 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.16em !important;
+  text-shadow: none !important;
+}
+html.GamepadMode body :is(.home_title, .home_section_title, [class~='SaleSectionHeader'], [data-featuretarget] [role="heading"], [data-featuretarget="personal-calendar-home"] > div > div:last-child > div > div:first-child > div:only-child > div:first-child:not(:only-child))::before {
+  content: "" !important;
+  display: inline-block;
+  flex: none;
+  align-self: center;
+  width: 8px;
+  height: 8px;
+  margin-right: 12px;
+  vertical-align: 0.12em;
+  background: var(--nier-ink) !important;
+}
+html.GamepadMode body .home_section_title::after {
+  content: "";
+  flex: 1;
+  align-self: center;
+  height: 1px;
+  margin-left: 16px;
+  background: var(--nier-line) !important;
+}
+html.GamepadMode body [class~='ContentHubTitle'],
+html.GamepadMode body [data-featuretarget="gamehighlight-gamepadcarousel"] [role="button"]:first-child > div:only-child > div:nth-child(2):last-child > div:first-child > span:only-child {
+  color: var(--nier-title) !important;
+  font-weight: var(--nier-title-weight) !important;
+  letter-spacing: var(--nier-title-track) !important;
+  text-shadow: var(--nier-title-ghost) !important;
+}
+html.GamepadMode body [data-featuretarget="gamehighlight-gamepadcarousel"] [role="button"]:first-child > div:only-child > div:nth-child(2):last-child > div:first-child > span:only-child {
+  font-size: 20px !important;
+  line-height: 1.3 !important;
+}
+html.GamepadMode body [data-featuretarget="store-menu-v7"] [role="navigation"] {
+  background:
+    linear-gradient(var(--nier-ink), var(--nier-ink)) 0 calc(100% - 6px) / 100% 2px no-repeat,
+    repeating-linear-gradient(90deg, transparent 0 30px, var(--nier-ink) 30px 46px, transparent 46px 78px) 0 calc(100% - 1px) / 100% 6px no-repeat !important;
+}
+html.GamepadMode body :is(.home_tab_button, .home_tabs_row .home_tab):not(.gpfocus) {
+  background: transparent !important;
+  color: var(--nier-ink) !important;
+  box-shadow: inset 0 -3px 0 rgba(74, 71, 64, 0.19) !important;
+}
+html.GamepadMode body :is(.home_tab_button, .home_tabs_row .home_tab):not(.gpfocus) * { color: var(--nier-ink) !important; }
+html.GamepadMode body :is(.home_tab_button, .home_tabs_row .home_tab).active:not(.gpfocus) { box-shadow: inset 0 -3px 0 var(--nier-ink) !important; }
+html.GamepadMode body .tags > span {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+html.GamepadMode body [data-featuretarget="features-section"] :is(summary, details a) > span { background: var(--nier-strip) !important; }
+html.GamepadMode body [class~='WidgetHeaderCtn'] {
+  background: linear-gradient(77deg, var(--nier-paper) 0% 45%, color-mix(in srgb, var(--nier-paper) 80%, transparent) 65%, transparent 88%) !important;
+}
 html.GamepadMode body :focus { outline: none !important; }
 html.GamepadMode body div:empty[style*="left:"][style*="top:"][style*="width:"][style*="height:"] {
   outline: none !important;
