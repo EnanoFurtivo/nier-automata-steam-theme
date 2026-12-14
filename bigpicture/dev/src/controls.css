@@ -507,6 +507,17 @@ svg.controllerconfiguratorsummary_OptedOutControllerImg:not(.controllerconfigura
   margin-top: 10px !important;
 }
 
+/* "Usar disposición de botones de Nintendo" (Configuración › Control, a controller's details):
+   Steam's A/B icon (Layout_AB, _BA and their Nintendo / PlayStation versions) is two white
+   discs with the letter cut out, set as fill attributes the row's currentColor cannot reach.
+   In the row's ink like the other glyphs (cream on the focused bar); the PlayStation pair's
+   grey ○ / ✕ strokes over the discs in the row's background, so they read as cut out too */
+.controllersettings_NintendoSwitchLayoutToggle .gamepaddialog_FieldIcon svg path[fill="white"] { fill: currentColor !important; }
+.controllersettings_NintendoSwitchLayoutToggle .gamepaddialog_FieldIcon svg path[stroke] {
+  fill: none !important;
+  stroke: var(--nier-row-bg) !important;
+}
+
 /* --- (beta client) Steam's new design system, Dec 2026 ------------------------------------
    The rewritten pages of the Steam beta client (achievements first) draw their controls with
    new shared components. Raw beta class names, absent on stable. */

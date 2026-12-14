@@ -26,6 +26,8 @@ and puts the scroll back. Nothing is ever clicked: the pages are opened with loc
 rows are hovered and focused with Tab only. Text is never matched (the store may be in any
 language).
 """
+import contextlib
+import fcntl
 import json
 import os
 import re
@@ -202,6 +204,20 @@ def throttle():
         fh.write(json.dumps({"t": round(_last_load[0], 3), "lane": "test-desktop"}) + "\n")
 
 
+@contextlib.contextmanager
+def store_load():
+    """One store page load, start to end, inside the fetch lock that store_shots.py takes (so
+    the loads of every lane never overlap), after the throttle."""
+    FETCH_LOG.parent.mkdir(parents=True, exist_ok=True)
+    with open(FETCH_LOG.parent / "steam-fetch.lock", "w") as fh:
+        fcntl.flock(fh, fcntl.LOCK_EX)
+        try:
+            throttle()
+            yield
+        finally:
+            fcntl.flock(fh, fcntl.LOCK_UN)
+
+
 def check_status(page):
     """Stop every later store load at the first error page (429, or any status >= 400)."""
     status = page.eval("performance.getEntriesByType('navigation')[0]?.responseStatus ?? 0")
@@ -216,7 +232,7 @@ def setUpModule():
     try:
         _initial["route"] = desktop.route()
         st = desktop.store()
-        if st.exists():
+        if st.exists() and desktop.visible(st):        # a hidden web view is not put back (a load)
             _initial["href"] = st.eval("location.href")
     except Exception:
         pass
@@ -234,22 +250,24 @@ def tearDownModule():
             desktop.navigate(_initial["route"], wait=1.0)
 
 
-# the web view is on `url` (its query too, when `url` has one; any hash)
+# the web view is on `url`: the same path, or one under it (the store redirects app/570/ to
+# app/570/Dota_2/), its query too when `url` has one, any hash
 AT_JS = """(u => { const a = new URL(u), b = location;
-  return a.origin === b.origin && a.pathname === b.pathname && (!a.search || a.search === b.search); })(%s)"""
+  const path = b.pathname === a.pathname || (a.pathname !== '/' && b.pathname.startsWith(a.pathname));
+  return a.origin === b.origin && path && (!a.search || a.search === b.search); })(%s)"""
 
 
 def goto(page, url, ready="true", timeout=25):
     """Open `url` in the store web view (location.assign), throttled, and wait until the new
     document is loaded and `ready` (JS) holds. Redirects are fine (app/570/ -> app/570/Dota_2/)."""
-    throttle()
-    origin = page.eval("performance.timeOrigin")
-    try:
-        page.eval(f"location.assign({json.dumps(url)}); 1")
-    except cdp.CDPError:                               # the old document went away mid-reply
-        pass
-    desktop.wait_for(page, f"performance.timeOrigin !== {origin!r} && document.readyState === 'complete'", timeout)
-    check_status(page)
+    with store_load():
+        origin = page.eval("performance.timeOrigin")
+        try:
+            page.eval(f"location.assign({json.dumps(url)}); 1")
+        except cdp.CDPError:                           # the old document went away mid-reply
+            pass
+        desktop.wait_for(page, f"performance.timeOrigin !== {origin!r} && document.readyState === 'complete'", timeout)
+        check_status(page)
     desktop.wait_for(page, f"!!({ready})", timeout)
     time.sleep(1.0)                                    # the store's scripts fill the page after load
 
@@ -289,10 +307,10 @@ class StoreCase(DesktopCase):
         else:
             if self.store.exists():                    # alive but hidden: back to this URL after
                 self._href = self.store.eval("location.href")
-            throttle()
-            desktop.open_store()
-            desktop.wait_for(self.store, "document.readyState === 'complete' && document.visibilityState === 'visible'", 20)
-            check_status(self.store)
+            with store_load():
+                desktop.open_store()
+                desktop.wait_for(self.store, "document.readyState === 'complete' && document.visibilityState === 'visible'", 20)
+                check_status(self.store)
             self._href = self._href or self.store.eval("location.href")
             self._scroll = 0
         if not self.store.eval("getComputedStyle(document.documentElement).getPropertyValue('--nier-paper').trim()"):

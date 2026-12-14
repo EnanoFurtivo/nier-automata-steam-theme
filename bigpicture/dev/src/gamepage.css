@@ -375,7 +375,6 @@
 .appdetailsachievementssection_Desc,
 div.appdetailsachievementssection_Achieved:not(.Panel),
 .appdetailsachievementssection_UnlockedLabelPercent,
-.appdetailstradingcardssection_BadgeLevel,
 .appdetailscommunityfeed_DescriptionRow,
 .appactivityday_SpanEvent,
 .appdetailsactivitysection_ViewLastNews,
@@ -405,6 +404,18 @@ div.appdetailsachievementssection_Achieved:not(.Panel),
 .appdetailsachievementssection_AchievementCarouselItem { overflow: hidden !important; }
 .appdetailsachievementssection_AchievementCarouselItem img,
 .achievementiconbase_Icon { box-shadow: 0 0 0 1px var(--nier-ink) !important; border-radius: 0 !important; }
+/* an achievement beside its icon (Activity feed "X achieved", the featured one in Your stuff):
+   Steam sets name, description and the "% of players" line in its light weight (300), which
+   on the paper and its bars read as grey hairlines from the couch. Regular weight; the name in
+   ink, the lines under it in the soft ink */
+.appdetailsachievementssection_TextSection .appdetailsachievementssection_Name {
+  color: var(--nier-ink) !important;
+  font-weight: 400 !important;
+}
+.appdetailsachievementssection_TextSection :is(.appdetailsachievementssection_Desc, .appdetailsachievementssection_Stats) {
+  color: var(--nier-ink-soft) !important;
+  font-weight: 400 !important;
+}
 
 /* 100 %: the yellow fill on an ink-ruled track, the trophy in ink */
 .appdetailsachievementssection_HighlightDiv > div:last-child > div:last-child > div {
@@ -436,6 +447,14 @@ div.appdetailsachievementssection_Achieved:not(.Panel),
   color: var(--nier-ink) !important;
   letter-spacing: 0.14em !important;
 }
+/* badge name and level (the badge's title, "100 XP") lie on the darker option bar: Steam's
+   light grey in its light weight vanished there, and even the soft ink was faint. Both in ink,
+   regular weight */
+.appdetailstradingcardssection_BadgeInfo :is(.appdetailstradingcardssection_BadgeName, .appdetailstradingcardssection_BadgeLevel) {
+  color: var(--nier-ink) !important;
+  font-weight: 400 !important;
+}
+.appdetailstradingcardssection_BadgeInfo .appdetailstradingcardssection_BadgeLevel { letter-spacing: var(--nier-track); }
 
 /* activity: the "post" button, the patch icon */
 .posttextentry_PostButton {

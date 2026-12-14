@@ -412,6 +412,11 @@ svg.controllerconfiguratorsummary_OptedOutControllerImg:not(.controllerconfigura
   font-size: 28px !important;
   margin-top: 10px !important;
 }
+.controllersettings_NintendoSwitchLayoutToggle .gamepaddialog_FieldIcon svg path[fill="white"] { fill: currentColor !important; }
+.controllersettings_NintendoSwitchLayoutToggle .gamepaddialog_FieldIcon svg path[stroke] {
+  fill: none !important;
+  stroke: var(--nier-row-bg) !important;
+}
 .d-BLqkeCLbk- { border-radius: 0 !important; }
 .d-BLqkeCLbk-:is(:focus, .gpfocus) { outline: 2px solid var(--nier-ink) !important; outline-offset: 2px !important; }
 .Ehgs1xAPJUY- {

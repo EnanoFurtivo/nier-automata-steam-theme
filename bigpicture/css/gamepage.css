@@ -301,7 +301,6 @@
 .appdetailsachievementssection_Desc,
 div.appdetailsachievementssection_Achieved:not(.Panel),
 .appdetailsachievementssection_UnlockedLabelPercent,
-.appdetailstradingcardssection_BadgeLevel,
 .appdetailscommunityfeed_DescriptionRow,
 .appactivityday_SpanEvent,
 .appdetailsactivitysection_ViewLastNews,
@@ -329,6 +328,14 @@ div.appdetailsachievementssection_Achieved:not(.Panel),
 .appdetailsachievementssection_AchievementCarouselItem { overflow: hidden !important; }
 .appdetailsachievementssection_AchievementCarouselItem img,
 .achievementiconbase_Icon { box-shadow: 0 0 0 1px var(--nier-ink) !important; border-radius: 0 !important; }
+.appdetailsachievementssection_TextSection .appdetailsachievementssection_Name {
+  color: var(--nier-ink) !important;
+  font-weight: 400 !important;
+}
+.appdetailsachievementssection_TextSection :is(.appdetailsachievementssection_Desc, .appdetailsachievementssection_Stats) {
+  color: var(--nier-ink-soft) !important;
+  font-weight: 400 !important;
+}
 .appdetailsachievementssection_HighlightDiv > div:last-child > div:last-child > div {
   background: transparent !important;
   border-radius: 0 !important;
@@ -356,6 +363,11 @@ div.appdetailsachievementssection_Achieved:not(.Panel),
   color: var(--nier-ink) !important;
   letter-spacing: 0.14em !important;
 }
+.appdetailstradingcardssection_BadgeInfo :is(.appdetailstradingcardssection_BadgeName, .appdetailstradingcardssection_BadgeLevel) {
+  color: var(--nier-ink) !important;
+  font-weight: 400 !important;
+}
+.appdetailstradingcardssection_BadgeInfo .appdetailstradingcardssection_BadgeLevel { letter-spacing: var(--nier-track); }
 .posttextentry_PostButton {
   background: var(--nier-strip) !important;
   color: var(--nier-ink) !important;
