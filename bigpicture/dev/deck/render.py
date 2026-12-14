@@ -1,0 +1,158 @@
+"""Render a Big Picture MHTML snapshot offline at a given viewport, optionally with other CSS.
+
+Deck work is checked on snapshots (CDP Page.captureSnapshot, format "mhtml") taken once on
+the Deck or the TV, so the live devices are needed only for the final check. The snapshot is
+opened in a headless Brave/Chromium with every network lookup failing (the archive's own parts
+still load), at the device's CSS viewport and pixel ratio: the Deck's Big Picture window is
+854x534 CSS px at devicePixelRatio 1.5.
+
+The theme in the snapshot is the CSS Loader <style> elements Steam had when it was captured.
+--strip-theme removes them, --css adds files (each as a <style> at the end of <head>), so a
+new build can be compared with the old one on the same DOM. Class names in the snapshot are the
+client's hashes: build the theme with the translations of that client (the beta needs
+shared/dev/tools/beta_map.py translate first).
+
+Usage:
+    python3 bigpicture/dev/deck/render.py SNAP.mhtml OUT.png [--size 854x534] [--dpr 1.5]
+        [--strip-theme] [--css FILE ...] [--eval JS] [--width-out 1280]
+"""
+import argparse
+import base64
+import json
+import os
+import shutil
+import socket
+import subprocess
+import sys
+import tempfile
+import time
+import urllib.request
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+sys.path.insert(0, ROOT)
+from shared.dev.tools import cdp  # noqa: E402
+
+# CSS Loader marks every style it injects with this id prefix.
+THEME_STYLE_SELECTOR = 'style[id^="css-loader-"], style.css-loader-style'
+
+
+def browser_binary():
+    for name in filter(None, (os.environ.get("NIER_BROWSER"), "brave", "brave-browser",
+                              "chromium", "chromium-browser")):
+        path = shutil.which(name)
+        if path:
+            return path
+    raise SystemExit("no Brave or Chromium found: set NIER_BROWSER")
+
+
+def free_port():
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        return s.getsockname()[1]
+
+
+class Browser:
+    """A throwaway headless browser that cannot reach the network."""
+
+    def __init__(self):
+        self.port = free_port()
+        self.profile = tempfile.mkdtemp(prefix="nier-deck-render-")
+        self.proc = subprocess.Popen([
+            browser_binary(), "--headless=new", f"--remote-debugging-port={self.port}",
+            f"--user-data-dir={self.profile}", "--no-first-run", "--no-default-browser-check",
+            "--disable-sync", "--disable-extensions", "--mute-audio",
+            "--force-device-scale-factor=1",
+            # no lookups, no proxyless fallback: only the archive's parts load
+            "--host-resolver-rules=MAP * ~NOTFOUND", "--proxy-server=127.0.0.1:9",
+            "about:blank"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        for _ in range(150):
+            try:
+                self.page = next(t for t in cdp.targets("127.0.0.1", self.port)
+                                 if t.get("type") == "page")
+                break
+            except (OSError, StopIteration):
+                time.sleep(0.1)
+        else:
+            self.close()
+            raise SystemExit("the browser did not open its debugger")
+        self.ws = cdp._WebSocket(cdp.ws_url(self.page["webSocketDebuggerUrl"],
+                                            "127.0.0.1", self.port))
+
+    def eval(self, js, await_promise=False):
+        r = self.ws.call("Runtime.evaluate", expression=js, returnByValue=True,
+                         awaitPromise=await_promise)
+        if "exceptionDetails" in r:
+            raise cdp.CDPError(json.dumps(r["exceptionDetails"])[:500])
+        return r.get("result", {}).get("value")
+
+    def close(self):
+        try:
+            self.proc.terminate()
+            self.proc.wait(10)
+        except Exception:
+            self.proc.kill()
+        shutil.rmtree(self.profile, ignore_errors=True)
+
+
+def render(snapshot, out, size=(854, 534), dpr=1.5, strip_theme=False, css=(), js=None,
+           width_out=None, settle=0.5, browser=None):
+    """Render `snapshot` to `out` (PNG); returns the value of `js` if given."""
+    own = browser is None
+    b = browser or Browser()
+    try:
+        b.ws.call("Emulation.setDeviceMetricsOverride", width=size[0], height=size[1],
+                  deviceScaleFactor=dpr, mobile=False)
+        b.ws.call("Page.enable")
+        b.ws.call("Page.navigate", url="file://" + os.path.abspath(snapshot))
+        for _ in range(200):
+            if b.eval("document.readyState") == "complete":
+                break
+            time.sleep(0.05)
+        if strip_theme:
+            b.eval(f"document.querySelectorAll({json.dumps(THEME_STYLE_SELECTOR)})"
+                   ".forEach(s => s.remove())")
+        for path in css:
+            with open(path, encoding="utf-8") as fh:
+                text = fh.read()
+            b.eval("(() => { const s = document.createElement('style');"
+                   f" s.dataset.nierDeck = {json.dumps(os.path.basename(path))};"
+                   f" s.textContent = {json.dumps(text)};"
+                   " document.head.appendChild(s); })()")
+        b.eval("document.fonts.ready.then(() => true)", await_promise=True)
+        time.sleep(settle)
+        value = b.eval(js, await_promise=True) if js else None
+        if out:
+            r = b.ws.call("Page.captureScreenshot", format="png")
+            with open(out, "wb") as fh:
+                fh.write(base64.b64decode(r["data"]))
+            if width_out:
+                from PIL import Image
+                im = Image.open(out)
+                if im.width != width_out:
+                    h = round(im.height * width_out / im.width)
+                    im.resize((width_out, h), Image.LANCZOS).save(out)
+        return value
+    finally:
+        if own:
+            b.close()
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("snapshot")
+    ap.add_argument("out", nargs="?", help="PNG to write (omit with --eval for values only)")
+    ap.add_argument("--size", default="854x534", help="CSS viewport, WxH")
+    ap.add_argument("--dpr", type=float, default=1.5)
+    ap.add_argument("--strip-theme", action="store_true", help="drop CSS Loader's styles")
+    ap.add_argument("--css", action="append", default=[], help="extra stylesheet (repeatable)")
+    ap.add_argument("--eval", dest="js", help="JS to evaluate after styling; prints the value")
+    ap.add_argument("--width-out", type=int, help="downscale the PNG to this width")
+    a = ap.parse_args(argv)
+    w, h = (int(v) for v in a.size.lower().split("x"))
+    value = render(a.snapshot, a.out, (w, h), a.dpr, a.strip_theme, a.css, a.js, a.width_out)
+    if a.js:
+        print(json.dumps(value, indent=1, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()
