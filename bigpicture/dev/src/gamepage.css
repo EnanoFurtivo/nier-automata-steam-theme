@@ -123,6 +123,9 @@
   outline: none !important;
 }
 
+/* event and update times ("Updated · 10 hours ago": game page events, Animation Changer's
+   cards): Steam's grey-blue → ink-soft */
+._tUxgBulx_ShortDateAndTime { color: var(--nier-ink-soft) !important; }
 /* stats next to the button */
 .appdetailsplaysection_PlayBarLabel {
   color: var(--nier-ink-soft) !important;

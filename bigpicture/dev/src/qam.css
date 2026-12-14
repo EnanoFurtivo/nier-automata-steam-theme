@@ -321,8 +321,10 @@
 .quickaccessmenu_Title *,
 .remoteplay_QuickAccessTitle * { color: inherit !important; }
 
-/* section labels: square · LABEL · hairline */
-.quickaccesscontrols_PanelSectionTitle {
+/* section labels: square · LABEL · hairline. The same Steam panel section shows up in another
+   module on full-screen plugin pages (CSS Loader › Settings › INSTALLED THEMES) */
+.quickaccesscontrols_PanelSectionTitle,
+._b5GQsn5s_PanelSectionTitle {
   display: flex !important;
   align-items: center;
   gap: 10px;
@@ -333,21 +335,24 @@
   text-transform: uppercase;
   padding-bottom: 6px !important;
 }
-.quickaccesscontrols_PanelSectionTitle::before {
+.quickaccesscontrols_PanelSectionTitle::before,
+._b5GQsn5s_PanelSectionTitle::before {
   content: "";
   flex: none;
   width: 7px;
   height: 7px;
   background: var(--nier-ink);
 }
-.quickaccesscontrols_PanelSectionTitle::after {
+.quickaccesscontrols_PanelSectionTitle::after,
+._b5GQsn5s_PanelSectionTitle::after {
   content: "";
   flex: 1;
   height: 1px;
   background: var(--nier-line);
 }
 .quickaccesscontrols_Text,
-.quickaccesscontrols_PanelSectionTitle * { color: inherit !important; }
+.quickaccesscontrols_PanelSectionTitle *,
+._b5GQsn5s_PanelSectionTitle * { color: inherit !important; }
 .quickaccesscontrols_PanelSectionTitle > .quickaccesscontrols_Text {
   flex: 0 1 auto !important;
   width: auto !important;
