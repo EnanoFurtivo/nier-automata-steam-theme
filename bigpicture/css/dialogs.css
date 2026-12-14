@@ -316,6 +316,8 @@
 .appfilterpane_FilterStoreTag.gpfocus.appfilterpane_Selected {
   box-shadow: inset 0 0 0 1px var(--nier-paper-hi), var(--nier-shadow) !important;
 }
+.appfilterpane_SaveButton svg,
+.appfilterpane_SaveButton svg * { fill: currentColor !important; }
 .appproperties_BlueHighlight { color: var(--nier-ink) !important; font-weight: 500 !important; }
 .activateproductdialog_InfoIcon { color: var(--nier-ink) !important; fill: currentColor !important; }
 .gpfocus .activateproductdialog_InfoIcon,
