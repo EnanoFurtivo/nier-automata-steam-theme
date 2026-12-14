@@ -571,6 +571,9 @@
 .FriendsListAndChatsSteamDeck .groupName.gpfocus .groupCount { color: var(--nier-paper-hi) !important; }
 .FriendsListAndChatsSteamDeck .groupName.gpfocus hr { background: rgba(236, 230, 210, 0.55) !important; }
 .FriendsListAndChatsSteamDeck .groupName.gpfocus::after { background: rgba(236, 230, 210, 0.55); }
+/* DESCONECTADOS keeps a sort button beside its header, invisible (opacity 0) while the group is
+   collapsed: out of the row then, so the header, its bar and hairline reach the list's edge */
+.FriendsListAndChatsSteamDeck .groupHeaderContainer .SortByRecent.Collapsed { display: none !important; }
 
 /* group chats */
 .ChatRoomGroupAvatar {
