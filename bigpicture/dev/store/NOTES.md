@@ -137,12 +137,15 @@ green chips, blue review texts and pink capsule labels; with it, 2026-12-14, it 
 the Deck's "Includes 2 Achievement Sets" (cream text, its ink bar emptied by the gamepad
 sheet), the wishlist's "Early Access" chip (Steam blue) and the franchise notice (cream on its
 art: a false positive, the art is a sibling). A look at each page found two more: the tag
-page's section subtitle (Steam's half opacity) and its tabs (the open one unmarked).
+page's section subtitle (Steam's half opacity) and its tabs: the open one is unmarked, since
+Steam marks it only by its colour (the container's `--SaleTabActiveColor`). Remapping that
+variable needs the package check to allow it (`shared/dev/package.py`, `STEAM_VAR_PATTERNS`).
 
 ## Open
 
 - The ProtonDB plugin's badge floats over the app page: another plugin's, left alone.
 - The d-pad traces on the TV moved only partly (the probe opened a new virtual pad for each
   press); a trace with one pad held open would confirm every focus state live.
-- Not seen live yet: the deal chips, the player overlay, the wishlist chips, the tag tabs and
+- Not seen live yet: the deal chips, the player overlay, the wishlist chips, the tag page's
   subtitle, the achievements chip (one batched live look covers them).
+- The tag pages' open tab: unmarked until `--SaleTabActiveColor` may be remapped (above).

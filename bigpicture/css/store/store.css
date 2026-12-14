@@ -42,7 +42,7 @@ body div:not([style*="background"])::after {
   background-image: none !important;
 }
 .responsive_page_content_overlay { display: none !important; }
-body :is(div, span, a, p, h1, h2, h3, h4, h5, li, td, th, label, b, strong):where(:not([id^="Tab_"][role="button"])) {
+body :is(div, span, a, p, h1, h2, h3, h4, h5, li, td, th, label, b, strong) {
   color: var(--nier-ink) !important;
   text-shadow: none !important;
 }
@@ -747,8 +747,6 @@ html body [data-featuretarget="discounts-and-events"] a > div:first-child + div:
   color: var(--nier-ink) !important;
   padding: 0 4px;
 }
-html body [style*="--SaleTabActiveColor"] { --SaleTabActiveColor: var(--nier-ink) !important; }
-html body [style*="--SaleTabActiveColor"] [id^="Tab_"][role="button"]:not(.gpfocus) { box-shadow: inset 0 -3px 0 currentColor !important; }
 html body [class~='SaleSectionSubtitle'] { opacity: 1 !important; color: var(--nier-ink-soft) !important; }
 html body div:has(> span svg):has(+ div > span + button) > span:not(:has(*)) {
   background: var(--nier-ink) !important;
