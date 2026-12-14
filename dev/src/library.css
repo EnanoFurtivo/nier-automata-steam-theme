@@ -274,6 +274,13 @@ body { color: var(--nier-ink) !important; }
   color: var(--nier-ink) !important;
   background-color: transparent !important;
 }
+/* Novedades › game capsules with "En la biblioteca" (the row of library games under the news):
+   Steam's navy card becomes an option bar, its texts ink */
+._LLGUZIsx_GameCapsule { background: var(--nier-strip) !important; border-radius: 0 !important; box-shadow: none !important; }
+._LLGUZIsx_GameCapsule :where(div, span) { color: var(--nier-ink) !important; }
+._LLGUZIsx_GameCapsule svg { fill: currentColor !important; }
+._LLGUZIsx_GameCapsule.gpfocus { background: var(--nier-ink) !important; }
+._LLGUZIsx_GameCapsule.gpfocus :where(div, span) { color: var(--nier-paper-hi) !important; }
 /* --- Amigos tab: headings, names and counts in ink, Steam's blue-grey cards become
    option bars, the focused card the ink bar --------------------------------------------- */
 .gamepadhomefriends_LibraryHomeFriends,
@@ -306,6 +313,8 @@ body { color: var(--nier-ink) !important; }
 .gamepadhomefriends_LibraryHomeFriends .appactivityday_Rule { background: var(--nier-line) !important; }
 .gamepadhomefriends_LibraryHomeFriends .appactivityday_CarouselThumb { background: var(--nier-ink) !important; }
 
+/* the steel-blue band Steam lays behind a recommended carousel */
+._V4hIzfTZ_AppCarouselPosition { background: transparent !important; }
 /* --- Recomendados tab (calendar and carousels, modules not in the translation list):
    ink text without shadows, the pink and blue-grey cards become option bars ----------- */
 :where(.gamepadhomerecommended_Recommended) :where(:not(svg, svg *)) {
@@ -469,6 +478,16 @@ img[src*="steamstatic.com/"] + div:empty {
   color: var(--nier-ink) !important;
 }
 ._o3QomEE0_TopSection { border-bottom: 1px solid var(--nier-line); }
+/* "Administración de descargas para ESTE DISPOSITIVO": an ink chip with cream text instead of
+   Steam's dark plate with a white label and a blue device name */
+._o3QomEE0_RemoteClientManagementBackground {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+._o3QomEE0_RemoteClientManagementBackground * { color: var(--nier-paper-hi) !important; }
+._o3QomEE0_ManagingRemoteClientName { text-decoration: underline; text-underline-offset: 3px; }
 /* "Up next (0)" / "Completed (1)": ■ LABEL ───── like the game page sections */
 .downloads_SectionTitle {
   display: flex !important;

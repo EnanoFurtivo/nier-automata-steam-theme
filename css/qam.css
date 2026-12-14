@@ -12,7 +12,6 @@
 }
 .quickaccessmenu_Menu,
 .quickaccessmenu_TabGroupPanel,
-.quickaccessmenu_TabContentColumn,
 .quickaccessmenu_AllTabContents { background: transparent !important; box-shadow: none !important; }
 .quickaccessmenu_QuickAccessMenu.quickaccessmenu_HeaderAndFooterVisible {
   --nier-qam-screen-h: 100vh;
@@ -444,6 +443,7 @@
   padding-left: 22px !important;
   box-sizing: border-box !important;
 }
+.FriendsListAndChatsSteamDeck .SteamDeckChats.SteamDeckChatsHidden { display: none !important; }
 .FriendsListAndChatsSteamDeck .chatHistory .msg,
 .FriendsListAndChatsSteamDeck :is(.msgText, .speakerName) { color: var(--nier-ink) !important; }
 .FriendsListAndChatsSteamDeck .speakerTimeStamp { color: var(--nier-ink-soft) !important; }
@@ -691,3 +691,5 @@
   z-index: 2;
 }
 .quickaccesscontrols_QuickAccessNotifications .standardtemplates_StandardTemplateContainer.gpfocus { transform: none !important; }
+._KzYECfNk_AvatarStatus { background: var(--nier-ink-mute) !important; }
+._KzYECfNk_AvatarStatus:is(.online, .ingame, .awayingame) { background: var(--nier-mint) !important; }

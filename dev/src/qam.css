@@ -24,7 +24,6 @@
 }
 .quickaccessmenu_Menu,
 .quickaccessmenu_TabGroupPanel,
-.quickaccessmenu_TabContentColumn,
 .quickaccessmenu_AllTabContents { background: transparent !important; box-shadow: none !important; }
 /* Over a running game Big Picture's page is not behind the window: the window (screen tall,
    with its own top bar and help strip) paints the page's layers itself, placed against the
@@ -546,6 +545,11 @@
   box-sizing: border-box !important;
 }
 
+/* with the panel not expanded Steam only marks the chat column hidden (SteamDeckChatsHidden)
+   and leaves it the room the list does not take: a 50px sliver at the edge with the open chat's
+   avatar, send button and its hint text wrapped a word a line. Hidden means hidden */
+.FriendsListAndChatsSteamDeck .SteamDeckChats.SteamDeckChatsHidden { display: none !important; }
+
 /* chat history */
 .FriendsListAndChatsSteamDeck .chatHistory .msg,
 .FriendsListAndChatsSteamDeck :is(.msgText, .speakerName) { color: var(--nier-ink) !important; }
@@ -853,3 +857,8 @@
 }
 /* Steam grows the focused notification a little (scale): it keeps the column's width */
 .quickaccesscontrols_QuickAccessNotifications .standardtemplates_StandardTemplateContainer.gpfocus { transform: none !important; }
+
+/* notifications tab: the presence bar beside a friend's avatar (Steam's blue online, green in
+   game, grey offline) in the friends list's colours: mint when online or in game, muted ink off */
+._KzYECfNk_AvatarStatus { background: var(--nier-ink-mute) !important; }
+._KzYECfNk_AvatarStatus:is(.online, .ingame, .awayingame) { background: var(--nier-mint) !important; }

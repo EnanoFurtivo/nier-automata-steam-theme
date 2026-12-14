@@ -334,7 +334,7 @@ div:has(> [role="radiogroup"]) > .settings_SettingsDialogBodyText::after {
   box-shadow: none !important;
   transition: none !important;
 }
-.DialogBody [role="radiogroup"]:not([class~="Shared_Radio_Group"]) > [role="radio"] > div:first-child {
+.DialogBody [role="radiogroup"]:not([class~="Shared_Radio_Group"]) > [role="radio"]:not(.gamepaddialog_Field) > div:first-child {
   width: 14px !important;
   height: 14px !important;
   box-sizing: border-box;
@@ -343,7 +343,7 @@ div:has(> [role="radiogroup"]) > .settings_SettingsDialogBodyText::after {
   border-radius: 0 !important;
   box-shadow: none !important;
 }
-.DialogBody [role="radiogroup"]:not([class~="Shared_Radio_Group"]) > [role="radio"][aria-checked="true"] > div:first-child {
+.DialogBody [role="radiogroup"]:not([class~="Shared_Radio_Group"]) > [role="radio"][aria-checked="true"]:not(.gamepaddialog_Field) > div:first-child {
   background: currentColor !important;
 }
 .DialogBody [role="radiogroup"]:not([class~="Shared_Radio_Group"]) > [role="radio"] > div:nth-child(2),
@@ -516,6 +516,7 @@ div:has(> [role="radiogroup"]) > .settings_SettingsDialogBodyText::after {
 .contentmanagement_AppBody .contentmanagement_AppInfo { opacity: 0.8; }
 .contentmanagement_AppBody svg,
 .contentmanagement_AppBody svg * { fill: currentColor !important; color: inherit !important; }
+._tTQwnZZA_SpecialSectionText { color: var(--nier-ink-soft) !important; }
 .gamepadpagedsettings_PagedSettingsDialog_Title {
   position: relative;
   color: var(--nier-title) !important;
@@ -604,6 +605,51 @@ div:has(> [role="radiogroup"]) > .settings_SettingsDialogBodyText::after {
 }
 .appproperties_WorkshopItemRow .appproperties_UnsubscribeButton.gpfocus svg * { fill: var(--nier-ink) !important; }
 .appproperties_WorkshopItemRow .appproperties_UnsubscribeButton.gpfocus::before { content: none !important; }
+._zzZzSSlx_DlcGrid { background: transparent !important; box-shadow: none !important; color: var(--nier-ink) !important; }
+._zzZzSSlx_DlcGrid [role="cell"] { color: var(--nier-ink) !important; background: transparent !important; }
+._zzZzSSlx_DlcGrid [role="cell"] * { color: inherit !important; }
+._zzZzSSlx_DlcHeader {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+._zzZzSSlx_DlcHeader.gpfocus,
+._zzZzSSlx_DlcGrid [role="cell"].gpfocus { background: var(--nier-ink) !important; color: var(--nier-paper-hi) !important; }
+._zzZzSSlx_DlcGrid .DialogCheckbox {
+  background: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 0 0 2px currentColor !important;
+}
+._zzZzSSlx_DlcGrid .DialogCheckbox path { stroke: currentColor !important; filter: none !important; }
+._zzZzSSlx_DlcGrid .DialogCheckbox.gpfocus { background: var(--nier-ink) !important; color: var(--nier-paper-hi) !important; outline: none !important; }
+._zzZzSSlx_DlcGrid .DialogCheckbox::before,
+._zzZzSSlx_DlcGrid .DialogCheckbox::after { content: none !important; }
+._zzZzSSlx_BetaHeaderRow { background: var(--nier-strip) !important; color: var(--nier-ink) !important; }
+._zzZzSSlx_BetaRow { background: var(--nier-strip) !important; color: var(--nier-ink) !important; }
+._zzZzSSlx_BetaRow._zzZzSSlx_Selected { background: var(--nier-strip-hi) !important; }
+._zzZzSSlx_BetaRow *,
+._zzZzSSlx_BetaHeaderRow * { color: inherit !important; }
+._zzZzSSlx_BetaRow.gpfocus,
+._zzZzSSlx_BetaRow.gpfocuswithin { background: var(--nier-ink) !important; color: var(--nier-paper-hi) !important; }
+._zzZzSSlx_BetaRadioButton { border-color: currentColor !important; border-radius: 0 !important; box-shadow: none !important; }
+._zzZzSSlx_BetaRadioButton * { border-radius: 0 !important; }
+._zzZzSSlx_BetaLabel { color: var(--nier-ink-soft) !important; }
+._zzZzSSlx_BetaRow input[type="radio"] {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  border: 2px solid currentColor;
+  border-radius: 0;
+  background: transparent;
+}
+._zzZzSSlx_BetaRow input[type="radio"]:checked { background: currentColor; }
+._zzZzSSlx_SteamInputStatus,
+._zzZzSSlx_DefaultOptionText { color: var(--nier-ink) !important; }
+._zzZzSSlx_BuildInfo,
+._zzZzSSlx_BuildInfo *,
+._zzZzSSlx_PrivacyDLCDescription { color: var(--nier-ink-soft) !important; }
 .colorsettings_FloatingControls {
   background: var(--nier-paper) !important;
   background-image: var(--nier-grid), var(--nier-pattern) !important;

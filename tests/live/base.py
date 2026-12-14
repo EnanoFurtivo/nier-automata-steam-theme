@@ -1,4 +1,5 @@
 """Base class for live tests: they run against the real Steam debugger, only with NIER_LIVE=1."""
+import colorsys
 import json
 import os
 import re
@@ -7,6 +8,51 @@ import unittest
 
 import tests.helpers  # noqa: F401  (puts dev/ on sys.path)
 from dev.tools import cdp, names, steam
+
+
+def token(name):
+    """Hex value of a colour token (`paper`, `ink`, `paper-hi`...) in base.css's :root, so the
+    live tests follow the palette instead of copying it."""
+    from tests.helpers import THEME
+    src = (THEME / "dev" / "src" / "base.css").read_text(encoding="utf-8")
+    root = src[src.index(":root {"):]
+    m = re.search(r"--nier-" + re.escape(name) + r":\s*(#[0-9a-fA-F]{6})", root)
+    if not m:
+        raise KeyError(name)
+    return m.group(1).lower()
+
+
+def pixel_stats(png, images, css_size):
+    """Fractions of Steam-blue and paper pixels in a screenshot, outside the image boxes
+    (CSS px, scaled to the capture)."""
+    from PIL import Image
+    im = Image.open(png).convert("RGB")
+    sx = im.width / css_size[0]
+    small_w = 384
+    k = small_w / im.width
+    small = im.resize((small_w, max(1, round(im.height * k))), Image.BOX)
+    mask = Image.new("L", small.size, 0)
+    from PIL import ImageDraw
+    d = ImageDraw.Draw(mask)
+    for l, t, r, b in images:
+        d.rectangle([l * sx * k - 1, t * sx * k - 1, r * sx * k + 1, b * sx * k + 1], fill=255)
+    px, mk = small.load(), mask.load()
+    blue = paper = total = 0
+    for y in range(small.height):
+        for x in range(small.width):
+            if mk[x, y]:
+                continue
+            total += 1
+            r, g, b = px[x, y]
+            h, l, s = colorsys.rgb_to_hls(r / 255, g / 255, b / 255)
+            chroma = max(r, g, b) - min(r, g, b)
+            if 185 <= h * 360 <= 255 and chroma >= 24:
+                blue += 1
+            elif 25 <= h * 360 <= 70 and chroma <= 75 and 0.5 <= l <= 0.96:
+                paper += 1
+    total = max(total, 1)
+    return {"blue": blue / total, "paper": paper / total, "pixels": total}
+
 
 
 def _steam_reachable():
