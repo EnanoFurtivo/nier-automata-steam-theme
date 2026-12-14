@@ -1,0 +1,254 @@
+/* NieR-Automata Desktop theme for CSS Loader. Generated from desktop/dev/src/shell.css by desktop/dev/build.py: edit the source, not this file. */
+.steamdesktop_OuterFrame {
+  background:
+    var(--nier-grid),
+    var(--nier-vignette) 0 0 / 100% 100% no-repeat,
+    var(--nier-deco) 0 0 / 100% 100% no-repeat,
+    var(--nier-pattern) 0 0 / var(--nier-pattern-size),
+    var(--nier-paper) !important;
+  color: var(--nier-ink) !important;
+}
+.steamdesktop_ContentFrame,
+.steamdesktop_LocalContentContainer,
+.steamdesktop_BrowserWrapper {
+  background: transparent !important;
+}
+.steamdesktop_TopBar {
+  background: var(--nier-strip) !important;
+  box-shadow: none !important;
+  position: relative;
+  z-index: 2;
+  margin-bottom: 26px !important;
+}
+.steamdesktop_TopBar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 24px;
+  background: var(--nier-guard);
+  pointer-events: none;
+}
+.steamdesktop_TitleBar,
+.steamdesktop_SuperNavBar {
+  background: transparent !important;
+}
+.rootmenu_RootMenuButton {
+  color: var(--nier-ink) !important;
+  letter-spacing: var(--nier-track);
+  border-radius: 0 !important;
+}
+.rootmenu_RootMenuButton.rootmenu_Disabled { color: var(--nier-ink-mute) !important; }
+.rootmenu_RootMenuButton:not(.rootmenu_Disabled):hover,
+.rootmenu_RootMenuButton.gpfocus {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+}
+.rootmenu_SteamButton svg,
+.rootmenu_Logo svg,
+.rootmenu_Icon svg { fill: currentColor !important; }
+.titlebarcontrols_TitleBarControls { color: var(--nier-ink) !important; }
+.titlebarcontrols_Button,
+.titlebarcontrols_AccountMenu {
+  background: transparent !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.titlebarcontrols_Button:hover,
+.titlebarcontrols_AccountMenu:hover {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+}
+.titlebarcontrols_SupportAlertsButton:not(.titlebarcontrols_AckOnlyAlerts) { --nier-tb-mark: var(--nier-red); }
+.titlebarcontrols_AnnouncementsButton:is(.titlebarcontrols_Active, .titlebarcontrols_HasNew),
+.titlebarcontrols_NotificationsButton.titlebarcontrols_HasNew,
+:is(.titlebarcontrols_SupportAlertsButton, .titlebarcontrols_OSEndOfLifeAlertsButton) {
+  background: linear-gradient(var(--nier-tb-mark, var(--nier-salmon)), var(--nier-tb-mark, var(--nier-salmon))) right 3px top 3px / 6px 6px no-repeat !important;
+}
+.titlebarcontrols_AnnouncementsButton:is(.titlebarcontrols_Active, .titlebarcontrols_HasNew):hover,
+.titlebarcontrols_NotificationsButton.titlebarcontrols_HasNew:hover,
+:is(.titlebarcontrols_SupportAlertsButton, .titlebarcontrols_OSEndOfLifeAlertsButton):hover {
+  background: linear-gradient(var(--nier-tb-mark, var(--nier-salmon)), var(--nier-tb-mark, var(--nier-salmon))) right 3px top 3px / 6px 6px no-repeat, var(--nier-ink) !important;
+}
+.titlebarcontrols_Icon { color: inherit !important; }
+.titlebarcontrols_TitleBarControls svg:not(.titlebarcontrols_AnnouncementWaveSVG),
+.titlebarcontrols_TitleBarControls svg:not(.titlebarcontrols_AnnouncementWaveSVG) * { fill: currentColor !important; }
+.titlebarcontrols_AccountName,
+.titlebarcontrols_AccountMenu.online .titlebarcontrols_AccountName { color: inherit !important; }
+.titlebarcontrols_WalletBalance { color: var(--nier-ink-soft) !important; }
+.titlebarcontrols_AccountMenu:hover .titlebarcontrols_WalletBalance { color: inherit !important; }
+.steamdesktop_WindowControls .title-bar-actions .title-area-icon,
+.steamdesktop_WindowControls .title-bar-actions > * {
+  color: var(--nier-ink) !important;
+}
+.steamdesktop_WindowControls .title-bar-actions > *:hover {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+}
+.steamdesktop_WindowControls svg,
+.steamdesktop_WindowControls svg * { fill: currentColor !important; stroke: currentColor !important; }
+.steamdesktop_WindowControls svg :is(rect, polyline) { fill: none !important; }
+.steamdesktop_WindowControls .title-area-highlight { background: transparent !important; }
+.supernav_SuperNavMenu {
+  --nier-fh: 26px;
+  position: relative;
+}
+.supernav_MenuButton {
+  color: var(--nier-ink) !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.16em !important;
+  border-radius: 0 !important;
+  padding: 0 14px !important;
+  border-bottom: 0 !important;
+  text-shadow: none !important;
+}
+.supernav_SuperNavMenu.supernav_Selected:not(.supernav_Disabled) .supernav_MenuButton,
+.supernav_SuperNavMenu:not(.supernav_Disabled):hover .supernav_MenuButton {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  box-shadow: var(--nier-shadow) !important;   
+  border-style: solid !important;
+  border-width: 0 !important;
+  border-image: linear-gradient(var(--nier-ink), var(--nier-ink)) 1 0 / 1px 0 / 3px 0 !important;
+}
+.supernav_SuperNavMenu:not(.supernav_Disabled):is(:hover, .supernav_Selected) .supernav_MenuButton {
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1, var(--nier-glitch-text) var(--nier-glitch-time) steps(1, end) 1;
+}
+.supernav_SuperNavMenu.supernav_Disabled .supernav_MenuButton { color: var(--nier-ink-mute) !important; }
+.supernav_SuperNavMenu .supernav_MenuButton::after,
+.supernav_Selected::after { display: none !important; }
+.supernav_Arrow,
+.supernav_Arrow * { fill: var(--nier-ink) !important; }
+.supernav_Arrow.supernav_Disabled { opacity: 0.35 !important; }
+.supernav_Arrow {
+  padding-top: 3px !important;
+  padding-bottom: 3px !important;
+  margin-bottom: 6px !important;
+}
+.supernav_Arrow.supernav_Enabled:hover {
+  background: linear-gradient(var(--nier-ink), var(--nier-ink)) right 0 top 0 / 24px 100% no-repeat !important;
+}
+.supernav_Arrow.supernav_Enabled:hover,
+.supernav_Arrow.supernav_Enabled:hover * { fill: var(--nier-paper-hi) !important; }
+.steamdesktop_URLBarReplacement { background: transparent !important; box-shadow: none !important; }
+.steamdesktop_URLBar {
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--nier-ink-soft) !important;
+}
+.steamdesktop_URLBarText,
+.steamdesktop_URL,
+.steamdesktop_StatusIcon { color: var(--nier-ink-soft) !important; }
+.steamdesktop_URLBar svg,
+.steamdesktop_URLBar svg * { fill: currentColor !important; }
+.steamdesktop_URLBar :is(.steamdesktop_URLBarText, .steamdesktop_ReloadButton) { border-radius: 0 !important; }
+.steamdesktop_URLBar :is(.steamdesktop_URLBarText, .steamdesktop_ReloadButton):hover {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+}
+.steamdesktop_URLBarText:hover :is(.steamdesktop_URL, .steamdesktop_StatusIcon) { color: inherit !important; }
+.steamdesktop_URLBar .steamdesktop_CertError { color: var(--nier-red) !important; }
+.bottombar_BottomBarContainer,
+.bottombar_BottomBar { color: var(--nier-ink) !important; }
+.bottombar_BottomBarContainer {
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 6px 16px 8px !important;
+}
+.bottombar_BottomBar {
+  background:
+    linear-gradient(var(--nier-ink), var(--nier-ink)) right 5px bottom 4px / 7px 7px no-repeat,
+    linear-gradient(var(--nier-ink), var(--nier-ink)) 0 0 / 3px 100% no-repeat,
+    linear-gradient(var(--nier-ink), var(--nier-ink)) 6px 0 / 3px 100% no-repeat,
+    var(--nier-paper-lt) !important;
+  box-shadow: 2px 3px 0 rgba(74, 71, 64, 0.25) !important;
+  padding-left: 12px !important;
+  padding-right: 16px !important;
+}
+.bottombar_AddGameButton,
+.bottombar_FriendsButton,
+.bottombar_DownloadStatus,
+.bottombar_DownloadStatusContent {
+  color: var(--nier-ink) !important;
+  letter-spacing: var(--nier-track);
+  border-radius: 0 !important;
+}
+.bottombar_AddGameButton:hover,
+.bottombar_FriendsButton:not(.bottombar_Disabled):hover,
+.bottombar_DownloadStatusContent:hover {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+}
+.bottombar_FriendsButton.bottombar_Disabled { color: var(--nier-ink-mute) !important; }
+.bottombar_FriendsButton.bottombar_Disabled .bottombar_Icon { stroke: none !important; }
+.bottombar_BottomBar svg,
+.bottombar_BottomBar svg * { fill: currentColor !important; }
+.bottombar_IconBevel { background: transparent !important; box-shadow: none !important; }
+.bottombar_DetailedDownloadProgress .bottombar_Icon { box-shadow: none !important; }
+.bottombar_ProgressBarWrapper { background: transparent !important; }
+.bottombar_ProgressBar {
+  background-color: rgba(74, 71, 64, 0.2) !important;
+  border-radius: 0 !important;
+}
+.bottombar_ProgressBar::after { background-color: var(--nier-salmon) !important; }
+.bottombar_DownloadStatusContent:hover .bottombar_ProgressBar {
+  background-color: color-mix(in srgb, var(--nier-paper-hi) 25%, transparent) !important;
+}
+.bottombar_Text,
+.bottombar_Status,
+.bottombar_StatusLine,
+.bottombar_Percentage { color: inherit !important; }
+.bottombar_Icon { color: inherit !important; }
+.bottombar_Queue { color: var(--nier-ink-soft) !important; }
+.bottombar_DownloadStatusContent:hover .bottombar_Queue { color: inherit !important; }
+.updatealert_Alert {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 1px 0 var(--nier-paper-hi), inset 0 -1px 0 var(--nier-paper-hi) !important;
+}
+.updatealert_Alert :is(.updatealert_PrimaryMessage, .updatealert_SecondaryMessage, .updatealert_DownloadingLabel,
+  .updatealert_Percentage, .updatealert_ByteProgress, .updatealert_BytesDownloaded, .updatealert_TimeRemaining,
+  .updatealert_PatchNotesLink, .updatealert_FeedbackLink) { color: var(--nier-paper-hi) !important; }
+.updatealert_Alert.updatealert_Error {
+  background: linear-gradient(var(--nier-red), var(--nier-red)) 0 0 / 8px 100% no-repeat, var(--nier-ink) !important;
+  padding-left: 20px !important;
+}
+.updatealert_PrimaryMessage { letter-spacing: 0.14em; text-transform: uppercase; }
+.updatealert_SecondaryMessage { opacity: 0.8; }
+.updatealert_ProgressTrack {
+  background: color-mix(in srgb, var(--nier-paper-hi) 20%, transparent) !important;
+  border-radius: 0 !important;
+}
+.updatealert_Progress { background: var(--nier-salmon) !important; border-radius: 0 !important; }
+.updatealert_AlertButton {
+  background: color-mix(in srgb, var(--nier-paper-hi) 16%, transparent) !important;
+  color: var(--nier-paper-hi) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.updatealert_AlertButton:not(.updatealert_Disabled):hover {
+  background: var(--nier-paper-hi) !important;
+  color: var(--nier-ink) !important;
+}
+.smartscrollcontainer_ScrollToTopButton > div {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  border-radius: 0 !important;
+  border-style: solid !important;
+  border-width: 0 !important;
+  border-image: linear-gradient(var(--nier-ink), var(--nier-ink)) 1 0 / 1px 0 / 3px 0 !important;
+  box-shadow: var(--nier-shadow) !important;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-shadow: none !important;
+  transform: translateY(-8px);   
+}
+.smartscrollcontainer_ScrollToTopButton:hover > div {
+  background: var(--nier-paper-hi) !important;
+  color: var(--nier-ink) !important;
+}

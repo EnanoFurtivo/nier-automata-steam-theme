@@ -1,0 +1,501 @@
+/* NieR-Automata Desktop theme for CSS Loader. Generated from desktop/dev/src/gamepage.css by desktop/dev/build.py: edit the source, not this file. */
+.appdetails_ScrollContainer,
+.appdetails_Glassy,
+.appdetailsoverview_BackdropGlass {
+  background: transparent !important;
+}
+.appdetails_ScrollContainer :is(div, span, a, p, h1, h2, h3, h4, li, label) {
+  color: var(--nier-ink) !important;
+  text-shadow: none !important;
+}
+.appdetails_ScrollContainer :is(
+  .appdetailsplaysection_PlayBarLabel,
+  .appdetailsplaysection_PlayBarDetailLabel,
+  .appdetailsgameinfopanel_GameDescription,
+  .appdetailsgameinfopanel_Label,
+  .appdetailsgameinfopanel_CompatToolContainer,
+  .appdetailsgameinfopanel_CompatToolContainer *,
+  .appdetailsfeatureicon_Label,
+  .appdetailsachievementssection_Desc,
+  .appdetailsachievementssection_UnlockedLabelPercent,
+  .appactivityday_AppActivityDate,
+  .appactivityday_SpanEvent,
+  .posttextentry_Label) {
+  color: var(--nier-ink-soft) !important;
+}
+.appdetails_ScrollContainer svg:not([class*="Spinner"]),
+.appdetails_ScrollContainer svg:not([class*="Spinner"]) :where(:not([fill="none"])) { fill: currentColor; }
+.appdetailssectionheader_LabelText,
+.appactivityday_AppActivityDate {
+  text-transform: uppercase;
+  letter-spacing: 0.14em !important;
+  font-weight: 400 !important;
+}
+.appdetailssectionheader_SectionHeader { align-items: center !important; }
+.appdetailssectionheader_SectionHeader::after {
+  content: "";
+  flex: 1 1 auto;
+  height: 1px;
+  margin-left: 12px;
+  background: var(--nier-line);
+}
+.appdetailssectionheader_LabelText::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin: 0 10px 0.12em 0;
+  background: currentColor;
+  vertical-align: middle;
+}
+.appdetailsplaysection_PlayBar,
+.appdetailsplaysection_Glassy {
+  background: var(--nier-grid), linear-gradient(var(--nier-strip), var(--nier-strip)), var(--nier-paper) !important;
+  box-shadow: 0 1px 0 var(--nier-line), 0 -1px 0 var(--nier-line) !important;
+  backdrop-filter: none !important;
+}
+.appdetailsplaysection_PlayBarLabel {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+.appdetailsplaysection_Container :is(div, span, a, p, label) {
+  color: var(--nier-ink) !important;
+  text-shadow: none !important;
+}
+.appdetailsplaysection_Container :is(.appdetailsplaysection_PlayBarLabel, .appdetailsplaysection_PlayBarDetailLabel, .appdetailsplaysection_LastPlayedInfo) { color: var(--nier-ink-soft) !important; }
+.appactionbutton_PlayButton,
+.appactionbutton_PlayButton.appactionbutton_ButtonChild {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  border-radius: 0 !important;
+  box-shadow: var(--nier-shadow) !important;
+  border-style: solid !important;
+  border-width: 0 !important;
+  border-image: linear-gradient(var(--nier-ink), var(--nier-ink)) 1 0 / 1px 0 / 4px 0 !important;
+}
+:is(.appdetails_ScrollContainer, .appdetailsplaysection_Container) .appactionbutton_PlayButton *,
+:is(.appdetails_ScrollContainer, .appdetailsplaysection_Container) .appactionbutton_ButtonText {
+  color: var(--nier-paper-hi) !important;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.appactionbutton_PlayButton svg,
+.appactionbutton_PlayButton svg * { fill: var(--nier-paper-hi) !important; }
+.appactionbutton_PlayButton:is(:hover, :focus-visible, .gpfocus) .appactionbutton_ButtonText {
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1, var(--nier-glitch-text) var(--nier-glitch-time) steps(1, end) 1;
+}
+.appactionbutton_PlayButton:is(:hover, :focus-visible, .gpfocus) { background: var(--nier-ink-soft) !important; }
+.appactionbutton_ShutdownAppButton {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+.appactionbutton_ShutdownAppButton:is(:hover, .gpfocus):not(.appactionbutton_ForceShutdownButton) {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+}
+.appactionbutton_ShutdownAppButton svg { color: inherit !important; fill: currentColor !important; }
+.appactionbutton_ShutdownAppButton svg :is(circle, polyline) { stroke: currentColor !important; }
+.appactionbutton_WaitingForShutdownSpinner { border-top-color: var(--nier-ink) !important; border-left-color: var(--nier-ink) !important; }
+.appdetailsplaysection_GameStat :is(.appdetailsplaysection_GameStatIcon, .appdetailsplaysection_GameStatIconForced) svg:not(.appdetailsplaysection_AchievementSVG),
+.appdetailsplaysection_GameStat .appdetailsplaysection_CloudIconSVG { color: var(--nier-ink) !important; }
+.appdetailsplaysection_Playtime :is(.appdetailsplaysection_PlaytimeIcon, :is(.appdetailsplaysection_PlaytimeIconForced,.dVJ6UkNGIqg-)) svg { color: var(--nier-ink) !important; }
+.appdetailsplaysection_Playtime :is(.appdetailsplaysection_PlaytimeIcon, :is(.appdetailsplaysection_PlaytimeIconForced,.dVJ6UkNGIqg-)) svg circle {
+  fill: var(--nier-ink) !important;
+  stroke: var(--nier-ink) !important;
+}
+.appdetailsplaysection_Playtime :is(.appdetailsplaysection_PlaytimeIcon, :is(.appdetailsplaysection_PlaytimeIconForced,.dVJ6UkNGIqg-)) svg polyline {
+  fill: none !important;
+  stroke: var(--nier-paper-hi) !important;
+}
+.appdetailsplaysection_Playtime :is(.appdetailsplaysection_PlaytimeIcon, :is(.appdetailsplaysection_PlaytimeIconForced,.dVJ6UkNGIqg-)) svg path {
+  fill: currentColor !important;
+  stroke: none !important;
+}
+.DesktopUI .appdetailsplaysection_ControllerSupportInfo.appdetailsplaysection_ControllerSupportInfo svg { color: var(--nier-ink) !important; }
+.appdetailsplaysection_PrivateAppActiveIndicator svg.appdetailsplaysection_FeatureHidden { color: var(--nier-ink) !important; }
+.DialogButton.appdetailsplaysection_ClickablePlayBarItem { background: transparent !important; }
+:is(.appdetails_ScrollContainer, .appdetailsplaysection_Container) .DialogButton.appdetailsplaysection_ClickablePlayBarItem:not(:disabled):hover,
+:is(.appdetails_ScrollContainer, .appdetailsplaysection_Container) .DialogButton.appdetailsplaysection_ClickablePlayBarItem:not(:disabled):hover * { color: var(--nier-paper-hi) !important; }
+.appdetailsplaysection_CloudSyncProblem { background: var(--nier-strip) !important; }
+.appdetailsplaysection_CloudSyncProblem.gpfocus { background: var(--nier-strip-hi) !important; color: var(--nier-ink) !important; }
+.appdetailsplaysection_CloudStatusRow::before,
+.appdetailsplaysection_CloudStatusRow::after {
+  height: 1px !important;
+  background-color: var(--nier-line) !important;
+}
+.appdetailsplaysection_RecentlyUpdatedIcon {
+  background-color: var(--nier-salmon) !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+.appdetailsplaysection_GameInfoButton {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+.appdetailsplaysection_GameInfoButton .appdetailsplaysection_Arrow polygon { fill: currentColor !important; }
+.appdetailsplaysection_GameInfoButton:hover { background: var(--nier-ink) !important; }
+:is(.appdetails_ScrollContainer, .appdetailsplaysection_Container) .appdetailsplaysection_GameInfoButton:hover,
+:is(.appdetails_ScrollContainer, .appdetailsplaysection_Container) .appdetailsplaysection_GameInfoButton:hover * { color: var(--nier-paper-hi) !important; }
+.appdetailsplaysection_ButtonChild {
+  background: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+.appdetailsplaysection_Disabled > .appdetailsplaysection_ButtonChild { background: var(--nier-strip) !important; }
+:is(.appdetails_ScrollContainer, .appdetailsplaysection_Container) :not(.appdetailsplaysection_Disabled) > .appdetailsplaysection_ButtonChild :is(div, span),
+:is(.appdetails_ScrollContainer, .appdetailsplaysection_Container) :not(.appdetailsplaysection_Disabled) > .appdetailsplaysection_ButtonChild { color: var(--nier-paper-hi) !important; }
+:not(.appdetailsplaysection_Disabled) > .appdetailsplaysection_ButtonChild svg,
+:not(.appdetailsplaysection_Disabled) > .appdetailsplaysection_ButtonChild svg * { fill: var(--nier-paper-hi) !important; }
+:not(.appdetailsplaysection_Disabled) > .appdetailsplaysection_ButtonChild svg :is(path, line, polygon) { stroke: var(--nier-paper-hi) !important; }
+.appdetailsplaysection_ClaimButtonContainer { background: transparent !important; box-shadow: none !important; }
+.appdetailsplaysection_PlayBarGameIcon { border-radius: 0 !important; }
+.appdetailsplaysection_StickyHeaderShadow { background: none !important; }
+.appdetailsplaysection_PortraitBar { background-color: var(--nier-ink) !important; box-shadow: none !important; border-radius: 0 !important; }
+.appdetailssection_AppDetailsSectionContainer,
+.appdetailssection_RightColumnSection,
+.appdetailsgameinfopanel_Container,
+.appdetailsspotlight_ReviewContainer,
+.writereview_RatingContainer,
+.appdetailssection_Highlight,
+.appdetailsachievementssection_HighlightDiv {
+  background: var(--nier-strip) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.appactivityday_EventBody {
+  background: var(--nier-strip) !important;
+  border-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+.posttextentry_PostTextEntryArea {
+  background: var(--nier-paper-lt) !important;
+  color: var(--nier-ink) !important;
+  box-shadow: inset 0 0 0 1px var(--nier-line) !important;
+  border-radius: 0 !important;
+}
+.posttextentry_PostTextEntryArea::placeholder { color: var(--nier-ink-soft) !important; }
+.posttextentry_PostTextEntryArea:focus { box-shadow: inset 0 0 0 1px var(--nier-ink) !important; }
+.posttextentry_PostButton,
+.posttextentry_Controls .posttextentry_EmoticonButton {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+.posttextentry_PostButton.posttextentry_Enabled:hover,
+.posttextentry_Controls .posttextentry_EmoticonButton:hover {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+}
+.appdetails_ScrollContainer .posttextentry_PostButton.posttextentry_Enabled .posttextentry_Label { color: var(--nier-ink) !important; }
+.appdetails_ScrollContainer .posttextentry_PostButton.posttextentry_Enabled:hover .posttextentry_Label { color: var(--nier-paper-hi) !important; }
+.posttextentry_EmoticonButton svg { color: inherit !important; }
+.posttextentry_EmoticonButton :is(line, circle, path) { stroke: currentColor !important; }
+.writereview_ReviewThumbButton,
+.writereview_CompactThumbButton,
+.writereview_ReviewThumbButton *,
+.writereview_CompactThumbButton * {
+  color: var(--nier-ink) !important;
+}
+.writereview_ReviewThumbButton,
+.writereview_CompactThumbButton {
+  background: var(--nier-strip) !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+.writereview_ReviewThumbButton.writereview_ReviewThumbButton:is(:hover, .writereview_Selected),
+.writereview_CompactThumbButton.writereview_CompactThumbButton:is(:hover, .writereview_Selected) { background: var(--nier-ink) !important; }
+.writereview_ReviewThumbButton.writereview_ReviewThumbButton:is(:hover, .writereview_Selected),
+.writereview_ReviewThumbButton.writereview_ReviewThumbButton:is(:hover, .writereview_Selected) *,
+.writereview_CompactThumbButton.writereview_CompactThumbButton:is(:hover, .writereview_Selected),
+.writereview_CompactThumbButton.writereview_CompactThumbButton:is(:hover, .writereview_Selected) * { color: var(--nier-paper-hi) !important; }
+.writereview_ThumbIcon,
+.writereview_ThumbIcon.writereview_Selected,
+.writereview_ReviewThumbButton:not(.writereview_Selected):hover .writereview_ThumbIcon { fill: currentColor !important; }
+.writereview_DelayIcon { fill: var(--nier-ink) !important; }
+.writereview_OptionsContainer { background: var(--nier-strip) !important; }
+.writereview_OptionsContainer .writereview_LeftContainer { border-inline-end-color: var(--nier-line) !important; }
+.writereview_ReviewTextArea,
+.writereview_FormContainer .writereview_ReviewTextArea {
+  background: var(--nier-paper-lt) !important;
+  color: var(--nier-ink) !important;
+  border: 1px solid var(--nier-line) !important;
+  border-radius: 0 !important;
+}
+.writereview_OptionsContainer .writereview_OptionButton {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+.writereview_OptionsContainer .writereview_OptionButton:hover { background: var(--nier-ink) !important; }
+.appdetails_ScrollContainer .writereview_OptionButton:hover,
+.appdetails_ScrollContainer .writereview_OptionButton:hover * { color: var(--nier-paper-hi) !important; }
+.appdetails_ScrollContainer .writereview_Error {
+  border-color: var(--nier-red) !important;
+  color: var(--nier-red) !important;
+}
+.appdetailsprimarylinkssection_Text { letter-spacing: 0.08em; }
+.appdetails_ScrollContainer .appdetailsprimarylinkssection_LinksSection > div { background: transparent !important; }
+.appdetailsprimarylinkssection_Anchor .appdetailsprimarylinkssection_Link { border-radius: 0 !important; }
+.appdetailsprimarylinkssection_Anchor .appdetailsprimarylinkssection_Link:is(:hover, :focus-within) { background-color: var(--nier-ink) !important; }
+.appdetails_ScrollContainer .appdetailsprimarylinkssection_Link:is(:hover, :focus-within) .appdetailsprimarylinkssection_Text { color: var(--nier-paper-hi) !important; }
+.appdetails_ScrollContainer .appdetailsprimarylinkssection_Link.appdetailsprimarylinkssection_Disabled .appdetailsprimarylinkssection_Text { color: var(--nier-ink-mute) !important; }
+.appdetailsprimarylinkssection_NavButton {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+.appdetailsprimarylinkssection_NavButton:hover { background: var(--nier-ink) !important; }
+.appdetails_ScrollContainer .appdetailsprimarylinkssection_NavButton:hover,
+.appdetails_ScrollContainer .appdetailsprimarylinkssection_NavButton:hover * { color: var(--nier-paper-hi) !important; }
+.appdetailsprimarylinkssection_MenuButton { stroke: var(--nier-ink) !important; fill: var(--nier-ink) !important; }
+.appactionbutton_StreamingSelector {
+  background: var(--nier-ink-soft) !important;
+  border-radius: 0 !important;
+}
+.appactionbutton_StreamingSelector:hover { background: var(--nier-ink) !important; }
+.appactionbutton_StreamingSelector svg,
+.appactionbutton_StreamingSelector svg * { fill: var(--nier-paper-hi) !important; color: var(--nier-paper-hi) !important; }
+.appdetailsplaysection_MenuButton {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+.appdetailsplaysection_MenuButton:is(:hover, .appdetailsplaysection_MenuActive) {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+}
+.appdetailsplaysection_MenuButton :is(svg, .appdetailsplaysection_DotDotDot) { color: inherit !important; }
+:is(.appdetails_ScrollContainer, .appdetailsplaysection_Container) :is(.appdetailsplaysection_MenuButton, .appactionbutton_ShutdownAppButton) :is(div, span) { color: inherit !important; }
+.appdetailsplaysection_MenuButton svg,
+.appdetailsplaysection_MenuButton svg * { fill: currentColor !important; }
+.appdetailsplaysection_MenuButton svg :is(circle, polyline),
+.appdetailsplaysection_MenuButton.appdetailsplaysection_FavoriteButton svg path { stroke: currentColor !important; }
+.appdetailsplaysection_MenuButton.appdetailsplaysection_FavoriteButton.appdetailsplaysection_Favorited svg,
+.appdetailsplaysection_MenuButton.appdetailsplaysection_FavoriteButton.appdetailsplaysection_Favorited svg * {
+  fill: var(--nier-salmon) !important;
+  stroke: var(--nier-salmon) !important;
+}
+.appdetailsfriendssection_AvatarAndLabel:hover { background-color: var(--nier-strip) !important; }
+.appdetailsfriendssection_AvatarAndLabel.appdetailsfriendssection_AvatarAndLabel .appdetailsfriendssection_PlaytimeStatus { color: var(--nier-ink-soft) !important; }
+button.TextButton.appdetailsfriendssection_ShowMore { color: var(--nier-ink-soft) !important; }
+button.TextButton.appdetailsfriendssection_ShowMore:hover { color: var(--nier-ink) !important; }
+.appdetailsfriendssection_PlaytimeSection,
+.appdetailsfriendssection_FriendsSectionPlayingNow .appdetailsfriendssection_PlayingNowBody { background: transparent !important; }
+.appdetailsfriendssection_FriendsPlayingNowBadge {
+  background-color: var(--nier-mint) !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+.appdetailsfriendssection_FriendsPlayingNowBadge.appdetailsfriendssection_InFriendsTab { background-color: var(--nier-strip) !important; }
+.appdetailsfriendssection_FriendsPlayingNowBadge.appdetailsfriendssection_InFriendsTab.appdetailsfriendssection_TabSelected { background-color: var(--nier-mint) !important; }
+.appdetails_ScrollContainer ._gFV3re5o_Remainder {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  border-radius: 0 !important;
+}
+.appactivityday_AppActivityDate .appactivityday_Rule,
+.appactivityday_Event .appactivityday_EventBodyDivider { background: var(--nier-line) !important; }
+.appactivityday_DeleteButton .appactivityday_DeleteUserNews { fill: var(--nier-ink-soft) !important; stroke: var(--nier-ink-soft) !important; }
+.appactivityday_DeleteButton:hover .appactivityday_DeleteUserNews { fill: var(--nier-ink) !important; stroke: var(--nier-ink) !important; }
+:is(.appactivityday_PartnerEvent, .appactivityday_PartnerEventUpdate, .appactivityday_PartnerEventLargeUpdate, .appactivityday_PartnerEventTextOnly, .appactivityday_PartnerEventFeatured) {
+  background: var(--nier-strip) !important;
+  border-image: none !important;
+  border-color: transparent !important;
+  border-radius: 0 !important;
+}
+.appactivityday_PartnerEventTextOnly:hover { background: var(--nier-strip-hi) !important; }
+._b5AGtz9j_PartnerEventMediumImage_Container { background-image: none !important; }
+.appactivityday_Event .appactivityday_PartnerEventFeaturedHeader { background: var(--nier-ink) !important; }
+.appdetails_ScrollContainer .appactivityday_PartnerEventFeaturedHeader,
+.appdetails_ScrollContainer .appactivityday_PartnerEventFeaturedHeader * { color: var(--nier-paper-hi) !important; }
+.appactivityday_LeftSideMajorUpdateBar { background: linear-gradient(to right, transparent 0 20px, var(--nier-ink) 20px 22px) !important; }
+.appactivityday_PartnerEventPlaceholder,
+.appactivityday_StoreGameCapsule { background: var(--nier-strip) !important; }
+.appactivityday_GameIcon { border-radius: 0 !important; }
+.appactivityday_CarouselThumbs .appactivityday_CarouselThumb.appactivityday_Active { border-color: var(--nier-ink) !important; }
+.appactivityday_ReviewIcon { border-radius: 0 !important; }
+.appactivityday_ReviewIconThumbsUp,
+.appactivityday_ReviewIconThumbsDownBox { background: var(--nier-ink) !important; }
+.appactivityday_ReviewIconThumbsUpColor,
+.appactivityday_ReviewIconThumbsDownColor { fill: var(--nier-paper-hi) !important; }
+.appactivityday_ReviewIconVoteColor { fill: var(--nier-ink-soft) !important; }
+.appdetailsoverview_RightColumn { --color-dull-9: var(--nier-line); }
+.appdetailsreviewsection_ReviewIcon { border-radius: 0 !important; }
+.appdetailsreviewsection_ReviewIconThumbsUp,
+.appdetailsreviewsection_ReviewIconThumbsDownBox { background: var(--nier-ink) !important; }
+.appdetailsreviewsection_ReviewIconThumbsUpColor,
+.appdetailsreviewsection_ReviewIconThumbsDownColor { fill: var(--nier-paper-hi) !important; }
+.appdetailsreviewsection_ReviewIconVoteColor { fill: var(--nier-ink-soft) !important; }
+.appactivityday_Badge.appactivityday_EmptyCircle,
+.appdetailstradingcardssection_Badge.appdetailstradingcardssection_EmptyCircle {
+  border: 1px dashed var(--nier-ink-soft) !important;
+  border-radius: 0 !important;
+}
+.appactivityday_ImageWrapper .appactivityday_SpoilerOverlay { background-color: var(--nier-ink) !important; }
+.appdetails_ScrollContainer .appactivityday_SpoilerOverlay,
+.appdetails_ScrollContainer .appactivityday_SpoilerOverlay * { color: var(--nier-paper-hi) !important; }
+.appdetailsactivitysection_ActivityFeedContainer .appdetailsactivitysection_FetchMoreContainer,
+.appdetailscommunityfeed_LoadContentButton,
+.appdetailsactivitysection_ViewLastNews {
+  background: var(--nier-strip) !important;
+  border-radius: 0 !important;
+}
+.appdetailsactivitysection_ActivityFeedContainer .appdetailsactivitysection_FetchMoreContainer:hover,
+.appdetailscommunityfeed_LoadContentButton:hover,
+.appdetailsactivitysection_ViewLastNews:hover { background: var(--nier-ink) !important; }
+.appdetails_ScrollContainer :is(.appdetailsactivitysection_FetchMoreContainer, .appdetailscommunityfeed_LoadContentButton, .appdetailsactivitysection_ViewLastNews),
+.appdetails_ScrollContainer :is(.appdetailsactivitysection_FetchMoreContainer, .appdetailscommunityfeed_LoadContentButton, .appdetailsactivitysection_ViewLastNews) * { color: var(--nier-ink) !important; }
+.appdetails_ScrollContainer :is(.appdetailsactivitysection_FetchMoreContainer, .appdetailscommunityfeed_LoadContentButton, .appdetailsactivitysection_ViewLastNews):hover,
+.appdetails_ScrollContainer :is(.appdetailsactivitysection_FetchMoreContainer, .appdetailscommunityfeed_LoadContentButton, .appdetailsactivitysection_ViewLastNews):hover * { color: var(--nier-paper-hi) !important; }
+.appdetailsactivitysection_EndofFeed .appdetailsactivitysection_EndRule {
+  height: 1px !important;
+  background-color: var(--nier-line) !important;
+}
+.appdetailsactivitysection_Settings .appdetailsactivitysection_SettingsDivider { background-color: var(--nier-line) !important; }
+.appdetailsactivitysection_NoActivity,
+.appdetailsactivitysection_Loading {
+  border: 1px dashed var(--nier-line) !important;
+  border-radius: 0 !important;
+}
+.appdetailsactivitysection_StatusInputBox .appdetailsactivitysection_StatusInputTextArea {
+  background: var(--nier-paper-lt) !important;
+  color: var(--nier-ink) !important;
+  border: 1px solid var(--nier-line) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.appdetailsactivitysection_StatusInputBox .appdetailsactivitysection_StatusInputTextArea:focus-within { border-color: var(--nier-ink) !important; }
+.appdetailsactivitysection_StatusInputBox .appdetailsactivitysection_StatusInputTextArea::placeholder { color: var(--nier-ink-soft) !important; }
+.appdetailsactivitysection_StatusControlsRow button.appdetailsactivitysection_FormattingButton {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+.appdetailsactivitysection_StatusControlsRow button.appdetailsactivitysection_FormattingButton:hover {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+}
+.appdetailsactivitysection_FormattingButton :is(line, circle, path) { stroke: currentColor !important; }
+.appdetailsachievementssection_InnerContainer { background: transparent !important; }
+.appdetailsachievementssection_AdditionalItem,
+.appdetailsachievementssection_AchievementCarouselItem.appdetailsachievementssection_Detailed { background-color: var(--nier-strip) !important; }
+.appdetailsachievementssection_AchievementProgressContainer,
+.appdetailsachievementssection_SingleAchievementProgressBar {
+  background-color: var(--nier-panel-deep) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+:is(.appdetailsachievementssection_AchievementProgressContainer, .appdetailsachievementssection_SingleAchievementProgressBar) .appdetailsachievementssection_AchievementProgress {
+  background-color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+.appdetailsachievementssection_UnachievedSection.appdetailsachievementssection_ShowDivider { border-top-color: var(--nier-line) !important; }
+.appdetailssection_Body:has(> .appdetailsachievementssection_RightAchievementSection) > div:first-child:not(.appdetailsachievementssection_RightAchievementSection) > div {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+.appdetails_ScrollContainer .appdetailsachievementssection_Remainder .appdetailsachievementssection_RemainderText {
+  color: var(--nier-paper-hi) !important;
+  background: rgba(74, 71, 64, 0.82) !important;
+}
+.appdetailsdlcsection_DLCArt .appdetailsdlcsection_Title { background-color: var(--nier-ink) !important; }
+.appdetails_ScrollContainer .appdetailsdlcsection_DLCArt .appdetailsdlcsection_Title,
+.appdetails_ScrollContainer .appdetailsdlcsection_DLCArt .appdetailsdlcsection_Title * { color: var(--nier-paper-hi) !important; }
+.appdetailsdlcsection_DLCArt .appdetailsdlcsection_Gloss { display: none !important; }
+.appdetailsdlcsection_Remainder { background-color: var(--nier-strip) !important; }
+.appdetailstradingcardssection_CardsLeft.appdetailstradingcardssection_CanLevelUp {
+  background: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+.appdetails_ScrollContainer .appdetailstradingcardssection_CardsLeft.appdetailstradingcardssection_CanLevelUp,
+.appdetails_ScrollContainer .appdetailstradingcardssection_CardsLeft.appdetailstradingcardssection_CanLevelUp * { color: var(--nier-paper-hi) !important; }
+.appdetailstradingcardssection_Card .appdetailstradingcardssection_CardContainer {
+  background: var(--nier-strip) !important;   
+  border: 1px solid var(--nier-line) !important;
+  border-radius: 0 !important;
+}
+.appdetailstradingcardssection_Badge:hover { filter: none !important; }
+.appdetailsgameinfopanel_FeaturesList img { filter: brightness(0) opacity(0.62) !important; }
+.appdetailsgameinfopanel_SocialMedia .appdetailsgameinfopanel_Account .appdetailsgameinfopanel_Icon { opacity: 0.85 !important; }
+.appdetailsgameinfopanel_SocialMedia .appdetailsgameinfopanel_Account:hover .appdetailsgameinfopanel_Icon { opacity: 1 !important; }
+.appdetailsgameinfopanel_Portrait { border-radius: 0 !important; }
+.appdetailsgameinfopanel_Portrait .appdetailsgameinfopanel_ZoomInButton {
+  background-color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+.appdetailsgameinfopanel_DeckVerifiedInfo,
+.appdetailsgameinfopanel_DeckVerifiedInfo.appdetailsgameinfopanel_Focused {
+  background-color: var(--nier-strip) !important;
+  border-radius: 0 !important;
+}
+.appdetailsgameinfopanel_DeckVerifiedInfo .appdetailsgameinfopanel_Details {
+  background-color: var(--nier-strip-hi) !important;
+  border-radius: 0 !important;
+}
+.appdetailsgameinfopanel_DeckVerifiedInfo.appdetailsgameinfopanel_Focused .appdetailsgameinfopanel_Details { background-color: var(--nier-ink) !important; }
+.appdetails_ScrollContainer .appdetailsgameinfopanel_DeckVerifiedInfo.appdetailsgameinfopanel_Focused .appdetailsgameinfopanel_Details { color: var(--nier-paper-hi) !important; }
+.appdetailsspotlight_SpotlightDLC,
+.appdetailsspotlight_AppDetailsSpotlightDemo {
+  background: var(--nier-strip) !important;
+  border-image: none !important;
+  border-color: transparent !important;
+  border-radius: 0 !important;
+}
+.appdetailsspotlight_SpotlightDLC:hover { background: var(--nier-strip-hi) !important; }
+.appdetailsspotlight_Icon { color: var(--nier-ink) !important; }
+.appdetailsspotlight_ReviewContainer .appdetailsspotlight_CloseButton { opacity: 0.85 !important; }
+.appdetailsspotlight_ReviewContainer .appdetailsspotlight_CloseButton:hover { opacity: 1 !important; }
+.appdetailsspotlight_GotItMessage {
+  background: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+.appdetailsspotlight_GotItMessage:hover { background: var(--nier-ink-soft) !important; }
+.appdetails_ScrollContainer .appdetailsspotlight_GotItMessage { color: var(--nier-paper-hi) !important; }
+.appdetailscommunityfeed_HeaderStyles,
+.appdetailscommunityfeed_AuthorSection { background: transparent !important; }
+.appdetailscommunityfeed_CommunityItem {
+  background: var(--nier-panel) !important;
+  box-shadow: inset 0 0 0 1px var(--nier-line) !important;
+  border-radius: 0 !important;
+}
+.appdetailscommunityfeed_CommunityItem.appdetailscommunityfeed_Blank { background: var(--nier-panel-deep) !important; }
+.appdetailscommunityfeed_CommunityItem .appdetailscommunityfeed_PreviewContainer { border-radius: 0 !important; }
+.appdetailscommunityfeed_ArtItem .appdetailscommunityfeed_BottomSection { background: color-mix(in srgb, var(--nier-panel) 90%, transparent) !important; }
+.appdetailscommunityfeed_Guide .appdetailscommunityfeed_TopSectionInner {
+  background: var(--nier-strip) !important;
+  border-radius: 0 !important;
+}
+.appdetailscommunityfeed_InappropriateOverlay { background-color: color-mix(in srgb, var(--nier-panel) 90%, transparent) !important; }
+.appdetailscommunityfeed_MenuButton {
+  background: var(--nier-panel) !important;
+  border-radius: 0 !important;
+}
+.appdetailscommunityfeed_MenuButton:hover { background: var(--nier-ink) !important; }
+.appdetailscommunityfeed_MenuButton svg { fill: var(--nier-ink) !important; color: var(--nier-ink) !important; }
+.appdetailscommunityfeed_MenuButton:hover svg { fill: var(--nier-paper-hi) !important; color: var(--nier-paper-hi) !important; }
+.appdetailscommunityfeed_Guide .appdetailscommunityfeed_GuideTitle {
+  display: inline-block !important;
+  background: var(--nier-ink) !important;
+  letter-spacing: 0.14em !important;
+}
+.appdetails_ScrollContainer .appdetailscommunityfeed_Guide .appdetailscommunityfeed_GuideTitle { color: var(--nier-paper-hi) !important; }
+.appdetails_ScrollContainer [style*="--grid-columns"][style*="--background"] {
+  --background: var(--nier-panel-deep) !important;
+  border-radius: 0 !important;
+}
+.appdetails_ScrollContainer [style*="--grid-columns"][style*="--background"] > :first-child {
+  background: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+.appdetailsplaysection_AchievementSVG { filter: grayscale(1) brightness(0.42) sepia(0.25) !important; }
+.appdetailsplaysection_DetailsProgressContainer { background: var(--nier-panel-deep) !important; border-radius: 0 !important; }
+.appdetailsplaysection_DetailsProgressBar { background: var(--nier-ink) !important; border-radius: 0 !important; }
+.appdetailsworkshopsection_FeaturedItemHideButton { color: var(--nier-ink) !important; }
+.appdetailsworkshopsection_FeaturedItemHideButton svg :is(line, path) { stroke: currentColor !important; }
+.appdetailsworkshopsection_FeaturedItemHideButton:hover { background: var(--nier-ink) !important; color: var(--nier-paper-hi) !important; }

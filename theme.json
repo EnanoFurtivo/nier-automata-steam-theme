@@ -1,0 +1,139 @@
+{
+  "name": "NieR-Automata Desktop",
+  "display_name": "NieR:Automata Desktop",
+  "author": "EnanoFurtivo",
+  "version": "v1.0.0",
+  "description": "Paper, ink and squares: the Steam desktop client dressed as the NieR:Automata menus. Unofficial fan theme, not affiliated with or endorsed by Square Enix, PlatinumGames or Valve; no game assets. Fonts under SIL OFL 1.1.",
+  "target": "Desktop",
+  "manifest_version": 9,
+  "tabs": {
+    "everywhere": [
+      "desktop",
+      "desktopchat",
+      "popups",
+      "menus",
+      "storepages"
+    ],
+    "popups": [
+      "SteamBrowser_Find",
+      "!ModalDialogPopup",
+      "!FullModalOverlay"
+    ],
+    "menus": [
+      "(?!MainMenu).*Menu",
+      ".*Supernav"
+    ],
+    "storepages": [
+      "~https://store.steampowered.com~"
+    ]
+  },
+  "inject": {
+    "css/base.css": [
+      "everywhere"
+    ],
+    "css/controls.css": [
+      "everywhere"
+    ],
+    "css/shell.css": [
+      "desktop"
+    ],
+    "css/library.css": [
+      "desktop"
+    ],
+    "css/gamepage.css": [
+      "desktop"
+    ],
+    "css/friends.css": [
+      "desktopchat"
+    ],
+    "css/menus.css": [
+      "menus",
+      "desktop",
+      "desktopchat"
+    ],
+    "css/dialogs.css": [
+      "popups",
+      "desktop"
+    ],
+    "css/store/generated/store-assets.css": [
+      "storepages"
+    ],
+    "css/store/store.css": [
+      "storepages"
+    ]
+  },
+  "patches": {
+    "Glitch al enfocar": {
+      "default": "Yes",
+      "type": "checkbox",
+      "values": {
+        "Yes": {
+          "css/opt/glitch.css": [
+            "everywhere"
+          ]
+        },
+        "No": {}
+      }
+    },
+    "Cuadrícula": {
+      "default": "Marcadas",
+      "type": "dropdown",
+      "values": {
+        "No": {},
+        "Suaves": {
+          "css/opt/grid.css": [
+            "everywhere"
+          ]
+        },
+        "Marcadas": {
+          "css/opt/grid.css": [
+            "everywhere"
+          ],
+          "css/opt/grid-strong.css": [
+            "everywhere"
+          ]
+        }
+      }
+    },
+    "Carátulas": {
+      "default": "Sepia",
+      "type": "dropdown",
+      "values": {
+        "Color original": {},
+        "Sepia": {
+          "css/opt/art.css": [
+            "everywhere"
+          ],
+          "css/opt/art-sepia.css": [
+            "everywhere"
+          ]
+        },
+        "Paleta NieR": {
+          "css/opt/art.css": [
+            "everywhere"
+          ],
+          "css/opt/art-palette.css": [
+            "everywhere"
+          ]
+        }
+      }
+    },
+    "Tipografía": {
+      "default": "M PLUS 1p",
+      "type": "dropdown",
+      "values": {
+        "M PLUS 1p": {},
+        "Zen Kaku Gothic": {
+          "css/opt/font-zen.css": [
+            "everywhere"
+          ]
+        },
+        "Steam (Motiva Sans)": {
+          "css/opt/font-steam.css": [
+            "everywhere"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,268 @@
+/* NieR-Automata Desktop theme for CSS Loader. Generated from desktop/dev/src/menus.css by desktop/dev/build.py: edit the source, not this file. */
+html.contextmenu_ContextMenuPopup { --nier-screen-h: 1080px; }
+html.contextmenu_ContextMenuPopup,
+html.contextmenu_ContextMenuPopup body {
+  background: var(--nier-paper) !important;
+}
+.contextmenu_contextMenu,
+html.contextmenu_ContextMenuPopup .contextmenu_contextMenu {
+  box-sizing: border-box !important;
+  background: transparent !important;
+  padding: 0 3px 4px 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  color: var(--nier-ink) !important;
+}
+.contextmenu_contextMenuContents {
+  position: relative;
+  background:
+    var(--nier-grid),
+    var(--nier-pattern) 0 0 / var(--nier-pattern-size),
+    var(--nier-paper) !important;
+  border: 1px solid var(--nier-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: var(--nier-shadow) !important;
+  outline: 1px solid var(--nier-line) !important;
+  outline-offset: -5px !important;
+  padding: 9px 9px 4px 0 !important;
+  filter: none !important;
+  color: var(--nier-ink) !important;
+}
+.contextmenu_contextMenuItem,
+.menu_MenuItem.menu_Item {
+  --nier-fh: 25px;
+  position: relative !important;
+  overflow: visible !important;
+  box-sizing: border-box !important;
+  min-height: var(--nier-fh) !important;
+  margin: 0 0 5px 32px !important;
+  padding: 4px 16px 4px 22px !important;
+  background:
+    linear-gradient(currentColor, currentColor) 9px 50% / 5px 5px no-repeat,
+    var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  line-height: 17px !important;
+  letter-spacing: var(--nier-track) !important;
+  text-shadow: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  transition: none !important;
+}
+.contextmenu_contextMenuItem *,
+.menu_MenuItem.menu_Item * { color: inherit !important; }
+.contextmenu_Label,
+.titlebarcontrols_LogoutButton,
+.rootmenu_StatusEntry { position: relative; color: inherit !important; }
+.contextmenu_contextMenuItem:not(.disabled):not(.menu_Disabled):not(.contextmenu_MenuSectionHeader):is(:hover, .contextmenu_active, .gpfocus, :focus-visible),
+.menu_MenuItem.menu_Item:not(.disabled):not(.menu_Disabled):is(:hover, .gpfocus, :focus-visible),
+.dropdown_DialogDropDownMenu_Item:not(._Nwv0yZVC_DialogDropDownMenu_Separator):is(:hover, :focus) {
+  position: relative !important;
+  z-index: 0 !important;   
+  background: transparent !important;
+  color: var(--nier-paper-hi) !important;
+  border-style: solid !important;
+  border-width: 0 !important;
+  border-image: linear-gradient(var(--nier-ink), var(--nier-ink)) 1 0 / 1px 0 / 3px 0 !important;
+  animation: var(--nier-glitch-text) var(--nier-glitch-time) steps(1, end) 1, var(--nier-glitch-shift) var(--nier-glitch-time) steps(1, end) 1;
+}
+.contextmenu_contextMenuItem:not(.disabled):not(.menu_Disabled):not(.contextmenu_MenuSectionHeader):is(:hover, .contextmenu_active, .gpfocus, :focus-visible)::after,
+.menu_MenuItem.menu_Item:not(.disabled):not(.menu_Disabled):is(:hover, .gpfocus, :focus-visible)::after,
+.dropdown_DialogDropDownMenu_Item:not(._Nwv0yZVC_DialogDropDownMenu_Separator):is(:hover, :focus)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(var(--nier-paper-hi), var(--nier-paper-hi)) 9px 50% / 5px 5px no-repeat,
+    var(--nier-ink);
+  box-shadow: var(--nier-shadow);   
+  pointer-events: none;
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1;
+}
+.contextmenu_contextMenuItem:not(.disabled):not(.menu_Disabled):not(.contextmenu_MenuSectionHeader):is(:hover, .contextmenu_active, .gpfocus, :focus-visible)::before,
+.menu_MenuItem.menu_Item:not(.disabled):not(.menu_Disabled):is(:hover, .gpfocus, :focus-visible)::before,
+.dropdown_DialogDropDownMenu_Item:not(._Nwv0yZVC_DialogDropDownMenu_Separator):is(:hover, :focus)::before {
+  content: "";
+  position: absolute;
+  left: -27px;
+  top: 50%;
+  width: 22px;
+  height: 12px;
+  margin-top: -6px;
+  background: var(--nier-cursor) center / 22px 12px no-repeat;
+  pointer-events: none;
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1;
+}
+:is(.contextmenu_contextMenuItem, .menu_MenuItem):focus-visible { outline: none !important; }
+.contextmenu_contextMenuItem:is(.disabled, .menu_Disabled),
+.menu_MenuItem:is(.disabled, .menu_Disabled) {
+  color: var(--nier-ink-mute) !important;
+  cursor: default !important;
+}
+.contextmenu_contextMenuItem.menuChecked { color: var(--nier-ink) !important; }
+.contextmenu_contextMenuItem.menuChecked:not(:hover):not(.contextmenu_active) {
+  background:
+    linear-gradient(currentColor, currentColor) 9px 50% / 5px 5px no-repeat,
+    linear-gradient(var(--nier-paper), var(--nier-paper)) 8px 50% / 7px 7px no-repeat,
+    linear-gradient(currentColor, currentColor) 7px 50% / 9px 9px no-repeat,
+    var(--nier-strip) !important;
+}
+.contextmenu_contextMenuItem.contextmenu_MenuSectionHeader {
+  background: transparent !important;
+  color: var(--nier-ink) !important;
+  padding-left: 2px !important;
+  font-size: 11px !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase;
+  box-shadow: 0 1px 0 var(--nier-line) !important;
+  cursor: default !important;
+}
+.contextmenu_Arrow { color: inherit !important; }
+.contextmenu_contextMenuItem svg,
+.contextmenu_contextMenuItem svg :is(path, polygon, rect, circle):not([fill="none"]) {
+  fill: currentColor !important;
+}
+.contextmenu_contextMenuItem .SVGIcon_DownArrowContextMenu { fill: currentColor !important; }
+.contextmenu_contextMenuItem .SVGIcon_PlusCircle line { stroke: currentColor !important; }
+.menu_MenuItem.menu_Separator,
+.contextmenu_ContextMenuSeparator,
+.contextmenu_ContextMenuHRSeparator,
+.contextMenuItemHR {
+  box-sizing: content-box !important;
+  height: 0 !important;
+  width: auto !important;
+  margin: 2px 0 7px 32px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-top: 1px solid var(--nier-line) !important;
+  background: transparent !important;
+}
+.contextmenu_ContextMenuSeparator + .contextmenu_contextMenuItem { border-top: 0 !important; }
+.dropdown_DialogDropDownMenu {
+  position: relative;
+  background:
+    var(--nier-grid),
+    var(--nier-pattern) 0 0 / var(--nier-pattern-size),
+    var(--nier-paper) !important;
+  border: 1px solid var(--nier-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: var(--nier-shadow) !important;
+  outline: 1px solid var(--nier-line) !important;
+  outline-offset: -5px !important;
+  padding: 9px 9px 4px 0 !important;
+  margin: 0 !important;
+  color: var(--nier-ink) !important;
+}
+.dropdown_DialogDropDownMenu_Item {
+  --nier-fh: 25px;
+  position: relative !important;
+  overflow: visible !important;
+  box-sizing: border-box !important;
+  width: auto !important;
+  white-space: nowrap !important;
+  min-height: var(--nier-fh) !important;
+  margin: 0 0 5px 32px !important;
+  padding: 4px 16px 4px 22px !important;
+  background:
+    linear-gradient(currentColor, currentColor) 9px 50% / 5px 5px no-repeat,
+    var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  line-height: 17px !important;
+  letter-spacing: var(--nier-track) !important;
+  text-shadow: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  outline: none !important;
+  transition: none !important;
+}
+.dropdown_DialogDropDownMenu_Item * { color: inherit !important; }
+._Nwv0yZVC_DialogDropDownMenu_Separator {
+  height: 0 !important;
+  min-height: 0 !important;
+  margin: 2px 0 7px 32px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-top: 1px solid var(--nier-line) !important;
+  background: transparent !important;
+}
+.titlebarcontrols_AccountMenuPopup .titlebarcontrols_AccountName,
+.titlebarcontrols_AccountMenuPopup .titlebarcontrols_WalletBalance {
+  color: inherit !important;
+  font-weight: 500 !important;
+}
+.contextmenu_contextMenuContents.titlebarcontrols_NotificationsMenu {
+  padding: 4px 6px 6px !important;
+  color: var(--nier-ink) !important;
+}
+.titlebarcontrols_NotificationsMenu > div { background: transparent !important; }
+.titlebarcontrols_NotificationHeader {
+  background: transparent !important;
+  box-shadow: 0 1px 0 var(--nier-ink) !important;
+  margin-bottom: 6px !important;
+}
+.titlebarcontrols_AllNotificationsTitle {
+  color: var(--nier-ink) !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase;
+}
+.titlebarcontrols_AllNotificationsTitle::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin: 0 10px 0.12em 0;
+  vertical-align: middle;
+  background: currentColor;
+}
+.titlebarcontrols_AllNotificationsButton {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  letter-spacing: var(--nier-track) !important;
+}
+.titlebarcontrols_AllNotificationsButton:hover {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  box-shadow: var(--nier-shadow) !important;
+}
+.titlebarcontrols_EmptyNotificationsTitle { color: var(--nier-ink) !important; }
+.titlebarcontrols_EmptyNotificationsBody { color: var(--nier-ink-soft) !important; }
+.titlebarcontrols_NotificationsMenuScrollable,
+.titlebarcontrols_NotificationsMenuEntriesContainer { background: transparent !important; }
+.titlebarcontrols_NotificationMenuItem {
+  position: relative;
+  background: transparent !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: 0 1px 0 var(--nier-line) !important;
+}
+.titlebarcontrols_NotificationMenuItem * {
+  color: inherit !important;
+  background-color: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.titlebarcontrols_NotificationMenuItem :is(.notificationcontent_Timestamp, .notificationcontent_TimestampDesktop, .notificationcontent_StandardNotificationSubText, .notificationcontent_Description) {
+  color: var(--nier-ink-soft) !important;
+}
+.titlebarcontrols_NotificationMenuItem:hover {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+}
+.titlebarcontrols_NotificationMenuItem:hover * { color: var(--nier-paper-hi) !important; }
+.titlebarcontrols_NotificationMenuItem svg,
+.titlebarcontrols_NotificationMenuItem svg * { fill: currentColor !important; }
+.titlebarcontrols_NotificationMenuItem .notificationcontent_NewIndicator,
+.titlebarcontrols_NotificationMenuItem .notificationcontent_Unread::before {
+  background: var(--nier-salmon) !important;
+  border-radius: 0 !important;
+}

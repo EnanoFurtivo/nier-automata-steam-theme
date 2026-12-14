@@ -1,0 +1,705 @@
+/* NieR-Automata Desktop theme for CSS Loader. Generated from desktop/dev/src/friends.css by desktop/dev/build.py: edit the source, not this file. */
+html.friendsui-container,
+html.friendsui-container body {
+  background:
+    var(--nier-grid),
+    var(--nier-vignette) 0 0 / 100% 100% no-repeat,
+    var(--nier-deco) 0 0 / 100% 100% no-repeat,
+    var(--nier-pattern) 0 0 / var(--nier-pattern-size),
+    var(--nier-paper) !important;
+  color: var(--nier-ink) !important;
+}
+.friendlist,
+.friendListHeaderContainer,
+.friendlistListContainer,
+.chatRoomListContainer,
+.chatDialogs,
+.chatWindow,
+.chatHeader,
+.chatHeaderGradient,
+.MemberListColumn,
+.friendGroup.onlineFriends,
+.friendGroup.offlineFriends {
+  background: transparent !important;
+}
+.friendListHeaderContainer { box-shadow: none !important; }
+.currentUserContainer { border-bottom-color: var(--nier-line) !important; }
+.insetshadow_FriendListInsetShadowTop,
+.insetshadow_FriendListInsetShadowBottom,
+.currentUserContainer .statusHeaderGlow { display: none !important; }
+.title-area-highlight,
+.singleWindowFocusBar { background: none !important; }
+.chatTitleBar .windowControlButton {
+  color: var(--nier-ink) !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+}
+.chatTitleBar .windowControlButton:hover {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+}
+.chatTitleBar .windowControlButton svg,
+.chatTitleBar .windowControlButton svg * { fill: currentColor !important; stroke: currentColor !important; }
+.chatTitleBar .windowControlButton svg :is(rect, polyline) { fill: none !important; }   
+.currentUserContainer .personanameandstatus_playerName {
+  color: var(--nier-ink) !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase;
+}
+.currentUserContainer .personanameandstatus_richPresenceLabel {
+  color: var(--nier-ink-soft) !important;
+  letter-spacing: var(--nier-track);
+}
+.currentUserContainer.online .personanameandstatus_richPresenceLabel::before,
+.currentUserContainer.ingame .personanameandstatus_richPresenceLabel::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin: 0 6px 0.12em 0;
+  vertical-align: middle;
+  background: var(--nier-mint);
+}
+.currentUserContainer .ContextMenuButton svg,
+.friendlist .ContextMenuButton svg,
+.chatWindow .ContextMenuButton svg { fill: var(--nier-ink) !important; }
+.quickAccessFriends .friend {
+  background: transparent !important;
+  border-radius: 0 !important;
+}
+.quickAccessFriends .friend:hover,
+.quickAccessFriends .friend:is(.gpfocus, :focus-visible) {
+  background: var(--nier-ink) !important;
+  box-shadow: var(--nier-shadow) !important;
+}
+.quickAccessFriends .friend .personanameandstatus_playerName { font-size: 11px !important; }
+.quickAccessFriends .friend:is(:hover, .gpfocus, :focus-visible) .personanameandstatus_playerName { color: var(--nier-paper-hi) !important; }
+.quickAccessFriends .friend:is(:hover, .gpfocus, :focus-visible) > div {
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1;
+}
+.quickAccessFriends .friend .SnoozeContainer { text-shadow: none !important; }
+.quickAccessFriendsMessage {
+  color: var(--nier-ink-soft) !important;
+  border-color: var(--nier-line) !important;
+  border-radius: 0 !important;
+}
+.quickAccessFriendsMessageDismiss {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+.quickAccessFriendsMessageDismiss:hover { background: var(--nier-ink) !important; color: var(--nier-paper-hi) !important; }
+.dropTargetBox {
+  border: 1px dashed var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+.socialTabSearchContainer {
+  background: var(--nier-strip) !important;
+  box-shadow: 0 2px 0 var(--nier-ink) !important;
+  position: relative;
+  z-index: 1;
+  margin-bottom: 4px;
+}
+.socialListTab,
+.socialListTab.activeTab {
+  background: transparent !important;
+  color: var(--nier-ink) !important;
+  border: 0 !important;
+}
+.socialListTab .tabLabel {
+  color: var(--nier-ink) !important;
+  font-weight: 400 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.14em !important;
+}
+.friendsTabButtonsContainer :is(.searchIconButton, .friendRequestButton, .friendListButton) {
+  color: var(--nier-ink) !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+}
+.friendsTabButtonsContainer :is(.searchIconButton, .friendRequestButton, .friendListButton):hover {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+}
+.friendsTabButtonsContainer .searchIconButton svg path { stroke: currentColor !important; }
+.friendsTabButtonsContainer .friendRequestButton.friendRequestViewActive:not(:hover) {
+  background: var(--nier-active) !important;
+  color: var(--nier-paper-hi) !important;
+}
+.friendRequestButton .requestsNumber {
+  background: var(--nier-salmon) !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+.friendsTabButtonsContainer svg,
+.friendsTabButtonsContainer svg * { color: inherit !important; fill: currentColor !important; }
+.friendSearchInput,
+.socialInputContainer input {
+  background: var(--nier-paper-lt) !important;
+  color: var(--nier-ink) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 0 0 1px var(--nier-line) !important;
+}
+.friendSearchInput:focus,
+.socialInputContainer input:focus { box-shadow: inset 0 0 0 1px var(--nier-ink) !important; }
+.friendSearchInput::placeholder,
+.socialInputContainer input::placeholder { color: var(--nier-ink-soft) !important; }
+.socialSearchContainer { background: transparent !important; }
+.friendSearchClear { color: var(--nier-ink) !important; }
+.friendSearchClear svg,
+.friendSearchClear svg * { fill: currentColor !important; stroke: currentColor !important; }
+svg[class~="SVGIcon_DoubleArrow"] :is(polyline, line, path) {
+  fill: none !important;
+  stroke: currentColor !important;
+}
+.ToggleGroupChatList,
+.openGroupButton,
+.MemberListOption { color: var(--nier-ink) !important; }
+.openGroupButton { background: transparent !important; border-radius: 0 !important; }
+.friendlist .friendGroup { border-top-color: var(--nier-line) !important; }
+.friendlist .groupName {
+  color: var(--nier-ink) !important;
+  font-weight: 400 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.14em !important;
+  font-size: 12px !important;
+  background: transparent !important;
+}
+.friendlist .groupName:hover,
+.friendlist .groupName:is(.gpfocus, :focus-visible) { background: var(--nier-strip) !important; }
+.friendlist .groupName * { color: inherit !important; }
+.friendlist .groupName .groupCount {
+  color: var(--nier-ink-soft) !important;
+  letter-spacing: 0.04em;
+}
+.friendlist .gameGroup .groupName .groupCount { color: var(--nier-mint) !important; }
+.friendlist .groupName hr {
+  border: 0 !important;
+  height: 1px;
+  background: var(--nier-line) !important;
+}
+.friendlist .ExpandPlusMinus svg,
+.friendlist .ExpandPlusMinus svg * { fill: var(--nier-ink) !important; stroke: var(--nier-ink) !important; }
+.groupHeaderContainer .SortByRecent { color: var(--nier-ink) !important; }
+.groupHeaderContainer .SortByRecent:is(:hover, .gpfocus, :focus-visible) {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+}
+.groupHeaderContainer .SortByRecent [class~="SVGIcon_SortBy"] { stroke: currentColor !important; }
+.friendlistListContainer .friend,
+.ChatRoomList .ChatRoomListGroupItem {
+  margin-left: 26px !important;
+  margin-right: 4px !important;
+  width: auto !important;
+  position: relative;
+  overflow: visible !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.friendlistListContainer .friend:is(:hover, .gpfocus, :focus-visible),
+.ChatRoomList .ChatRoomListGroupItem:is(:hover, .gpfocus, :focus-visible) {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  border-style: solid !important;
+  border-width: 0 !important;
+  border-image: linear-gradient(var(--nier-ink), var(--nier-ink)) 1 0 / 1px 0 / 3px 0 !important;
+}
+:is(.friendlistListContainer .friend, .ChatRoomList .ChatRoomListGroupItem, .quickAccessFriends .friend,
+  .friendlist .groupName, .chatRoomTextChannel, .chatRoomVoiceChannel):focus-visible { outline: none !important; }
+.friendlistListContainer .friend:is(:hover, .gpfocus, :focus-visible) .labelHolder,
+.ChatRoomList .ChatRoomListGroupItem:is(:hover, .gpfocus, :focus-visible) .groupNameStatusContainer {
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1, var(--nier-glitch-text) var(--nier-glitch-time) steps(1, end) 1;
+}
+.friendlistListContainer .friend:is(:hover, .gpfocus, :focus-visible)::before,
+.ChatRoomList .ChatRoomListGroupItem:is(:hover, .gpfocus, :focus-visible)::before {
+  content: "";
+  position: absolute;
+  left: -26px;
+  top: 50%;
+  width: 22px;
+  height: 12px;
+  margin-top: -6px;
+  background: var(--nier-cursor) center / 22px 12px no-repeat;
+  pointer-events: none;
+}
+.friendlistListContainer .friend:is(:hover, .gpfocus, :focus-visible) :is(.personanameandstatus_playerName, .personanameandstatus_richPresenceLabel, .personanameandstatus_richPresenceLabel *),
+.ChatRoomList .ChatRoomListGroupItem:is(:hover, .gpfocus, :focus-visible) .chatRoomName {
+  color: var(--nier-paper-hi) !important;
+}
+.friend:is(:hover, .gpfocus, :focus-visible) .ContextMenuButton svg,
+.ChatRoomListGroupItem:is(:hover, .gpfocus, :focus-visible) .ContextMenuButton svg { fill: var(--nier-paper-hi) !important; }
+.ChatRoomListGroupItem:is(:hover, .gpfocus, :focus-visible) .openGroupButton { color: var(--nier-paper-hi) !important; }
+.ChatRoomListGroupItem .detailsView {
+  background: transparent !important;
+  border-bottom-color: var(--nier-line) !important;
+}
+.ChatRoomListGroupItem .membersInVoice .voiceChatGroup {
+  background: var(--nier-strip) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.ChatRoomListGroupItem .membersInVoice .voiceFriendAvatar { box-shadow: none !important; }
+.ChatRoomListGroupItem .membersInVoice svg { color: inherit !important; fill: currentColor !important; }
+.SteamPlayerGroupLines,
+.SteamPlayerGroupLines * { border-color: var(--nier-line) !important; }
+.friend,
+.labelHolder,
+.personanameandstatus_statusAndName,
+.personanameandstatus_playerName { color: var(--nier-ink) !important; }
+.personastatusicons_PersonaStatusIcon svg,
+.personastatusicons_PersonaStatusIcon svg * { fill: currentColor !important; }
+.personanameandstatus_richPresenceContainer,
+.personanameandstatus_richPresenceContainer *,
+.personanameandstatus_richPresenceLabel { color: var(--nier-ink-soft) !important; }
+.friend:is(.offline, .awayOrSnooze) .personanameandstatus_playerName,
+.labelHolder.offline .personanameandstatus_playerName { color: var(--nier-ink-soft) !important; }
+.friend.awayOrSnooze :is(.labelHolder, .playerNameQuickAccessContainer) { opacity: 1 !important; }
+.playerNameQuickAccessContainer .playerNicknameBracket { color: var(--nier-ink-soft) !important; opacity: 1 !important; }
+.ingame .personanameandstatus_gameName:not(:empty)::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin: 0 6px 0.12em 0;
+  vertical-align: middle;
+  background: var(--nier-mint);
+}
+.avatarHolder .avatarStatus { background: var(--nier-ink-mute) !important; }
+.avatarHolder:is(.online, .ingame) .avatarStatus { background: var(--nier-mint) !important; }
+.avatarHolder.awayOrSnooze .avatarStatus { opacity: 0.5; }
+.friendlistListContainer .avatarHolder .avatarStatus { width: 3px !important; }
+.friendsnooze_SnoozeZ { color: var(--nier-ink-soft) !important; }
+[class~="FavoriteFriend_GameIcon"] { background: var(--nier-ink) !important; }
+.FriendMessageCount {
+  background: var(--nier-salmon) !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.ChatUnreadMessageIndicator {
+  background: none !important;
+  color: var(--nier-salmon-ink) !important;
+}
+.ChatUnreadMessageIndicator:not(.UnreadMention) .chatUnreadCircle {
+  width: 6px !important;
+  height: 6px !important;
+  background: var(--nier-salmon-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.Collapsed .chatSectionTitle .ChatUnreadMessageIndicator .chatUnreadCircle { background: none !important; }
+.friendInviteButton {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  color: var(--nier-ink) !important;
+}
+.friendInviteButton.bright:not(:hover) {
+  background: var(--nier-active) !important;
+  color: var(--nier-paper-hi) !important;
+}
+.friendInviteButton:hover {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+}
+.friendInviteButton :is(polyline, line) { stroke: currentColor !important; }
+.friendlist .friendInviteContainer .friend .inviteLabel { color: var(--nier-ink-soft) !important; }
+.friendlist .friendInviteContainer .friend:is(:hover, .gpfocus, :focus-visible) .inviteLabel { color: var(--nier-paper-hi) !important; }
+.friendInviteContainer .friend.dim { filter: blur(2px) !important; opacity: 0.25; }
+.friendInviteBlockContainer .blockCommunicationLabel {
+  color: var(--nier-ink) !important;
+  text-shadow: none !important;
+}
+.friendInviteBlockContainer .blockCommunicationLabel[class~="subtitle"] { color: var(--nier-ink-soft) !important; }
+.friendInviteBlockContainer .DialogCheckbox {
+  background: var(--nier-paper-lt) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 0 0 1px var(--nier-ink) !important;
+}
+.friendInviteBlockContainer .DialogCheckbox:is(.Active, [aria-checked="true"]) { background: var(--nier-ink) !important; }
+.friendInviteBlockContainer .DialogCheckbox svg * { stroke: var(--nier-paper-hi) !important; }
+.confirmInviteRequestContainer .confirmInviteButton {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.confirmInviteRequestContainer .confirmInviteButton:not(.dim):hover {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+}
+.friendsListSectionTitle {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  box-shadow: 0 -1px 0 var(--nier-line), 0 1px 0 var(--nier-line) !important;
+}
+.friendsListSectionTitle .groupChatSectionTitle {
+  color: var(--nier-ink) !important;
+  font-weight: 400 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.14em !important;
+}
+.friendsListSectionTitle .createChatRoomButton { background: transparent !important; color: var(--nier-ink) !important; border-radius: 0 !important; }
+.friendsListSectionTitle :is(.createChatRoomButton, .ToggleGroupChatList):hover {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+}
+.friendsListSectionTitle [class~="SVGIcon_NewChatGroup"] { fill: currentColor !important; }
+.friendsListSectionTitle [class~="SVGIcon_NewChatGroup"] .Bubble { fill: currentColor !important; stroke: none !important; }
+.friendsListSectionTitle [class~="SVGIcon_NewChatGroup"] line { stroke: var(--nier-paper-hi) !important; }
+.friendsListSectionTitle .createChatRoomButton:hover [class~="SVGIcon_NewChatGroup"] line { stroke: var(--nier-ink) !important; }
+.ChatRoomListGroupItem_header { background: transparent !important; }
+.chatRoomName { color: var(--nier-ink) !important; }
+.ChatRoomGroupAvatar {
+  background: var(--nier-ink) !important;
+  border-color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+.ChatRoomGroupAvatar_initials {
+  background: none !important;
+  color: var(--nier-paper-hi) !important;
+  -webkit-text-fill-color: var(--nier-paper-hi) !important;
+}
+[class~="ChatRoomGroupAvatar_Avatar"] { border-radius: 0 !important; }
+.currentUserAvatar,
+.avatarHolder img.avatar,
+.voiceFriendAvatar,
+.ChatRoomMultiFriendAvatar,
+.ChatRoomGroupOGGAvatar { border-radius: 0 !important; }
+.ChatRoomMultiFriendAvatar { box-shadow: none !important; }
+.friendListFooter {
+  background: transparent !important;
+  box-shadow: 0 -1px 0 var(--nier-line) !important;
+}
+.window_resize_grip {
+  background: repeating-linear-gradient(135deg, transparent 0 3px, var(--nier-ink-mute) 3px 4px) !important;
+  clip-path: polygon(100% 25%, 100% 100%, 25% 100%);
+}
+.ChatTabs.titleBarContainer {
+  background: var(--nier-strip) !important;
+  box-shadow: 0 1px 0 var(--nier-line), 0 4px 0 -1px var(--nier-ink) !important;
+  position: relative;
+  z-index: 2;
+}
+.chattabs_ChatTab {
+  background: transparent !important;
+  color: var(--nier-ink) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.chattabs_ChatTab::before,
+.chattabs_ChatTab::after { display: none !important; }
+.chattabs_ChatTab:not(.chattabs_Active):hover { background: var(--nier-strip-hi) !important; }
+.chattabs_ChatTab.chattabs_Active {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+}
+.chattabs_ChatTab.chattabs_Active :is(.personanameandstatus_playerName, .personanameandstatus_richPresenceLabel, .personanameandstatus_richPresenceLabel *),
+.chattabs_ChatTab.chattabs_Active .chattabs_ChatTabRow > div > div:not(.ChatRoomGroupAvatar) {
+  color: var(--nier-paper-hi) !important;
+}
+.chattabs_ChatTab .chattabs_ChatTabRow > div > div:not(.ChatRoomGroupAvatar):not(.friend) { color: var(--nier-ink) !important; }
+.chattabs_ChatTab.chattabs_Active .chattabs_ChatTabRow > div > div:not(.ChatRoomGroupAvatar):not(.friend) { color: var(--nier-paper-hi) !important; }
+.chattabs_ChatTab:is(:hover, .chattabs_Active) .chattabs_ChatTabRow {
+  animation: var(--nier-glitch-text) var(--nier-glitch-time) steps(1, end) 1;
+}
+.chattabs_CloseButton svg,
+.chattabs_CloseButton svg * { fill: currentColor !important; stroke: currentColor !important; }
+.chattabs_ChatTab .chattabs_CloseButton { color: var(--nier-ink) !important; }
+.chattabs_ChatTab.chattabs_Active .chattabs_CloseButton { color: var(--nier-paper-hi) !important; }
+.chattabs_CloseButton svg { color: inherit !important; }
+.chattabs_ChatTab .chattabs_CloseButton svg :is(line, path) { stroke: var(--nier-ink) !important; }
+.chattabs_ChatTab.chattabs_Active .chattabs_CloseButton svg :is(line, path) { stroke: var(--nier-paper-hi) !important; }
+.chattabs_UnreadGlow { background: none !important; box-shadow: none !important; }
+.chattabs_UnreadCircle {
+  background: var(--nier-salmon) !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+.chatHeader.titleBarContainer {
+  background: transparent !important;
+  border-bottom: 1px solid var(--nier-line) !important;
+  box-shadow: none !important;
+}
+.chatRoomGroupHeaderName {
+  color: var(--nier-ink) !important;
+  font-weight: 400 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.14em !important;
+}
+.chatRoomGroupHeaderTagline,
+.chatRoomGroupActiveChatName { color: var(--nier-ink-soft) !important; }
+.chatRoomButton {
+  color: var(--nier-ink) !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+}
+.chatRoomButton:hover { background: var(--nier-ink) !important; color: var(--nier-paper-hi) !important; }
+.chatRoomButton svg,
+.chatRoomButton svg * { fill: currentColor !important; }
+.chatRoomButton svg line { stroke: currentColor !important; }
+.chatRoomGroupStats { color: var(--nier-ink-soft) !important; }
+.chatRoomGroupStats .statMemberStat { color: var(--nier-ink-soft) !important; }
+.chatRoomGroupStats .statCircle {
+  background: var(--nier-ink-mute) !important;
+  border-radius: 0 !important;
+}
+.chatRoomGroupStats .statMembersOnline .statCircle { background: var(--nier-mint) !important; }
+.chatRoomGroupNavColumn {
+  background: transparent !important;
+  box-shadow: 1px 0 0 var(--nier-line), 4px 0 0 -1px var(--nier-ink) !important;
+}
+.MemberListColumn {
+  box-shadow: -1px 0 0 var(--nier-line), -4px 0 0 -1px var(--nier-ink) !important;
+}
+.ChannelTypeTitle,
+.ChannelTypeLabel {
+  color: var(--nier-ink) !important;
+  font-weight: 400 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.14em !important;
+  font-size: 12px !important;
+}
+.ChatRoomAddRoomBtn,
+.chatRoomGroupNavCollapseExpand { color: var(--nier-ink) !important; }
+.MemberListOption:not([class~="SearchActive"]) { opacity: 1 !important; }
+:is(.chatRoomGroupNavCollapseExpand, .MemberListOption:not([class~="SearchActive"])):hover {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+}
+.ChatRoomAddRoomBtn svg :is(circle, line) { fill: none !important; stroke: currentColor !important; }
+.chatRoomGroupNavCollapseExpand svg,
+.chatRoomGroupNavCollapseExpand svg * { fill: currentColor !important; stroke: currentColor !important; }
+.chatRoomGroupNavCollapseExpand svg { filter: none !important; }
+.chatRoomTextChannel,
+.chatRoomVoiceChannel {
+  background: transparent !important;
+  color: var(--nier-ink) !important;
+  margin-left: 22px !important;
+  position: relative;
+  overflow: visible !important;
+}
+.chatRoomTextChannel :is(.chatRoomTextChannelName, .chatRoomTextChannelIcon),
+.chatRoomVoiceChannel * { color: inherit !important; }
+.chatRoomTextChannel svg,
+.chatRoomTextChannel svg *,
+.chatRoomVoiceChannel svg,
+.chatRoomVoiceChannel svg * { fill: currentColor !important; }
+.chatRoomTextChannel svg { color: inherit !important; }
+.chatRoomTextChannel [class~="SVGIcon_TextRoom"] .ScratchPad * { fill: none !important; stroke: none !important; }
+.chatRoomTextChannel [class~="SVGIcon_TextRoom"] .TextLines { stroke: currentColor !important; }
+.chatRoomTextChannel:is(:hover, .ActiveTextChannel, .gpfocus, :focus-visible),
+.chatRoomVoiceChannel:is(:hover, .gpfocus, :focus-visible) {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+  border-style: solid !important;
+  border-width: 0 !important;
+  border-image: linear-gradient(var(--nier-ink), var(--nier-ink)) 1 0 / 1px 0 / 3px 0 !important;
+}
+.chatRoomTextChannel:is(:hover, .gpfocus, :focus-visible) .chatRoomTextChannelName {
+  animation: var(--nier-glitch) var(--nier-glitch-time) steps(1, end) 1, var(--nier-glitch-text) var(--nier-glitch-time) steps(1, end) 1;
+}
+.chatRoomTextChannel:is(:hover, .ActiveTextChannel, .gpfocus, :focus-visible)::before,
+.chatRoomVoiceChannel:is(:hover, .gpfocus, :focus-visible)::before {
+  content: "";
+  position: absolute;
+  left: -24px;
+  top: 50%;
+  width: 22px;
+  height: 12px;
+  margin-top: -6px;
+  background: var(--nier-cursor) center / 22px 12px no-repeat;
+  pointer-events: none;
+}
+.MemberListColumn .friend { background: transparent !important; border-radius: 0 !important; }
+.MemberListColumn .friend:hover {
+  background: var(--nier-ink) !important;
+}
+.MemberListColumn .friend:hover :is(.personanameandstatus_playerName, .personanameandstatus_richPresenceLabel, .personanameandstatus_richPresenceLabel *) { color: var(--nier-paper-hi) !important; }
+.MemberListColumn .groupName,
+.chatRoomMembers .groupName {
+  color: var(--nier-ink) !important;
+  font-weight: 400 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.14em !important;
+  font-size: 12px !important;
+}
+.MemberListColumn .groupName .groupCount { color: var(--nier-ink-soft) !important; }
+.MemberListColumn .groupName .groupIcon svg { fill: currentColor !important; stroke: currentColor !important; }
+.chatRoomMembers { border-inline-start: 0 !important; }
+.MemberListColumn .friend .chatMemberFriendIcon svg :is(circle, path) { fill: var(--nier-paper-hi) !important; }
+.MemberListColumn .friend .chatMemberFriendIcon svg .Outline :is(circle, path) {
+  fill: var(--nier-ink) !important;
+  stroke: var(--nier-ink) !important;
+}
+.ChatHistoryContainer,
+.chatHistoryScroll,
+.chatHistory { background: transparent !important; }
+.chatHistory .msg,
+.msgText,
+.speakerName,
+.ChatSpeaker .speaker { color: var(--nier-ink) !important; }
+.speakerTimeStamp,
+.FriendChatTimeStamp,
+.speakerName [class~="playerNickname"] { color: var(--nier-ink-soft) !important; }
+.ChatMessageBlock.SingletonMsg .FriendChatTimeStamp { background: var(--nier-paper) !important; border-radius: 0 !important; }
+.speaker .speakerStatus { background-color: var(--nier-ink-mute) !important; }
+.speaker:is(.online, .ingame) .speakerStatus { background-color: var(--nier-mint) !important; }
+.msg .msgText > a {
+  color: var(--nier-ink) !important;
+  border-bottom: 1px solid var(--nier-line) !important;
+}
+.msg.serverMsg .msgText { color: var(--nier-ink-soft) !important; }
+.msg.timeDivision {
+  color: var(--nier-ink-soft) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+.msg.timeDivision :is(.preHorizDivider, .horizDivider) { background: var(--nier-line) !important; border-color: var(--nier-line) !important; }
+.FriendChatTypingNotification {
+  background: none !important;
+  color: var(--nier-ink-soft) !important;
+}
+.ScrollToBottomButton,
+.ScrollToBottomButton > span {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+}
+.ScrollToBottomButton > span { box-shadow: none !important; }
+.ScrollToBottomButton > span:hover { background: var(--nier-ink) !important; color: var(--nier-paper-hi) !important; }
+.inviteAnotherFriendButton {
+  background: transparent !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.inviteAnotherFriendButton:hover { background: var(--nier-ink) !important; color: var(--nier-paper-hi) !important; }
+.inviteAnotherFriendButton svg,
+.inviteAnotherFriendButton svg * { fill: currentColor !important; }
+.inviteAnotherFriendButton svg line { stroke: currentColor !important; }
+.inviteButton {
+  background: var(--nier-strip) !important;
+  color: var(--nier-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.inviteButton:is(:hover, .gpfocus, :focus-visible) { background: var(--nier-ink) !important; color: var(--nier-paper-hi) !important; }
+.chatEntry {
+  background: var(--nier-strip) !important;
+  box-shadow: 0 -1px 0 var(--nier-line), 0 -4px 0 -1px var(--nier-ink) !important;
+  position: relative;
+  z-index: 1;
+}
+.chatEntry .chatentry_chatEntryControls {
+  background: var(--nier-paper-lt) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 0 0 1px var(--nier-line) !important;
+}
+.chatEntry .chatentry_chatEntryActionsGroup,
+.chatEntry .ChatMessageEntryVoice {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  outline: 0 !important;
+}
+.chatEntry .chatentry_chatEntryControls:focus-within { box-shadow: inset 0 0 0 1px var(--nier-ink) !important; }
+.chatEntry .chatentry_chatTextarea {
+  background: transparent !important;
+  color: var(--nier-ink) !important;
+  caret-color: var(--nier-ink);
+}
+.chatEntry .chatentry_chatTextarea::placeholder { color: var(--nier-ink-soft) !important; }
+.chatEntry :is(.chatentry_chatSubmitButton, .VoiceToggle) {
+  background: transparent !important;
+  color: var(--nier-ink) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.chatEntry :is(.chatentry_chatSubmitButton, .VoiceToggle):not(.chatentry_disabled):hover {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+}
+.chatEntry .chatentry_chatSubmitButton.chatentry_disabled { opacity: 0.45; }
+.chatEntry :is(.chatentry_chatSubmitButton, .VoiceToggle) svg,
+.chatEntry :is(.chatentry_chatSubmitButton, .VoiceToggle) svg * { fill: currentColor !important; }
+.chatEntry :is(.chatentry_chatSubmitButton, .VoiceToggle) :is(svg, .VoiceToggleIconCtn) { color: inherit !important; }
+.chatEntry svg:is([class~="SVGIcon_Emoticon"], [class~="SVGIcon_Paperclip"]) :is(circle, path, line) {
+  fill: none !important;
+  stroke: currentColor !important;
+}
+.emoticon_NewEmoticonIndicator { background: none !important; }
+.emoticon_NewEmoticonIndicator .emoticon_NewEmoticonCircle {
+  width: 6px !important;
+  height: 6px !important;
+  background: var(--nier-salmon) !important;
+  border-radius: 0 !important;
+}
+.friendListHeaderContainer .activeVoiceControls,
+.chatRoomVoiceChannel.ActiveVoiceChannel .activeVoiceControls,
+.OneOnOneVoiceRoomControls {
+  background: var(--nier-strip) !important;
+  border-color: var(--nier-line) !important;
+  border-image: none !important;
+  box-shadow: none !important;
+}
+.friendListHeaderContainer .activeVoiceControls,
+.chatEntry .ChatMessageEntryVoice,
+.OneOnOneVoiceRoomControls { color: var(--nier-ink) !important; }
+.friendListHeaderContainer .activeVoiceControls::before { display: none !important; }
+.activeVoiceLabels .activeVoiceHeader { color: var(--nier-ink) !important; }
+.activeVoiceLabels .activeVoiceName,
+.friendListHeaderContainer .activeVoiceControls .connectionStatusLabels,
+.activeVoicePushToTalk,
+.OneOnOneVoiceStatusLabel {
+  color: var(--nier-ink-soft) !important;
+  background: none !important;
+  font-weight: 400 !important;
+}
+.activeVoiceLabels .activeVoiceName:hover,
+.activeVoicePushToTalk.pushToTalkKeyDown,
+.OneOnOneVoiceActive .OneOnOneVoiceStatusLabel { color: var(--nier-ink) !important; }
+.activeVoiceButtons .VoiceControlPanelButton,
+.OneOnOneVoiceRoomControls :is(.VoiceToggleIconCtn, .OneOnOneVoiceClose) {
+  background: transparent !important;
+  border-radius: 0 !important;
+}
+.OneOnOneVoiceRoomControls :is(.VoiceToggleIconCtn, .OneOnOneVoiceClose) { color: var(--nier-ink) !important; }
+.activeVoiceButtons .VoiceControlPanelButton:not(.NoMicrophone):is(:hover, .gpfocus, :focus-visible),
+.OneOnOneVoiceRoomControls :is(.VoiceToggleIconCtn, .OneOnOneVoiceClose):is(:hover, .gpfocus, :focus-visible) {
+  background: var(--nier-ink) !important;
+  color: var(--nier-paper-hi) !important;
+}
+.VoiceIconCtn,
+:is(.activeVoiceButtons, .OneOnOneVoiceRoomControls) svg { color: inherit !important; }
+:is(.activeVoiceButtons, .OneOnOneVoiceRoomControls) svg { fill: currentColor !important; }
+.OneOnOneVoiceClose line,
+:is([class~="MicMuted"], .disabled) :is(.MicStrike, .HeadphonesStrike) { stroke: currentColor !important; }
+.VoiceControlPanelButton.NoMicrophone svg { color: var(--nier-red) !important; }
+:is(.activeVoiceButtons, .OneOnOneVoiceRoomControls, .chatRoomVoiceChannel) svg[class~="SVGIcon_Shadow"] { display: none !important; }
+.OneOnOneVoiceRoomControls .friend .avatarHolder img.avatar,
+.friend.emptyFriend .avatarHolder img.avatar {
+  border: 0 !important;
+  box-shadow: none !important;
+  background-color: var(--nier-strip) !important;
+}
+.ConnectionTroubleContent {
+  background: var(--nier-ink) !important;
+  box-shadow: inset 0 -1px 0 var(--nier-paper-hi) !important;
+}
+.ConnectionTroubleMessage {
+  color: var(--nier-paper-hi) !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase;
+  font-size: 13px !important;
+}
