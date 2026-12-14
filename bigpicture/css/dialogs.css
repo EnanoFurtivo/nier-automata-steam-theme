@@ -387,7 +387,7 @@
   letter-spacing: 0.26em !important;
   text-transform: inherit !important;
 }
-.controllerconfigurator_interstitial_ContainerInner .DialogHeader:has(> .controllerconfigurator_interstitial_DialogHeader) {
+.controllerconfigurator_interstitial_ContainerInner .DialogHeader {
   padding-left: 0 !important;
   background: repeating-linear-gradient(90deg, rgba(74, 71, 64, 0.55) 0 1px, transparent 1px 22px) left bottom / 100% 6px no-repeat !important;
 }

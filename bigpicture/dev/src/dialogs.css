@@ -440,8 +440,8 @@
 }
 
 /* --- Configuración del control › "?" (help) and the interstitials Steam queues with it (gyro,
-   game not verified…): pages in a navy box of their own (DialogStyle, 60% x 65%) or, the "?"
-   help itself, straight on Steam's dimmed veil, white bold highlights. The theme's modal sheet instead: paper, ink frame with the paper ring,
+   game not verified…): full-screen pages straight on Steam's dimmed veil, white bold
+   highlights (the navy DialogStyle box, 60% x 65%, is VR only). The theme's modal sheet instead: paper, ink frame with the paper ring,
    centred ink title like the other modals, ink text; the pictures through the Carátulas filter
    like the covers. Prev / Next / OK are a horizontal row under the sheet: the ink focused
    button marks the focus, without the row cursor of vertical lists. */
@@ -467,8 +467,10 @@
   letter-spacing: 0.26em !important;
   text-transform: inherit !important;
 }
-/* the page title's square sits with the centred title, not alone at the sheet's left edge */
-.controllerconfigurator_interstitial_ContainerInner .DialogHeader:has(> .controllerconfigurator_interstitial_DialogHeader) {
+/* the page title's square sits with the centred title, not alone at the sheet's left edge
+   (the page header is the only DialogHeader in the sheet: no :has(), so it holds whether the
+   title is the header's child or the header itself) */
+.controllerconfigurator_interstitial_ContainerInner .DialogHeader {
   padding-left: 0 !important;
   background: repeating-linear-gradient(90deg, rgba(74, 71, 64, 0.55) 0 1px, transparent 1px 22px) left bottom / 100% 6px no-repeat !important;
 }
