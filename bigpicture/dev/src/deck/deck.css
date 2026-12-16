@@ -6,20 +6,27 @@
    1500x843). This folder, its output (css/deck/) and bigpicture/dev/deck/ belong to the
    deck branch (shared/docs/DEVELOPMENT.md, "Deck lane").
 
-   Every rule sits in a query on the screen the window is on, never a device check: a Deck
-   docked to a TV gets the TV look, and any screen 471-600px tall gets the compact one. The
-   screen, not the window: Quick Access (854x410) and the main menu are shorter than the
-   screen and must decide as Big Picture does, whose chrome they line up with (the TV's
-   Quick Access is 855x697, its toasts 321x81). The 16:10 layer sizes also ask for a 16:10
-   screen. bigpicture/dev/deck/media_check.py checks every query against the windows
-   measured on both devices; shared/tests/test_deck_scope.py fails on any rule outside @media.
+   Every rule sits in a query on the window's own box, never a device check: a Deck docked to
+   a TV gets the TV look. (They used to ask about the screen, whose media features are
+   deprecated: DeckThemes' CSS check turned them down.) Steam draws Big Picture, Quick
+   Access, the main menu and the toasts in windows of their own, so the queries are cut for
+   the windows one screen gives, and they still agree: the main menu (372px wide) and every
+   window 850px wide or more take the compact look from 300 to 600px tall, the toasts (80px)
+   never; Quick Access out of a game, the screen less the chrome tall, keeps the TV's chrome
+   where its screen is over 600px (its block). The 16:10 layer sizes go by each window's
+   shape or height (theirs). bigpicture/dev/deck/media_check.py checks every query against
+   the windows measured on both devices and a few more screens;
+   shared/tests/test_deck_scope.py fails on any rule outside @media.
 
    This file is injected right after base.css and controls.css, before shell.css, qam.css
    and the rest, which win at equal specificity: the overrides below carry a :root prefix.
    ========================================================================== */
 
-/* (min-height: 300px leaves the toast window, 320x80, alone: nothing here styles it) */
-@media (min-height: 300px) and (min-device-height: 471px) and (max-device-height: 600px) {
+/* (300px leaves the toast window, 320x80, alone: nothing here styles it. 400 to 850px wide
+   is the main menu Steam draws at half size over a low-resolution game on the TV, 750x423,
+   which mainmenu.css zooms back to the TV's layout) */
+@media (min-height: 300px) and (max-height: 600px) and (max-width: 400px),
+  (min-height: 300px) and (max-height: 600px) and (min-width: 850px) {
   /* --- chrome --------------------------------------------------------------------------
      The bar and its guard on top (40 + 24 + 4px) and the help strip with its guard below
      (6 + 42 + 4 + 24 + 4px) take 148px, 28% of the Deck's height against 18% of the TV's:
@@ -243,19 +250,35 @@
   :root .quickaccesscontrols_QuickAccessNotifications .standardtemplates_Title { font-size: 12px !important; }
 }
 
+/* --- Quick Access out of a game, on a screen too tall for the compact look ----------------
+   Out of a game Quick Access is the screen less Big Picture's chrome tall, plus up to 1.6px
+   (the box rounded out): the Deck's 410 (533 less 124), the TV's 697 (844 less 148). A screen
+   a little over 600px leaves it under 600, and the block above took it while Big Picture kept
+   the TV's look: a 720px screen (a 1080p output at 1.5, a 720p stream) makes it 572 tall.
+   Here it keeps the TV's chrome, and its panel and the page's layers line up with Big
+   Picture's again. Only its height is known, and a compact screen gives the same as one 24px
+   taller: the two ranges are cut round the common sizes, 600 (1024x600, 1920x1200 at 2:
+   477, compact) and 614 to 617 (1366x768 at 1.25, 1920x1080 at 1.75: 468 to 471, the TV's).
+   Screens 578 to 598px tall, or 601 to 605 and 622 to 626, get its chrome 10px off */
+@media (min-height: 455px) and (max-height: 474px) and (min-width: 850px),
+  (min-height: 479px) and (max-height: 600px) and (min-width: 850px) {
+  :root:has(.quickaccessmenu_QuickAccessMenu:not(.quickaccessmenu_HeaderAndFooterVisible)) {
+    --nier-chrome-top: 68px;
+    --nier-chrome-bottom: 80px;
+    --nier-band-inset: 22px;
+  }
+}
+
 /* --- a 16:10 screen ---------------------------------------------------------------------
    The page's layers (art, vignette, grid, dot pattern) are sized and placed against the
    screen, which base.css and qam.css take as 16:9. Here only on a 16:10 screen: the Deck's
-   853x533; the TV's 1500x843 is 16:9 whatever it runs at. */
-@media (min-height: 300px) and (min-device-height: 471px) and (max-device-height: 600px)
-  and (min-device-aspect-ratio: 3/2) and (max-device-aspect-ratio: 17/10) {
-  /* the Quick Access window paints the page's layers where Big Picture draws them, and is as
-     wide as the Deck's screen (854, Big Picture's 100vw): on the window, so --nier-qam-at
-     (qam.css) and the title bands that inherit it follow. 16:9 left a seam about 142px wide
-     at the panel's left edge; 534 x 16/10 (854.4) still left the grid 1px off there */
-  :root .quickaccessmenu_QuickAccessMenu:not(.quickaccessmenu_HeaderAndFooterVisible) {
-    --nier-qam-screen-w: 100vw;
-  }
+   853x533; the TV's 1500x843 is 16:9 whatever it runs at. A window sees only its own box: one
+   as large as the screen (the main menu and Quick Access over a game) by its shape, the main
+   menu out of a game (372px wide) by its height, the Deck's 534 (a 960x540 screen, 16:9,
+   makes it 540). Quick Access out of a game: next block */
+@media (min-height: 300px) and (max-height: 600px) and (min-width: 850px)
+    and (min-aspect-ratio: 3/2) and (max-aspect-ratio: 17/10),
+  (min-height: 530px) and (max-height: 537px) and (max-width: 400px) {
   /* the main menu's layers (the clip, the rails, the title and the list follow the chrome
      variables above) */
   :root .mainmenu_Menu {
@@ -272,5 +295,18 @@
     background-position:
       calc(400px - 100vh * 16 / 10) 0, calc(400px - 100vh * 16 / 10) 0,
       calc(400px - 100vh * 16 / 10) 0, calc(400px - 100vh * 16 / 10) 0, 0 0 !important;
+  }
+}
+
+/* Quick Access out of a game on a 16:10 screen, told by its height under the compact chrome:
+   the Deck's 410 (a 960x540 screen, 16:9, makes it 417). Its own shape says nothing: the
+   window is as tall as the screen less the chrome and 854px wide on any screen. It paints the
+   page's layers where Big Picture draws them, and is as wide as the Deck's screen (854, Big
+   Picture's 100vw): on the window, so --nier-qam-at (qam.css) and the title bands that
+   inherit it follow. 16:9 left a seam about 142px wide at the panel's left edge; 534 x 16/10
+   (854.4) still left the grid 1px off there */
+@media (min-height: 380px) and (max-height: 415px) and (min-width: 850px) {
+  :root .quickaccessmenu_QuickAccessMenu:not(.quickaccessmenu_HeaderAndFooterVisible) {
+    --nier-qam-screen-w: 100vw;
   }
 }
