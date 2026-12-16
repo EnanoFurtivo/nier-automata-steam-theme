@@ -1,5 +1,6 @@
 /* NieR-Automata theme for CSS Loader. Generated from bigpicture/dev/src/deck/deck.css by bigpicture/dev/build.py: edit the source, not this file. */
-@media (min-height: 300px) and (min-device-height: 471px) and (max-device-height: 600px) {
+@media (min-height: 300px) and (max-height: 600px) and (max-width: 400px),
+  (min-height: 300px) and (max-height: 600px) and (min-width: 850px) {
   :root {
     --nier-chrome-top: 58px;      
     --nier-chrome-bottom: 66px;   
@@ -122,11 +123,17 @@
   :root .contentmanagement_DriveUsageNumber { font-size: 12px !important; }
   :root .quickaccesscontrols_QuickAccessNotifications .standardtemplates_Title { font-size: 12px !important; }
 }
-@media (min-height: 300px) and (min-device-height: 471px) and (max-device-height: 600px)
-  and (min-device-aspect-ratio: 3/2) and (max-device-aspect-ratio: 17/10) {
-  :root .quickaccessmenu_QuickAccessMenu:not(.quickaccessmenu_HeaderAndFooterVisible) {
-    --nier-qam-screen-w: 100vw;
+@media (min-height: 455px) and (max-height: 474px) and (min-width: 850px),
+  (min-height: 479px) and (max-height: 600px) and (min-width: 850px) {
+  :root:has(.quickaccessmenu_QuickAccessMenu:not(.quickaccessmenu_HeaderAndFooterVisible)) {
+    --nier-chrome-top: 68px;
+    --nier-chrome-bottom: 80px;
+    --nier-band-inset: 22px;
   }
+}
+@media (min-height: 300px) and (max-height: 600px) and (min-width: 850px)
+    and (min-aspect-ratio: 3/2) and (max-aspect-ratio: 17/10),
+  (min-height: 530px) and (max-height: 537px) and (max-width: 400px) {
   :root .mainmenu_Menu {
     --nier-screen: calc(var(--nier-vh100, 100vh) * 16 / 10) var(--nier-vh100, 100vh);
   }
@@ -138,5 +145,10 @@
     background-position:
       calc(400px - 100vh * 16 / 10) 0, calc(400px - 100vh * 16 / 10) 0,
       calc(400px - 100vh * 16 / 10) 0, calc(400px - 100vh * 16 / 10) 0, 0 0 !important;
+  }
+}
+@media (min-height: 380px) and (max-height: 415px) and (min-width: 850px) {
+  :root .quickaccessmenu_QuickAccessMenu:not(.quickaccessmenu_HeaderAndFooterVisible) {
+    --nier-qam-screen-w: 100vw;
   }
 }
