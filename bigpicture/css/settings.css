@@ -21,7 +21,7 @@
 .gamepadui_Content {
   --nier-rail: linear-gradient(90deg, rgba(74, 71, 64, 0.24) 0 10px, transparent 10px 13px, rgba(74, 71, 64, 0.32) 13px 15px);
   --nier-rail-top: calc(var(--basicui-header-height, 40px) + var(--nier-band-inset));
-  --nier-rail-h: calc(100% - var(--basicui-header-height, 40px) - var(--gamepadui-current-footer-height, 40px) - 2 * var(--nier-band-inset));
+  --nier-rail-h: calc(100% - var(--basicui-header-height, 40px) - var(--gamepadui-current-footer-height, 40px) - var(--nier-band-inset) - var(--nier-band-inset));
 }
 .gamepadpagedsettings_PagedSettingsDialog_PageList {
   padding: calc(var(--basicui-header-height, 40px) + 24px) 16px 30px 52px !important;
