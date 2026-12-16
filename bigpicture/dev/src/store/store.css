@@ -999,11 +999,12 @@ html.GamepadMode body .gpfocus:where(:not([data-react-nav-root])):is(:has(img, v
 
 /* the app page's right column clips its overflow (Valve's game.css), and its panels are as wide
    as it: a focused panel's frame (5px out, the shadow 3px more) lost both sides and read as two
-   rules. Clipped with a margin wide enough for the frame; flow-root keeps the block it made */
+   rules. Clipped 10px out instead, wide enough for the frame: clip-path, as DeckThemes' CSS
+   validator has no overflow-clip-margin; flow-root keeps the block the clip made */
 html.GamepadMode body .rightcol.game_meta_data {
   display: flow-root !important;
-  overflow: clip !important;
-  overflow-clip-margin: 10px;
+  overflow: visible !important;
+  clip-path: inset(-10px);
 }
 
 /* list rows: the pod is narrower than on the desktop rows, to fit the 24px page gutter of the
