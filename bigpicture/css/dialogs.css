@@ -462,11 +462,6 @@
   top: 92px !important;
   height: calc(100% - 92px - 88px) !important;
 }
-.ModalOverlayContent .gamepaddialog_Field.gpfocuswithin,
-.ModalOverlayContent .gamepaddialog_Field.gamepaddialog_HighlightOnFocus.gpfocus { anchor-name: --nier-modal-focus; }
-.ModalOverlayContent .gamepaddialog_Field.gpfocuswithin::before,
-.ModalOverlayContent .gamepaddialog_Field.gamepaddialog_HighlightOnFocus.gpfocus::before { content: none !important; }
-.ModalOverlayContent .DialogInputLabelGroup :is(.DialogInput, .DialogTextInputBase).gpfocus:not(.gamepaddialog_Field *) { anchor-name: --nier-modal-focus; }
 .ModalOverlayContent .DialogInputLabelGroup :is(.DialogInput, .DialogTextInputBase):is(.gpfocus, :focus):not(.gamepaddialog_Field *) {
   background: var(--nier-ink) !important;
   color: var(--nier-paper-hi) !important;
@@ -476,43 +471,6 @@
 }
 .ModalOverlayContent .DialogInputLabelGroup :is(.DialogInput, .DialogTextInputBase):is(.gpfocus, :focus):not(.gamepaddialog_Field *)::placeholder {
   color: color-mix(in srgb, var(--nier-paper-hi) 60%, transparent) !important;
-}
-.ModalOverlayContent :is(.gamepaddialog_ModalPosition > .DialogContent, .GenericConfirmDialog):has(.gamepaddialog_Field, .DialogInputLabelGroup :is(.DialogInput, .DialogTextInputBase))::after {
-  content: "" !important;
-  position: absolute !important;
-  left: -56px !important;
-  right: auto !important;
-  top: 0 !important;
-  bottom: 0 !important;
-  width: 38px !important;
-  height: auto !important;
-  pointer-events: none;
-  opacity: 1 !important;
-  border: 1px solid var(--nier-ink) !important;
-  box-sizing: border-box;
-  box-shadow: 0 0 0 4px var(--nier-paper), 0 0 0 5px rgba(74, 71, 64, 0.7) !important;
-  background:
-    linear-gradient(90deg, rgba(74, 71, 64, 0.24) 0 10px, transparent 10px 13px, rgba(74, 71, 64, 0.32) 13px 15px) center 10px / 15px calc(100% - 20px) no-repeat,
-    var(--nier-grid),
-    var(--nier-paper) !important;
-}
-.ModalOverlayContent :is(.gamepaddialog_ModalPosition > .DialogContent, .GenericConfirmDialog):has(.gamepaddialog_Field.gpfocuswithin, .gamepaddialog_Field.gamepaddialog_HighlightOnFocus.gpfocus, .DialogInputLabelGroup :is(.DialogInput, .DialogTextInputBase).gpfocus)::before {
-  content: "" !important;
-  position: absolute !important;
-  position-anchor: --nier-modal-focus;
-  top: anchor(center) !important;
-  left: -54px !important;
-  right: auto !important;
-  bottom: auto !important;
-  width: 34px !important;
-  height: 18px !important;
-  margin: 0 !important;
-  transform: translateY(-50%) !important;
-  opacity: 1 !important;
-  border: none !important;
-  box-shadow: none !important;
-  background: var(--nier-cursor) center / 34px 18px no-repeat !important;
-  z-index: 3 !important;
 }
 .controllerconfigurator_interstitial_ContainerInner {
   position: relative;
