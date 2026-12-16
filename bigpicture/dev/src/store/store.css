@@ -481,11 +481,14 @@ html body [data-featuretarget="discovery-queue-home"] [class~='WidgetHeaderCtn']
   border-image: linear-gradient(var(--nier-ink), var(--nier-ink)) 1 0 / 1px 0 / 3px 0;
 }
 
-/* page dots of the React carousels (pure-react-carousel, stable names): square strips */
-html body .carousel__dot rect { fill: var(--nier-strip-hi) !important; rx: 0; }
+/* page dots of the React carousels (pure-react-carousel, stable names): square strips. Each
+   dot is an svg filled by one rect (16x8, rx 4): the svg paints the strip and the rounded
+   rect stays clear (no `rx: 0`: DeckThemes' CSS validator rejects the property) */
+html body .carousel__dot rect { fill: transparent !important; }
+html body .carousel__dot svg { background: var(--nier-strip-hi) !important; }
 html body .carousel__dot span { background: transparent !important; }
 html body .carousel__dot--selected { background: var(--nier-ink) !important; }
-html body .carousel__dot--selected rect { fill: var(--nier-ink) !important; }
+html body .carousel__dot--selected svg { background: var(--nier-ink) !important; }
 
 /* ==========================================================================
    search

@@ -336,10 +336,11 @@ html body [data-featuretarget="discovery-queue-home"] [class~='WidgetHeaderCtn']
   border-width: 0;
   border-image: linear-gradient(var(--nier-ink), var(--nier-ink)) 1 0 / 1px 0 / 3px 0;
 }
-html body .carousel__dot rect { fill: var(--nier-strip-hi) !important; rx: 0; }
+html body .carousel__dot rect { fill: transparent !important; }
+html body .carousel__dot svg { background: var(--nier-strip-hi) !important; }
 html body .carousel__dot span { background: transparent !important; }
 html body .carousel__dot--selected { background: var(--nier-ink) !important; }
-html body .carousel__dot--selected rect { fill: var(--nier-ink) !important; }
+html body .carousel__dot--selected svg { background: var(--nier-ink) !important; }
 html body :is(.searchbar_left button, #sort_by_trigger) { opacity: 1 !important; }
 html body .search_collapse_block .block_header {
   background: var(--nier-strip) !important;
