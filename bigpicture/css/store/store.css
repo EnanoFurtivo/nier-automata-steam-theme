@@ -700,8 +700,8 @@ html.GamepadMode body .gpfocus:where(:not([data-react-nav-root])):is(:has(img, v
 }
 html.GamepadMode body .rightcol.game_meta_data {
   display: flow-root !important;
-  overflow: clip !important;
-  overflow-clip-margin: 10px;
+  overflow: visible !important;
+  clip-path: inset(-10px);
 }
 html.GamepadMode body :is(.tab_item, .tab_row_item, .search_result_row).gpfocus::before {
   left: -24px;
